@@ -110,7 +110,7 @@ npx sudd-skill --only=claude,agy,gemini,opencode,jcode,qwen,dsh,glm,kimi  # CLI 
 ### Claude Code (`/model opusplan` + sous-processus `haiku`)
 ![Claude Code sudd Preview](https://raw.githubusercontent.com/sufarwee/sudd-skill/main/docs/assets/claude-code-preview.webp)
 
-### Antigravity (`agy` CLI + `gemini-4-hydrogen-low` et statistiques `-s`)
+### Antigravity (`agy` CLI + `gemini-helium-low` et statistiques `-s`)
 ![Antigravity agy CLI sudd Preview](https://raw.githubusercontent.com/sufarwee/sudd-skill/main/docs/assets/agy-cli-preview.webp)
 
 ---
@@ -147,7 +147,7 @@ Un texte en thaï ou en CJK peut consommer 2 à 3 fois plus de tokens qu'en angl
 | Vous utilisez | Petit modèle |
 | :--- | :--- |
 | Claude Code | `haiku` (`claude -p --model haiku`) |
-| Antigravity | `gemini-4-hydrogen-low`, avec repli sur `gemini-4-hydrogen-medium` |
+| Antigravity | `gemini-helium-low`, avec repli sur `gemini-helium-medium` |
 | OpenCode, Codex, Qwen, DeepSeek Harness, Trae, Kimi, Gemini CLI, JCode, GLM | `auto-lite` ou votre fournisseur cloud |
 
 Pour économiser votre quota Haiku, choisissez Gemini 4 Hydrogen via `agy` CLI à la première installation, avec `--provider=agy` ou avec `/sudd provider agy`.
@@ -178,7 +178,7 @@ La longueur des réponses se règle indépendamment du niveau d'entrée : `/sudd
 
 | Fournisseur | `provider` dans la configuration | Modèle léger par défaut | Authentification / variable d'environnement |
 | :--- | :--- | :--- | :--- |
-| **Antigravity (`agy` CLI)** | `agy` | `gemini-4-hydrogen-low` | `agy` CLI |
+| **Antigravity (`agy` CLI)** | `agy` | `gemini-helium-low` | `agy` CLI |
 | **Google AI Studio** | `google` / `aistudio` | `gemini-3.5-flash-lite` | `GEMINI_API_KEY` or `GOOGLE_API_KEY` |
 | **Google Cloud Vertex AI** | `vertex` / `vertexai` | `google/gemini-3.5-flash-lite` | `GOOGLE_CLOUD_PROJECT` + `gcloud auth` or `VERTEX_API_KEY` |
 | **Cloudflare Workers AI** | `cloudflare` / `workers-ai` | `@cf/meta/llama-3.1-8b-instruct` | `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID` (+ `CLOUDFLARE_GATEWAY_ID` facultatif) |

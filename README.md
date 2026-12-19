@@ -86,7 +86,7 @@ I (the author) only have some of these tools. Please test the rest and send the 
 | Status | Tools |
 |---|---|
 | Verified with the 1.14 commands (`/sudd status`, stats, tools) | Claude Code, OpenCode, Antigravity (`agy`), Codex CLI (`codex exec`) |
-| Worked in earlier versions (screenshots above), new commands not re-tested | Gemini CLI, Codex app, JCode, DeepSeek Harness |
+| Worked in earlier versions (screenshots above), new commands not re-tested | Gemini CLI *(discontinued/legacy)*, Codex app, JCode, DeepSeek Harness |
 | Never tested (no binary or account here) | Qwen CLI, `dsh`, GLM CLI, Kimi CLI, Trae |
 
 **How to help:** install, open a new session, then run `/sudd status`, `/sudd help`, and send one non-English prompt. Open an issue at https://github.com/sufarwee/sudd-skill/issues with: tool and version, OS, terminal (iTerm2, Ghostty, WezTerm, Terminal.app, Windows Terminal), what you typed, what you saw (paste or screenshot), and what you expected. Known gaps to watch for: the status table not appearing, a permission prompt, or the "tools" tab naming the wrong CLI.
@@ -122,7 +122,7 @@ I (the author) only have some of these tools. Please test the rest and send the 
 ### Claude Code (`/model opusplan` + `haiku` sub-process)
 ![Claude Code sudd Preview](https://raw.githubusercontent.com/sufarwee/sudd-skill/main/docs/assets/claude-code-preview.webp)
 
-### Antigravity (`agy` CLI + `gemini-4-hydrogen-low` & `-s` stats)
+### Antigravity (`agy` CLI + `gemini-helium-low` & `-s` stats)
 ![Antigravity agy CLI sudd Preview](https://raw.githubusercontent.com/sufarwee/sudd-skill/main/docs/assets/agy-cli-preview.webp)
 
 ---
@@ -158,9 +158,10 @@ Thai and CJK text can take 2–3× more tokens than English. `sudd` translates a
 
 | You use | Small model |
 | :--- | :--- |
-| Claude Code | `haiku` (`claude -p --model haiku`) |
-| Antigravity | `gemini-4-hydrogen-low`, falling back to `gemini-4-hydrogen-medium` |
-| OpenCode, Codex, Qwen, DeepSeek Harness, Trae, Kimi, Gemini CLI, JCode, GLM | `auto-lite` or your cloud provider |
+| Claude Code | `haiku` (`claude -p --model haiku`; uses `ANTHROPIC_DEFAULT_HAIKU_MODEL` automatically when `ANTHROPIC_BASE_URL` points to an alternate endpoint such as Alibaba Cloud) |
+| Antigravity | `gemini-helium-low`, falling back to `gemini-helium-medium` |
+| DeepSeek Harness (`dsh`) | `dsh --profile headless "<prompt>"` (falls back to `DEEPSEEK_API_KEY` if missing or failing) |
+| OpenCode, Codex, Qwen, Trae, Kimi, Gemini CLI *(legacy)*, JCode, GLM | `auto-lite` or your cloud provider |
 
 To save your Haiku quota, choose Gemini 4 Hydrogen through the `agy` CLI at first install, with `--provider=agy`, or with `/sudd provider agy`.
 
@@ -183,6 +184,17 @@ Reply length is set separately from the input level: `/sudd output level L0|L1|L
 **Measured:** one identical bug report was 98 tokens in Thai and 42 in English on Claude Sonnet 5.5 (33 and 30 on Gemini Flash), December 2026. Whether translating replies saves money depends on your model and reply length; the translation step costs tokens too.
 
 Keep it off unless you measure a gain on your own usage. Early benchmark below.
+
+**When to turn `/sudd output on` (`output_translate` is `false` by default):**
+
+| Setup / Billing | Main Model Tier | Translator (`lite`) | Recommended Setting | Estimated Impact |
+|---|---|---|---|---|
+| **Pay-per-API (same provider)** | **Top-tier / Flagship** (e.g. Opus, highest flagship ≥10× lite price) | In-house small model (e.g. Haiku) | Optional **ON** (`/sudd output on`) | ~15–38% lower output cost |
+| **Pay-per-API (same provider)** | **Mid-tier** (e.g. Sonnet, standard Pro) | In-house small model | Keep **OFF** *(default)* | ~0–3% net change + extra latency |
+| **Pay-per-API (same provider)** | **Small / Mini / Flash** (e.g. Haiku, Flash) | In-house small model | Keep **OFF** *(default)* | Costs more (+70%+) |
+| **Subscription quota** (Pro/Max/CLI plan) | **Top-tier / Flagship** (heavy quota tier) | In-house lite model | Optional **ON** | Saves ~35–50% of top-tier quota (uses lite quota instead) |
+| **Subscription quota** (Pro/Max/CLI plan) | **Mid-tier / Small** | In-house lite model | Keep **OFF** *(default)* | Extra round-trip rarely worth it |
+| **External Lite Model (cheap or free)** | **Top-tier / Flagship & Mid-tier** | Cloudflare Workers AI (free), GLM Flash (free), Qwen Flash, DeepSeek, Ollama | Recommended **ON** (`/sudd output on`) | **~35–55% lower output cost** (~1.5×–2× quota stretch) |
 
 ### Benchmark: does answering in English save tokens? (early, small)
 
@@ -209,13 +221,14 @@ Limits: tiny sample, single runs, thinking tokens vary a lot, short chat questio
 
 | Provider | Config `provider` | Default Lite Model | Auth / Env Var |
 | :--- | :--- | :--- | :--- |
-| **Antigravity (`agy` CLI)** | `agy` | `gemini-4-hydrogen-low` | `agy` CLI |
+| **Antigravity (`agy` CLI)** | `agy` | `gemini-helium-low` | `agy` CLI |
 | **Google AI Studio** | `google` / `aistudio` | `gemini-3.5-flash-lite` | `GEMINI_API_KEY` or `GOOGLE_API_KEY` |
 | **Google Cloud Vertex AI** | `vertex` / `vertexai` | `google/gemini-3.5-flash-lite` | `GOOGLE_CLOUD_PROJECT` + `gcloud auth` or `VERTEX_API_KEY` |
 | **Cloudflare Workers AI** | `cloudflare` / `workers-ai` | `@cf/meta/llama-3.1-8b-instruct` | `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID` (+ optional `CLOUDFLARE_GATEWAY_ID`) |
 | **Local LLM (Ollama / LM Studio)** | `local` / `ollama` / `lmstudio` | `qwen2.5:7b` | None (`LOCAL_LLM_BASE` optional) |
 | **Alibaba Cloud (DashScope CN)** | `alibaba` / `dashscope` | `qwen3.8-flash` | `DASHSCOPE_API_KEY` |
 | **Alibaba Cloud (DashScope Intl)** | `alibaba-intl` | `qwen3.8-flash` | `DASHSCOPE_API_KEY` |
+| **OpenRouter** | `openrouter` | `auto` (`openrouter/free` on free tier, `google/gemini-2.5-flash-lite` on paid tier, HTTP 402 fallback) | `OPENROUTER_API_KEY` |
 | **DeepSeek** | `deepseek` | `deepseek-chat` | `DEEPSEEK_API_KEY` |
 | **Zhipu AI (GLM / BigModel)** | `zhipu` / `glm` | `glm-4.7-flash` | `ZHIPU_API_KEY` |
 | **Moonshot AI (Kimi)** | `moonshot` / `kimi` | `moonshot-v1-8k` | `MOONSHOT_API_KEY` |

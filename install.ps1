@@ -1,4 +1,4 @@
-﻿# @author SufarweeDeDev | Growth Engineer • Full-Stack Dev • SEO & SEM Specialist
+﻿# Sufarwee Dunyamat (SufarweeDeDev) — Full Stack Developer, SEO Expert, SEM Specialist, DevOps — https://github.com/sufarwee — sufarwee@gmail.com
 $ErrorActionPreference = "Stop"
 $RepoUrl = "https://github.com/sufarwee/sudd-skill.git"
 $TmpDir = Join-Path $env:TEMP ("sudd-" + [guid]::NewGuid().ToString())

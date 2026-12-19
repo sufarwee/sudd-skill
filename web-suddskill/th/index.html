@@ -142,13 +142,13 @@ svg.mark{display:inline-block;width:.95em;height:1.34em;vertical-align:-.28em;ma
 </head>
 <body>
 <nav class="wrap"><b><svg class="mark" viewBox="14 0 68 96" aria-hidden="true"><path d="M52 4C56 22 78 34 78 60c0 18-13 31-30 31S18 78 18 61c0-13 7-22 14-29 1 8 4 13 9 15C38 30 42 15 52 4Z" fill="#ffc61a"/><path d="M48 4C60 25 79 41 79 61a31 30 0 0 1-62 0C17 41 36 25 48 4Z" fill="#0b0b0c" transform="translate(48 85) scale(.45) translate(-48 -91)"/></svg>sudd</b>
-  <div><a href="docs.html">เอกสาร</a><a href="about.html">เกี่ยวกับ</a><a class="lang" href="../index.html" lang="en">EN</a><a class="ghlink" href="https://github.com/sufarwee/sudd-skill" aria-label="GitHub repository" title="GitHub"><svg class="gh" viewBox="0 0 16 16" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a></div>
+  <div><a href="why-sudd.html">ทำไมต้อง sudd</a><a href="docs.html">เอกสาร</a><a href="about.html">เกี่ยวกับ</a><a class="lang" href="../index.html" lang="en">EN</a><a class="ghlink" href="https://github.com/sufarwee/sudd-skill" aria-label="GitHub repository" title="GitHub"><svg class="gh" viewBox="0 0 16 16" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a></div>
 </nav>
 
 <main>
 <div class="wrap hero">
   <div>
-    <h1>Prompt สไตล์คุณ<br><em>ประหยัด token มากขึ้น</em></h1>
+    <h1>Prompt สไตล์คุณ แต่<br><em>ประหยัด token มากขึ้น</em></h1>
     <p>พิมพ์ด้วยภาษามนุษย์ตามธรรมชาติ จะเป็นไทย ญี่ปุ่น อาหรับ หรืออังกฤษยาวๆ ก็ได้ sudd จะ <b>กลั่นและบีบอัด</b> ให้เป็นสเปกงานที่ชัดเจน ก่อน AI ของคุณลงมือ</p>
     <div class="cmd" id="install">
       <div class="tabs" role="tablist" aria-label="Install with">
@@ -156,10 +156,12 @@ svg.mark{display:inline-block;width:.95em;height:1.34em;vertical-align:-.28em;ma
         <button role="tab" aria-selected="false" data-cmd="curl -fsSL https://raw.githubusercontent.com/sufarwee/sudd-skill/main/install.sh | bash">curl</button>
         <button role="tab" aria-selected="false" data-cmd="uvx --from sudd-skill sudd-install">uvx</button>
         <button role="tab" aria-selected="false" data-cmd="pip install sudd-skill && sudd-install">pip</button>
+        <button role="tab" aria-selected="false" data-cmd="npx sudd-skill --install-mcp">App (MCP)</button>
       </div>
       <div class="line"><code id="cmd">npx sudd-skill</code><button id="copy">คัดลอก</button></div>
     </div>
-    <p class="howto">รันคำสั่ง กด Enter, 1, 1 ไฟล์ตั้งค่าไฟล์เดียว ใช้ได้ทุก tool</p>
+    <p class="howto">รันครั้งเดียว ลงให้ทั้ง CLI และผูก Local MCP ให้ Desktop Apps ที่ตรวจพบอัตโนมัติ ใช้ไฟล์ตั้งค่ากลาง <code>~/.sudd/config.json</code></p>
+    <p class="howto" style="margin-top:6px">ใช้ ChatGPT, Gemini, Qwen หรือ Kimi App? <a href="https://github.com/sufarwee/sudd-skill/blob/main/APP_PROMPT.md">คัดลอก App System Prompt →</a></p>
   </div>
   <svg id="scene" viewBox="-290 -205 610 465" role="img" aria-label="Prompts in Thai, Japanese, Chinese and Arabic flow into the sudd core, through your main model, and out as a concise reply in your language (L0–L3)"></svg>
 </div>
@@ -232,7 +234,8 @@ Reply in Thai (your prompt language).</pre>
 
 <section><div class="wrap">
   <h2>ใช้ได้ในเครื่องมือที่คุณใช้อยู่</h2>
-  <a href="../assets/sudd-works-with.svg"><img class="diagram" loading="lazy" src="../assets/sudd-works-with.svg" width="920" height="560" alt="sudd in the middle. Claude Code, Antigravity and Qwen CLI show a live status bar. Codex CLI, OpenCode, JCode and other CLIs show a footer line. Apps: Claude app, Gemini web / Mac, ChatGPT, Kimi app, DeepSeek Harness app and Qwen app."></a>
+  <a href="../assets/sudd-works-with.svg"><img class="diagram" loading="lazy" src="../assets/sudd-works-with.svg" width="960" height="580" alt="sudd works with your CLIs and Apps. Left: all 11 CLI Tools unified (Claude Code, Antigravity agy, Qwen CLI, Codex CLI, OpenCode, JCode, Gemini, Kimi, GLM, Trae, DSH). Center: /sudd isometric core. Right: Desktop Apps (Claude App, Antigravity App, DeepSeek Harness, Freebuff). Bottom: Chat Apps* prompt-only (ChatGPT App, Gemini App, Qwen App, Kimi App)."></a>
+  <div class="extbar"><p>ใช้งานผ่าน Desktop App (Claude App, Antigravity, DeepSeek Harness, Freebuff)? รัน <code>npx sudd-skill</code> เพื่อผูก Local MCP อัตโนมัติ (หรือรัน <code>npx sudd-skill --install-mcp</code> ทีหลังได้)<br><span style="font-size:13.5px">*การใช้งานผ่าน Web / Chat App (ChatGPT, Gemini, Qwen, Kimi) เป็นแบบ System Prompt เท่านั้น — รันสคริปต์ Python ในเครื่องไม่ได้, ไม่แยกเรียกโมเดลเล็ก และไม่เก็บสถิติลง <code>~/.sudd/</code></span></p><div class="actions"><a class="btn primary" href="docs.html#apps">คู่มือ App →</a><a class="btn secondary" href="https://github.com/sufarwee/sudd-skill/blob/main/APP_PROMPT.md">คู่มือ Web*</a></div></div>
   <div class="shots">
     <figure><a href="../../docs/assets/shots/claude-code.webp"><img loading="lazy" width="720" height="450" src="../assets/shots/claude-code.png" alt="/sudd in Claude Code CLI"></a><figcaption>Claude Code CLI</figcaption></figure>
     <figure><a href="../../docs/assets/shots/antigravity-cli.webp"><img loading="lazy" width="720" height="450" src="../assets/shots/antigravity-cli.png" alt="/sudd in Antigravity CLI"></a><figcaption>Antigravity CLI</figcaption></figure>
@@ -381,7 +384,7 @@ Reply in Thai (your prompt language).</pre>
 
 </main>
 
-<footer><div class="wrap"><p class="sign"><b><svg class="mark" viewBox="14 0 68 96" aria-hidden="true"><path d="M52 4C56 22 78 34 78 60c0 18-13 31-30 31S18 78 18 61c0-13 7-22 14-29 1 8 4 13 9 15C38 30 42 15 52 4Z" fill="#ffc61a"/><path d="M48 4C60 25 79 41 79 61a31 30 0 0 1-62 0C17 41 36 25 48 4Z" fill="#0b0b0c" transform="translate(48 85) scale(.45) translate(-48 -91)"/></svg>sudd</b> <span>Prompt สไตล์คุณ ประหยัด token มากขึ้น</span></p><p style="margin-bottom:12px"><a href="https://github.com/sufarwee/sudd-skill"><svg class="gh" viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>github.com/sufarwee/sudd-skill</a> · <a href="https://www.npmjs.com/package/sudd-skill">npm</a> · <a href="https://pypi.org/project/sudd-skill/">PyPI</a></p>Apache-2.0 พัฒนาโดย <a href="https://github.com/sufarwee">Sufarwee Dunyamat (SufarweeDeDev)</a> — Full Stack Developer, SEO Expert, SEM Specialist, DevOps.</div></footer>
+<footer><div class="wrap"><p class="sign"><b><svg class="mark" viewBox="14 0 68 96" aria-hidden="true"><path d="M52 4C56 22 78 34 78 60c0 18-13 31-30 31S18 78 18 61c0-13 7-22 14-29 1 8 4 13 9 15C38 30 42 15 52 4Z" fill="#ffc61a"/><path d="M48 4C60 25 79 41 79 61a31 30 0 0 1-62 0C17 41 36 25 48 4Z" fill="#0b0b0c" transform="translate(48 85) scale(.45) translate(-48 -91)"/></svg>sudd</b> <span>Prompt สไตล์คุณ แต่ ประหยัด token มากขึ้น</span></p><p style="margin-bottom:12px"><a href="https://github.com/sufarwee/sudd-skill"><svg class="gh" viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>github.com/sufarwee/sudd-skill</a> · <a href="https://www.npmjs.com/package/sudd-skill">npm</a> · <a href="https://pypi.org/project/sudd-skill/">PyPI</a></p>Apache-2.0 พัฒนาโดย <a href="https://github.com/sufarwee">Sufarwee Dunyamat (SufarweeDeDev)</a> — Full Stack Developer, SEO Expert, SEM Specialist, DevOps.</div></footer>
 
 <script>
 const NOTE=["แปลอย่างเดียว","ตัดคำสร้อย","เป็นข้อๆ","1–3 บรรทัด"];

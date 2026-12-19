@@ -2,7 +2,7 @@
 import json, subprocess, re
 from concurrent.futures import ThreadPoolExecutor
 r = json.load(open("res.json"))
-PRIMARY, LITE = "gemini-4-carbon-medium", "gemini-4-hydrogen-low"
+PRIMARY, LITE = "gemini-4-carbon-medium", "gemini-helium-low"
 th_c = "Respond strictly in Thai (the user's input language)."
 def usage():
     t = subprocess.run(["agy","usage"],capture_output=True,text=True).stdout

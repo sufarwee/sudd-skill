@@ -1,9 +1,11 @@
+# Sufarwee Dunyamat (SufarweeDeDev) — Full Stack Developer, SEO Expert, SEM Specialist, DevOps — https://github.com/sufarwee — sufarwee@gmail.com
 """Unit and concurrency tests for skills/sudd/scripts/distill.py."""
 from concurrent.futures import ProcessPoolExecutor
 import importlib.util
 import io
 import json
 import os
+import urllib.error
 import subprocess
 import sys
 import tempfile
@@ -98,8 +100,98 @@ class DistillTests(unittest.TestCase):
         spec = "Fix login: spinner hangs after click, no dashboard redirect."
         footer = "Constraints: No git commands; preserve existing UI/colors/styles (unless the input explicitly asks)."
         _, with_footer, _, _ = self.mod.record_stats("ช่วยแก้ bug login ให้หน่อยครับ " * 6, spec + "\n" + footer, "L1", "fake")
+        _, inline_footer, _, _ = self.mod.record_stats("ช่วยแก้ bug login ให้หน่อยครับ " * 6, spec + " " + footer, "L1", "fake")
         _, body_only, _, _ = self.mod.record_stats("ช่วยแก้ bug login ให้หน่อยครับ " * 6, spec, "L1", "fake")
         self.assertEqual(with_footer, body_only)
+        self.assertEqual(inline_footer, body_only)
+
+    def test_claude_alternate_endpoint_uses_default_haiku_model(self):
+        captured = {}
+
+        def fake_run(cmd, input=None, **kwargs):
+            captured["cmd"] = cmd
+            return subprocess.CompletedProcess(cmd, 0, stdout="Fix login bug.\n", stderr="")
+
+        with patch.dict(
+            os.environ,
+            {
+                "ANTHROPIC_BASE_URL": "https://dashscope-intl.aliyuncs.com/apps/anthropic",
+                "ANTHROPIC_DEFAULT_HAIKU_MODEL": "qwen3.8-flash",
+            },
+            clear=False,
+        ):
+            with patch.object(self.mod.subprocess, "run", side_effect=fake_run):
+                out, model = self.mod.invoke_lite_model(
+                    {"provider": "claude", "claude_translate_model": "haiku"},
+                    "ช่วยแก้บั๊กหน้า login",
+                )
+        self.assertEqual(out, "Fix login bug.")
+        self.assertEqual(model, "qwen3.8-flash")
+        self.assertIn("qwen3.8-flash", captured["cmd"])
+
+    def test_detect_source_antigravity_agent(self):
+        with patch.dict(os.environ, {"ANTIGRAVITY_AGENT": "1"}, clear=False):
+            os.environ.pop("CLAUDECODE", None)
+            self.assertEqual(self.mod.detect_source(), "agy")
+
+    def test_detect_source_dsh(self):
+        with patch.dict(os.environ, {"DSH_HOME": "/tmp/dsh"}, clear=False):
+            os.environ.pop("CLAUDECODE", None)
+            os.environ.pop("ANTIGRAVITY_AGENT", None)
+            self.assertEqual(self.mod.detect_source(), "DeepSeek Harness")
+
+    def test_dsh_alias_and_autodetect(self):
+        self.assertEqual(self.mod.resolve_backend({}, "dsh"), "dsh-cli")
+        with patch.dict(os.environ, {"DSH_HOME": "/tmp/dsh"}, clear=False):
+            for k in ("CLAUDECODE", "ANTIGRAVITY_AGENT", "SUDD_PROVIDER", "SUDD_API_BASE", "SUDD_API_KEY"):
+                os.environ.pop(k, None)
+            with patch.object(self.mod.shutil, "which", side_effect=lambda name: "/usr/local/bin/dsh" if name == "dsh" else None):
+                self.assertEqual(self.mod.resolve_backend({"provider": "auto"}, None), "dsh-cli")
+
+    def test_dsh_cli_uses_headless_profile(self):
+        captured = {}
+
+        def fake_run(cmd, input=None, **kwargs):
+            captured["cmd"] = cmd
+            captured["input"] = input
+            return subprocess.CompletedProcess(cmd, 0, stdout="Fix login bug.\n", stderr="")
+
+        with patch.object(self.mod.shutil, "which", return_value="/usr/local/bin/dsh"):
+            with patch.object(self.mod.subprocess, "run", side_effect=fake_run):
+                out, model = self.mod.invoke_lite_model({"provider": "dsh-cli"}, "ช่วยแก้บั๊กหน้า login")
+        self.assertEqual(out, "Fix login bug.")
+        self.assertEqual(model, "dsh/deepseek-chat")
+        self.assertEqual(captured["cmd"], ["/usr/local/bin/dsh", "--profile", "headless", "ช่วยแก้บั๊กหน้า login"])
+        self.assertIsNone(captured["input"])
+
+    def test_dsh_cli_falls_back_to_deepseek_api_key(self):
+        captured = {}
+
+        class _FakeResp:
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *args):
+                return False
+
+            def read(self):
+                return json.dumps({"choices": [{"message": {"content": "Fix bug."}}]}).encode("utf-8")
+
+        class _FakeOpener:
+            def open(self, req, timeout=60):
+                captured["url"] = req.full_url
+                captured["body"] = json.loads(req.data.decode("utf-8"))
+                return _FakeResp()
+
+        with patch.dict(os.environ, {"DEEPSEEK_API_KEY": "sk-fake-deepseek-key"}, clear=False):
+            with patch.object(self.mod.shutil, "which", return_value="dsh"):
+                with patch.object(self.mod.subprocess, "run", side_effect=FileNotFoundError("dsh")):
+                    with patch("urllib.request.build_opener", return_value=_FakeOpener()):
+                        out, model = self.mod.invoke_lite_model({"provider": "dsh-cli"}, "ช่วยแก้บั๊ก")
+        self.assertEqual(out, "Fix bug.")
+        self.assertEqual(model, "deepseek/deepseek-chat")
+        self.assertEqual(captured["url"], "https://api.deepseek.com/v1/chat/completions")
+        self.assertEqual(captured["body"]["model"], "deepseek-chat")
 
     def test_reset_clears_stats_keeps_config_and_a_backup(self):
         self.mod.record_stats("ทดสอบระบบ " * 5, "test system", "L1", "fake")
@@ -426,6 +518,177 @@ class DistillTests(unittest.TestCase):
         self.assertEqual(captured["url"], "https://openrouter.ai/api/v1/chat/completions")
         self.assertEqual(captured["body"]["model"], "deepseek/deepseek-chat")
 
+    def test_openrouter_auto_free_tier(self):
+        calls = []
+
+        class _FakeResp:
+            def __init__(self, payload):
+                self._payload = payload
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *args):
+                return False
+
+            def read(self):
+                return json.dumps(self._payload).encode("utf-8")
+
+        class _FakeOpener:
+            def open(self, req, timeout=60):
+                calls.append((req.get_method(), req.full_url, json.loads(req.data.decode("utf-8")) if req.data else None))
+                if req.full_url.endswith("/auth/key"):
+                    return _FakeResp({"data": {"is_free_tier": True}})
+                return _FakeResp({"choices": [{"message": {"content": "Fix bug."}}]})
+
+        with tempfile.TemporaryDirectory() as tmp:
+            cache_path = os.path.join(tmp, "openrouter_tier.json")
+            with patch.dict(os.environ, {"OPENROUTER_API_KEY": "sk-or-v1-freekey12345"}, clear=False):
+                os.environ.pop("SUDD_MODEL", None)
+                os.environ.pop("SUDD_API_KEY", None)
+                with patch.object(self.mod, "SUDD_DIR", tmp), \
+                     patch.object(self.mod, "OPENROUTER_TIER_CACHE_PATH", cache_path), \
+                     patch("urllib.request.build_opener", return_value=_FakeOpener()):
+                    out, model = self.mod.invoke_lite_model({"provider": "openrouter"}, "ช่วยแก้บั๊ก")
+            self.assertEqual(out, "Fix bug.")
+            self.assertEqual(model, "openrouter/free")
+            self.assertEqual(calls[0][1], "https://openrouter.ai/api/v1/auth/key")
+            self.assertEqual(calls[1][2]["model"], "openrouter/free")
+            self.assertTrue(os.path.exists(cache_path))
+
+    def test_openrouter_auto_paid_tier(self):
+        calls = []
+
+        class _FakeResp:
+            def __init__(self, payload):
+                self._payload = payload
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *args):
+                return False
+
+            def read(self):
+                return json.dumps(self._payload).encode("utf-8")
+
+        class _FakeOpener:
+            def open(self, req, timeout=60):
+                calls.append((req.get_method(), req.full_url, json.loads(req.data.decode("utf-8")) if req.data else None))
+                if req.full_url.endswith("/auth/key"):
+                    return _FakeResp({"data": {"is_free_tier": False}})
+                return _FakeResp({"choices": [{"message": {"content": "Fix bug."}}]})
+
+        with tempfile.TemporaryDirectory() as tmp:
+            cache_path = os.path.join(tmp, "openrouter_tier.json")
+            with patch.dict(os.environ, {"OPENROUTER_API_KEY": "sk-or-v1-paidkey12345"}, clear=False):
+                os.environ.pop("SUDD_MODEL", None)
+                os.environ.pop("SUDD_API_KEY", None)
+                with patch.object(self.mod, "SUDD_DIR", tmp), \
+                     patch.object(self.mod, "OPENROUTER_TIER_CACHE_PATH", cache_path), \
+                     patch("urllib.request.build_opener", return_value=_FakeOpener()):
+                    out, model = self.mod.invoke_lite_model({"provider": "openrouter"}, "ช่วยแก้บั๊ก")
+            self.assertEqual(out, "Fix bug.")
+            self.assertEqual(model, "google/gemini-2.5-flash-lite")
+            self.assertEqual(calls[1][2]["model"], "google/gemini-2.5-flash-lite")
+
+        with tempfile.TemporaryDirectory() as tmp:
+            cache_path = os.path.join(tmp, "openrouter_tier.json")
+            with patch.dict(os.environ, {"OPENROUTER_API_KEY": "sk-or-v1-paidkeyoverride"}, clear=False):
+                os.environ.pop("SUDD_MODEL", None)
+                os.environ.pop("SUDD_API_KEY", None)
+                with patch.object(self.mod, "SUDD_DIR", tmp), \
+                     patch.object(self.mod, "OPENROUTER_TIER_CACHE_PATH", cache_path), \
+                     patch("urllib.request.build_opener", return_value=_FakeOpener()):
+                    out, model = self.mod.invoke_lite_model(
+                        {"provider": "openrouter", "openrouter_paid_model": "openai/gpt-4o-mini"},
+                        "ช่วยแก้บั๊ก",
+                    )
+            self.assertEqual(out, "Fix bug.")
+            self.assertEqual(model, "openai/gpt-4o-mini")
+
+    def test_openrouter_paid_402_falls_back_to_free(self):
+        chat_models = []
+
+        class _FakeResp:
+            def __init__(self, payload):
+                self._payload = payload
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *args):
+                return False
+
+            def read(self):
+                return json.dumps(self._payload).encode("utf-8")
+
+        class _FakeOpener:
+            def open(self, req, timeout=60):
+                if req.full_url.endswith("/auth/key"):
+                    return _FakeResp({"data": {"is_free_tier": False}})
+                body = json.loads(req.data.decode("utf-8"))
+                chat_models.append(body["model"])
+                if body["model"] != "openrouter/free":
+                    raise urllib.error.HTTPError(
+                        req.full_url,
+                        402,
+                        "Payment Required",
+                        hdrs=None,
+                        fp=io.BytesIO(b'{"error":{"message":"Insufficient credits"}}'),
+                    )
+                return _FakeResp({"choices": [{"message": {"content": "Fix bug."}}]})
+
+        with tempfile.TemporaryDirectory() as tmp:
+            cache_path = os.path.join(tmp, "openrouter_tier.json")
+            with patch.dict(os.environ, {"OPENROUTER_API_KEY": "sk-or-v1-402key12345"}, clear=False):
+                os.environ.pop("SUDD_MODEL", None)
+                os.environ.pop("SUDD_API_KEY", None)
+                with patch.object(self.mod, "SUDD_DIR", tmp), \
+                     patch.object(self.mod, "OPENROUTER_TIER_CACHE_PATH", cache_path), \
+                     patch("urllib.request.build_opener", return_value=_FakeOpener()):
+                    out, model = self.mod.invoke_lite_model({"provider": "openrouter"}, "ช่วยแก้บั๊ก")
+            self.assertEqual(out, "Fix bug.")
+            self.assertEqual(model, "openrouter/free")
+            self.assertEqual(chat_models, ["google/gemini-2.5-flash-lite", "openrouter/free"])
+
+    def test_openrouter_auth_key_error_defaults_to_free(self):
+        chat_models = []
+
+        class _FakeResp:
+            def __init__(self, payload):
+                self._payload = payload
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *args):
+                return False
+
+            def read(self):
+                return json.dumps(self._payload).encode("utf-8")
+
+        class _FakeOpener:
+            def open(self, req, timeout=60):
+                if req.full_url.endswith("/auth/key"):
+                    raise urllib.error.URLError("network down")
+                body = json.loads(req.data.decode("utf-8"))
+                chat_models.append(body["model"])
+                return _FakeResp({"choices": [{"message": {"content": "Fix bug."}}]})
+
+        with tempfile.TemporaryDirectory() as tmp:
+            cache_path = os.path.join(tmp, "openrouter_tier.json")
+            with patch.dict(os.environ, {"OPENROUTER_API_KEY": "sk-or-v1-errkey12345"}, clear=False):
+                os.environ.pop("SUDD_MODEL", None)
+                os.environ.pop("SUDD_API_KEY", None)
+                with patch.object(self.mod, "SUDD_DIR", tmp), \
+                     patch.object(self.mod, "OPENROUTER_TIER_CACHE_PATH", cache_path), \
+                     patch("urllib.request.build_opener", return_value=_FakeOpener()):
+                    out, model = self.mod.invoke_lite_model({"provider": "openrouter"}, "ช่วยแก้บั๊ก")
+            self.assertEqual(out, "Fix bug.")
+            self.assertEqual(model, "openrouter/free")
+            self.assertEqual(chat_models, ["openrouter/free"])
+
     def test_agy_sends_prompt_on_stdin_and_reads_result_event(self):
         captured = {}
 
@@ -436,10 +699,23 @@ class DistillTests(unittest.TestCase):
 
         with patch("subprocess.run", side_effect=fake_run), patch("shutil.which", return_value="/usr/bin/fake"):
             text, label = self.mod.invoke_lite_model({}, "SECRET_PROMPT", "agy")
-        self.assertEqual((text, label), ("done", "agy/gemini-4-hydrogen-low"))
-        self.assertIn("gemini-4-hydrogen-low", captured["cmd"])
+        self.assertEqual((text, label), ("done", "agy/gemini-helium-low"))
+        self.assertIn("gemini-helium-low", captured["cmd"])
         self.assertNotIn("SECRET_PROMPT", " ".join(captured["cmd"]))
         self.assertIn("SECRET_PROMPT", captured["input"])
+
+    def test_resolve_backend_prefers_active_host_session_and_agy(self):
+        with patch.dict(os.environ, {"ANTIGRAVITY_AGENT": "1", "GEMINI_API_KEY": "k"}, clear=True):
+            with patch("shutil.which", side_effect=lambda b: f"/usr/bin/{b}" if b in ("agy", "claude") else None):
+                self.assertEqual(self.mod.resolve_backend({"provider": "auto"}), "agy")
+
+        with patch.dict(os.environ, {"CLAUDECODE": "1", "GEMINI_API_KEY": "k"}, clear=True):
+            with patch("shutil.which", side_effect=lambda b: f"/usr/bin/{b}" if b in ("agy", "claude") else None):
+                self.assertEqual(self.mod.resolve_backend({"provider": "auto"}), "claude")
+
+        with patch.dict(os.environ, {"GEMINI_API_KEY": "k"}, clear=True):
+            with patch("shutil.which", side_effect=lambda b: f"/usr/bin/{b}" if b == "agy" else None):
+                self.assertEqual(self.mod.resolve_backend({"provider": "auto"}), "agy")
 
     def test_cli_backends_pass_prompt_via_stdin_and_model_flag(self):
         captured = {}

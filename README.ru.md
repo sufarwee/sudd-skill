@@ -110,7 +110,7 @@ npx sudd-skill --only=claude,agy,gemini,opencode,jcode,qwen,dsh,glm,kimi  # Ко
 ### Claude Code (`/model opusplan` + подпроцесс `haiku`)
 ![Claude Code sudd Preview](https://raw.githubusercontent.com/sufarwee/sudd-skill/main/docs/assets/claude-code-preview.webp)
 
-### Antigravity (`agy` CLI + `gemini-4-hydrogen-low` и статистика `-s`)
+### Antigravity (`agy` CLI + `gemini-helium-low` и статистика `-s`)
 ![Antigravity agy CLI sudd Preview](https://raw.githubusercontent.com/sufarwee/sudd-skill/main/docs/assets/agy-cli-preview.webp)
 
 ---
@@ -147,7 +147,7 @@ npx sudd-skill --only=claude,agy,gemini,opencode,jcode,qwen,dsh,glm,kimi  # Ко
 | Что вы используете | Малая модель |
 | :--- | :--- |
 | Claude Code | `haiku` (`claude -p --model haiku`) |
-| Antigravity | `gemini-4-hydrogen-low`, резервный вариант — `gemini-4-hydrogen-medium` |
+| Antigravity | `gemini-helium-low`, резервный вариант — `gemini-helium-medium` |
 | OpenCode, Codex, Qwen, DeepSeek Harness, Trae, Kimi, Gemini CLI, JCode, GLM | `auto-lite` или ваш облачный провайдер |
 
 Чтобы сберечь квоту Haiku, выберите Gemini 4 Hydrogen через `agy` CLI при первой установке, с помощью `--provider=agy` или `/sudd provider agy`.
@@ -178,7 +178,7 @@ npx sudd-skill --only=claude,agy,gemini,opencode,jcode,qwen,dsh,glm,kimi  # Ко
 
 | Провайдер | `provider` в конфиге | Lite-модель по умолчанию | Авторизация / переменная окружения |
 | :--- | :--- | :--- | :--- |
-| **Antigravity (`agy` CLI)** | `agy` | `gemini-4-hydrogen-low` | `agy` CLI |
+| **Antigravity (`agy` CLI)** | `agy` | `gemini-helium-low` | `agy` CLI |
 | **Google AI Studio** | `google` / `aistudio` | `gemini-3.5-flash-lite` | `GEMINI_API_KEY` или `GOOGLE_API_KEY` |
 | **Google Cloud Vertex AI** | `vertex` / `vertexai` | `google/gemini-3.5-flash-lite` | `GOOGLE_CLOUD_PROJECT` + `gcloud auth` или `VERTEX_API_KEY` |
 | **Cloudflare Workers AI** | `cloudflare` / `workers-ai` | `@cf/meta/llama-3.1-8b-instruct` | `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID` (+ необязательно `CLOUDFLARE_GATEWAY_ID`) |

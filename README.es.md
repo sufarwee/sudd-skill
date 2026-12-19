@@ -110,7 +110,7 @@ npx sudd-skill --only=claude,agy,gemini,opencode,jcode,qwen,dsh,glm,kimi  # CLI 
 ### Claude Code (`/model opusplan` + subproceso `haiku`)
 ![Claude Code sudd Preview](https://raw.githubusercontent.com/sufarwee/sudd-skill/main/docs/assets/claude-code-preview.webp)
 
-### Antigravity (`agy` CLI + `gemini-4-hydrogen-low` y estadísticas `-s`)
+### Antigravity (`agy` CLI + `gemini-helium-low` y estadísticas `-s`)
 ![Antigravity agy CLI sudd Preview](https://raw.githubusercontent.com/sufarwee/sudd-skill/main/docs/assets/agy-cli-preview.webp)
 
 ---
@@ -147,7 +147,7 @@ El texto en tailandés y CJK puede ocupar 2–3× más tokens que en inglés. `s
 | Si usas | Modelo pequeño |
 | :--- | :--- |
 | Claude Code | `haiku` (`claude -p --model haiku`) |
-| Antigravity | `gemini-4-hydrogen-low`, con `gemini-4-hydrogen-medium` como alternativa |
+| Antigravity | `gemini-helium-low`, con `gemini-helium-medium` como alternativa |
 | OpenCode, Codex, Qwen, DeepSeek Harness, Trae, Kimi, Gemini CLI, JCode, GLM | `auto-lite` o tu proveedor en la nube |
 
 Para ahorrar tu cuota de Haiku, elige Gemini 4 Hydrogen mediante `agy` CLI en la primera instalación, con `--provider=agy` o con `/sudd provider agy`.
@@ -178,7 +178,7 @@ La longitud de la respuesta se configura aparte del nivel de entrada: `/sudd out
 
 | Proveedor | `provider` en la configuración | Modelo ligero predeterminado | Autenticación / variable de entorno |
 | :--- | :--- | :--- | :--- |
-| **Antigravity (`agy` CLI)** | `agy` | `gemini-4-hydrogen-low` | `agy` CLI |
+| **Antigravity (`agy` CLI)** | `agy` | `gemini-helium-low` | `agy` CLI |
 | **Google AI Studio** | `google` / `aistudio` | `gemini-3.5-flash-lite` | `GEMINI_API_KEY` or `GOOGLE_API_KEY` |
 | **Google Cloud Vertex AI** | `vertex` / `vertexai` | `google/gemini-3.5-flash-lite` | `GOOGLE_CLOUD_PROJECT` + `gcloud auth` or `VERTEX_API_KEY` |
 | **Cloudflare Workers AI** | `cloudflare` / `workers-ai` | `@cf/meta/llama-3.1-8b-instruct` | `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID` (+ `CLOUDFLARE_GATEWAY_ID` opcional) |

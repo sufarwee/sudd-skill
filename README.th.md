@@ -86,7 +86,7 @@ npx sudd-skill --only=claude,agy,gemini,opencode,jcode,qwen,dsh,glm,kimi  # เ�
 | สถานะ | เครื่องมือ |
 |---|---|
 | ทดสอบแล้วกับคำสั่งชุด 1.14 (`/sudd status`, stats, tools) | Claude Code, OpenCode, Antigravity (`agy`), Codex CLI (`codex exec`) |
-| เคยใช้ได้ในเวอร์ชันก่อน (ดูภาพด้านบน) แต่ยังไม่ได้ทดสอบคำสั่งใหม่ซ้ำ | Gemini CLI, แอป Codex, JCode, DeepSeek Harness |
+| เคยใช้ได้ในเวอร์ชันก่อน (ดูภาพด้านบน) แต่ยังไม่ได้ทดสอบคำสั่งใหม่ซ้ำ | Gemini CLI *(ปิดให้บริการ/legacy)*, แอป Codex, JCode, DeepSeek Harness |
 | ยังไม่เคยทดสอบ (ไม่มีโปรแกรมหรือบัญชี) | Qwen CLI, `dsh`, GLM CLI, Kimi CLI, Trae |
 
 **วิธีช่วย:** ติดตั้ง เปิด session ใหม่ แล้วรัน `/sudd status`, `/sudd help` และส่งพรอมต์ภาษาที่ไม่ใช่อังกฤษหนึ่งข้อความ จากนั้นเปิด issue ที่ https://github.com/sufarwee/sudd-skill/issues พร้อมบอก: ชื่อและเวอร์ชันเครื่องมือ, ระบบปฏิบัติการ, Terminal (iTerm2, Ghostty, WezTerm, Terminal.app, Windows Terminal), สิ่งที่พิมพ์, สิ่งที่เห็น (วางข้อความหรือภาพ) และสิ่งที่คาดหวัง จุดที่อยากให้สังเกต: ตาราง status ไม่ขึ้น, มีหน้าต่างขอสิทธิ์, หรือแท็บ "tools" ระบุชื่อ CLI ผิด
@@ -122,7 +122,7 @@ npx sudd-skill --only=claude,agy,gemini,opencode,jcode,qwen,dsh,glm,kimi  # เ�
 ### Claude Code (`/model opusplan` + `haiku` sub-process)
 ![Claude Code sudd Preview](https://raw.githubusercontent.com/sufarwee/sudd-skill/main/docs/assets/claude-code-preview.webp)
 
-### Antigravity (`agy` CLI + `gemini-4-hydrogen-low` & `-s` stats)
+### Antigravity (`agy` CLI + `gemini-helium-low` & `-s` stats)
 ![Antigravity agy CLI sudd Preview](https://raw.githubusercontent.com/sufarwee/sudd-skill/main/docs/assets/agy-cli-preview.webp)
 
 ---
@@ -158,9 +158,10 @@ npx sudd-skill --only=claude,agy,gemini,opencode,jcode,qwen,dsh,glm,kimi  # เ�
 
 | คุณใช้ | โมเดลเล็ก |
 | :--- | :--- |
-| Claude Code | `haiku` (`claude -p --model haiku`) |
-| Antigravity | `gemini-4-hydrogen-low` และสำรองด้วย `gemini-4-hydrogen-medium` |
-| OpenCode, Codex, Qwen, DeepSeek Harness, Trae, Kimi, Gemini CLI, JCode, GLM | `auto-lite` หรือผู้ให้บริการ cloud ของคุณ |
+| Claude Code | `haiku` (`claude -p --model haiku`; ใช้ `ANTHROPIC_DEFAULT_HAIKU_MODEL` อัตโนมัติเมื่อตั้ง `ANTHROPIC_BASE_URL` ชี้ไป endpoint อื่น เช่น Alibaba Cloud) |
+| Antigravity | `gemini-helium-low` และสำรองด้วย `gemini-helium-medium` |
+| DeepSeek Harness (`dsh`) | `dsh --profile headless "<prompt>"` (สลับใช้ `DEEPSEEK_API_KEY` อัตโนมัติหากไม่มี binary หรือรันไม่ผ่าน) |
+| OpenCode, Codex, Qwen, Trae, Kimi, Gemini CLI *(legacy)*, JCode, GLM | `auto-lite` หรือผู้ให้บริการ cloud ของคุณ |
 
 หากต้องการประหยัดโควตา Haiku ให้เลือก Gemini 4 Hydrogen ผ่าน `agy` CLI ตอนติดตั้งครั้งแรก ด้วย `--provider=agy` หรือด้วย `/sudd provider agy`
 
@@ -184,19 +185,31 @@ output token ของโมเดลเรือธงแพงกว่า inp
 
 **เบนช์มาร์กเบื้องต้น (ตัวอย่างเล็ก):** คำตอบภาษาอังกฤษใช้ output token ของโมเดลหลักน้อยกว่าคำตอบภาษาไทย 24–50% แต่การแปลกลับเป็นไทยจะคุ้มก็ต่อเมื่อโมเดลเล็กถูกกว่าโมเดลหลักมาก แนะนำให้ปิดไว้ก่อนจนกว่าจะวัดผลกับการใช้งานของคุณเอง ดูตารางและข้อจำกัดที่ [`bench/thai-output/RESULTS.md`](bench/thai-output/RESULTS.md)
 
+**ควรเปิด `/sudd output on` เมื่อไหร่? (`output_translate` ปิดเป็นค่าเริ่มต้น `false`):**
+
+| รูปแบบการใช้งาน | ระดับโมเดลหลัก | ตัวแปล (`lite`) | คำแนะนำ | ผลต่อค่าใช้จ่าย / โควตา (ประมาณ) |
+|---|---|---|---|---|
+| **จ่ายตาม API (ค่ายเดียวกัน)** | **รุ่นบนสุด / Flagship** (เช่น Opus หรือรุ่นแพงสุดที่แพงกว่าตัวแปล ≥10×) | โมเดลเล็กในค่าย (เช่น Haiku) | เปิดได้ (**ON** `/sudd output on`) | ถูกลง ~15–38% |
+| **จ่ายตาม API (ค่ายเดียวกัน)** | **รุ่นกลาง** (เช่น Sonnet, Pro รุ่นกลาง) | โมเดลเล็กในค่าย | ปิดไว้ (**OFF** *ค่าเริ่มต้น*) | ต่างแค่ ~0–3% แต่ช้าลง 1 รอบ |
+| **จ่ายตาม API (ค่ายเดียวกัน)** | **รุ่นเล็ก / Mini / Flash** (เช่น Haiku, Flash) | โมเดลเล็กในค่าย | ปิดไว้ (**OFF** *ค่าเริ่มต้น*) | แพงขึ้น (+70% ขึ้นไป) |
+| **แพ็กเกจ Subscription** (Pro/Max/CLI) | **รุ่นบนสุด / Flagship** (โควตาจำกัด) | โมเดลเล็กในค่าย | เปิดได้ (**ON**) | ประหยัดโควตารุ่นบนสุด ~35–50% (โยกไปใช้โควตาตัวเล็ก) |
+| **แพ็กเกจ Subscription** (Pro/Max/CLI) | **รุ่นกลาง / เล็ก** | โมเดลเล็กในค่าย | ปิดไว้ (**OFF** *ค่าเริ่มต้น*) | ไม่ค่อยคุ้มกับเวลาที่เพิ่ม |
+| **External Lite Model (ถูกมาก/ฟรี)** | **รุ่นบนสุด / Flagship และรุ่นกลาง** | Cloudflare Workers AI (ฟรี), GLM Flash (ฟรี), Qwen Flash, DeepSeek, Ollama | แนะนำให้เปิด (**ON** `/sudd output on`) | **ถูกลง ~35–55%** (ยืดโควตารุ่นแพงได้ ~1.5×–2×) |
+
 ### ผู้ให้บริการอื่น
 
 `distill.py` ไม่ต้องใช้ Python package ใดๆ เลือกผู้ให้บริการด้วย `/sudd provider <name>`:
 
 | ผู้ให้บริการ | ค่า `provider` | โมเดลเล็กเริ่มต้น | การยืนยันตัวตน / Env Var |
 | :--- | :--- | :--- | :--- |
-| **Antigravity (`agy` CLI)** | `agy` | `gemini-4-hydrogen-low` | `agy` CLI |
+| **Antigravity (`agy` CLI)** | `agy` | `gemini-helium-low` | `agy` CLI |
 | **Google AI Studio** | `google` / `aistudio` | `gemini-3.5-flash-lite` | `GEMINI_API_KEY` หรือ `GOOGLE_API_KEY` |
 | **Google Cloud Vertex AI** | `vertex` / `vertexai` | `google/gemini-3.5-flash-lite` | `GOOGLE_CLOUD_PROJECT` + `gcloud auth` หรือ `VERTEX_API_KEY` |
 | **Cloudflare Workers AI** | `cloudflare` / `workers-ai` | `@cf/meta/llama-3.1-8b-instruct` | `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID` (+ `CLOUDFLARE_GATEWAY_ID` ไม่บังคับ) |
 | **Local LLM (Ollama / LM Studio)** | `local` / `ollama` / `lmstudio` | `qwen2.5:7b` | ไม่ต้องใช้ (`LOCAL_LLM_BASE` ไม่บังคับ) |
 | **Alibaba Cloud (DashScope CN)** | `alibaba` / `dashscope` | `qwen3.8-flash` | `DASHSCOPE_API_KEY` |
 | **Alibaba Cloud (DashScope Intl)** | `alibaba-intl` | `qwen3.8-flash` | `DASHSCOPE_API_KEY` |
+| **OpenRouter** | `openrouter` | `auto` (เช็ค `/auth/key`: ฟรีใช้ `openrouter/free`, จ่ายเงินใช้ `google/gemini-2.5-flash-lite`, fallback HTTP 402) | `OPENROUTER_API_KEY` |
 | **DeepSeek** | `deepseek` | `deepseek-chat` | `DEEPSEEK_API_KEY` |
 | **Zhipu AI (GLM / BigModel)** | `zhipu` / `glm` | `glm-4.7-flash` | `ZHIPU_API_KEY` |
 | **Moonshot AI (Kimi)** | `moonshot` / `kimi` | `moonshot-v1-8k` | `MOONSHOT_API_KEY` |

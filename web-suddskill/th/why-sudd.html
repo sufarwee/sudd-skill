@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<!-- Sufarwee Dunyamat (SufarweeDeDev) — Full Stack Developer, SEO Expert, SEM Specialist, DevOps — https://github.com/sufarwee — sufarwee@gmail.com -->
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!--seo-->
+<title>ทำไมต้อง sudd: อุดรูรั่วที่ 0 (Layer 0) ต่างจาก caveman, headroom และ context-mode อย่างไร</title>
+<meta name="description" content="sudd คือ skill ที่เน้น Layer 0 ก่อนพรอมต์ถึงโมเดลหลัก เปรียบเทียบกับ caveman, headroom และ context-mode พร้อมอธิบายว่าทำไมใช้งานร่วมกันได้โดยไม่ตีกัน">
+<meta name="author" content="Sufarwee Dunyamat (SufarweeDeDev)">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Crect width='96' height='96' rx='20' fill='%230b0b0c'/%3E%3Cg transform='translate(48 48) scale(.88) translate(-48 -48)'%3E%3Cpath d='M52 4C56 22 78 34 78 60c0 18-13 31-30 31S18 78 18 61c0-13 7-22 14-29 1 8 4 13 9 15C38 30 42 15 52 4Z' fill='%23ffc61a'/%3E%3Cpath d='M48 4C60 25 79 41 79 61a31 30 0 0 1-62 0C17 41 36 25 48 4Z' fill='%230b0b0c' transform='translate(48 85) scale(.45) translate(-48 -91)'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="canonical" href="https://sufarwee.github.io/sudd-skill/th/why-sudd.html">
+<link rel="alternate" hreflang="th" href="https://sufarwee.github.io/sudd-skill/th/why-sudd.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="sudd">
+<meta property="og:url" content="https://sufarwee.github.io/sudd-skill/th/why-sudd.html">
+<meta property="og:locale" content="th_TH">
+<meta property="og:title" content="ทำไมต้อง sudd: อุดรูรั่วที่ 0 ก่อนพรอมต์ถึงโมเดลหลัก">
+<meta property="og:description" content="เปรียบเทียบ sudd (Layer 0) กับ caveman, headroom และ context-mode พร้อมแนวทางใช้ร่วมกันโดยไม่ตีกัน">
+<meta property="og:image" content="https://sufarwee.github.io/sudd-skill/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ทำไมต้อง sudd: อุดรูรั่วที่ 0 ก่อนพรอมต์ถึงโมเดลหลัก">
+<meta name="twitter:description" content="เปรียบเทียบ sudd (Layer 0) กับ caveman, headroom และ context-mode พร้อมแนวทางใช้ร่วมกันโดยไม่ตีกัน">
+<meta name="twitter:image" content="https://sufarwee.github.io/sudd-skill/assets/og.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "ทำไมต้อง sudd: อุดรูรั่วที่ 0 ก่อนพรอมต์ถึงโมเดลหลัก", "description": "เปรียบเทียบ sudd (Layer 0) กับ caveman, headroom และ context-mode พร้อมแนวทางใช้ร่วมกันโดยไม่ตีกัน", "url": "https://sufarwee.github.io/sudd-skill/th/why-sudd.html", "inLanguage": "th", "author": {"@type": "Person", "name": "Sufarwee Dunyamat", "alternateName": "SufarweeDeDev", "url": "https://github.com/sufarwee"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "sudd", "item": "https://sufarwee.github.io/sudd-skill/th/"}, {"@type": "ListItem", "position": 2, "name": "ทำไมต้อง sudd", "item": "https://sufarwee.github.io/sudd-skill/th/why-sudd.html"}]}]}</script>
+<!--/seo-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700&family=Sarabun:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0b0c;--panel:#141416;--line:#2a2a2e;--ink:#f3f2ec;--dim:#a4a29a;--y:#ffc61a;--ok:#3ecf8e;--warn:#f59e0b;
+  --disp:"Lexend","Sarabun","Sukhumvit Set",sans-serif;--body:"Sarabun","Sukhumvit Set",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+*{box-sizing:border-box;margin:0}
+html{background:var(--bg);color:var(--ink);scroll-behavior:smooth;color-scheme:dark;scrollbar-color:var(--line) var(--bg)}
+body{font:400 17px/1.68 var(--body);overflow-x:hidden}
+::selection{background:var(--y);color:#000}
+a{color:inherit;text-underline-offset:4px;text-decoration-color:var(--line)}
+a:hover{text-decoration-color:var(--y)}
+:focus-visible{outline:2px solid var(--y);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+nav.wrap{--nav-y:44px;display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:max(var(--nav-y),env(safe-area-inset-top));font-size:15px}
+nav b{font:700 clamp(24px,2.4vw,30px) var(--disp);display:flex;align-items:center;gap:10px}
+nav b .mark{width:.95em;height:1.34em;display:inline-block;vertical-align:-.28em}
+nav div{display:flex;gap:22px;align-items:center}
+nav a.active{color:var(--y);text-decoration:none;font-weight:600}
+.ghlink{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;margin:-8px 0;border:1px solid var(--line);border-radius:999px}
+.ghlink:hover{background:var(--y);color:#000;border-color:var(--y)}
+.gh{width:22px;height:22px}
+h1,h2,h3{font-family:var(--disp);font-weight:700;line-height:1.35;letter-spacing:0;text-wrap:balance}
+h1{font-size:clamp(2.2rem,4.4vw,3.3rem);margin:12px 0 18px;width:100%}
+h2{font-size:clamp(1.45rem,2.6vw,2rem);margin-bottom:12px;color:var(--ink)}
+h3{font-size:1.12rem;margin-bottom:8px;color:var(--ink)}
+p{max-width:none;color:var(--dim)}
+p b,li b,td b{color:var(--ink)}
+em{font-style:normal;color:var(--y)}
+header{padding:24px 0 42px}
+.lead{font-size:1.1rem;max-width:none;color:var(--dim)}
+.jumps{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 6px}
+.jumps a{border:1px solid var(--line);border-radius:999px;padding:7px 16px;font:600 14px var(--disp);text-decoration:none;background:var(--panel);color:var(--ink)}
+.jumps a:hover{border-color:var(--y);color:var(--y)}
+section{padding:52px 0;border-top:1px solid var(--line)}
+.diagram-box{margin-top:24px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;overflow-x:auto}
+.diagram-box svg{display:block;width:100%;height:auto;min-width:680px}
+.caption{margin-top:12px;font-size:14.5px;color:var(--dim)}
+.table-wrap{margin-top:22px;overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:8px}
+thead th:first-child{border-top-left-radius:10px}
+thead th:last-child{border-top-right-radius:10px}
+table{width:100%;border-collapse:collapse;font-size:15.5px;min-width:720px}
+th,td{padding:14px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:none}
+thead th{font:600 14px var(--disp);color:var(--ink);background:#1b1b1f}
+tr.hl td{background:#19160a}
+tr.hl td:first-child{color:var(--y);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px;margin-top:22px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+.card.ok{border-color:#3ecf8e55}
+.card .status{display:inline-block;font:600 13px var(--disp);padding:3px 10px;border-radius:999px;margin-bottom:10px;border:1px solid var(--line);color:var(--ok);background:#0f1d16}
+.card .status.note{color:var(--y);background:#1b170a;border-color:#ffc61a55}
+.card p{font-size:15.5px}
+.callout{background:#17150d;border:1px solid #ffc61a55;border-radius:14px;padding:18px 20px;margin-top:22px;color:var(--ink);font-size:15.5px}
+.callout b{color:var(--y)}
+.stack-list{display:grid;gap:14px;margin-top:20px}
+.stack-item{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:14px 20px;align-items:baseline;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 20px}
+.stack-item strong{font:700 16px var(--disp);color:var(--y)}
+.stack-item p{margin:0;max-width:none;font-size:15.5px}
+.install-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin-top:20px}
+.codewrap{position:relative;margin-top:10px}
+pre{font:400 14px/1.6 var(--mono);white-space:pre;overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;color:var(--ink)}
+.copy{position:absolute;top:10px;right:10px;background:#222226;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:4px 12px;font:600 12px var(--disp);cursor:pointer}
+.copy:hover{border-color:var(--y);color:var(--y)}
+code{font:400 .9em var(--mono);background:#1b1b1f;padding:2px 6px;border-radius:6px;color:var(--ink)}
+.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.btn{display:inline-block;padding:9px 18px;border-radius:999px;font:700 14px var(--disp);text-decoration:none}
+.btn.primary{background:var(--y);color:#000}
+.btn.secondary{background:#232328;border:1.5px solid var(--line);color:var(--ink)}
+.btn.secondary:hover{border-color:var(--y);color:var(--y)}
+footer{border-top:1px solid var(--line);padding:32px 0 52px;font-size:14px;color:var(--dim)}
+.mark{width:22px;height:22px;vertical-align:middle}
+@media(max-width:860px){
+  nav.wrap{--nav-y:24px}
+  nav div a:nth-child(n+5){display:none}
+}
+@media(max-width:720px){
+  .stack-item{grid-template-columns:1fr;gap:6px}
+}
+</style>
+</head>
+<body>
+<nav class="wrap">
+  <a href="index.html" style="text-decoration:none"><b><svg class="mark" viewBox="14 0 68 96" aria-hidden="true"><path d="M52 4C56 22 78 34 78 60c0 18-13 31-30 31S18 78 18 61c0-13 7-22 14-29 1 8 4 13 9 15C38 30 42 15 52 4Z" fill="#ffc61a"/><path d="M48 4C60 25 79 41 79 61a31 30 0 0 1-62 0C17 41 36 25 48 4Z" fill="#0b0b0c" transform="translate(48 85) scale(.45) translate(-48 -91)"/></svg>sudd</b></a>
+  <div><a class="active" href="why-sudd.html">ทำไมต้อง sudd</a><a href="docs.html">เอกสาร</a><a href="about.html">เกี่ยวกับ</a><a class="lang" href="../index.html" lang="en">EN</a><a class="ghlink" href="https://github.com/sufarwee/sudd-skill" aria-label="GitHub repository" title="GitHub"><svg class="gh" viewBox="0 0 16 16" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a></div>
+</nav>
+
+<main class="wrap">
+  <header id="top">
+    <h1>อุด<em>รูรั่วที่ 0</em> ที่ยังไม่มีใครทำ</h1>
+    <p class="lead"><b>sudd</b> คือ skill แรกที่รวม 3 ความสามารถใน <b>Layer 0</b> (ก่อนที่พรอมต์จะไปถึงโมเดลหลัก) ไว้ในตัวเดียว: (1) กลั่นและแปลพรอมต์ทุกภาษาที่กิน token สูงกว่าอังกฤษ 2–3× ผ่าน sub-process โมเดลเล็กโดยไม่สลับ <code>/model</code> และไม่ทำลาย Prompt Cache, (2) จัดการงานค้นไฟล์/คลาส/zip แบบ <b>0 token</b> โดยไม่เรียกโมเดลใหญ่, และ (3) คุม <code>input level</code> แยกจาก <code>output level</code> (<code>L0</code>–<code>L3</code>) รองรับทั้ง 11 CLIs และ Local MCP</p>
+    <p class="lead" style="margin-top:12px">หน้านี้สรุปให้ชัดว่า <b>sudd</b> แก้ปัญหาอะไร แตกต่างจาก skill และเครื่องมือประหยัด token ยอดนิยมอย่าง <code>caveman</code>, <code>headroom</code> และ <code>context-mode</code> อย่างไร ใช้ร่วมกันหรือแยกใช้ได้ไหม และช่วยลดค่าใช้จ่ายกับยืดโควตาได้มากอย่างไร</p>
+    <div class="jumps">
+      <a href="#layers">แผนภาพ 4 Layers</a>
+      <a href="#compare">ตารางเปรียบเทียบ</a>
+      <a href="#stack-together">ใช้ร่วมกันได้ไหม?</a>
+      <a href="#recommended">สูตรแนะนำ</a>
+      <a href="#install">ติดตั้งทันที</a>
+    </div>
+  </header>
+
+  <section id="layers">
+    <h2>1. สถาปัตยกรรม 4 Layers ใน 1 รอบคำสั่ง</h2>
+    <p>เหตุผลที่เครื่องมือเหล่านี้ไม่ใช่ของแทนกัน แต่ประกอบเข้าด้วยกันได้ เพราะแต่ละตัวทำงานกันคนละช่วงเวลาของ 1 turn</p>
+    <div class="diagram-box">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 320" role="img" aria-labelledby="lt ld" font-family="Lexend, Sarabun, ui-sans-serif, sans-serif">
+        <title id="lt">ลำดับการทำงาน 4 Layers ใน 1 Turn</title>
+        <desc id="ld">Layer 0 คือ sudd ที่กลั่นพรอมต์ก่อนถึงโมเดลหลักและทำงานค้นไฟล์แบบ 0 token, ถัดมาคือโมเดลหลัก, Layer 1 คือ context-mode หรือ headroom สำหรับ tool output และ JSON/log, และ Layer 2 คือ caveman หรือ sudd output_level สำหรับฝั่งคำตอบ</desc>
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#ffc61a"/>
+          </marker>
+        </defs>
+        <rect x="0" y="0" width="920" height="320" rx="12" fill="#0b0b0c"/>
+
+        <!-- Input label -->
+        <rect x="18" y="92" width="112" height="128" rx="12" fill="#141416" stroke="#2a2a2e" stroke-width="1.5"/>
+        <text x="74" y="138" text-anchor="middle" fill="#a4a29a" font-size="12" font-weight="600">ผู้ใช้พิมพ์</text>
+        <text x="74" y="162" text-anchor="middle" fill="#f3f2ec" font-size="14" font-weight="700">ไทย / ทุกภาษา</text>
+        <text x="74" y="182" text-anchor="middle" fill="#a4a29a" font-size="11.5">+ งานไฟล์ง่ายๆ</text>
+
+        <line x1="130" y1="156" x2="156" y2="156" stroke="#ffc61a" stroke-width="2" marker-end="url(#arr)"/>
+
+        <!-- Layer 0: sudd -->
+        <rect x="162" y="44" width="212" height="224" rx="14" fill="#1a1608" stroke="#ffc61a" stroke-width="2"/>
+        <rect x="178" y="60" width="110" height="24" rx="999" fill="#ffc61a"/>
+        <text x="233" y="76" text-anchor="middle" fill="#0b0b0c" font-size="12" font-weight="700">LAYER 0 · ก่อนเข้าโมเดล</text>
+        <text x="268" y="114" text-anchor="middle" fill="#ffc61a" font-size="22" font-weight="700">sudd</text>
+        <text x="268" y="140" text-anchor="middle" fill="#f3f2ec" font-size="13" font-weight="600">กลั่นพรอมต์ → EN สเปก</text>
+        <text x="268" y="160" text-anchor="middle" fill="#a4a29a" font-size="11.5">ใช้โมเดลเล็กแยก sub-process</text>
+        <text x="268" y="178" text-anchor="middle" fill="#a4a29a" font-size="11.5">ไม่สลับ /model · รักษา Cache</text>
+        <line x1="184" y1="198" x2="352" y2="198" stroke="#2a2a2e" stroke-width="1"/>
+        <text x="268" y="220" text-anchor="middle" fill="#f3f2ec" font-size="12.5" font-weight="600">word-trigger (0 token)</text>
+        <text x="268" y="239" text-anchor="middle" fill="#a4a29a" font-size="11.5">ค้นไฟล์/คลาส/zip ตอบได้ทันที</text>
+
+        <line x1="374" y1="156" x2="400" y2="156" stroke="#ffc61a" stroke-width="2" marker-end="url(#arr)"/>
+
+        <!-- Layer 1: Tool / Context -->
+        <rect x="406" y="44" width="212" height="224" rx="14" fill="#141416" stroke="#6b6a64" stroke-width="1.5"/>
+        <rect x="422" y="60" width="128" height="24" rx="999" fill="#232328"/>
+        <text x="486" y="76" text-anchor="middle" fill="#f3f2ec" font-size="12" font-weight="600">LAYER 1 · Context &amp; Tool</text>
+        <text x="512" y="114" text-anchor="middle" fill="#f3f2ec" font-size="16" font-weight="700">context-mode</text>
+        <text x="512" y="133" text-anchor="middle" fill="#a4a29a" font-size="11.5">เก็บ tool output ดิบใน SQLite</text>
+        <line x1="428" y1="156" x2="596" y2="156" stroke="#2a2a2e" stroke-width="1" stroke-dasharray="4,4"/>
+        <text x="512" y="176" text-anchor="middle" fill="#a4a29a" font-size="11.5">หรือเลือกใช้</text>
+        <text x="512" y="206" text-anchor="middle" fill="#f3f2ec" font-size="16" font-weight="700">headroom</text>
+        <text x="512" y="226" text-anchor="middle" fill="#a4a29a" font-size="11.5">บีบอัด JSON / Log / History</text>
+        <text x="512" y="246" text-anchor="middle" fill="#a4a29a" font-size="11">แนะนำเลือกอย่างใดอย่างหนึ่ง</text>
+
+        <line x1="618" y1="156" x2="644" y2="156" stroke="#ffc61a" stroke-width="2" marker-end="url(#arr)"/>
+
+        <!-- Layer 2: Output -->
+        <rect x="650" y="44" width="252" height="224" rx="14" fill="#141416" stroke="#6b6a64" stroke-width="1.5"/>
+        <rect x="666" y="60" width="126" height="24" rx="999" fill="#232328"/>
+        <text x="729" y="76" text-anchor="middle" fill="#f3f2ec" font-size="12" font-weight="600">LAYER 2 · ฝั่งคำตอบ</text>
+        <text x="776" y="114" text-anchor="middle" fill="#f3f2ec" font-size="16" font-weight="700">caveman</text>
+        <text x="776" y="133" text-anchor="middle" fill="#a4a29a" font-size="11.5">ตัดคำเกริ่น/คำสุภาพขาออก</text>
+        <text x="776" y="150" text-anchor="middle" fill="#a4a29a" font-size="11">(กฎกิน ~1,160 input tokens)</text>
+        <line x1="672" y1="172" x2="880" y2="172" stroke="#2a2a2e" stroke-width="1" stroke-dasharray="4,4"/>
+        <text x="776" y="196" text-anchor="middle" fill="#a4a29a" font-size="11.5">หรือใช้ของที่มีในตัว</text>
+        <text x="776" y="224" text-anchor="middle" fill="#ffc61a" font-size="14.5" font-weight="700">sudd output level L2/L3</text>
+        <text x="776" y="244" text-anchor="middle" fill="#a4a29a" font-size="11.5">คุมความสั้นคำตอบได้โดยไม่โหลดกฎเพิ่ม</text>
+
+        <!-- Bottom note -->
+        <text x="460" y="298" text-anchor="middle" fill="#a4a29a" font-size="12">คนละจุดตัด • คนละช่วงเวลา • sudd จึงใช้ร่วมกับ headroom หรือ context-mode ได้โดยไม่ชนกัน</text>
+      </svg>
+    </div>
+    <p class="caption">ภาพรวมการไหลของ 1 คำสั่ง: <b>sudd</b> ดักที่จุดเริ่มต้นก่อนพรอมต์เข้าโมเดลหลัก จึงไม่ไปทับกับการจัดการ tool output หรือ HTTP proxy</p>
+  </section>
+
+  <section id="compare">
+    <h2>2. ตารางเปรียบเทียบแบบตรงไปตรงมา</h2>
+    <p>ทุกตัวมีจุดเด่นและตัวเลขในบริบทของตัวเอง ด้านล่างคือสรุปแบบไม่อวยเพื่อให้เลือกใช้ได้ตรงปัญหาจริง</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>เครื่องมือ</th>
+            <th>รูรั่วที่อุด</th>
+            <th>Layer</th>
+            <th>วิธีทำงาน</th>
+            <th>ตัวเลขจริงพร้อมบริบท</th>
+            <th>License &amp; ข้อควรรู้</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="hl">
+            <td>sudd</td>
+            <td>พรอมต์ภาษาไทย/หลายภาษาที่ยาว + งานค้นไฟล์ง่ายๆ</td>
+            <td>Layer 0<br>(+ Output L0–L3 ในตัว)</td>
+            <td>แปลและย่อพรอมต์ด้วยโมเดลเล็กแยก sub-process; งานค้นไฟล์/zip รันด้วย Python ล้วน</td>
+            <td>ลด input ไทย→EN ประมาณ 40–70% และงาน word-trigger เสีย <b>0 token</b> โมเดลหลัก</td>
+            <td>Apache-2.0 · Python stdlib ล้วน · ไม่สลับ <code>/model</code> · รองรับ 11 CLIs &amp; Local MCP</td>
+          </tr>
+          <tr>
+            <td><b>caveman</b></td>
+            <td>โมเดลหลักตอบยาว น้ำเยอะ</td>
+            <td>Layer 2 (Output)</td>
+            <td>ใส่ skill/plugin บังคับให้ตัดคำเกริ่นและประโยคสุภาพ เหลือใจความเทคนิค</td>
+            <td>เคลมลด output เฉลี่ย ~65% (สูงสุด 87%) <b>ไม่ลด thinking token</b></td>
+            <td>Apache-2.0 · ตัวกฎกิน ~1,160 input tokens ทุก session · ไม่เหมาะกับงานอธิบายยาว/เอกสาร</td>
+          </tr>
+          <tr>
+            <td><b>headroom</b></td>
+            <td>Log, JSON และ history บวม</td>
+            <td>Layer 1 (Input proxy)</td>
+            <td>compression layer คั่นระหว่าง agent กับ LLM บีบข้อมูลบนเครื่องก่อนส่ง</td>
+            <td>ลด JSON 60–95% · ภาพรวม coding agent เฉลี่ย <b>~20%</b></td>
+            <td>Apache-2.0 · ทำงาน local ทั้งหมด · หุ้มด้วย <code>headroom wrap claude</code></td>
+          </tr>
+          <tr>
+            <td><b>context-mode</b></td>
+            <td>Tool output ดิบขนาดใหญ่</td>
+            <td>Layer 1 (Tool sandbox)</td>
+            <td>ดัก tool call ไปรันใน sandbox เก็บผลลัพธ์ลง SQLite แล้วส่งกลับเฉพาะส่วนที่ค้นหา</td>
+            <td>เคส debug หนึ่งลดจาก ~70K เหลือ 817 tokens (ไม่ใช่ค่าเฉลี่ยทุกงาน)</td>
+            <td><b>Elastic-2.0</b> (เช็กเงื่อนไขก่อนใช้เชิงพาณิชย์) · ต้องใช้ Node 24.15.0+</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="stack-together">
+    <h2>3. ทำไมใช้ร่วมกันได้ และไม่ตีกัน?</h2>
+    <p>หลักการสำคัญของการใช้เครื่องมือประหยัด token ร่วมกันคือ <b>อย่าให้สองตัวแก้จุดเดียวกันพร้อมกัน</b> เพราะจะแยกสาเหตุยากและอาจชนกัน — แต่กับ <b>sudd</b> สถาปัตยกรรมถูกออกแบบให้อยู่คนละ Layer จึงต่อร่วมกับเครื่องมืออื่นได้ดังนี้:</p>
+
+    <div class="grid">
+      <div class="card ok">
+        <span class="status">ไม่ตีกัน 100%</span>
+        <h3>sudd + headroom</h3>
+        <p><b>sudd</b> ย่อข้อความที่ <b>มนุษย์พิมพ์</b> ก่อนส่งเข้า agent ส่วน <b>headroom</b> บีบอัด <b>JSON / log / conversation history</b> ที่ระดับ HTTP proxy คนละจุดกันโดยสิ้นเชิง จึงประหยัดซ้อนกันได้ทั้งสองชั้น</p>
+      </div>
+      <div class="card ok">
+        <span class="status">ไม่ตีกัน 100%</span>
+        <h3>sudd + context-mode</h3>
+        <p><b>sudd</b> ทำงานตอนกด Enter (<code>UserPromptSubmit</code>) ก่อนโมเดลเริ่มคิด ส่วน <b>context-mode</b> ดักตอน agent เรียก tool แล้วเก็บลง SQLite คนละจังหวะกัน ไม่มีโอกาสทับกัน</p>
+      </div>
+      <div class="card">
+        <span class="status note">ใช้คู่ได้ (มีทริค 1 ข้อ)</span>
+        <h3>sudd + caveman</h3>
+        <p>ถ้าใช้คู่กัน ให้ตั้ง <code>sudd</code> เป็น <code>output_level: L0</code> หรือ <code>L1</code> เพื่อไม่ให้กฎคุมคำตอบซ้ำซ้อนกับ <code>caveman</code> — <b>หรือ</b> ใช้ <code>sudd</code> ตัวเดียวแล้วตั้ง <code>/sudd output level L2</code> (หรือ <code>L3</code>) แทนได้โดยไม่ต้องเสีย ~1,160 tokens โหลดกฎเพิ่ม</p>
+      </div>
+    </div>
+
+    <div class="callout">
+      <b>ข้อควรระวัง:</b> อย่าเปิด <b>headroom</b> ชนกับ <b>context-mode</b> พร้อมกันตั้งแต่แรก เพราะทั้งคู่พยายามคุม Tool Output เหมือนกัน ถ้าคำตอบเพี้ยนจะแยกสาเหตุยาก สูตรที่สะอาดและปลอดภัยที่สุดคือ <b>sudd (Layer 0) + เลือก 1 ตัวใน Layer 1</b> แล้วทดลองกับงานจริง 1–2 วัน
+    </div>
+  </section>
+
+  <section id="recommended">
+    <h2>4. สูตรแนะนำตามลักษณะงาน</h2>
+    <div class="stack-list">
+      <div class="stack-item">
+        <strong>sudd ตัวเดียว</strong>
+        <p>เหมาะที่สุดสำหรับคนพิมพ์ภาษาไทยหรือหลายภาษา ทำงานเขียนโค้ดทั่วไป แก้บั๊ก และอยากคุมความสั้นคำตอบเองด้วย <code>/sudd output level L2</code> โดยไม่ต้องโหลดปลั๊กอินเพิ่ม</p>
+      </div>
+      <div class="stack-item">
+        <strong>sudd + context-mode</strong>
+        <p>เหมาะกับงาน debug ที่คำสั่ง test หรือ log พ่น output ทีละหลายหมื่น token — <code>sudd</code> ลดพรอมต์ขาเข้า ส่วน <code>context-mode</code> กัน tool output ดิบไม่ให้ถม context</p>
+      </div>
+      <div class="stack-item">
+        <strong>sudd + headroom</strong>
+        <p>เหมาะกับงาน API / Data ที่ต้องอ่านไฟล์ JSON ใหญ่หรือ history บวมบ่อยๆ — <code>sudd</code> จัดการพรอมต์คน ส่วน <code>headroom</code> บีบข้อมูลระบบให้</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="install">
+    <h2>5. เริ่มใช้งาน sudd ทันที</h2>
+    <p>เลือกคำสั่งให้ตรงกับเครื่องมือที่คุณใช้ ไฟล์ตั้งค่ากลาง <code>~/.sudd/config.json</code> แชร์ร่วมกันทุกตัว</p>
+    <div class="install-grid">
+      <div>
+        <h3>CLI &amp; Coding Apps</h3>
+        <p>Claude Code, Antigravity (<code>agy</code>), Gemini CLI, OpenCode, Codex, JCode, Qwen, DeepSeek Harness</p>
+        <div class="codewrap"><button class="copy">คัดลอก</button><pre>npx sudd-skill</pre></div>
+      </div>
+      <div>
+        <h3>Desktop Apps (Local MCP)</h3>
+        <p>Claude Desktop, Antigravity, DeepSeek Harness, Cursor, Windsurf (ติดตั้งอัตโนมัติ ไม่ทับ MCP เดิม)</p>
+        <div class="codewrap"><button class="copy">คัดลอก</button><pre>npx sudd-skill --install-mcp</pre></div>
+      </div>
+    </div>
+    <div class="links">
+      <a class="btn primary" href="docs.html">อ่านคู่มือเต็ม</a>
+      <a class="btn secondary" href="external-keys.html">ตั้งค่า External API Key</a>
+      <a class="btn secondary" href="https://github.com/sufarwee/sudd-skill">ดูซอร์สโค้ดบน GitHub</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><a href="index.html">← กลับหน้าแรก</a> · <a href="docs.html">เอกสาร</a> · <a href="about.html">เกี่ยวกับ</a> · <a href="external-keys.html">External Key</a> · <a href="https://github.com/sufarwee/sudd-skill">GitHub</a></p>
+    <p style="margin-top:8px">Apache-2.0. สร้างโดย <a href="https://github.com/sufarwee">Sufarwee Dunyamat (SufarweeDeDev)</a></p>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll(".copy").forEach(btn=>{
+  btn.onclick=async()=>{
+    const text=btn.nextElementSibling.textContent;
+    try{await navigator.clipboard.writeText(text);btn.textContent="คัดลอกแล้ว"}
+    catch{btn.textContent="คัดลอกไม่สำเร็จ"}
+    setTimeout(()=>btn.textContent="คัดลอก",1500);
+  };
+});
+</script>
+</body>
+</html>

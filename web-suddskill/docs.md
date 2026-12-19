@@ -222,6 +222,17 @@ The status bar only reads `~/.sudd/stats.json`; it costs no tokens. The numbers 
 
 A small early test (5 Thai prompts, one run each) found English replies used 24% to 50% fewer output tokens of the main model than Thai replies, but translating the reply back only pays off when the small model is much cheaper than the main one. Keep output translation off unless you measure a gain. Tables, setup and limits: [bench/thai-output/RESULTS.md](https://github.com/sufarwee/sudd-skill/blob/main/bench/thai-output/RESULTS.md).
 
+**When to turn `/sudd output on` (`output_translate` is `false` by default):**
+
+| Setup / Billing | Main Model Tier | Translator (`lite`) | Recommended Setting | Estimated Impact |
+|---|---|---|---|---|
+| **Pay-per-API (same provider)** | **Top-tier / Flagship** (e.g. Opus, highest flagship ≥10× lite price) | In-house small model (e.g. Haiku) | Optional **ON** (`/sudd output on`) | ~15–38% lower output cost |
+| **Pay-per-API (same provider)** | **Mid-tier** (e.g. Sonnet, standard Pro) | In-house small model | Keep **OFF** *(default)* | ~0–3% net change + extra latency |
+| **Pay-per-API (same provider)** | **Small / Mini / Flash** (e.g. Haiku, Flash) | In-house small model | Keep **OFF** *(default)* | Costs more (+70%+) |
+| **Subscription quota** (Pro/Max/CLI plan) | **Top-tier / Flagship** (heavy quota tier) | In-house lite model | Optional **ON** | Saves ~35–50% of top-tier quota (uses lite quota instead) |
+| **Subscription quota** (Pro/Max/CLI plan) | **Mid-tier / Small** | In-house lite model | Keep **OFF** *(default)* | Extra round-trip rarely worth it |
+| **External Lite Model (cheap or free)** | **Top-tier / Flagship & Mid-tier** | Cloudflare Workers AI (free), GLM Flash (free), Qwen Flash, DeepSeek, Ollama | Recommended **ON** (`/sudd output on`) | **~35–55% lower output cost** (~1.5×–2× quota stretch) |
+
 ## Levels
 
 | Level | Mode | Behavior |
@@ -254,9 +265,9 @@ Set with `/sudd provider <name>`. API keys are read from environment variables. 
 
 | Provider | Config `provider` | Default Lite Model | Auth / Env Var |
 | :--- | :--- | :--- | :--- |
-| **Antigravity (`agy` CLI)** | `agy` | `gemini-4-hydrogen-low` | `agy` CLI |
+| **Antigravity (`agy` CLI)** | `agy` | `gemini-helium-low` | `agy` CLI |
 | **Google AI Studio** | `google` / `aistudio` | `gemini-3.5-flash-lite` | `GEMINI_API_KEY` or `GOOGLE_API_KEY` |
-| **OpenRouter** | `openrouter` | `google/gemini-2.5-flash-lite` | `OPENROUTER_API_KEY` |
+| **OpenRouter** | `openrouter` | `auto` (`openrouter/free` free tier / `google/gemini-2.5-flash-lite` paid tier, HTTP 402 fallback) | `OPENROUTER_API_KEY` |
 | **Google Cloud Vertex AI** | `vertex` / `vertexai` | `google/gemini-3.5-flash-lite` | `GOOGLE_CLOUD_PROJECT` + `gcloud auth` or `VERTEX_API_KEY` |
 | **Cloudflare Workers AI** | `cloudflare` / `workers-ai` | `@cf/meta/llama-3.1-8b-instruct` | `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID` (+ optional `CLOUDFLARE_GATEWAY_ID`) |
 | **Local LLM (Ollama / LM Studio)** | `local` / `ollama` / `lmstudio` | `qwen2.5:7b` | None (`LOCAL_LLM_BASE` optional) |
@@ -272,12 +283,21 @@ Set with `/sudd provider <name>`. API keys are read from environment variables. 
 
 ## Apps
 
-| App | How |
-|---|---|
-| Claude app, Code tab (paid plans) | Full `/sudd` with the installed skill |
-| Claude app, Chat tab | Upload `SKILL.md` under Skills. Instructions only |
-| Gemini web and Mac app | Skills page, Create, Upload `SKILL.md`. No `/sudd`; ask in plain words |
-| ChatGPT chat | Paste `APP_PROMPT.md` into Custom Instructions. No `/sudd` |
+`npx sudd-skill` installs CLI skills **and** automatically registers Local MCP for any supported Desktop Apps already present on macOS or Windows. Apps fall into 3 groups:
+
+| Group | Examples | How to install | If you install the app later |
+|---|---|---|---|
+| **Coding CLIs & Agent Apps** | Claude Code, Antigravity (`agy`), Gemini CLI, OpenCode, Codex CLI/App, JCode, Qwen CLI, DeepSeek Harness (Mac/Win), GLM, Kimi CLI, Trae | Run `npx sudd-skill` once | Re-run `npx sudd-skill` (or `npx sudd-skill --only=<key>`) |
+| **Desktop Apps (Local MCP)** | Claude Desktop (Mac/Win), Antigravity (`agy`), Cursor, Windsurf, DeepSeek Harness (Mac/Win), Freebuff | Auto-registered by `npx sudd-skill` when the app folder exists (no URL needed; uses `stdio`) | Run `npx sudd-skill --install-mcp` (adds `sudd` safely with a `.bak-sudd` backup; does not touch other MCP servers) |
+| **Chat Apps / Web** | ChatGPT App, Gemini Web/Mac App, Claude Chat tab, Qwen App/Web, Kimi App/Web | Cannot be edited by `npx`. Copy the System Prompt from [`APP_PROMPT.md`](https://github.com/sufarwee/sudd-skill/blob/main/APP_PROMPT.md) into Custom Instructions / Gems (or upload `SKILL.md` in Claude/Gemini Skills) | Paste the System Prompt once inside the new app's settings |
+
+**Config paths (macOS / Windows):**
+- **Claude Desktop:** `~/Library/Application Support/Claude/claude_desktop_config.json` (macOS) · `%APPDATA%\Claude\claude_desktop_config.json` (Windows)
+- **Cursor / Windsurf:** `~/.cursor/mcp.json` · `~/.codeium/windsurf/mcp_config.json`
+- **Antigravity (`agy`):** `~/.gemini/antigravity-cli/mcp_config.json`
+- **DeepSeek Harness:** `~/Library/Application Support/DeepSeek Harness/mcp_config.json` (macOS) · `%APPDATA%\DeepSeek Harness\mcp_config.json` (Windows)
+
+To remove Local MCP entries cleanly: `npx sudd-skill --uninstall-mcp`. To print the raw JSON snippet instead: `npx sudd-skill --mcp-config`.
 
 ## Troubleshooting
 

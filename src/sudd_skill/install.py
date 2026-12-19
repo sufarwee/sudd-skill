@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """
 @author SufarweeDeDev | Growth Engineer • Full-Stack Dev • SEO & SEM Specialist
+Sufarwee Dunyamat (SufarweeDeDev) — Full Stack Developer, SEO Expert, SEM Specialist, DevOps — https://github.com/sufarwee — sufarwee@gmail.com
 """
 import json
 import os
@@ -15,20 +16,13 @@ LEGACY_START_MARKER = "<!-- PDISTILL_AUTO_RULE -->"
 LEGACY_END_MARKER = "<!-- /PDISTILL_AUTO_RULE -->"
 
 RULE_BODY = f"""{START_MARKER}
-## sudd Auto-Compression & Translation Rule
-- Read active settings from ~/.sudd/config.json (default level: L1, trigger_mode: auto, source_lang: auto, target_lang: en, output_translate: false, output_level: L1).
-- Input level (L0-L3) controls input prompt compression; output_level (L0-L3) controls reply verbosity independently (L0=detailed, L1=concise, L2=bullets, L3=code-only). The same single chosen lite provider handles both input & output translation.
-- When trigger_mode is "auto" and the user writes in Thai or any non-English language (unless prefixed with raw:), automatically invoke sudd BEFORE executing code changes. When trigger_mode is "manual", run only on explicit /sudd invocation.
-- Levels: L0=translate to technical EN only, L1=light EN compression (default), L2=medium EN compression (3-5 bullets), L3=ultra-compact EN (1-3 lines).
-- Sub-process Lite Delegation Only: NEVER switch the active session model (/model). Keep e.g. opusplan intact and delegate translation/compression to a lightweight sub-process only (claude_translate_model: "haiku" via sub-process on Claude Code to preserve Prompt Cache, or set provider: "agy" in ~/.sudd/config.json to use agy --model gemini-4-hydrogen-low instead of haiku; agy_translate_model: "gemini-4-hydrogen-low" with "gemini-4-hydrogen-medium" fallback on Antigravity; or configured Chinese cloud provider such as Alibaba Cloud DashScope qwen3.8-flash, DeepSeek, Zhipu glm-4.7-flash, Moonshot, Volcengine, MiniMax, SiliconFlow).
-- Do NOT recurse if SUDD_SUBPROCESS=1 is set in the environment.
-- Phase 2 Output Translation (toggleable via output_translate in ~/.sudd/config.json):
-  - When output_translate is false (default): Distill input to EN, and instruct the primary model to reply directly in the user's original input language (e.g., Thai) without sudd post-processing the output.
-  - When output_translate is true: Have the primary model respond strictly in English (EN), then use the smallest lite model to translate that English response literally into the user's conversation language (output_lang) WITHOUT summarizing or omitting any detail, code block, or path.
-- Preserve every inline image attachment, [Image #n], or image file path anchored directly to its corresponding step.
-- Split multi-clause instructions separated by "," or "." into numbered steps so nothing is dropped.
-- Print the Distilled (EN) block only when distill.py's `Reply note` says to (config show_distilled, default off). Show a 1-line token-savings bar after it: `⚡ sudd [<level>] ███████░░░ <pct>% saved this prompt (~<raw>→<en> tokens) • <lite_model> (cache intact)`.
-- Constraints: Do not run git commands or alter unrelated UI colors/styles unless explicitly requested.
+## sudd Auto-Distill Rule (Mandatory)
+- When `SUDD_SUBPROCESS=1` is set, or the prompt starts with `raw:`, skip sudd.
+- Unless already distilled by a `UserPromptSubmit` hook (Claude Code), invoke the `sudd` skill (`distill.py` via stdin heredoc) FIRST on **EVERY** prompt in **ANY** language (Thai, non-English, and English — questions, debugging, planning, and code edits alike) before answering or acting. On explicit `/sudd ...` commands, always run `distill.py`.
+- Do NOT read `~/.sudd/config.json` manually (`distill.py` reads config, levels `L0`-`L3`, `output_level`, `output_translate`, and provider settings itself).
+- Sub-process lite delegation only: NEVER switch the active session model (`/model`); keep Prompt Cache intact.
+- Follow `distill.py`'s `Reply note` (print `Distilled (EN)` only when instructed; if `output_translate` is enabled, draft in EN then translate literally via `distill.py --translate-out`).
+- Keep every image reference/path anchored to its step; split multi-clause instructions into numbered steps; do not run git commands or alter unrelated UI unless explicitly requested.
 {END_MARKER}"""
 
 LEGACY_RULE_RE = re.compile(
@@ -103,14 +97,16 @@ def is_target_detected(target):
 def copy_dir(src, dest):
     os.makedirs(dest, exist_ok=True)
     for item in os.listdir(src):
-        if item in ("config.json", "targets.json", "__pycache__") or item.endswith(".pyc"):
+        if item in ("config.json", "targets.json", ".DS_Store", "__pycache__") or item.endswith(".pyc"):
             continue
         s = os.path.join(src, item)
         d = os.path.join(dest, item)
         if os.path.isdir(s):
             copy_dir(s, d)
         else:
-            shutil.copy2(s, d)
+            tmp = f"{d}.tmp.{os.getpid()}"
+            shutil.copy2(s, tmp)
+            os.replace(tmp, d)
 
 
 def upsert_rule(file_path, block):
@@ -167,7 +163,8 @@ def remove_rule(file_path):
 
 def migrate_legacy_dir(home, central_dir, central_cfg):
     legacy_dir = os.path.join(home, ".pdistill")
-    if os.path.exists(central_cfg) or not os.path.isdir(legacy_dir):
+    marker = os.path.join(central_dir, ".migrated_from_pdistill")
+    if os.path.exists(marker) or not os.path.isdir(legacy_dir):
         return False
     os.makedirs(central_dir, mode=0o700, exist_ok=True)
     _restrict_owner_only(central_dir, 0o700)
@@ -179,6 +176,12 @@ def migrate_legacy_dir(home, central_dir, central_cfg):
             shutil.copy2(src, dst)
             _restrict_owner_only(dst, 0o600)
             migrated = True
+    try:
+        with open(marker, "w", encoding="utf-8") as mf:
+            mf.write("1\n")
+        _restrict_owner_only(marker, 0o600)
+    except OSError:
+        pass
     return migrated
 
 
@@ -280,6 +283,93 @@ def _restrict_owner_only(path, mode):
             pass
 
 
+def get_mcp_targets(home):
+    appdata = os.environ.get("APPDATA", "")
+    targets = [
+        ("Cursor", os.path.join(home, ".cursor", "mcp.json")),
+        ("Windsurf", os.path.join(home, ".codeium", "windsurf", "mcp_config.json")),
+        ("Antigravity (agy)", os.path.join(home, ".gemini", "antigravity-cli", "mcp_config.json")),
+    ]
+    if sys.platform == "darwin":
+        targets.insert(0, ("Claude Desktop", os.path.join(home, "Library", "Application Support", "Claude", "claude_desktop_config.json")))
+        targets.append(("DeepSeek Harness", os.path.join(home, "Library", "Application Support", "DeepSeek Harness", "mcp_config.json")))
+    elif sys.platform == "win32":
+        if appdata:
+            targets.insert(0, ("Claude Desktop", os.path.join(appdata, "Claude", "claude_desktop_config.json")))
+            targets.append(("DeepSeek Harness", os.path.join(appdata, "DeepSeek Harness", "mcp_config.json")))
+    else:
+        targets.insert(0, ("Claude Desktop", os.path.join(home, ".config", "Claude", "claude_desktop_config.json")))
+    return targets
+
+
+def _resolve_mcp_script(home, src_skill_dir):
+    candidates = [
+        os.path.join(home, ".claude", "skills", "sudd", "scripts", "mcp_server.py"),
+        os.path.join(home, ".gemini", "config", "skills", "sudd", "scripts", "mcp_server.py"),
+        os.path.join(home, ".agents", "skills", "sudd", "scripts", "mcp_server.py"),
+        os.path.join(src_skill_dir, "scripts", "mcp_server.py"),
+    ]
+    return next((c for c in candidates if os.path.isfile(c)), os.path.join(src_skill_dir, "scripts", "mcp_server.py"))
+
+
+def _write_json_atomic(path, data):
+    tmp = f"{path}.tmp.{os.getpid()}"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(data, f, indent=2)
+        f.write("\n")
+    os.replace(tmp, path)
+
+
+def install_mcp_configs(home, src_skill_dir, quiet=False):
+    mcp_script = _resolve_mcp_script(home, src_skill_dir)
+    cmd = "python" if sys.platform == "win32" else "python3"
+    updated = 0
+    for label, path in get_mcp_targets(home):
+        if not os.path.isdir(os.path.dirname(path)):
+            continue
+        data = {}
+        if os.path.isfile(path):
+            try:
+                with open(path, "r", encoding="utf-8") as f:
+                    parsed = json.load(f)
+                if not isinstance(parsed, dict):
+                    raise ValueError("root is not a JSON object")
+                data = parsed
+            except (OSError, ValueError) as exc:
+                print(f"[SKIP] {label} ({path}): invalid JSON ({exc})")
+                continue
+            shutil.copy2(path, f"{path}.bak-sudd")
+        if not isinstance(data.get("mcpServers"), dict):
+            data["mcpServers"] = {}
+        data["mcpServers"]["sudd"] = {"command": cmd, "args": [mcp_script]}
+        _write_json_atomic(path, data)
+        print(f"[OK] Registered sudd Local MCP -> {label} ({path})")
+        updated += 1
+    if updated == 0 and not quiet:
+        print("No supported Desktop App config folders detected. Paste this into your app's MCP settings:")
+        print(json.dumps({"mcpServers": {"sudd": {"command": cmd, "args": [mcp_script]}}}, indent=2))
+
+
+def uninstall_mcp_configs(home):
+    removed = 0
+    for label, path in get_mcp_targets(home):
+        if not os.path.isfile(path):
+            continue
+        try:
+            with open(path, "r", encoding="utf-8") as f:
+                data = json.load(f)
+        except (OSError, ValueError):
+            continue
+        if isinstance(data, dict) and isinstance(data.get("mcpServers"), dict) and "sudd" in data["mcpServers"]:
+            shutil.copy2(path, f"{path}.bak-sudd")
+            del data["mcpServers"]["sudd"]
+            _write_json_atomic(path, data)
+            print(f"[OK] Removed sudd Local MCP <- {label} ({path})")
+            removed += 1
+    if removed == 0:
+        print("No sudd Local MCP entries found.")
+
+
 def main():
     home = os.path.expanduser("~")
     here = os.path.dirname(os.path.abspath(__file__))
@@ -300,17 +390,25 @@ def main():
     if "--help" in argv or "-h" in argv:
         print(
             f"Usage: sudd-install [--manual] [--output-translate] [--level=L0|L1|L2|L3] "
-            f"[--provider=auto|agy|...] [--word-trigger|--no-word-trigger] [--installed-only] [--uninstall [--purge]] [--doctor] [--yes] "
+            f"[--provider=auto|agy|...] [--word-trigger|--no-word-trigger] [--installed-only] [--uninstall [--purge]] [--doctor] [--install-mcp] [--uninstall-mcp] [--yes] "
             f"[--only={','.join(targets.keys())}]"
         )
         sys.exit(0)
 
     flags = {"--manual", "--auto", "--output-translate", "--no-output-translate", "--installed-only",
-             "--uninstall", "--purge", "--doctor", "--yes", "-y", "--word-trigger", "--no-word-trigger"}
+             "--uninstall", "--purge", "--doctor", "--install-mcp", "--uninstall-mcp", "--yes", "-y", "--word-trigger", "--no-word-trigger"}
     bad = [a for a in argv if a not in flags and not a.startswith(("--only=", "--level=", "--provider="))]
     if bad:
         print(f"[ERROR] Unknown argument(s): {' '.join(bad)} (use --name=value; see --help)")
         sys.exit(2)
+
+    if "--install-mcp" in argv:
+        install_mcp_configs(home, src_skill_dir)
+        return
+
+    if "--uninstall-mcp" in argv:
+        uninstall_mcp_configs(home)
+        return
 
     central_dir = os.path.join(home, ".sudd")
     central_cfg = os.path.join(central_dir, "config.json")
@@ -443,6 +541,7 @@ def main():
                     "then distill the user's request (`$ARGUMENTS`) before executing.\n"
                 )
         print(f"[OK] {t['label']} -> {', '.join(t['skill_dirs'])}")
+    install_mcp_configs(home, src_skill_dir, quiet=True)
     try:
         with open(central_cfg, "r", encoding="utf-8") as f:
             final = dict(json.load(f))

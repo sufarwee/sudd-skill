@@ -64,7 +64,7 @@
               "@type": "Person",
               "name": "SufarweeDeDev"
             },
-            "description": "CLI tool and prompt engineering skill that automatically translates Thai, Arabic, Turkish, Russian, German, French, Vietnamese, Chinese, Malay, and other non-English prompts into crisp technical English via lite sub-process models (haiku, gemini-4-hydrogen-low) to save tokens without breaking Prompt Cache across Claude Code, Antigravity (agy), OpenCode, Codex CLI, Qwen CLI, Gemini App, Claude App, and ChatGPT App."
+            "description": "CLI tool and prompt engineering skill that automatically translates Thai, Arabic, Turkish, Russian, German, French, Vietnamese, Chinese, Malay, and other non-English prompts into crisp technical English via lite sub-process models (haiku, gemini-helium-low) to save tokens without breaking Prompt Cache across Claude Code, Antigravity (agy), OpenCode, Codex CLI, Qwen CLI, Gemini App, Claude App, and ChatGPT App."
           },
           {
             "@type": "FAQPage",
@@ -74,7 +74,7 @@
                 "name": "How does PromptDistill (/pdistill) save tokens without breaking Prompt Cache?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Non-English prompts use 2-3x more tokens. Instead of switching your active /model (which invalidates Anthropic Prompt Cache), pdistill delegates translation and compression to an isolated lite sub-process (haiku on Claude Code, gemini-4-hydrogen-low on Antigravity agy CLI) before your main model executes."
+                  "text": "Non-English prompts use 2-3x more tokens. Instead of switching your active /model (which invalidates Anthropic Prompt Cache), pdistill delegates translation and compression to an isolated lite sub-process (haiku on Claude Code, gemini-helium-low on Antigravity agy CLI) before your main model executes."
                 }
               },
               {
@@ -211,7 +211,7 @@
         </div>
       </section>
 
-      <!-- Section 1: Cache-Safe Sub-Process Flow (Diagram 1 - Dedicated to haiku/gemini-4-hydrogen-low + opusplan) -->
+      <!-- Section 1: Cache-Safe Sub-Process Flow (Diagram 1 - Dedicated to haiku/gemini-helium-low + opusplan) -->
       <section class="section-block reveal" id="flow">
         <div class="container">
           <div class="section-header-split">
@@ -220,7 +220,7 @@
               <span class="text-muted" data-i18n="flowTitle2">for /model opusplan &amp; agy</span>
             </h2>
             <p class="section-lead" data-i18n="flowLead">
-              Switching models mid-session invalidates Prompt Cache. pdistill delegates translation to haiku (or gemini-4-hydrogen-low) in an isolated sub-process so Opus and Sonnet stay untouched.
+              Switching models mid-session invalidates Prompt Cache. pdistill delegates translation to haiku (or gemini-helium-low) in an isolated sub-process so Opus and Sonnet stay untouched.
             </p>
           </div>
 
@@ -386,7 +386,7 @@ raw: &lt;bypass pdistill&gt;</code></pre>
                 <strong>Antigravity (<code>agy</code> CLI)</strong>
                 <code class="cli-path">~/.gemini/config/skills/pdistill</code>
               </div>
-              <span class="cli-detail">Delegates to <code>gemini-4-hydrogen-low</code> with automatic <code>flash</code> fallback</span>
+              <span class="cli-detail">Delegates to <code>gemini-helium-low</code> with automatic <code>flash</code> fallback</span>
             </div>
             <div class="cli-row">
               <div class="cli-name">

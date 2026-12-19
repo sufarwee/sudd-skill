@@ -110,7 +110,7 @@ npx sudd-skill --only=claude,agy,gemini,opencode,jcode,qwen,dsh,glm,kimi  # Best
 ### Claude Code (`/model opusplan` + `haiku`-Subprozess)
 ![Claude Code sudd Preview](https://raw.githubusercontent.com/sufarwee/sudd-skill/main/docs/assets/claude-code-preview.webp)
 
-### Antigravity (`agy` CLI + `gemini-4-hydrogen-low` & `-s`-Statistik)
+### Antigravity (`agy` CLI + `gemini-helium-low` & `-s`-Statistik)
 ![Antigravity agy CLI sudd Preview](https://raw.githubusercontent.com/sufarwee/sudd-skill/main/docs/assets/agy-cli-preview.webp)
 
 ---
@@ -147,7 +147,7 @@ Thai- und CJK-Text kann 2–3× mehr Tokens benötigen als Englisch. `sudd` übe
 | Sie nutzen | Kleines Modell |
 | :--- | :--- |
 | Claude Code | `haiku` (`claude -p --model haiku`) |
-| Antigravity | `gemini-4-hydrogen-low`, mit Rückfall auf `gemini-4-hydrogen-medium` |
+| Antigravity | `gemini-helium-low`, mit Rückfall auf `gemini-helium-medium` |
 | OpenCode, Codex, Qwen, DeepSeek Harness, Trae, Kimi, Gemini CLI, JCode, GLM | `auto-lite` oder Ihr Cloud-Anbieter |
 
 Um Ihr Haiku-Kontingent zu schonen, wählen Sie Gemini 4 Hydrogen über die `agy` CLI: bei der Erstinstallation, mit `--provider=agy` oder mit `/sudd provider agy`.
@@ -178,7 +178,7 @@ Die Antwortlänge wird getrennt von der Eingabestufe eingestellt: `/sudd output 
 
 | Anbieter | `provider` in der Konfiguration | Standard-Lite-Modell | Authentifizierung / Umgebungsvariable |
 | :--- | :--- | :--- | :--- |
-| **Antigravity (`agy` CLI)** | `agy` | `gemini-4-hydrogen-low` | `agy` CLI |
+| **Antigravity (`agy` CLI)** | `agy` | `gemini-helium-low` | `agy` CLI |
 | **Google AI Studio** | `google` / `aistudio` | `gemini-3.5-flash-lite` | `GEMINI_API_KEY` or `GOOGLE_API_KEY` |
 | **Google Cloud Vertex AI** | `vertex` / `vertexai` | `google/gemini-3.5-flash-lite` | `GOOGLE_CLOUD_PROJECT` + `gcloud auth` or `VERTEX_API_KEY` |
 | **Cloudflare Workers AI** | `cloudflare` / `workers-ai` | `@cf/meta/llama-3.1-8b-instruct` | `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID` (+ optional `CLOUDFLARE_GATEWAY_ID`) |

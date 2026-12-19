@@ -156,10 +156,12 @@ svg.mark{display:inline-block;width:.95em;height:1.34em;vertical-align:-.28em;ma
         <button role="tab" aria-selected="false" data-cmd="curl -fsSL https://raw.githubusercontent.com/sufarwee/sudd-skill/main/install.sh | bash">curl</button>
         <button role="tab" aria-selected="false" data-cmd="uvx --from sudd-skill sudd-install">uvx</button>
         <button role="tab" aria-selected="false" data-cmd="pip install sudd-skill && sudd-install">pip</button>
+        <button role="tab" aria-selected="false" data-cmd="npx sudd-skill --install-mcp">App (MCP)</button>
       </div>
       <div class="line"><code id="cmd">npx sudd-skill</code><button id="copy">Copy</button></div>
     </div>
-    <p class="howto">Run it, press Enter, 1, 1. One shared settings file, ready in every tool.</p>
+    <p class="howto">One command installs CLIs and auto-registers Local MCP for detected Desktop Apps. Shared config at <code>~/.sudd/config.json</code>.</p>
+    <p class="howto" style="margin-top:6px">Using ChatGPT, Gemini, Qwen, or Kimi chat apps? <a href="https://github.com/sufarwee/sudd-skill/blob/main/APP_PROMPT.md">Copy the App System Prompt →</a></p>
   </div>
   <svg id="scene" viewBox="-290 -205 610 465" role="img" aria-label="Prompts in Thai, Japanese, Chinese and Arabic flow into the sudd core, through your main model, and out as a concise reply in your language (L0–L3)"></svg>
 </div>
@@ -232,7 +234,8 @@ Reply in the language you prompted in.</pre>
 
 <section><div class="wrap">
   <h2>Works where you already code</h2>
-  <a href="assets/sudd-works-with.svg"><img class="diagram" loading="lazy" src="assets/sudd-works-with.svg" width="920" height="560" alt="sudd in the middle. Claude Code, Antigravity and Qwen CLI show a live status bar. Codex CLI, OpenCode, JCode and other CLIs show a footer line. Apps: Claude app, Gemini web / Mac, ChatGPT, Kimi app, DeepSeek Harness app and Qwen app."></a>
+  <a href="assets/sudd-works-with.svg"><img class="diagram" loading="lazy" src="assets/sudd-works-with.svg" width="960" height="580" alt="sudd works with your CLIs and Apps. Left: all 11 CLI Tools unified (Claude Code, Antigravity agy, Qwen CLI, Codex CLI, OpenCode, JCode, Gemini, Kimi, GLM, Trae, DSH). Center: /sudd isometric core. Right: Desktop Apps (Claude App, Antigravity App, DeepSeek Harness, Freebuff). Bottom: Chat Apps* prompt-only (ChatGPT App, Gemini App, Qwen App, Kimi App)."></a>
+  <div class="extbar"><p>Using Desktop Apps (Claude App, Antigravity, DeepSeek Harness, Freebuff)? <code>npx sudd-skill</code> registers Local MCP automatically (or run <code>npx sudd-skill --install-mcp</code> later).<br><span style="font-size:13.5px">*Chat &amp; Web apps (ChatGPT, Gemini, Qwen, Kimi) are prompt-only — no local Python script, no separate lite model, and no <code>~/.sudd/</code> stats tracking.</span></p><div class="actions"><a class="btn primary" href="docs.html#apps">App guide →</a><a class="btn secondary" href="https://github.com/sufarwee/sudd-skill/blob/main/APP_PROMPT.md">Web guide*</a></div></div>
   <div class="shots">
     <figure><a href="../docs/assets/shots/claude-code.webp"><img loading="lazy" width="720" height="450" src="assets/shots/claude-code.png" alt="/sudd in Claude Code CLI"></a><figcaption>Claude Code CLI</figcaption></figure>
     <figure><a href="../docs/assets/shots/antigravity-cli.webp"><img loading="lazy" width="720" height="450" src="assets/shots/antigravity-cli.png" alt="/sudd in Antigravity CLI"></a><figcaption>Antigravity CLI</figcaption></figure>

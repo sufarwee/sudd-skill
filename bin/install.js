@@ -1,12 +1,13 @@
 #!/usr/bin/env node
 /**
  * @author SufarweeDeDev | Growth Engineer • Full-Stack Dev • SEO & SEM Specialist
+ * Sufarwee Dunyamat (SufarweeDeDev) — Full Stack Developer, SEO Expert, SEM Specialist, DevOps — https://github.com/sufarwee — sufarwee@gmail.com
  */
 const fs = require("fs");
 const path = require("path");
 const os = require("os");
 const readline = require("readline");
-const { execFileSync } = require("child_process");
+const { execFileSync, spawnSync } = require("child_process");
 
 const home = os.homedir();
 const srcSkillDir = path.join(__dirname, "..", "skills", "sudd");
@@ -18,20 +19,13 @@ const START_MARKER = "<!-- SUDD_AUTO_RULE -->";
 const END_MARKER = "<!-- /SUDD_AUTO_RULE -->";
 
 const ruleBlock = `${START_MARKER}
-## sudd Auto-Compression & Translation Rule
-- Read active settings from ~/.sudd/config.json (default level: L1, trigger_mode: auto, source_lang: auto, target_lang: en, output_translate: false, output_level: L1).
-- Input level (L0-L3) controls input prompt compression; output_level (L0-L3) controls reply verbosity independently (L0=detailed, L1=concise, L2=bullets, L3=code-only). The same single chosen lite provider handles both input & output translation.
-- When trigger_mode is "auto" and the user writes in Thai or any non-English language (unless prefixed with raw:), automatically invoke sudd BEFORE executing code changes. When trigger_mode is "manual", run only on explicit /sudd invocation.
-- Levels: L0=translate to technical EN only, L1=light EN compression (default), L2=medium EN compression (3-5 bullets), L3=ultra-compact EN (1-3 lines).
-- Sub-process Lite Delegation Only: NEVER switch the active session model (/model). Keep e.g. opusplan intact and delegate translation/compression to a lightweight sub-process only (claude_translate_model: "haiku" via sub-process on Claude Code to preserve Prompt Cache, or set provider: "agy" in ~/.sudd/config.json to use agy --model gemini-4-hydrogen-low instead of haiku; agy_translate_model: "gemini-4-hydrogen-low" with "gemini-4-hydrogen-medium" fallback on Antigravity; or configured Chinese cloud provider such as Alibaba Cloud DashScope qwen3.8-flash, DeepSeek, Zhipu glm-4.7-flash, Moonshot, Volcengine, MiniMax, SiliconFlow).
-- Do NOT recurse if SUDD_SUBPROCESS=1 is set in the environment.
-- Phase 2 Output Translation (toggleable via output_translate in ~/.sudd/config.json):
-  - When output_translate is false (default): Distill input to EN, and instruct the primary model to reply directly in the user's original input language (e.g., Thai) without sudd post-processing the output.
-  - When output_translate is true: Have the primary model respond strictly in English (EN), then use the smallest lite model to translate that English response literally into the user's conversation language (output_lang) WITHOUT summarizing or omitting any detail, code block, or path.
-- Preserve every inline image attachment, [Image #n], or image file path anchored directly to its corresponding step.
-- Split multi-clause instructions separated by "," or "." into numbered steps so nothing is dropped.
-- Print the Distilled (EN) block only when distill.py's \`Reply note\` says to (config show_distilled, default off). Show a 1-line token-savings bar after it: \`⚡ sudd [<level>] ███████░░░ <pct>% saved this prompt (~<raw>→<en> tokens) • <lite_model> (cache intact)\`.
-- Constraints: Do not run git commands or alter unrelated UI colors/styles unless explicitly requested.
+## sudd Auto-Distill Rule (Mandatory)
+- When \`SUDD_SUBPROCESS=1\` is set, or the prompt starts with \`raw:\`, skip sudd.
+- Unless already distilled by a \`UserPromptSubmit\` hook (Claude Code), invoke the \`sudd\` skill (\`distill.py\` via stdin heredoc) FIRST on **EVERY** prompt in **ANY** language (Thai, non-English, and English — questions, debugging, planning, and code edits alike) before answering or acting. On explicit \`/sudd ...\` commands, always run \`distill.py\`.
+- Do NOT read \`~/.sudd/config.json\` manually (\`distill.py\` reads config, levels \`L0\`-\`L3\`, \`output_level\`, \`output_translate\`, and provider settings itself).
+- Sub-process lite delegation only: NEVER switch the active session model (\`/model\`); keep Prompt Cache intact.
+- Follow \`distill.py\`'s \`Reply note\` (print \`Distilled (EN)\` only when instructed; if \`output_translate\` is enabled, draft in EN then translate literally via \`distill.py --translate-out\`).
+- Keep every image reference/path anchored to its step; split multi-clause instructions into numbered steps; do not run git commands or alter unrelated UI unless explicitly requested.
 ${END_MARKER}`;
 
 const BRACKETED_RULE_RE = /<!-- SUDD_AUTO_RULE -->[\s\S]*?<!-- \/SUDD_AUTO_RULE -->/m;
@@ -111,6 +105,7 @@ function copyDir(src, dest) {
     if (
       entry.name === "config.json" ||
       entry.name === "targets.json" ||
+      entry.name === ".DS_Store" ||
       entry.name === "__pycache__" ||
       entry.name.endsWith(".pyc")
     ) {
@@ -121,7 +116,9 @@ function copyDir(src, dest) {
     if (entry.isDirectory()) {
       copyDir(s, d);
     } else {
-      fs.copyFileSync(s, d);
+      const tmp = `${d}.tmp.${process.pid}`;
+      fs.copyFileSync(s, tmp);
+      fs.renameSync(tmp, d);
     }
   }
 }
@@ -174,7 +171,8 @@ function removeRule(filePath) {
 }
 
 function migrateLegacyDir() {
-  if (fs.existsSync(centralConfigPath) || !fs.existsSync(legacyCentralDir)) return false;
+  const marker = path.join(centralDir, ".migrated_from_pdistill");
+  if (fs.existsSync(marker) || !fs.existsSync(legacyCentralDir)) return false;
   fs.mkdirSync(centralDir, { recursive: true, mode: 0o700 });
   restrictOwnerOnly(centralDir, 0o700);
   let migrated = false;
@@ -187,6 +185,10 @@ function migrateLegacyDir() {
       migrated = true;
     }
   }
+  try {
+    fs.writeFileSync(marker, "1\n", { encoding: "utf8", mode: 0o600 });
+    restrictOwnerOnly(marker, 0o600);
+  } catch {}
   return migrated;
 }
 
@@ -297,17 +299,134 @@ const args = process.argv.slice(2);
 
 if (args.includes("--help") || args.includes("-h")) {
   console.log(
-    `Usage: sudd-skill [--manual] [--output-translate] [--level=L0|L1|L2|L3] [--provider=auto|agy|...] [--word-trigger|--no-word-trigger] [--installed-only] [--uninstall [--purge]] [--doctor] [--yes] [--only=${validKeys.join(",")}]`
+    `Usage: sudd-skill [--manual] [--output-translate] [--level=L0|L1|L2|L3] [--provider=auto|agy|...] [--word-trigger|--no-word-trigger] [--installed-only] [--uninstall [--purge]] [--doctor] [--mcp] [--mcp-config] [--install-mcp] [--uninstall-mcp] [--yes] [--only=${validKeys.join(",")}]`
   );
   process.exit(0);
 }
 
 const flags = ["--manual", "--auto", "--output-translate", "--no-output-translate", "--installed-only",
-  "--uninstall", "--purge", "--doctor", "--yes", "-y", "--word-trigger", "--no-word-trigger"];
+  "--uninstall", "--purge", "--doctor", "--mcp", "--mcp-config", "--install-mcp", "--uninstall-mcp", "--yes", "-y", "--word-trigger", "--no-word-trigger"];
 const badArgs = args.filter((a) => !flags.includes(a) && !/^--(only|level|provider)=/.test(a));
 if (badArgs.length) {
   console.log(`[ERROR] Unknown argument(s): ${badArgs.join(" ")} (use --name=value; see --help)`);
   process.exit(2);
+}
+
+function getMcpTargets() {
+  const appData = process.env.APPDATA || "";
+  const list = [
+    { label: "Cursor", path: path.join(home, ".cursor", "mcp.json") },
+    { label: "Windsurf", path: path.join(home, ".codeium", "windsurf", "mcp_config.json") },
+    { label: "Antigravity (agy)", path: path.join(home, ".gemini", "antigravity-cli", "mcp_config.json") },
+  ];
+  if (process.platform === "darwin") {
+    list.unshift({ label: "Claude Desktop", path: path.join(home, "Library", "Application Support", "Claude", "claude_desktop_config.json") });
+    list.push({ label: "DeepSeek Harness", path: path.join(home, "Library", "Application Support", "DeepSeek Harness", "mcp_config.json") });
+  } else if (process.platform === "win32") {
+    if (appData) {
+      list.unshift({ label: "Claude Desktop", path: path.join(appData, "Claude", "claude_desktop_config.json") });
+      list.push({ label: "DeepSeek Harness", path: path.join(appData, "DeepSeek Harness", "mcp_config.json") });
+    }
+  } else {
+    list.unshift({ label: "Claude Desktop", path: path.join(home, ".config", "Claude", "claude_desktop_config.json") });
+  }
+  return list;
+}
+
+function resolveMcpScript() {
+  const candidates = [
+    path.join(home, ".claude", "skills", "sudd", "scripts", "mcp_server.py"),
+    path.join(home, ".gemini", "config", "skills", "sudd", "scripts", "mcp_server.py"),
+    path.join(home, ".agents", "skills", "sudd", "scripts", "mcp_server.py"),
+    path.join(srcSkillDir, "scripts", "mcp_server.py"),
+  ];
+  return candidates.find((c) => fs.existsSync(c)) || path.join(srcSkillDir, "scripts", "mcp_server.py");
+}
+
+function writeJsonAtomic(filePath, data) {
+  const tmp = `${filePath}.tmp.${process.pid}`;
+  fs.writeFileSync(tmp, JSON.stringify(data, null, 2) + "\n", "utf8");
+  fs.renameSync(tmp, filePath);
+}
+
+function installMcpConfigs(quiet = false) {
+  const mcpScript = resolveMcpScript();
+  const cmd = process.platform === "win32" ? "python" : "python3";
+  const detected = getMcpTargets().filter((t) => fs.existsSync(path.dirname(t.path)));
+  let updated = 0;
+  for (const t of detected) {
+    let data = {};
+    if (fs.existsSync(t.path)) {
+      try {
+        const parsed = JSON.parse(fs.readFileSync(t.path, "utf8"));
+        if (!parsed || Array.isArray(parsed) || typeof parsed !== "object") {
+          throw new Error("root is not a JSON object");
+        }
+        data = parsed;
+      } catch (err) {
+        console.log(`[SKIP] ${t.label} (${t.path}): invalid JSON (${err.message})`);
+        continue;
+      }
+      fs.copyFileSync(t.path, `${t.path}.bak-sudd`);
+    }
+    if (!data.mcpServers || Array.isArray(data.mcpServers) || typeof data.mcpServers !== "object") {
+      data.mcpServers = {};
+    }
+    data.mcpServers.sudd = { command: cmd, args: [mcpScript] };
+    writeJsonAtomic(t.path, data);
+    console.log(`[OK] Registered sudd Local MCP -> ${t.label} (${t.path})`);
+    updated += 1;
+  }
+  if (updated === 0 && !quiet) {
+    console.log("No supported Desktop App config folders detected. Paste this into your app's MCP settings:");
+    console.log(JSON.stringify({ mcpServers: { sudd: { command: cmd, args: [mcpScript] } } }, null, 2));
+  }
+}
+
+function uninstallMcpConfigs() {
+  let removed = 0;
+  for (const t of getMcpTargets()) {
+    if (!fs.existsSync(t.path)) continue;
+    let data;
+    try {
+      data = JSON.parse(fs.readFileSync(t.path, "utf8"));
+    } catch {
+      continue;
+    }
+    if (data && typeof data === "object" && !Array.isArray(data) && data.mcpServers && typeof data.mcpServers === "object" && "sudd" in data.mcpServers) {
+      fs.copyFileSync(t.path, `${t.path}.bak-sudd`);
+      delete data.mcpServers.sudd;
+      writeJsonAtomic(t.path, data);
+      console.log(`[OK] Removed sudd Local MCP <- ${t.label} (${t.path})`);
+      removed += 1;
+    }
+  }
+  if (removed === 0) {
+    console.log("No sudd Local MCP entries found.");
+  }
+}
+
+if (args.includes("--install-mcp")) {
+  installMcpConfigs();
+  process.exit(0);
+}
+
+if (args.includes("--uninstall-mcp")) {
+  uninstallMcpConfigs();
+  process.exit(0);
+}
+
+if (args.includes("--mcp") || args.includes("--mcp-config")) {
+  const mcpScript = path.join(srcSkillDir, "scripts", "mcp_server.py");
+  const mcpArgs = args.includes("--mcp-config") ? [mcpScript, "--print-config"] : [mcpScript];
+  const pyBins = process.platform === "win32" ? ["python", "python3"] : ["python3", "python"];
+  for (const py of pyBins) {
+    const res = spawnSync(py, mcpArgs, { stdio: "inherit" });
+    if (res.error && res.error.code === "ENOENT") continue;
+    process.exit(res.status === null ? 1 : res.status);
+  }
+  console.error("[ERROR] Python 3 not found on PATH. Install Python 3 to run sudd-mcp.");
+  process.exit(1);
 }
 
 if (args.includes("--doctor")) {
@@ -458,6 +577,7 @@ async function askSetupIfFirstInstall(isFirstInstall) {
     }
     console.log(`[OK] ${t.label} -> ${t.skillDirs.join(", ")}`);
   }
+  installMcpConfigs(true);
   let final = {};
   try {
     final = JSON.parse(fs.readFileSync(centralConfigPath, "utf8")) || {};

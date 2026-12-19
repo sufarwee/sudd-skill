@@ -146,7 +146,7 @@ npx sudd-skill --only=claude,agy,gemini,opencode,jcode,qwen,dsh,glm,kimi  # أد
 
 <div dir="rtl">
 
-### Antigravity (`agy` CLI + `gemini-4-hydrogen-low` وإحصائيات `-s`)
+### Antigravity (`agy` CLI + `gemini-helium-low` وإحصائيات `-s`)
 
 </div>
 
@@ -188,7 +188,7 @@ npx sudd-skill --only=claude,agy,gemini,opencode,jcode,qwen,dsh,glm,kimi  # أد
 | ما تستخدمه | النموذج الصغير |
 | :--- | :--- |
 | Claude Code | `haiku` (`claude -p --model haiku`) |
-| Antigravity | `gemini-4-hydrogen-low`، مع الرجوع إلى `gemini-4-hydrogen-medium` عند التعذر |
+| Antigravity | `gemini-helium-low`، مع الرجوع إلى `gemini-helium-medium` عند التعذر |
 | OpenCode و Codex و Qwen و DeepSeek Harness و Trae و Kimi, Gemini CLI, JCode, GLM | `auto-lite` أو مزودك السحابي |
 
 للحفاظ على حصة Haiku لديك، اختر Gemini 4 Hydrogen عبر `agy` CLI عند التثبيت الأول، أو باستخدام `--provider=agy`، أو بالأمر `/sudd provider agy`.
@@ -223,7 +223,7 @@ npx sudd-skill --only=claude,agy,gemini,opencode,jcode,qwen,dsh,glm,kimi  # أد
 
 | المزود | إعداد `provider` | النموذج الخفيف الافتراضي | المصادقة / متغير البيئة |
 | :--- | :--- | :--- | :--- |
-| **Antigravity (`agy` CLI)** | `agy` | `gemini-4-hydrogen-low` | `agy` CLI |
+| **Antigravity (`agy` CLI)** | `agy` | `gemini-helium-low` | `agy` CLI |
 | **Google AI Studio** | `google` / `aistudio` | `gemini-3.5-flash-lite` | `GEMINI_API_KEY` أو `GOOGLE_API_KEY` |
 | **Google Cloud Vertex AI** | `vertex` / `vertexai` | `google/gemini-3.5-flash-lite` | `GOOGLE_CLOUD_PROJECT` + `gcloud auth` أو `VERTEX_API_KEY` |
 | **Cloudflare Workers AI** | `cloudflare` / `workers-ai` | `@cf/meta/llama-3.1-8b-instruct` | `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID` (+ `CLOUDFLARE_GATEWAY_ID` اختياري) |

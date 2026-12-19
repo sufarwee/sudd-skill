@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# @author SufarweeDeDev | Growth Engineer • Full-Stack Dev • SEO & SEM Specialist
+# Sufarwee Dunyamat (SufarweeDeDev) — Full Stack Developer, SEO Expert, SEM Specialist, DevOps — https://github.com/sufarwee — sufarwee@gmail.com
 set -e
 
 REPO_URL="https://github.com/sufarwee/sudd-skill.git"

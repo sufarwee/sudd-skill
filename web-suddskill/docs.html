@@ -437,6 +437,62 @@ python3 <span class="pl-k">~</span>/.claude/skills/sudd/scripts/distill.py --upd
 <p>The status bar only reads <code>~/.sudd/stats.json</code>; it costs no tokens. The numbers grow when a prompt is distilled: automatically in Claude Code after <code>--hook on</code>, and when the model runs the skill in the other tools. Token counts are estimates from character counts.</p>
 <div class="markdown-heading"><h2 id="benchmark-should-replies-be-in-english">Benchmark: should replies be in English?</h2><a id="user-content-benchmark-should-replies-be-in-english" class="anchor" aria-label="Permalink: Benchmark: should replies be in English?" href="#benchmark-should-replies-be-in-english"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p>A small early test (5 Thai prompts, one run each) found English replies used 24% to 50% fewer output tokens of the main model than Thai replies, but translating the reply back only pays off when the small model is much cheaper than the main one. Keep output translation off unless you measure a gain. Tables, setup and limits: <a href="https://github.com/sufarwee/sudd-skill/blob/main/bench/thai-output/RESULTS.md">bench/thai-output/RESULTS.md</a>.</p>
+<p><strong>When to turn <code>/sudd output on</code> (<code>output_translate</code> is <code>false</code> by default):</strong></p>
+<table>
+<thead>
+<tr>
+<th>Setup / Billing</th>
+<th>Main Model Tier</th>
+<th>Translator (<code>lite</code>)</th>
+<th>Recommended Setting</th>
+<th>Estimated Impact</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Pay-per-API (same provider)</strong></td>
+<td><strong>Top-tier / Flagship</strong> (e.g. Opus, highest flagship ≥10× lite price)</td>
+<td>In-house small model (e.g. Haiku)</td>
+<td>Optional <strong>ON</strong> (<code>/sudd output on</code>)</td>
+<td>~15–38% lower output cost</td>
+</tr>
+<tr>
+<td><strong>Pay-per-API (same provider)</strong></td>
+<td><strong>Mid-tier</strong> (e.g. Sonnet, standard Pro)</td>
+<td>In-house small model</td>
+<td>Keep <strong>OFF</strong> <em>(default)</em></td>
+<td>~0–3% net change + extra latency</td>
+</tr>
+<tr>
+<td><strong>Pay-per-API (same provider)</strong></td>
+<td><strong>Small / Mini / Flash</strong> (e.g. Haiku, Flash)</td>
+<td>In-house small model</td>
+<td>Keep <strong>OFF</strong> <em>(default)</em></td>
+<td>Costs more (+70%+)</td>
+</tr>
+<tr>
+<td><strong>Subscription quota</strong> (Pro/Max/CLI plan)</td>
+<td><strong>Top-tier / Flagship</strong> (heavy quota tier)</td>
+<td>In-house lite model</td>
+<td>Optional <strong>ON</strong></td>
+<td>Saves ~35–50% of top-tier quota (uses lite quota instead)</td>
+</tr>
+<tr>
+<td><strong>Subscription quota</strong> (Pro/Max/CLI plan)</td>
+<td><strong>Mid-tier / Small</strong></td>
+<td>In-house lite model</td>
+<td>Keep <strong>OFF</strong> <em>(default)</em></td>
+<td>Extra round-trip rarely worth it</td>
+</tr>
+<tr>
+<td><strong>External Lite Model (cheap or free)</strong></td>
+<td><strong>Top-tier / Flagship &amp; Mid-tier</strong></td>
+<td>Cloudflare Workers AI (free), GLM Flash (free), Qwen Flash, DeepSeek, Ollama</td>
+<td>Recommended <strong>ON</strong> (<code>/sudd output on</code>)</td>
+<td><strong>~35–55% lower output cost</strong> (~1.5×–2× quota stretch)</td>
+</tr>
+</tbody>
+</table>
 <div class="markdown-heading"><h2 id="levels">Levels</h2><a id="user-content-levels" class="anchor" aria-label="Permalink: Levels" href="#levels"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <table>
 <thead>
@@ -562,7 +618,7 @@ python3 <span class="pl-k">~</span>/.claude/skills/sudd/scripts/distill.py --upd
 <tr>
 <td align="left"><strong>Antigravity (<code>agy</code> CLI)</strong></td>
 <td align="left"><code>agy</code></td>
-<td align="left"><code>gemini-4-hydrogen-low</code></td>
+<td align="left"><code>gemini-helium-low</code></td>
 <td align="left">
 <code>agy</code> CLI</td>
 </tr>
@@ -579,7 +635,7 @@ python3 <span class="pl-k">~</span>/.claude/skills/sudd/scripts/distill.py --upd
 <tr>
 <td align="left"><strong>OpenRouter</strong></td>
 <td align="left"><code>openrouter</code></td>
-<td align="left"><code>google/gemini-2.5-flash-lite</code></td>
+<td align="left"><code>auto</code> (<code>openrouter/free</code> free tier / <code>google/gemini-2.5-flash-lite</code> paid tier, HTTP 402 fallback)</td>
 <td align="left"><code>OPENROUTER_API_KEY</code></td>
 </tr>
 <tr>
@@ -675,33 +731,45 @@ python3 <span class="pl-k">~</span>/.claude/skills/sudd/scripts/distill.py --upd
 </tbody>
 </table>
 <div class="markdown-heading"><h2 id="apps">Apps</h2><a id="user-content-apps" class="anchor" aria-label="Permalink: Apps" href="#apps"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<p><code>npx sudd-skill</code> installs CLI skills <strong>and</strong> automatically registers Local MCP for any supported Desktop Apps already present on macOS or Windows. Apps fall into 3 groups:</p>
 <table>
 <thead>
 <tr>
-<th>App</th>
-<th>How</th>
+<th>Group</th>
+<th>Examples</th>
+<th>How to install</th>
+<th>If you install the app later</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Claude app, Code tab (paid plans)</td>
-<td>Full <code>/sudd</code> with the installed skill</td>
+<td><strong>Coding CLIs &amp; Agent Apps</strong></td>
+<td>Claude Code, Antigravity (<code>agy</code>), Gemini CLI, OpenCode, Codex CLI/App, JCode, Qwen CLI, DeepSeek Harness (Mac/Win), GLM, Kimi CLI, Trae</td>
+<td>Run <code>npx sudd-skill</code> once</td>
+<td>Re-run <code>npx sudd-skill</code> (or <code>npx sudd-skill --only=&lt;key&gt;</code>)</td>
 </tr>
 <tr>
-<td>Claude app, Chat tab</td>
-<td>Upload <code>SKILL.md</code> under Skills. Instructions only</td>
+<td><strong>Desktop Apps (Local MCP)</strong></td>
+<td>Claude Desktop (Mac/Win), Antigravity (<code>agy</code>), Cursor, Windsurf, DeepSeek Harness (Mac/Win), Freebuff</td>
+<td>Auto-registered by <code>npx sudd-skill</code> when the app folder exists (no URL needed; uses <code>stdio</code>)</td>
+<td>Run <code>npx sudd-skill --install-mcp</code> (adds <code>sudd</code> safely with a <code>.bak-sudd</code> backup; keeps other MCP servers)</td>
 </tr>
 <tr>
-<td>Gemini web and Mac app</td>
-<td>Skills page, Create, Upload <code>SKILL.md</code>. No <code>/sudd</code>; ask in plain words</td>
-</tr>
-<tr>
-<td>ChatGPT chat</td>
-<td>Paste <code>APP_PROMPT.md</code> into Custom Instructions. No <code>/sudd</code>
-</td>
+<td><strong>Chat Apps / Web</strong></td>
+<td>ChatGPT App, Gemini Web/Mac App, Claude Chat tab, Qwen App/Web, Kimi App/Web</td>
+<td>Cannot be edited by <code>npx</code>. Copy the System Prompt from <a href="https://github.com/sufarwee/sudd-skill/blob/main/APP_PROMPT.md"><code>APP_PROMPT.md</code></a> into Custom Instructions / Gems (or upload <code>SKILL.md</code> in Claude/Gemini Skills)</td>
+<td>Paste the System Prompt once inside the new app's settings</td>
 </tr>
 </tbody>
 </table>
+<p><strong>Config paths (macOS / Windows):</strong></p>
+<ul>
+<li><strong>Claude Desktop:</strong> <code>~/Library/Application Support/Claude/claude_desktop_config.json</code> (macOS) · <code>%APPDATA%\Claude\claude_desktop_config.json</code> (Windows)</li>
+<li><strong>Cursor / Windsurf:</strong> <code>~/.cursor/mcp.json</code> · <code>~/.codeium/windsurf/mcp_config.json</code></li>
+<li><strong>Antigravity (<code>agy</code>):</strong> <code>~/.gemini/antigravity-cli/mcp_config.json</code></li>
+<li><strong>DeepSeek Harness:</strong> <code>~/Library/Application Support/DeepSeek Harness/mcp_config.json</code> (macOS) · <code>%APPDATA%\DeepSeek Harness\mcp_config.json</code> (Windows)</li>
+</ul>
+<p>To remove Local MCP entries cleanly: <code>npx sudd-skill --uninstall-mcp</code>. To print the raw JSON snippet instead: <code>npx sudd-skill --mcp-config</code>.</p>
 <div class="markdown-heading"><h2 id="troubleshooting">Troubleshooting</h2><a id="user-content-troubleshooting" class="anchor" aria-label="Permalink: Troubleshooting" href="#troubleshooting"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <table>
 <thead>

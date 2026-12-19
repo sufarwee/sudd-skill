@@ -5,7 +5,7 @@
 
 sudd (`/sudd`) cuts the tokens you spend on an AI coding CLI in two ways:
 
-1. **Translate and compress your prompt** with the smallest model you have (Haiku, `gemini-4-hydrogen-low`...), so the expensive main model reads a short English spec instead of a long Thai paragraph.
+1. **Translate and compress your prompt** with the smallest model you have (Haiku, `gemini-helium-low`...), so the expensive main model reads a short English spec instead of a long Thai paragraph.
 2. **Skip the main model altogether** for chores that plain code can answer ("where is the class `LoginForm`?", "zip this folder", "show my usage").
 
 Everything is stdlib Python. No server, no daemon; the only network traffic is whatever the small model you chose uses (a local CLI such as `claude -p`, or a cloud API if you configure one). This document explains the moving parts, so you can follow the code (`skills/sudd/scripts/`) or build the same thing for another CLI.
@@ -170,7 +170,7 @@ The fixed `Constraints:` line that every distilled prompt carries is logged sepa
 
 **A pseudo-terminal opens a curses UI.** `--status` shows interactive tabs when stdin and stdout are terminals. An agent's tool call can allocate a pty, so the screen "failed". Fix: skills always call `--status --plain` (a screen name), never a bare `--status`.
 
-**Stale model nicknames.** `flash-lite` was retired for `gemini-4-hydrogen-low`, but old configs and installed rule blocks still said `flash-lite`, and the agent echoed it in its footer. Fix: aliases in code, the config migrated in place, and the footer rule says "the real model id".
+**Stale model nicknames.** `flash-lite` was retired for `gemini-helium-low`, but old configs and installed rule blocks still said `flash-lite`, and the agent echoed it in its footer. Fix: aliases in code, the config migrated in place, and the footer rule says "the real model id".
 
 **agy hooks: tested, did not fire.** The agy binary accepts `UserPromptSubmit` in an Agent Plugins 1.1.0 plugin. The rules the validator enforced: `hooks.json` must sit at the plugin root (a `hooks/` subfolder is "never loaded", and a `hooks` field in `plugin.json` is ignored), and a handler must be flat (`{"type":"command","command":"./hook.py"}`, an executable inside the plugin). A test plugin passed `agy plugin validate` with `hooks 1`, was installed, and its hook printed a `systemMessage` and an `additionalContext`. Result in agy 1.x on macOS: **the hook never ran**, neither in `agy -p` (headless) nor in a pty-driven interactive session (no marker file written, the reply did not follow the injected context, and the agy log showed `loaded 1 named hooks from 1 hooks.json file(s)`, which is the user-level `impeccable` file, not the plugin). The plugin was uninstalled afterwards and the user's `hooks.json` was untouched. So: agy `UserPromptSubmit` from a plugin is **not working for sudd**, and whether agy has a user-only `systemMessage` is **unknown**. sudd therefore uses the skill route in agy, and the `show on` cost warning applies there. The interactive test was automated through a pseudo-terminal, so a manual check by a human in a real session is still worth doing.
 

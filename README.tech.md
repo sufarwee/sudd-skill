@@ -64,13 +64,18 @@
 
 ---
 
-## 4. Config Keys ใหม่ (`~/.sudd/config.json`)
+## 4. Config Keys & Provider Routing (`~/.sudd/config.json`)
 
-| Key | Default | คำสั่งตั้งค่า |
+| Key | Default | คำสั่งตั้งค่า / หมายเหตุ |
 |---|---|---|
 | `en_output_directive` | `true` | `distill.py --en-output on\|off` |
 | `min_chars` | `0` | `distill.py --min-chars <n>` |
 | `latin_detect` | `false` | `distill.py --latin-detect on\|off` |
+| `openrouter_translate_model` | `"auto"` | เช็ค `GET /auth/key` (cache SHA-256 10 นาทีใน `~/.sudd/openrouter_tier.json`) → free tier ใช้ `openrouter/free`, paid tier ใช้ `openrouter_paid_model` (`google/gemini-2.5-flash-lite`), fallback `openrouter/free` เมื่อเจอ HTTP 402 |
+| `dsh_translate_model` | `"deepseek-chat"` | `dsh` / `dsh-cli` เรียก `dsh --profile headless <prompt>` (fallback อัตโนมัติไป `DEEPSEEK_API_KEY` ที่ `api.deepseek.com/v1` หากไม่มี binary หรือรันไม่ผ่าน) |
+| `claude_translate_model` | `"haiku"` | เมื่อมี `ANTHROPIC_BASE_URL` และ `ANTHROPIC_DEFAULT_HAIKU_MODEL` (เช่น โปรไฟล์ Alibaba Cloud) จะส่ง `ANTHROPIC_DEFAULT_HAIKU_MODEL` แทน `"haiku"` เพื่อไม่ให้พัง `/model opusplan` และ Prompt Cache |
+
+*(หมายเหตุ: Gemini CLI ปิดให้บริการแล้ว; Kimi CLI รองรับ custom `[status_line]` ใน `tui.toml`)*
 
 ---
 

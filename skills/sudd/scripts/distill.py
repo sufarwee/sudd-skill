@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """
 @author SufarweeDeDev | Growth Engineer • Full-Stack Dev • SEO & SEM Specialist
+Sufarwee Dunyamat (SufarweeDeDev) — Full Stack Developer, SEO Expert, SEM Specialist, DevOps — https://github.com/sufarwee — sufarwee@gmail.com
 """
 from collections import defaultdict
 from contextlib import contextmanager
 from datetime import datetime, timedelta
+import hashlib
 import json
 import os
 import re
@@ -12,6 +14,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -28,6 +31,10 @@ LEGACY_PDISTILL_DIR = os.path.expanduser("~/.pdistill")
 CONFIG_PATH = os.path.join(SUDD_DIR, "config.json")
 STATS_PATH = os.path.join(SUDD_DIR, "stats.json")
 HISTORY_PATH = os.path.join(SUDD_DIR, "history.jsonl")
+OPENROUTER_FREE_MODEL = "openrouter/free"
+OPENROUTER_PAID_MODEL = "google/gemini-2.5-flash-lite"
+OPENROUTER_TIER_CACHE_PATH = os.path.join(SUDD_DIR, "openrouter_tier.json")
+OPENROUTER_TIER_TTL_SECONDS = 600
 
 LEVEL_PROMPTS_EN = {
     "L0": "Translate accurately into technical English ONLY. Do not omit any detail or sub-task.",
@@ -198,7 +205,7 @@ PROVIDER_PRESETS = {
         "api_base": "https://openrouter.ai/api/v1",
         "api_key_env": "OPENROUTER_API_KEY",
         "model_key": "openrouter_translate_model",
-        "default_model": "google/gemini-2.5-flash-lite",
+        "default_model": "auto",
     },
     "local": {
         "label": "Local LLM (Ollama / LM Studio / vLLM)",
@@ -353,7 +360,8 @@ def ensure_sudd_dir():
             os.chmod(SUDD_DIR, 0o700)
         except OSError:
             pass
-    if not os.path.exists(CONFIG_PATH) and os.path.isdir(LEGACY_PDISTILL_DIR):
+    marker = os.path.join(SUDD_DIR, ".migrated_from_pdistill")
+    if not os.path.exists(marker) and os.path.isdir(LEGACY_PDISTILL_DIR):
         for name in ("config.json", "stats.json", "stats.json.bak", "history.jsonl"):
             src = os.path.join(LEGACY_PDISTILL_DIR, name)
             dst = os.path.join(SUDD_DIR, name)
@@ -363,6 +371,12 @@ def ensure_sudd_dir():
                     _chmod_600(dst)
                 except OSError:
                     pass
+        try:
+            with open(marker, "w", encoding="utf-8") as mf:
+                mf.write("1\n")
+            _chmod_600(marker)
+        except OSError:
+            pass
 
 
 @contextmanager
@@ -438,6 +452,10 @@ def _rebuild_stats_from_history():
 
 
 def load_stats():
+    try:
+        ensure_sudd_dir()
+    except OSError:
+        pass
     for candidate in (STATS_PATH, STATS_BAK_PATH):
         if os.path.exists(candidate):
             try:
@@ -490,12 +508,17 @@ def detect_source():
     env = os.environ
     if env.get("CLAUDECODE") == "1":
         return "Claude Code"
+    if env.get("ANTIGRAVITY_AGENT"):
+        return "agy"
+    if env.get("DSH_HOME") or env.get("DSH_PROFILE"):
+        return "DeepSeek Harness"
     if env.get("JCODE_SESSION_ID"):
         return "JCode"
     if env.get("OPENCODE"):
         return "OpenCode"
     here = os.path.abspath(__file__)
     for marker, name in ((".claude/", "Claude Code"), (".qwen/", "Qwen CLI"), (".codex/", "Codex"), ("opencode/", "OpenCode"), (".jcode/", "JCode"),
+                         (".dsh/", "DeepSeek Harness"), (".kimi/", "Kimi CLI"), (".glm/", "GLM CLI"), (".trae/", "Trae"),
                          (".gemini/", "agy"), (".agents/", "agents dir (agy/Gemini/Codex)")):
         if marker in here:
             return name
@@ -508,9 +531,22 @@ def record_stats(raw_text, distilled_text, level, model, entry_type="input"):
     if entry_type != "output":
         # The fixed "Constraints:" rules line is added by the skill, not produced by distilling.
         # Count only the distilled prompt itself; the fixed part is logged apart as footer_tokens.
-        body = [ln for ln in distilled_text.split("\n") if not ln.lstrip().startswith("Constraints:")]
-        footer_tok = estimate_tokens(distilled_text) - estimate_tokens("\n".join(body)) if len(body) < len(distilled_text.split("\n")) else 0
-        distilled_text = "\n".join(body).strip() or distilled_text
+        idx = distilled_text.find("Constraints:")
+        if idx != -1:
+            # Handle both newline-separated and inline "prompt. Constraints: ..." output
+            line_start = distilled_text.rfind("\n", 0, idx)
+            if line_start != -1 and distilled_text[line_start + 1:idx].strip() == "":
+                body = distilled_text[:line_start].rstrip()
+            else:
+                body = distilled_text[:idx].rstrip()
+            line_end = distilled_text.find("\n", idx)
+            if line_end != -1:
+                rest = distilled_text[line_end + 1:].strip()
+                if rest:
+                    body = (body + "\n" + rest).strip() if body else rest
+            if body:
+                footer_tok = max(0, estimate_tokens(distilled_text) - estimate_tokens(body))
+                distilled_text = body
     out_tok = estimate_tokens(distilled_text)
 
     if entry_type == "output":
@@ -1217,13 +1253,26 @@ def resolve_backend(cfg, provider_override=None):
         or _str_cfg(cfg, "provider", "auto")
     ).strip().lower()
 
+    if provider == "dsh":
+        provider = "dsh-cli"
+
     if provider == "auto":
         if os.environ.get("SUDD_API_BASE") and os.environ.get("SUDD_API_KEY"):
             provider = "openai-compat"
+        elif os.environ.get("ANTIGRAVITY_AGENT") and shutil.which("agy"):
+            provider = "agy"
+        elif os.environ.get("CLAUDECODE") and shutil.which("claude"):
+            provider = "claude"
+        elif (os.environ.get("DSH_HOME") or os.environ.get("DSH_PROFILE")) and shutil.which("dsh"):
+            provider = "dsh-cli"
         elif shutil.which("claude"):
             provider = "claude"
+        elif shutil.which("agy"):
+            provider = "agy"
         elif shutil.which("qwen"):
             provider = "qwen-cli"
+        elif shutil.which("dsh"):
+            provider = "dsh-cli"
         else:
             for env_key, preset_name in ENV_AUTODETECT_ORDER:
                 if os.environ.get(env_key):
@@ -1296,6 +1345,11 @@ def call_openai_compat(api_base, api_key, model, prompt):
             raise RuntimeError(
                 f"[AUTH] Invalid or unauthorized API key (HTTP {err.code}) for model '{model}' at {host}. "
                 "Check your API key env var."
+            ) from err
+        if err.code == 402:
+            raise RuntimeError(
+                f"[BILLING] Insufficient credits (HTTP 402) for model '{model}' at {host}. "
+                "Add credits or switch to a free model (e.g. openrouter/free)."
             ) from err
         if err.code == 404:
             raise RuntimeError(
@@ -1652,7 +1706,7 @@ def run_word_trigger(cfg, prompt):
         return done
     provider = resolve_backend(cfg)
     if provider == "agy":
-        model = _str_cfg(cfg, "word_trigger_model", "") or _str_cfg(cfg, "agy_translate_model", "gemini-4-hydrogen-low")
+        model = _str_cfg(cfg, "word_trigger_model", "") or _str_cfg(cfg, "agy_translate_model", "gemini-helium-low")
         # plan mode is the read-only mode; unverified that agy -p keeps its read tools there
         res, text = _run_agy(shutil.which("agy") or "agy", model, WORD_TRIGGER_RULES_RO + "\n\n" + prompt, ("--mode", "plan"), 100)
         return text or None
@@ -1694,7 +1748,7 @@ def manage_triggers(cfg, args):
 
 
 # agy 1.5 dropped these short names; existing configs still use them
-AGY_MODEL_ALIASES = {"flash-lite": "gemini-4-hydrogen-low", "flash": "gemini-4-hydrogen-medium"}
+AGY_MODEL_ALIASES = {"flash-lite": "gemini-helium-low", "flash": "gemini-helium-medium"}
 
 
 def _run_agy(agy_bin, model, prompt, extra=(), timeout=60):
@@ -1729,17 +1783,73 @@ def _raise_cli_error(stderr, fallback_msg, label):
     raise RuntimeError(err or fallback_msg)
 
 
+def _detect_openrouter_is_free_tier(api_base, api_key):
+    """Return True if OpenRouter key is on free tier (cached 10 min by key hash)."""
+    key_hash = hashlib.sha256(api_key.encode("utf-8")).hexdigest()[:16]
+    cache = {}
+    try:
+        with open(OPENROUTER_TIER_CACHE_PATH, encoding="utf-8") as fh:
+            loaded = json.load(fh)
+            if isinstance(loaded, dict):
+                cache = loaded
+    except (OSError, ValueError):
+        cache = {}
+    entry = cache.get(key_hash)
+    if isinstance(entry, dict):
+        try:
+            if time.time() - float(entry.get("ts", 0)) < OPENROUTER_TIER_TTL_SECONDS:
+                return bool(entry.get("is_free_tier", True))
+        except (TypeError, ValueError):
+            pass
+    try:
+        safe_base = validate_api_base(api_base)
+        url = safe_base.rstrip("/") + "/auth/key"
+        req = urllib.request.Request(
+            url,
+            headers={"Authorization": f"Bearer {api_key}"},
+            method="GET",
+        )
+        with urllib.request.build_opener(_NoRedirect).open(req, timeout=5) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+        is_free = (data.get("data") or {}).get("is_free_tier")
+        if isinstance(is_free, bool):
+            cache[key_hash] = {"is_free_tier": is_free, "ts": time.time()}
+            try:
+                _atomic_write_json(OPENROUTER_TIER_CACHE_PATH, cache)
+            except OSError:
+                pass
+            return is_free
+    except (urllib.error.URLError, urllib.error.HTTPError, OSError, ValueError, RuntimeError):
+        pass
+    return True
+
+
+def _resolve_openrouter_model(cfg, api_base, api_key, custom_host):
+    """Pick OpenRouter model: explicit override > auto-detected free/paid tier."""
+    explicit = os.environ.get("SUDD_MODEL") or _str_cfg(cfg, "translate_model", "")
+    if explicit and explicit.lower() != "auto":
+        return explicit
+    configured = _str_cfg(cfg, "openrouter_translate_model", "")
+    if configured and configured.lower() != "auto":
+        return configured
+    if custom_host:
+        return OPENROUTER_FREE_MODEL
+    if _detect_openrouter_is_free_tier(api_base, api_key):
+        return OPENROUTER_FREE_MODEL
+    return _str_cfg(cfg, "openrouter_paid_model", "") or OPENROUTER_PAID_MODEL
+
+
 def invoke_lite_model(cfg, prompt, provider_override=None):
     provider = resolve_backend(cfg, provider_override)
 
     if provider == "agy":
-        model = _str_cfg(cfg, "translate_model", "") or _str_cfg(cfg, "agy_translate_model", "gemini-4-hydrogen-low")
+        model = _str_cfg(cfg, "translate_model", "") or _str_cfg(cfg, "agy_translate_model", "gemini-helium-low")
         model = AGY_MODEL_ALIASES.get(model, model)  # a config written by an older install still says flash-lite
         agy_bin = shutil.which("agy") or "agy"
         res, text = _run_agy(agy_bin, model, prompt)
         if text:
             return text, f"agy/{model}"
-        fallback = _str_cfg(cfg, "agy_fallback_model", "gemini-4-hydrogen-medium")
+        fallback = _str_cfg(cfg, "agy_fallback_model", "gemini-helium-medium")
         if fallback and fallback != model:
             res_fb, text = _run_agy(agy_bin, fallback, prompt)
             if text:
@@ -1758,6 +1868,9 @@ def invoke_lite_model(cfg, prompt, provider_override=None):
 
     if provider == "claude":
         model = _str_cfg(cfg, "translate_model", "") or _str_cfg(cfg, "claude_translate_model", "haiku")
+        env_haiku = os.environ.get("ANTHROPIC_DEFAULT_HAIKU_MODEL", "").strip()
+        if env_haiku and os.environ.get("ANTHROPIC_BASE_URL") and model == "haiku":
+            model = env_haiku
         claude_bin = shutil.which("claude") or "claude"
         res = _run_cli(
             [claude_bin, "-p", "--model", model, "--disable-slash-commands", "--tools", "", "--strict-mcp-config"],
@@ -1779,9 +1892,20 @@ def invoke_lite_model(cfg, prompt, provider_override=None):
     if provider == "dsh-cli":
         model = _str_cfg(cfg, "translate_model", "") or _str_cfg(cfg, "dsh_translate_model", "deepseek-chat")
         dsh_bin = shutil.which("dsh") or "dsh"
-        res = _run_cli([dsh_bin, "-p", ""], f"DeepSeek Harness (dsh/{model})", stdin_text=prompt)
+        try:
+            res = _run_cli([dsh_bin, "--profile", "headless", prompt], f"DeepSeek Harness (dsh/{model})")
+        except RuntimeError as cli_err:
+            ds_key = os.environ.get("DEEPSEEK_API_KEY", "").strip()
+            if ds_key:
+                out = call_openai_compat(PROVIDER_PRESETS["deepseek"]["api_base"], ds_key, model, prompt)
+                return out, f"deepseek/{model}"
+            raise cli_err
         if res.returncode == 0 and res.stdout.strip():
             return res.stdout.strip(), f"dsh/{model}"
+        ds_key = os.environ.get("DEEPSEEK_API_KEY", "").strip()
+        if ds_key:
+            out = call_openai_compat(PROVIDER_PRESETS["deepseek"]["api_base"], ds_key, model, prompt)
+            return out, f"deepseek/{model}"
         _raise_cli_error(res.stderr, "Failed to invoke DeepSeek Harness (dsh).", f"DeepSeek Harness (dsh/{model})")
 
     if provider in ("cloudflare", "workers-ai"):
@@ -1900,6 +2024,17 @@ def invoke_lite_model(cfg, prompt, provider_override=None):
         raise RuntimeError(
             f"Missing API key for {preset['label']}. Set {api_key_env} (or SUDD_API_KEY)."
         )
+
+    if provider == "openrouter":
+        model = _resolve_openrouter_model(cfg, api_base, api_key, custom_host)
+        try:
+            output = call_openai_compat(api_base, api_key, model, prompt)
+            return output, model
+        except RuntimeError as err:
+            if "[BILLING]" in str(err) and model != OPENROUTER_FREE_MODEL and not custom_host:
+                output = call_openai_compat(api_base, api_key, OPENROUTER_FREE_MODEL, prompt)
+                return output, OPENROUTER_FREE_MODEL
+            raise
 
     model = (
         os.environ.get("SUDD_MODEL")

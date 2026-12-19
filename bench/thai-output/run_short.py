@@ -20,7 +20,7 @@ def one(i, kind):
     en = r[i]["en"]; en_en = en.replace(th_c, "Respond strictly in English.")
     if kind == "carbon-high":
         m1 = agy(en,"gemini-4-carbon-high"); m2a = agy(en_en,"gemini-4-carbon-high")
-        m2b = agy(trans(m2a.get("text","")),"gemini-4-hydrogen-low") if "error" not in m2a else {}
+        m2b = agy(trans(m2a.get("text","")),"gemini-helium-low") if "error" not in m2a else {}
     else:
         m1 = cl(en,"fable"); m2a = cl(en_en,"fable")
         m2b = cl(trans(m2a.get("text","")),"haiku") if "error" not in m2a else {}

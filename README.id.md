@@ -110,7 +110,7 @@ npx sudd-skill --only=claude,agy,gemini,opencode,jcode,qwen,dsh,glm,kimi  # CLI 
 ### Claude Code (`/model opusplan` + sub-proses `haiku`)
 ![Claude Code sudd Preview](https://raw.githubusercontent.com/sufarwee/sudd-skill/main/docs/assets/claude-code-preview.webp)
 
-### Antigravity (`agy` CLI + `gemini-4-hydrogen-low` & statistik `-s`)
+### Antigravity (`agy` CLI + `gemini-helium-low` & statistik `-s`)
 ![Antigravity agy CLI sudd Preview](https://raw.githubusercontent.com/sufarwee/sudd-skill/main/docs/assets/agy-cli-preview.webp)
 
 ---
@@ -147,7 +147,7 @@ Teks Thai dan CJK bisa memakan 2–3× lebih banyak token daripada bahasa Inggri
 | Yang Anda pakai | Model kecil |
 | :--- | :--- |
 | Claude Code | `haiku` (`claude -p --model haiku`) |
-| Antigravity | `gemini-4-hydrogen-low`, dengan cadangan `gemini-4-hydrogen-medium` |
+| Antigravity | `gemini-helium-low`, dengan cadangan `gemini-helium-medium` |
 | OpenCode, Codex, Qwen, DeepSeek Harness, Trae, Kimi, Gemini CLI, JCode, GLM | `auto-lite` atau penyedia cloud Anda |
 
 Untuk menghemat kuota Haiku, pilih Gemini 4 Hydrogen lewat `agy` CLI saat instalasi pertama, dengan `--provider=agy`, atau dengan `/sudd provider agy`.
@@ -178,7 +178,7 @@ Panjang balasan diatur terpisah dari level input: `/sudd output level L0|L1|L2|L
 
 | Penyedia | `provider` di konfigurasi | Model Lite Default | Auth / Env Var |
 | :--- | :--- | :--- | :--- |
-| **Antigravity (`agy` CLI)** | `agy` | `gemini-4-hydrogen-low` | `agy` CLI |
+| **Antigravity (`agy` CLI)** | `agy` | `gemini-helium-low` | `agy` CLI |
 | **Google AI Studio** | `google` / `aistudio` | `gemini-3.5-flash-lite` | `GEMINI_API_KEY` atau `GOOGLE_API_KEY` |
 | **Google Cloud Vertex AI** | `vertex` / `vertexai` | `google/gemini-3.5-flash-lite` | `GOOGLE_CLOUD_PROJECT` + `gcloud auth` atau `VERTEX_API_KEY` |
 | **Cloudflare Workers AI** | `cloudflare` / `workers-ai` | `@cf/meta/llama-3.1-8b-instruct` | `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID` (+ `CLOUDFLARE_GATEWAY_ID` opsional) |

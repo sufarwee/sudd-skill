@@ -1,112 +1,192 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 560" width="100%" style="max-width:920px;height:auto;" font-family="Lexend, ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 580" width="100%" style="max-width:960px;height:auto;" font-family="Lexend, ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
   <!-- Sufarwee Dunyamat (SufarweeDeDev) — Full Stack Developer, SEO Expert, SEM Specialist, DevOps — https://github.com/sufarwee — sufarwee@gmail.com -->
-  <title id="t">Where sudd shows its savings</title>
-  <desc id="d">sudd sits in the middle. Claude Code, Antigravity and Qwen CLI show a live status bar. Codex CLI, OpenCode, JCode and other CLIs show a footer line or /sudd stats. Claude app, Gemini web / Mac, ChatGPT, Kimi app, DeepSeek Harness app and Qwen app sit in the app row.</desc>
+  <title id="t">sudd works with your CLIs and Apps</title>
+  <desc id="d">Isometric map with sudd in the center. Left panel: all supported CLI Tools (Claude Code, Antigravity agy, Qwen CLI with live status bar; Codex CLI, OpenCode, JCode, Gemini, Kimi, GLM, Trae with reply footer or /sudd stats). Right panel: Desktop Apps (Claude App, Antigravity App, DeepSeek Harness, Freebuff). Bottom panel: Chat Apps* using APP_PROMPT.md (ChatGPT App, Gemini App, Qwen App, Kimi App).</desc>
   <defs>
     <pattern id="isoGrid" width="60" height="34.64" patternUnits="userSpaceOnUse">
-      <path d="M 30 0 L 60 17.32 L 30 34.64 L 0 17.32 Z" fill="none" stroke="#2a2a2e" stroke-width="0.9"/>
+      <path d="M 30 0 L 60 17.32 L 30 34.64 L 0 17.32 Z" fill="none" stroke="#242428" stroke-width="0.9"/>
     </pattern>
-    <radialGradient id="isoFade" cx="50%" cy="46%" r="54%">
-      <stop offset="45%" stop-color="#0b0b0c" stop-opacity="0"/>
+    <radialGradient id="isoFade" cx="50%" cy="46%" r="58%">
+      <stop offset="40%" stop-color="#0b0b0c" stop-opacity="0"/>
       <stop offset="100%" stop-color="#0b0b0c" stop-opacity="1"/>
     </radialGradient>
-    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
-      <feGaussianBlur stdDeviation="3" result="blur"/>
-      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    <radialGradient id="hubGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffc61a" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#ffc61a" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="2.5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
-    <!-- one node: a flat diamond with a small cube on it, drawn once and reused -->
-    <g id="cube">
-      <path d="M0 -4 L12 2 L0 8 L-12 2 Z" fill="#0b0b0c" stroke-width="1.6"/>
-      <path d="M-12 2 L0 8 L0 20 L-12 14 Z M0 8 L12 2 L12 14 L0 20 Z" fill="#0b0b0c" stroke-width="1.6"/>
+    <g id="miniCube">
+      <path d="M0 -10 L10 -4.5 L0 1 L-10 -4.5 Z" fill="#1f1b0d" stroke-width="1.35" stroke-linejoin="round"/>
+      <path d="M-10 -4.5 L0 1 L0 12 L-10 6.5 Z" fill="#141416" stroke-width="1.35" stroke-linejoin="round"/>
+      <path d="M0 1 L10 -4.5 L10 6.5 L0 12 Z" fill="#19191d" stroke-width="1.35" stroke-linejoin="round"/>
+    </g>
+    <g id="miniCubeOff">
+      <path d="M0 -10 L10 -4.5 L0 1 L-10 -4.5 Z" fill="#1d1d21" stroke-width="1.25" stroke-linejoin="round"/>
+      <path d="M-10 -4.5 L0 1 L0 12 L-10 6.5 Z" fill="#121215" stroke-width="1.25" stroke-linejoin="round"/>
+      <path d="M0 1 L10 -4.5 L10 6.5 L0 12 Z" fill="#17171b" stroke-width="1.25" stroke-linejoin="round"/>
     </g>
     <style>
-      .lbl { font-size: 14px; font-weight: 600; fill: #f3f2ec; paint-order: stroke; stroke: #0b0b0c; stroke-width: 4px; stroke-linejoin: round; }
-      .lbl-app { font-size: 13px; font-weight: 600; fill: #f3f2ec; paint-order: stroke; stroke: #0b0b0c; stroke-width: 4px; stroke-linejoin: round; }
-      .sub { font-size: 11.5px; font-weight: 500; fill: #a4a29a; paint-order: stroke; stroke: #0b0b0c; stroke-width: 3.5px; stroke-linejoin: round; }
-      .acc { font-size: 15px; font-weight: 700; fill: #ffc61a; paint-order: stroke; stroke: #0b0b0c; stroke-width: 4px; stroke-linejoin: round; }
-      .grp { font-size: 16px; font-weight: 700; fill: #f3f2ec; }
-      .on  { fill: #1a1608; stroke: #ffc61a; stroke-width: 1.8; }
-      .off { fill: #141416; stroke: #6b6a64; stroke-width: 1.6; }
-      .app { fill: #141416; stroke: #3b3b40; stroke-width: 1.6; }
+      .title { font-size: 16px; font-weight: 700; fill: #f3f2ec; }
+      .grp { font-size: 14px; font-weight: 700; fill: #f3f2ec; }
+      .grp-y { font-size: 14px; font-weight: 700; fill: #ffc61a; }
+      .lbl { font-size: 13px; font-weight: 600; fill: #f3f2ec; }
+      .sub { font-size: 10.5px; font-weight: 500; fill: #a4a29a; }
+      .sub-dim { font-size: 10px; font-weight: 500; fill: #84837c; }
+      .acc { font-size: 17px; font-weight: 700; fill: #ffc61a; }
+      .card { fill: #111114; stroke: #2a2a2e; stroke-width: 1.4; }
+      .card-y { fill: #12110c; stroke: #6e5917; stroke-width: 1.4; }
+      .chip { fill: #17171b; stroke: #2a2a2e; stroke-width: 1.1; }
+      .chip-y { fill: #17140b; stroke: #574612; stroke-width: 1.1; }
       @media (prefers-reduced-motion: reduce) { .pulse { display: none; } }
     </style>
   </defs>
 
   <!-- Canvas -->
-  <rect width="920" height="560" rx="16" fill="#0b0b0c" stroke="#2a2a2e" stroke-width="1.5"/>
-  <rect x="20" y="20" width="880" height="520" fill="url(#isoGrid)"/>
-  <rect x="20" y="20" width="880" height="520" fill="url(#isoFade)"/>
+  <rect width="960" height="580" rx="18" fill="#0b0b0c" stroke="#2a2a2e" stroke-width="1.5"/>
+  <rect x="16" y="16" width="928" height="548" fill="url(#isoGrid)"/>
+  <rect x="16" y="16" width="928" height="548" fill="url(#isoFade)"/>
 
-  <!-- Group headings -->
-  <text x="140" y="52" text-anchor="middle" class="grp">Status bar</text>
-  <text x="140" y="71" text-anchor="middle" class="sub">savings stay under the prompt</text>
-  <text x="780" y="40" text-anchor="middle" class="grp">Reply footer</text>
-  <text x="780" y="59" text-anchor="middle" class="sub">or type /sudd stats</text>
+  <!-- Header -->
+  <text x="480" y="42" text-anchor="middle" class="title">Works with your CLIs &amp; Apps</text>
+  <text x="480" y="60" text-anchor="middle" class="sub">One shared config (~/.sudd/config.json) · npx sudd-skill</text>
 
-  <!-- Links to the hub -->
-  <g stroke="#ffc61a" stroke-width="2" fill="none">
-    <line x1="158" y1="158" x2="414" y2="228"/>
-    <line x1="158" y1="263" x2="414" y2="255"/>
-    <line x1="158" y1="368" x2="414" y2="282"/>
-  </g>
-  <g stroke="#6b6a64" stroke-width="1.6" stroke-dasharray="5,4" fill="none">
-    <line x1="506" y1="230" x2="754" y2="138"/>
-    <line x1="506" y1="248" x2="754" y2="223"/>
-    <line x1="506" y1="266" x2="754" y2="308"/>
-    <line x1="506" y1="282" x2="754" y2="393"/>
-  </g>
-  <g stroke="#3b3b40" stroke-width="1.6" stroke-dasharray="3,5" fill="none">
-    <line x1="460" y1="342" x2="95" y2="448"/>
-    <line x1="460" y1="342" x2="241" y2="448"/>
-    <line x1="460" y1="342" x2="387" y2="448"/>
-    <line x1="460" y1="342" x2="533" y2="448"/>
-    <line x1="460" y1="342" x2="679" y2="448"/>
-    <line x1="460" y1="342" x2="825" y2="448"/>
-  </g>
+  <!-- Hub glow backdrop -->
+  <circle cx="480" cy="204" r="96" fill="url(#hubGlow)"/>
 
-  <!-- Status bar nodes (live) -->
-  <g>
-    <g class="on" transform="translate(140 150)"><use href="#cube" stroke="#ffc61a"/></g>
-    <text x="140" y="190" text-anchor="middle" class="lbl">Claude Code</text>
-    <text x="140" y="206" text-anchor="middle" class="sub">tested</text>
-  </g>
-  <g>
-    <g class="on" transform="translate(140 255)"><use href="#cube" stroke="#ffc61a"/></g>
-    <text x="140" y="295" text-anchor="middle" class="lbl">Antigravity (agy)</text>
-    <text x="140" y="311" text-anchor="middle" class="sub">tested</text>
-  </g>
-  <g>
-    <g class="on" transform="translate(140 360)"><use href="#cube" stroke="#ffc61a"/></g>
-    <text x="140" y="400" text-anchor="middle" class="lbl">Qwen CLI</text>
-    <text x="140" y="416" text-anchor="middle" class="sub">configured, not yet tested</text>
-  </g>
+  <!-- Connectors -->
+  <!-- Left (CLIs) <-> Hub -->
+  <line x1="396" y1="204" x2="430" y2="204" stroke="#ffc61a" stroke-width="2.2"/>
+  <circle cx="396" cy="204" r="3.8" fill="#ffc61a"/>
+  <!-- Hub <-> Right (Desktop Apps) -->
+  <line x1="530" y1="204" x2="564" y2="204" stroke="#ffc61a" stroke-width="2.2"/>
+  <circle cx="564" cy="204" r="3.8" fill="#ffc61a"/>
+  <!-- Hub -> Bottom (Chat Apps*) -->
+  <line x1="480" y1="304" x2="480" y2="368" stroke="#4a4a50" stroke-width="1.6" stroke-dasharray="4,4"/>
+  <circle cx="480" cy="368" r="3.2" fill="#84837c"/>
 
-  <!-- Reply footer nodes -->
-  <g><g class="off" transform="translate(780 130)"><use href="#cube" stroke="#a4a29a"/></g><text x="780" y="170" text-anchor="middle" class="lbl">Codex CLI</text></g>
-  <g><g class="off" transform="translate(780 215)"><use href="#cube" stroke="#a4a29a"/></g><text x="780" y="255" text-anchor="middle" class="lbl">OpenCode</text></g>
-  <g><g class="off" transform="translate(780 300)"><use href="#cube" stroke="#a4a29a"/></g><text x="780" y="340" text-anchor="middle" class="lbl">JCode</text></g>
-  <g><g class="off" transform="translate(780 385)"><use href="#cube" stroke="#a4a29a"/></g><text x="780" y="425" text-anchor="middle" class="lbl">Kimi, GLM, DeepSeek</text></g>
+  <!-- ================= LEFT: ALL CLI TOOLS (UNIFIED) ================= -->
+  <rect x="36" y="84" width="360" height="240" rx="14" class="card-y"/>
+  <rect x="36" y="84" width="360" height="5" rx="2.5" fill="#ffc61a"/>
+  <text x="58" y="113" class="grp-y">CLI Tools</text>
+  <text x="376" y="113" text-anchor="end" class="sub">all 11 CLIs supported</text>
 
-  <!-- Hub -->
-  <ellipse cx="460" cy="278" rx="66" ry="22" fill="none" stroke="#ffc61a" stroke-opacity="0.35" stroke-width="1.4"/>
-  <g filter="url(#glow)">
-    <path d="M460 196 L504 218 L460 240 L416 218 Z" fill="#ffc61a" stroke="#0b0b0c" stroke-width="1.5" stroke-linejoin="round"/>
-    <path d="M416 218 L460 240 L460 288 L416 266 Z" fill="#8a6a0c" stroke="#0b0b0c" stroke-width="1.5" stroke-linejoin="round"/>
-    <path d="M460 240 L504 218 L504 266 L460 288 Z" fill="#b8890f" stroke="#0b0b0c" stroke-width="1.5" stroke-linejoin="round"/>
+  <!-- Col 1 (status bar CLIs) -->
+  <rect x="52" y="128" width="160" height="48" rx="9" class="chip-y"/>
+  <use href="#miniCube" stroke="#ffc61a" transform="translate(74 152) scale(0.88)"/>
+  <text x="93" y="149" class="lbl">Claude Code</text>
+  <text x="93" y="164" class="sub-dim">hook + status bar</text>
+
+  <rect x="52" y="186" width="160" height="48" rx="9" class="chip-y"/>
+  <use href="#miniCube" stroke="#ffc61a" transform="translate(74 210) scale(0.88)"/>
+  <text x="93" y="207" class="lbl">Antigravity (agy)</text>
+  <text x="93" y="222" class="sub-dim">status bar</text>
+
+  <rect x="52" y="244" width="160" height="48" rx="9" class="chip-y"/>
+  <use href="#miniCube" stroke="#ffc61a" transform="translate(74 268) scale(0.88)"/>
+  <text x="93" y="265" class="lbl">Qwen CLI</text>
+  <text x="93" y="280" class="sub-dim">status bar</text>
+
+  <!-- Col 2 (footer / stats CLIs) -->
+  <rect x="220" y="128" width="160" height="48" rx="9" class="chip-y"/>
+  <use href="#miniCube" stroke="#e0b222" transform="translate(242 152) scale(0.88)"/>
+  <text x="261" y="149" class="lbl">Codex CLI</text>
+  <text x="261" y="164" class="sub-dim">/sudd stats footer</text>
+
+  <rect x="220" y="186" width="160" height="48" rx="9" class="chip-y"/>
+  <use href="#miniCube" stroke="#e0b222" transform="translate(242 210) scale(0.88)"/>
+  <text x="261" y="207" class="lbl">OpenCode · JCode</text>
+  <text x="261" y="222" class="sub-dim">/sudd stats footer</text>
+
+  <rect x="220" y="244" width="160" height="48" rx="9" class="chip-y"/>
+  <use href="#miniCube" stroke="#e0b222" transform="translate(242 268) scale(0.88)"/>
+  <text x="261" y="265" class="lbl">Gemini · Kimi</text>
+  <text x="261" y="280" class="sub-dim">GLM · Trae · DSH</text>
+
+  <text x="216" y="311" text-anchor="middle" class="sub-dim">differs only in where stats show (status bar vs reply footer)</text>
+
+  <!-- ================= CENTER HUB: Stacked Isometric Core ================= -->
+  <ellipse cx="480" cy="238" rx="56" ry="15" fill="none" stroke="#ffc61a" stroke-opacity="0.3" stroke-width="1.2"/>
+  <g filter="url(#softGlow)">
+    <!-- Layer 3 (bottom): MCP -->
+    <path d="M480 194 L524 216 L480 238 L436 216 Z" fill="#3a2f0c" stroke="#0b0b0c" stroke-width="1.3" stroke-linejoin="round"/>
+    <path d="M436 216 L480 238 L480 248 L436 226 Z" fill="#292108" stroke="#0b0b0c" stroke-width="1.3" stroke-linejoin="round"/>
+    <path d="M480 238 L524 216 L524 226 L480 248 Z" fill="#4f3f10" stroke="#0b0b0c" stroke-width="1.3" stroke-linejoin="round"/>
+    <!-- Layer 2 (middle): Hook -->
+    <path d="M480 172 L524 194 L480 216 L436 194 Z" fill="#8a6a0c" stroke="#0b0b0c" stroke-width="1.3" stroke-linejoin="round"/>
+    <path d="M436 194 L480 216 L480 226 L436 204 Z" fill="#5e4808" stroke="#0b0b0c" stroke-width="1.3" stroke-linejoin="round"/>
+    <path d="M480 216 L524 194 L524 204 L480 226 Z" fill="#b8890f" stroke="#0b0b0c" stroke-width="1.3" stroke-linejoin="round"/>
+    <!-- Layer 1 (top): Core -->
+    <path d="M480 146 L524 168 L480 190 L436 168 Z" fill="#ffc61a" stroke="#0b0b0c" stroke-width="1.4" stroke-linejoin="round"/>
+    <path d="M436 168 L480 190 L480 205 L436 183 Z" fill="#a87f0d" stroke="#0b0b0c" stroke-width="1.4" stroke-linejoin="round"/>
+    <path d="M480 190 L524 168 L524 183 L480 205 Z" fill="#d9a614" stroke="#0b0b0c" stroke-width="1.4" stroke-linejoin="round"/>
   </g>
-  <text x="460" y="326" text-anchor="middle" class="acc">/sudd</text>
+  <text x="480" y="274" text-anchor="middle" class="acc">/sudd</text>
+  <text x="480" y="291" text-anchor="middle" class="sub-dim">Skill · Hook · MCP</text>
 
-  <!-- Apps -->
-  <text x="460" y="536" text-anchor="middle" class="sub">CLI is 100% supported · Chat apps follow SKILL.md only (no local script or stats) · Desktop agent apps use reply footer</text>
-  <g><g class="app" transform="translate(95 462)"><use href="#cube" stroke="#a4a29a"/></g><text x="95" y="502" text-anchor="middle" class="lbl-app">Claude app</text></g>
-  <g><g class="app" transform="translate(241 462)"><use href="#cube" stroke="#a4a29a"/></g><text x="241" y="502" text-anchor="middle" class="lbl-app">Gemini web / Mac</text></g>
-  <g><g class="app" transform="translate(387 462)"><use href="#cube" stroke="#a4a29a"/></g><text x="387" y="502" text-anchor="middle" class="lbl-app">ChatGPT</text></g>
-  <g><g class="app" transform="translate(533 462)"><use href="#cube" stroke="#a4a29a"/></g><text x="533" y="502" text-anchor="middle" class="lbl-app">Kimi app</text></g>
-  <g><g class="app" transform="translate(679 462)"><use href="#cube" stroke="#a4a29a"/></g><text x="679" y="502" text-anchor="middle" class="lbl-app">DeepSeek Harness app</text></g>
-  <g><g class="app" transform="translate(825 462)"><use href="#cube" stroke="#a4a29a"/></g><text x="825" y="502" text-anchor="middle" class="lbl-app">Qwen app</text></g>
+  <!-- ================= RIGHT: DESKTOP APPS ================= -->
+  <rect x="564" y="84" width="360" height="240" rx="14" class="card-y"/>
+  <rect x="564" y="84" width="360" height="5" rx="2.5" fill="#c99d18"/>
+  <text x="586" y="113" class="grp-y">Desktop Apps</text>
+  <text x="904" y="113" text-anchor="end" class="sub">macOS &amp; Windows</text>
 
-  <!-- One pulse along the middle link: the only motion -->
-  <circle class="pulse" r="4.5" fill="#ffc61a" filter="url(#glow)">
-    <animateMotion dur="2.6s" repeatCount="indefinite" path="M 158 263 L 414 255"/>
+  <!-- 2x2 Grid of Desktop Apps (subtle "via Local MCP / Skill" underneath) -->
+  <rect x="582" y="132" width="156" height="72" rx="10" class="chip-y"/>
+  <use href="#miniCube" stroke="#ffc61a" transform="translate(606 168)"/>
+  <text x="628" y="164" class="lbl">Claude App</text>
+  <text x="628" y="180" class="sub-dim">via Local MCP</text>
+
+  <rect x="750" y="132" width="156" height="72" rx="10" class="chip-y"/>
+  <use href="#miniCube" stroke="#ffc61a" transform="translate(774 168)"/>
+  <text x="796" y="164" class="lbl">Antigravity App</text>
+  <text x="796" y="180" class="sub-dim">Skill · Local MCP</text>
+
+  <rect x="582" y="216" width="156" height="72" rx="10" class="chip-y"/>
+  <use href="#miniCube" stroke="#ffc61a" transform="translate(606 252)"/>
+  <text x="628" y="248" class="lbl">DeepSeek Harness</text>
+  <text x="628" y="264" class="sub-dim">Skill · Local MCP</text>
+
+  <rect x="750" y="216" width="156" height="72" rx="10" class="chip-y"/>
+  <use href="#miniCube" stroke="#ffc61a" transform="translate(774 252)"/>
+  <text x="796" y="248" class="lbl">Freebuff</text>
+  <text x="796" y="264" class="sub-dim">via Local MCP</text>
+
+  <text x="744" y="311" text-anchor="middle" class="sub-dim">auto-connected by npx sudd-skill (no URL needed)</text>
+
+  <!-- ================= BOTTOM: CHAT APPS* (PROMPT-ONLY) ================= -->
+  <rect x="36" y="368" width="888" height="140" rx="14" class="card"/>
+  <text x="60" y="396" class="grp">Chat Apps*</text>
+  <text x="900" y="396" text-anchor="end" class="sub">copy APP_PROMPT.md into app settings</text>
+
+  <rect x="56" y="412" width="204" height="58" rx="10" class="chip"/>
+  <use href="#miniCubeOff" stroke="#8f8e88" transform="translate(82 441)"/>
+  <text x="106" y="437" class="lbl">ChatGPT App</text>
+  <text x="106" y="453" class="sub-dim">Custom Instructions</text>
+
+  <rect x="271" y="412" width="204" height="58" rx="10" class="chip"/>
+  <use href="#miniCubeOff" stroke="#8f8e88" transform="translate(297 441)"/>
+  <text x="321" y="437" class="lbl">Gemini App</text>
+  <text x="321" y="453" class="sub-dim">Gems / Saved Info</text>
+
+  <rect x="486" y="412" width="204" height="58" rx="10" class="chip"/>
+  <use href="#miniCubeOff" stroke="#8f8e88" transform="translate(512 441)"/>
+  <text x="536" y="437" class="lbl">Qwen App</text>
+  <text x="536" y="453" class="sub-dim">App System Prompt</text>
+
+  <rect x="701" y="412" width="204" height="58" rx="10" class="chip"/>
+  <use href="#miniCubeOff" stroke="#8f8e88" transform="translate(727 441)"/>
+  <text x="751" y="437" class="lbl">Kimi App</text>
+  <text x="751" y="453" class="sub-dim">App System Prompt</text>
+
+  <text x="480" y="493" text-anchor="middle" class="sub-dim">*Prompt-only mode: no local Python script, no separate lite model, and no ~/.sudd/ stats tracking</text>
+
+  <!-- Footer -->
+  <text x="480" y="544" text-anchor="middle" class="sub">CLIs &amp; Desktop Apps: npx sudd-skill  ·  Add MCP later: npx sudd-skill --install-mcp  ·  Chat Apps*: APP_PROMPT.md</text>
+
+  <!-- Subtle pulse -->
+  <circle class="pulse" r="3.6" fill="#ffc61a" filter="url(#softGlow)">
+    <animateMotion dur="2.2s" repeatCount="indefinite" path="M 396 204 L 430 204"/>
   </circle>
 </svg>

@@ -126,7 +126,7 @@ TH = {
     "I made sudd to back developers all over the world, most of all the ones just starting out, whether in a startup or working alone. If one person, somewhere, gets their work done a little easier, I am glad.": "ผมทำ sudd เพื่อสนับสนุน dev ทั่วโลก โดยเฉพาะคนที่เพิ่งเริ่มต้น ไม่ว่าจะอยู่ในสตาร์ตอัปหรือทำงานคนเดียว ถ้ามีใครสักคนที่ไหนสักแห่งทำงานได้ง่ายขึ้นนิดหนึ่ง ผมก็ดีใจแล้ว",
     "Run it, press Enter, 1, 1. One shared settings file, ready in every tool.": "รันคำสั่ง กด Enter, 1, 1 ไฟล์ตั้งค่าไฟล์เดียว ใช้ได้ทุก tool",
     "Read the interview": "อ่านบทสัมภาษณ์",
-    "Prompt your way. Save every token.": "Prompt สไตล์คุณ ประหยัด token มากขึ้น",
+    "Prompt your way. Save every token.": "Prompt สไตล์คุณ แต่ ประหยัด token มากขึ้น",
     "Language": "ภาษา",
     "Claude tokens": "token บน Claude",
     "vs English": "เทียบอังกฤษ",
@@ -297,7 +297,7 @@ def localise(html, page):
                    (">Copy</button>", ">คัดลอก</button>"),
                    ('["translate only","drop filler","bullet list","1–3 lines"]', '["แปลอย่างเดียว","ตัดคำสร้อย","เป็นข้อๆ","1–3 บรรทัด"]'), ('href="docs.html">Docs<', 'href="docs.html">เอกสาร<'),
                    ('href="about.html">About<', 'href="about.html">เกี่ยวกับ<'),
-                   ('<span>Prompt your way. Save every token.</span>', '<span>Prompt สไตล์คุณ ประหยัด token มากขึ้น</span>')):
+                   ('<span>Prompt your way. Save every token.</span>', '<span>Prompt สไตล์คุณ แต่ ประหยัด token มากขึ้น</span>')):
         html = html.replace(en, th)
     return html.replace("</style>", ":lang(th) h1,:lang(th) h2{letter-spacing:0;line-height:1.3}\n</style>")
 

@@ -1,6 +1,6 @@
 # task.md — sudd Roadmap & Backlog
 
-Last updated: 2026-12-19 (Evening)
+Last updated: 2026-12-20
 
 ## Completed (2026-12-19 — 5 Efficiency Upgrades)
 - [x] **1. Anti-drift `OUTPUT_LEVEL_DIRECTIVES` (`L2`/`L3`)** in `skills/sudd/scripts/distill.py` — forbids greetings, sign-offs, hedging, and question recaps while keeping `L1` friendly and preserving security warnings, breaking changes, and edge cases.
@@ -23,12 +23,27 @@ Last updated: 2026-12-19 (Evening)
   - [x] New EN & TH guide pages `external-keys.html` / `th/external-keys.html` (Claude Code + Gemini, Claude Code + OpenRouter, agy & OpenCode + OpenRouter) + updated `sitemap.xml` (fixed `impeccable` kicker finding).
 - [x] Unit & integration tests verified: **53/53 passing** (`python3 -m unittest discover -s tests -v`).
 
+## Completed (2026-12-20 — Audit Fixes, OpenRouter Auto-Tier, DeepSeek CLI & Alibaba Profiles)
+- [x] Added/updated full author credit `Sufarwee Dunyamat (SufarweeDeDev)` across remaining code files (`__init__.py`, `install.py`, `distill.py`, `bin/install.js`, `install.sh`, `install.ps1`, `tests/*.py`).
+- [x] Switched default `agy` lite model to `gemini-helium-low` / `gemini-helium-medium` in repo & local `~/.sudd/config.json`.
+- [x] OpenRouter `"auto"` tier detection in `distill.py` (`GET /auth/key`, 10-min SHA-256-hashed cache in `~/.sudd/openrouter_tier.json`, `openrouter/free` on free tier, `openrouter_paid_model` on paid tier, automatic HTTP 402 fallback to `openrouter/free`) + 4 unit tests.
+- [x] Fixed inline `Constraints:` stripping in `record_stats()` so single-line model outputs no longer report misleading `saved 0%`.
+- [x] Added `ANTIGRAVITY_AGENT` detection to `detect_source()` (`agy`) and `resolve_backend()`.
+- [x] Fixed Claude Code alternate-endpoint lite delegation: when `ANTHROPIC_BASE_URL` and `ANTHROPIC_DEFAULT_HAIKU_MODEL` are set and `model == "haiku"`, `distill.py` invokes `ANTHROPIC_DEFAULT_HAIKU_MODEL` (preserves `/model opusplan` & Prompt Cache).
+- [x] Fixed DeepSeek Harness CLI (`dsh` / `dsh-cli`) support: replaced obsolete `dsh -p` with `dsh --profile headless <prompt>`, added `dsh` alias & `DSH_HOME`/`DSH_PROFILE` auto-detection, added `detect_source()` markers (`.dsh/`, `.kimi/`, `.glm/`, `.trae/`), and added automatic `DEEPSEEK_API_KEY` OpenAI-compat fallback + 4 unit tests.
+- [x] Created 6 editable Alibaba Cloud Intl Claude Code profiles in `~/.claude-profiles/` (`claude-qwen`, `claude-qwen38`, `claude-qwen37`, `claude-kimi`, `claude-deepseek`, `claude-glm`) + documentation in `claudealibaba-profile.md`.
+- [x] Live-verified external API keys (redacted in memory only): Google AI Studio (`gemini-3.5-flash-lite` ✅), OpenRouter `auto` (`is_free_tier: True` → `openrouter/free` ✅), Alibaba Cloud Intl (`qwen3.8-flash` ✅).
+- [x] Unit & integration tests verified: **70/70 passing** (`python3 -m unittest discover -s tests`).
+
 ## Pending / Next
-- [ ] Re-run `node /Users/sufarwee/sudd-skill/bin/install.js --installed-only --yes` locally to sync yellow `sudd` status bar, OpenRouter preset, and HTTP 429 warnings into `~/.claude` / `~/.gemini` / etc.
+- [x] Sync updated `distill.py` and `SKILL.md` locally via `src/sudd_skill/install.py --yes` (`sudd doctor`: healthy, 0 issues).
+- [ ] Run `claude auth login` if official Anthropic Claude Code endpoint is needed (alternate `claude-qwen` / `claude-kimi` / `claude-deepseek` / `claude-glm` profiles already work).
+- [ ] Rotate the 3 API keys previously shared in chat.
+- [ ] Optional: add Kimi CLI (`tui.toml` `[status_line]`) to `STATUSLINE_TARGETS` in `distill.py`, and mark Gemini CLI as discontinued in public READMEs/website.
+- [ ] Optional: create OpenCode local TUI status bar plugin (`~/.config/opencode/plugins/sudd-status/index.ts`).
 - [ ] Create `benchmark.html` / `th/benchmark.html` (initial results from `bench/thai-output/RESULTS.md` + GitHub Issue / Email submission form).
 - [ ] Create `report.html` / `th/report.html` (bug/issue reporting via GitHub Issue template + `mailto:sufarwee@gmail.com` fallback) and link in nav/footer + `sitemap.xml`.
-- [ ] Smoke-test live `GEMINI_API_KEY` and `OPENROUTER_API_KEY` calls with `distill.py`, plus `--commit`, `--review`, `--compress`.
-- [ ] Complete L2/L3 and `opusplan` benchmarks in `bench/thai-output/`.
+- [ ] Complete `--commit`, `--review`, `--compress` live smoke tests and L2/L3 + `opusplan` benchmarks in `bench/thai-output/`.
 - [ ] Rollout: rename GitHub repo `prompt-distill` → `sudd-skill`, update git remote & push `main`, verify GitHub Pages, `npm publish` (`sudd-skill`) + deprecate `prompt-distill-skill`, update PyPI Trusted Publisher + release tag.
 - [ ] Optional: move `docs/assets/shots` & `docs/assets/install-npx.*` into `web-suddskill/assets/` and update `.github/workflows/pages.yml` before removing `docs/`.
 - [ ] Future monetization idea (if pursued): Open-Core — keep `sudd-skill` free/open-source; consider hosted hotkey menu-bar app / Chrome extension + lightweight 1-tool remote MCP for chat apps (100 free calls / first 1,000 founding users, then 100 THB / $5).

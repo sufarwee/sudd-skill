@@ -16,7 +16,7 @@ def run(config_dir):
 class PluginHookTest(unittest.TestCase):
     def test_prints_rule_only_when_not_already_installed(self):
         with tempfile.TemporaryDirectory() as d:
-            self.assertIn("sudd Auto-Compression", run(d))
+            self.assertIn("sudd Auto-Distill Rule", run(d))
             with open(os.path.join(d, "CLAUDE.md"), "w", encoding="utf-8") as f:
                 f.write("<!-- SUDD_AUTO_RULE -->\n")
             self.assertEqual(run(d), "")
@@ -50,6 +50,7 @@ class WordTriggerTest(unittest.TestCase):
             env = dict(os.environ, HOME=home, PATH=os.path.join(home, "bin") + os.pathsep + os.environ["PATH"])
             env.pop("SUDD_SUBPROCESS", None)
             env.pop("SUDD_PROVIDER", None)
+            env.pop("ANTIGRAVITY_AGENT", None)
             payload = '{"prompt": %s, "cwd": "%s"}' % (__import__("json").dumps(prompt), home)
             return subprocess.run([sys.executable, PROMPT_HOOK], input=payload.encode(), env=env, capture_output=True)
 
@@ -81,6 +82,8 @@ class ShowDistilledTest(unittest.TestCase):
                 json.dump({"show_distilled": show}, f)
             env = dict(os.environ, HOME=home, PATH=os.path.join(home, "bin") + os.pathsep + os.environ["PATH"])
             env.pop("SUDD_SUBPROCESS", None)
+            env.pop("SUDD_PROVIDER", None)
+            env.pop("ANTIGRAVITY_AGENT", None)
             r = subprocess.run([sys.executable, PROMPT_HOOK], input=json.dumps({"prompt": "ช่วยแก้บั๊ก login หน่อย"}).encode(), env=env, capture_output=True)
             return json.loads(r.stdout)
 
