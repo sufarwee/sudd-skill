@@ -319,6 +319,13 @@ cd hotkey && ./build.sh && open build/SuddHotkey.app
 ```
 Copy text (`⌘C`) → press **`⌥⇧S`** → paste the distilled English spec (`⌘V`). No accessibility permission required.
 
+### Project Rules (`AGENTS.md`)
+
+Want your AI coding agent (Claude Code, `agy`, Codex, OpenCode, Cursor) to follow the same honest platform truths and layout rules when working on `sudd-skill`? Download [`AGENTS.md`](assets/downloads/AGENTS.md) and drop it in your project root:
+
+- Direct download: [`assets/downloads/AGENTS.md`](assets/downloads/AGENTS.md)
+- Repo file: [`AGENTS.md`](https://github.com/sufarwee/sudd-skill/blob/main/AGENTS.md)
+
 ## Troubleshooting
 
 | Problem | Try |
