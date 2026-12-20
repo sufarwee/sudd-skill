@@ -1,4 +1,13 @@
-# sudd (`/sudd`)
+<p align="center">
+  <a href="https://sufarwee.github.io/sudd-skill/">
+    <img src="https://raw.githubusercontent.com/sufarwee/sudd-skill/main/web-suddskill/assets/logo/mark-stack.svg" width="96" height="96" alt="sudd logo">
+  </a>
+</p>
+<h1 align="center">sudd (<code>/sudd</code>)</h1>
+<p align="center">
+  <a href="https://sufarwee.github.io/sudd-skill/"><img src="https://img.shields.io/badge/Website-sufarwee.github.io%2Fsudd--skill-ffc61a?style=for-the-badge&labelColor=0b0b0c" height="30" alt="Website"></a>
+  <a href="https://sufarwee.github.io/sudd-skill/th/"><img src="https://img.shields.io/badge/ภาษาไทย-Website%20TH-232328?style=for-the-badge&labelColor=0b0b0c" height="30" alt="Website Thai"></a>
+</p>
 
 [![Packaging & Installer Check](https://github.com/sufarwee/sudd-skill/actions/workflows/check.yml/badge.svg)](https://github.com/sufarwee/sudd-skill/actions/workflows/check.yml)
 [![npm version](https://img.shields.io/npm/v/sudd-skill.svg)](https://www.npmjs.com/package/sudd-skill)
