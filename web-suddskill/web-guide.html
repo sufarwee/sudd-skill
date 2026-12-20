@@ -53,9 +53,20 @@ th{color:var(--ink);font-family:var(--disp);font-size:14px}
 td{color:var(--dim)}
 .callout{background:#17150d;border:1px solid #ffc61a55;border-radius:14px;padding:16px 20px;margin-top:18px;color:var(--ink);font-size:15px}
 .callout b{color:var(--y)}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.btn{display:inline-block;padding:10px 20px;border-radius:999px;font:700 14.5px var(--disp);text-decoration:none}
+.btn.primary{background:var(--y);color:#000}
+.btn.ghost{border:1px solid var(--line);color:var(--ink);background:var(--panel)}
+.btn.ghost:hover{border-color:var(--y);color:var(--y)}
 footer{border-top:1px solid var(--line);padding:32px 0 52px;font-size:14px;color:var(--dim)}
 .mark{width:22px;height:22px;vertical-align:middle}
 </style>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-P3DD2N64"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
 </head>
 <body>
 <nav class="wrap">
@@ -68,6 +79,11 @@ footer{border-top:1px solid var(--line);padding:32px 0 52px;font-size:14px;color
     <h1>Web &amp; <em>Pre-send</em> Guide</h1>
     <p class="lead">Web and desktop chat apps have <b>no pre-submit hook</b> — raw non-English prompts reach the main model before any in-chat tool runs. To genuinely cut <b>input tokens</b> (including free plans), distill <em>before</em> sending using the Chromium extension or the macOS hotkey.</p>
     <div class="callout"><b>Honest status:</b> The browser extension currently supports <b>3 web sites only</b> (<code>claude.ai</code>, <code>chatgpt.com</code>, <code>gemini.google.com</code>). Qwen and DeepSeek web are prompt-only via <code>APP_PROMPT.md</code>.</div>
+    <div class="actions">
+      <a class="btn primary" href="assets/downloads/sudd-extension.zip" download>Download sudd-extension.zip (12 KB)</a>
+      <a class="btn ghost" href="assets/downloads/APP_PROMPT.md" download>Download APP_PROMPT.md</a>
+    </div>
+    <p style="margin-top:10px;font-size:14px">Unzip <code>sudd-extension.zip</code> and select the <b>entire <code>extension/</code> folder</b> when clicking <b>Load unpacked</b> (do not pick a single file inside it).</p>
   </header>
 
   <section id="extension">
@@ -84,8 +100,26 @@ footer{border-top:1px solid var(--line);padding:32px 0 52px;font-size:14px;color
     <p style="margin-top:12px">The bridge binds strictly to <code>127.0.0.1:8765</code> and logs savings under <code>extension</code> in <code>/sudd tools</code>.</p>
   </section>
 
+  <section id="usage">
+    <h2>2. How to Use the Extension (Step-by-Step)</h2>
+    <p><a href="assets/sudd-extension-usage.svg"><img src="assets/sudd-extension-usage.svg" width="960" height="250" alt="4-step flow: start bridge, type non-English prompt, press Alt+Shift+S or click sudd icon, send English to save input tokens" style="width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:16px;margin-top:16px"></a></p>
+    <ol style="margin-top:18px">
+      <li><b>Start the bridge</b> in Terminal (keep it open only while using the extension): <code>python3 ~/.claude/skills/sudd/scripts/sudd_bridge.py</code></li>
+      <li><b>Open a supported site:</b> <code>claude.ai</code>, <code>chatgpt.com</code>, or <code>gemini.google.com</code>.</li>
+      <li><b>Type your Thai / non-English prompt</b> in the chat composer. (English-only text is skipped automatically.)</li>
+      <li><b>Trigger distillation</b> by clicking the <b>sudd</b> icon on the toolbar or pressing <b>Alt+Shift+S</b> (rebind at <code>chrome://extensions/shortcuts</code>).</li>
+      <li><b>Review &amp; send:</b> The composer updates to crisp English and a backup is always copied to your clipboard. Press Enter/Send — the main model never sees the raw prompt.</li>
+    </ol>
+    <h3>Troubleshooting</h3>
+    <ul>
+      <li><b>Nothing happens / connection error:</b> Confirm <code>sudd_bridge.py</code> is still running on <code>127.0.0.1:8765</code>.</li>
+      <li><b>Text not replaced in the box:</b> Site DOM selectors can change; simply press <code>⌘V</code> / <code>Ctrl+V</code> — the distilled English is already on your clipboard.</li>
+      <li><b>Check saved tokens:</b> Run <code>/sudd tools</code> in your CLI to see savings tagged under <code>extension</code>.</li>
+    </ul>
+  </section>
+
   <section id="matrix">
-    <h2>2. Web &amp; Desktop App Support Matrix</h2>
+    <h2>3. Web &amp; Desktop App Support Matrix</h2>
     <div class="table"><table>
       <thead><tr><th>Surface</th><th>Method</th><th>Cuts input tokens?</th><th>Conditions / Status</th></tr></thead>
       <tbody>
@@ -102,7 +136,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 52px;font-size:14px;color
   </section>
 
   <section id="hotkey">
-    <h2>3. macOS Menu-Bar Hotkey (Any App or Website)</h2>
+    <h2>4. macOS Menu-Bar Hotkey (Any App or Website)</h2>
     <pre>cd hotkey &amp;&amp; ./build.sh &amp;&amp; open build/SuddHotkey.app</pre>
     <p style="margin-top:12px">Copy text (<code>⌘C</code>) → press <b>⌥⇧S</b> → paste crisp English (<code>⌘V</code>). No accessibility permission required, works on free plans everywhere, and logs savings under <code>hotkey</code> in <code>/sudd tools</code>.</p>
   </section>

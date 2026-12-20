@@ -53,9 +53,20 @@ th{color:var(--ink);font-family:var(--disp);font-size:14px}
 td{color:var(--dim)}
 .callout{background:#17150d;border:1px solid #ffc61a55;border-radius:14px;padding:16px 20px;margin-top:18px;color:var(--ink);font-size:15px}
 .callout b{color:var(--y)}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.btn{display:inline-block;padding:10px 20px;border-radius:999px;font:700 14.5px var(--disp);text-decoration:none}
+.btn.primary{background:var(--y);color:#000}
+.btn.ghost{border:1px solid var(--line);color:var(--ink);background:var(--panel)}
+.btn.ghost:hover{border-color:var(--y);color:var(--y)}
 footer{border-top:1px solid var(--line);padding:32px 0 52px;font-size:14px;color:var(--dim)}
 .mark{width:22px;height:22px;vertical-align:middle}
 </style>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-P3DD2N64"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
 </head>
 <body>
 <nav class="wrap">
@@ -68,6 +79,11 @@ footer{border-top:1px solid var(--line);padding:32px 0 52px;font-size:14px;color
     <h1>คู่มือใช้งานบน <em>Web</em> &amp; ดักก่อนส่ง</h1>
     <p class="lead">เว็บแชทและ Desktop App <b>ไม่มี pre-submit hook</b> — ข้อความไทยดิบจึงวิ่งเข้าโมเดลหลักก่อนเสมอ วิธีเดียวที่ลด <b>input token</b> ได้จริง (รวมแผนฟรี) คือกลั่นข้อความ<i>ก่อน</i>กดส่ง ด้วย Chromium extension หรือ macOS hotkey</p>
     <div class="callout"><b>สถานะตามจริง:</b> Extension รองรับเฉพาะ <b>3 เว็บเท่านั้น</b> (<code>claude.ai</code>, <code>chatgpt.com</code>, <code>gemini.google.com</code>) ส่วน Qwen และ DeepSeek เว็บใช้ได้แค่ <code>APP_PROMPT.md</code></div>
+    <div class="actions">
+      <a class="btn primary" href="../assets/downloads/sudd-extension.zip" download>ดาวน์โหลด sudd-extension.zip (12 KB)</a>
+      <a class="btn ghost" href="../assets/downloads/APP_PROMPT.md" download>ดาวน์โหลด APP_PROMPT.md</a>
+    </div>
+    <p style="margin-top:10px;font-size:14px">แตกไฟล์ <code>sudd-extension.zip</code> แล้วเลือก <b>ทั้งโฟลเดอร์ <code>extension/</code></b> ตอนกด <b>Load unpacked</b> (ไม่ต้องเลือกทีละไฟล์ข้างใน)</p>
   </header>
 
   <section id="extension">
@@ -84,8 +100,26 @@ footer{border-top:1px solid var(--line);padding:32px 0 52px;font-size:14px;color
     <p style="margin-top:12px">bridge รับเฉพาะ <code>127.0.0.1:8765</code> ในเครื่อง และบันทึกสถิติแยกเป็น <code>extension</code> ใน <code>/sudd tools</code></p>
   </section>
 
+  <section id="usage">
+    <h2>2. วิธีใช้งาน Extension ทีละขั้น</h2>
+    <p><a href="../assets/sudd-extension-usage.th.svg"><img src="../assets/sudd-extension-usage.th.svg" width="960" height="250" alt="แผนภาพ 4 ขั้นตอน: 1 รัน bridge, 2 พิมพ์ภาษาไทย, 3 กด Alt+Shift+S หรือคลิกไอคอน sudd, 4 กดส่งภาษาอังกฤษเพื่อลด input token จริง" style="width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:16px;margin-top:16px"></a></p>
+    <ol style="margin-top:18px">
+      <li><b>รัน bridge ค้างไว้</b> ใน Terminal (เปิดเฉพาะตอนใช้งาน): <code>python3 ~/.claude/skills/sudd/scripts/sudd_bridge.py</code></li>
+      <li><b>เปิดเว็บที่รองรับ:</b> <code>claude.ai</code>, <code>chatgpt.com</code> หรือ <code>gemini.google.com</code></li>
+      <li><b>พิมพ์ภาษาไทย / ภาษาอื่น</b> ในช่องแชทตามปกติ <i>(ถ้าเป็นอังกฤษล้วนระบบจะข้ามให้เอง)</i></li>
+      <li><b>สั่งกลั่นก่อนส่ง</b> โดยคลิกไอคอน <b>sudd</b> บนแถบเบราว์เซอร์ หรือกด <b>Alt+Shift+S</b> <i>(เปลี่ยนปุ่มได้ที่ <code>chrome://extensions/shortcuts</code>)</i></li>
+      <li><b>ตรวจแล้วกดส่ง:</b> ช่องพิมพ์จะเปลี่ยนเป็นสเปกภาษาอังกฤษ พร้อมก๊อปลง clipboard สำรองไว้เสมอ — โมเดลหลักจะไม่เห็นข้อความไทยดิบเลย</li>
+    </ol>
+    <h3>แก้ปัญหาเบื้องต้น</h3>
+    <ul>
+      <li><b>กดแล้วไม่ทำงาน / เชื่อมต่อไม่ได้:</b> เช็กว่ายังรัน <code>sudd_bridge.py</code> ค้างไว้อยู่ที่ <code>127.0.0.1:8765</code></li>
+      <li><b>ข้อความในช่องไม่เปลี่ยน:</b> ถ้าเว็บปรับหน้าตาช่องพิมพ์ ให้กด <code>⌘V</code> / <code>Ctrl+V</code> ได้เลย เพราะระบบก๊อปภาษาอังกฤษลง clipboard ไว้แล้ว</li>
+      <li><b>ดูยอดประหยัด:</b> พิมพ์ <code>/sudd tools</code> ใน CLI จะเห็นยอดแยกอยู่ในชื่อ <code>extension</code></li>
+    </ul>
+  </section>
+
   <section id="matrix">
-    <h2>2. ตารางสถานะ Web &amp; Desktop App ตามความจริง</h2>
+    <h2>3. ตารางสถานะ Web &amp; Desktop App ตามความจริง</h2>
     <div class="table"><table>
       <thead><tr><th>แพลตฟอร์ม</th><th>วิธีเชื่อมต่อ</th><th>ลด input token จริง?</th><th>เงื่อนไข / สถานะ</th></tr></thead>
       <tbody>
@@ -102,7 +136,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 52px;font-size:14px;color
   </section>
 
   <section id="hotkey">
-    <h2>3. macOS Menu-Bar Hotkey (ใช้ได้ทุกแอปและทุกเว็บ)</h2>
+    <h2>4. macOS Menu-Bar Hotkey (ใช้ได้ทุกแอปและทุกเว็บ)</h2>
     <pre>cd hotkey &amp;&amp; ./build.sh &amp;&amp; open build/SuddHotkey.app</pre>
     <p style="margin-top:12px">ก๊อปข้อความ (<code>⌘C</code>) → กด <b>⌥⇧S</b> → วางสเปกอังกฤษ (<code>⌘V</code>) ไม่ต้องขอสิทธิ์ Accessibility ใช้ได้กับแผนฟรีทุกแอป และนับสถิติแยกเป็น <code>hotkey</code> ใน <code>/sudd tools</code></p>
   </section>
