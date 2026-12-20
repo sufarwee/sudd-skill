@@ -320,7 +320,7 @@ def estimate_tokens(text):
 
 def make_bar(pct):
     filled = max(0, min(10, round(pct / 10)))
-    return "█" * filled + "░" * (10 - filled)
+    return "▰" * filled + "▱" * (10 - filled)
 
 
 def format_savings(raw_tok, out_tok, level, model):
@@ -825,15 +825,17 @@ def _heatmap(daily, weeks=14):
     start = today - timedelta(days=today.weekday() + 7 * (weeks - 1))
     vals = [b["saved"] for b in daily.values() if b["saved"] > 0]
     top = max(vals) if vals else 1
-    rows = []
+    rows = ["  Heatmap (tokens saved per day)"]
     for wd, name in enumerate(("Mon", "", "Wed", "", "Fri", "", "Sun")):
-        cells = ""
+        cells = []
         for w in range(weeks):
             d = start + timedelta(days=w * 7 + wd)
             v = daily.get(d.strftime("%Y-%m-%d"), {}).get("saved", 0)
-            cells += " " if d > today else ("·" if v <= 0 else "░▒▓█"[min(3, v * 4 // (top + 1))])
-        rows.append(f"  {name:<4}{cells}")
-    return "\n".join(rows) + f"\n  {'':<4}Less ░▒▓█ More   (tokens saved per day, last {weeks} weeks)"
+            cells.append(" " if d > today else ("·" if v <= 0 else "░▒▓█"[min(3, v * 4 // (top + 1))]))
+        rows.append(f"  {name:<5}" + " ".join(cells))
+    rows.append("")
+    rows.append(f"  {'':<5}Less · ░ ▒ ▓ █ More   (last {weeks} weeks)")
+    return "\n".join(rows)
 
 
 def _status_tui():
@@ -872,6 +874,7 @@ def _status_tui():
                 if x + len(txt) < w:
                     scr.addstr(0, x, txt, curses.A_REVERSE if i == cur else curses.A_NORMAL)
                 x += len(txt) + 1
+            scr.addnstr(1, 1, "─" * max(1, w - 2), w - 2, curses.A_DIM)
             body = stats_pages[period_idx] if tabs[cur][1] == "stats" else pages[cur]
             room = max(1, h - 3)
             top = max(0, min(top, len(body) - room))
@@ -960,7 +963,8 @@ def show_status(tab="all", period="all"):
     yday = (now.date() - timedelta(days=1)).strftime("%Y-%m-%d")
     allt = {"count": s.get("count", 0), "raw": s.get("total_raw_tokens", 0), "saved": s.get("total_raw_tokens", 0) - s.get("total_distilled_tokens", 0)}
     head = f"  {'Period':<11}{'Prompts':>8}   {'Tokens saved':<20}{'Fewer tokens'}"
-    table = [head] + [row(l, b) for l, b in (("Today", daily.get(now.strftime("%Y-%m-%d"), zero)), ("Yesterday", daily.get(yday, zero)), ("This week", weekly.get(f"{iy}-W{iw:02d}", zero)), ("This month", monthly.get(now.strftime("%Y-%m"), zero)), ("All time", allt))]
+    sep = "  " + "─" * 56
+    table = [head, sep] + [row(l, b) for l, b in (("Today", daily.get(now.strftime("%Y-%m-%d"), zero)), ("Yesterday", daily.get(yday, zero)), ("This week", weekly.get(f"{iy}-W{iw:02d}", zero)), ("This month", monthly.get(now.strftime("%Y-%m"), zero)), ("All time", allt))]
     sections["usage"] = "\n".join(table)
     io_buckets = {
         "input": {"count": 0, "raw": 0, "saved": 0},
@@ -980,11 +984,13 @@ def show_status(tab="all", period="all"):
     io_head = f"  {'Direction':<11}{'Items':>8}   {'Tokens saved':<20}{'Fewer tokens'}"
     sections["io"] = "\n".join([
         io_head,
+        sep,
         row("Input", io_buckets["input"]),
         row("Output", io_buckets["output"]),
+        "",
         "  Tip: disable output rule with `distill.py --en-output off` (or `--output off` for Phase 2 translate).",
     ])
-    sections["days"] = "  Last 7 days\n" + "\n".join(row(k, b) for k, b in sorted(daily.items())[-7:])
+    sections["days"] = "  Last 7 days\n" + sep + "\n" + "\n".join(row(k, b) for k, b in sorted(daily.items())[-7:])
     by = defaultdict(lambda: [0, 0])
     for e in entries:
         m = by[e.get("model") or "?"]
@@ -996,9 +1002,9 @@ def show_status(tab="all", period="all"):
         t[0] += 1
         t[1] += (e.get("raw_tokens", 0) - e.get("distilled_tokens", 0)) if e.get("type", "input") == "input" else 0
     tot_saved = sum(v[1] for v in bt.values()) or 1  # shares are of the net total
-    sections["tools"] = "  Tool                          Prompts   Tokens saved   Share\n" + "\n".join(
+    sections["tools"] = "  Tool                          Prompts   Tokens saved   Share\n" + sep + "\n" + "\n".join(
         f"  {k:<30}{n:>7}   {'~{:,}'.format(t):<13}{round(t * 100 / tot_saved):>4}%" for k, (n, t) in sorted(bt.items(), key=lambda kv: -kv[1][1])
-    ) + "\n  Source = the CLI that ran sudd (best effort; older entries were not tagged)."
+    ) + "\n\n  Source = the CLI that ran sudd (best effort; older entries were not tagged)."
     sections["models"] = "  By lite model: " + " · ".join(f"{k} {n} prompts, ~{t:,} tokens" for k, (n, t) in sorted(by.items(), key=lambda kv: -kv[1][0])) if by else ""
     best, cur = _streaks(daily)
     top_day = max(daily.items(), key=lambda kv: kv[1]["saved"])[0] if daily else "-"
@@ -1009,19 +1015,19 @@ def show_status(tab="all", period="all"):
     stats_parts = []
     if period == "weekly":
         w_rows = [row(k, b) for k, b in sorted(weekly.items())[-8:]] if weekly else ["  No weekly data yet."]
-        stats_parts.append("  Period: Weekly (last 8 weeks)\n" + head + "\n" + "\n".join(w_rows))
+        stats_parts.append("  Period: Weekly (last 8 weeks)\n" + head + "\n" + sep + "\n" + "\n".join(w_rows))
     elif period == "monthly":
         m_rows = [row(k, b) for k, b in sorted(monthly.items())[-12:]] if monthly else ["  No monthly data yet."]
-        stats_parts.append("  Period: Monthly (last 12 months)\n" + head + "\n" + "\n".join(m_rows))
+        stats_parts.append("  Period: Monthly (last 12 months)\n" + head + "\n" + sep + "\n" + "\n".join(m_rows))
     elif period == "daily":
         d_rows = [row(k, b) for k, b in sorted(daily.items())[-7:]] if daily else ["  No daily data yet."]
-        stats_parts.append("  Period: Daily (last 7 days)\n" + head + "\n" + "\n".join(d_rows))
+        stats_parts.append("  Period: Daily (last 7 days)\n" + head + "\n" + sep + "\n" + "\n".join(d_rows))
     else:
         stats_parts.append(sections["usage"])
         if weekly:
-            stats_parts.append("  Weekly (last 4 weeks)\n" + "\n".join(row(k, b) for k, b in sorted(weekly.items())[-4:]))
+            stats_parts.append("  Weekly (last 4 weeks)\n" + sep + "\n" + "\n".join(row(k, b) for k, b in sorted(weekly.items())[-4:]))
         if monthly:
-            stats_parts.append("  Monthly (last 6 months)\n" + "\n".join(row(k, b) for k, b in sorted(monthly.items())[-6:]))
+            stats_parts.append("  Monthly (last 6 months)\n" + sep + "\n" + "\n".join(row(k, b) for k, b in sorted(monthly.items())[-6:]))
     if daily:
         stats_parts.append(_heatmap(daily))
     stats_parts.append(_kv([

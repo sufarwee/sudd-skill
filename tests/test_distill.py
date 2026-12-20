@@ -76,14 +76,14 @@ class DistillTests(unittest.TestCase):
     def test_stats_heatmap_always_on_and_period_filters(self):
         self.mod.record_stats("ช่วยแก้บั๊ก login ให้หน่อยครับ มันค้างมาก", "Fix login bug.", "L1", "haiku")
         all_out = self._run_cli(["--status", "stats"]).stdout
-        self.assertIn("Less ░▒▓█ More", all_out)
+        self.assertIn("Less · ░ ▒ ▓ █ More", all_out)
         self.assertIn("Active days", all_out)
         week_out = self._run_cli(["--status", "stats", "week"]).stdout
         self.assertIn("Period: Weekly", week_out)
-        self.assertIn("Less ░▒▓█ More", week_out)
+        self.assertIn("Less · ░ ▒ ▓ █ More", week_out)
         month_out = self._run_cli(["--status", "stats", "month"]).stdout
         self.assertIn("Period: Monthly", month_out)
-        self.assertIn("Less ░▒▓█ More", month_out)
+        self.assertIn("Less · ░ ▒ ▓ █ More", month_out)
         self.assertIn("Weekly", self._run_cli(["-s", "week"]).stdout)
         self.assertIn("Monthly", self._run_cli(["-s", "month"]).stdout)
 

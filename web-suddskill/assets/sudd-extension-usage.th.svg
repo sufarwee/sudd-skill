@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 250" width="960" height="250" font-family="Lexend, Sarabun, ui-sans-serif, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">วิธีใช้งาน sudd Chromium Extension</title>
+  <desc id="d">ขั้นตอน 4 ข้อ: 1 รัน bridge ในเครื่อง, 2 พิมพ์ภาษาไทยบน claude.ai, chatgpt.com หรือ gemini.google.com, 3 กดไอคอน sudd หรือ Alt+Shift+S, 4 กดส่งภาษาอังกฤษเพื่อลด input token จริง</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#ffc61a"/>
+    </marker>
+  </defs>
+  <rect width="960" height="250" rx="14" fill="#0b0b0c"/>
+
+  <!-- Step 1 -->
+  <rect x="24" y="34" width="206" height="176" rx="14" fill="#141416" stroke="#2a2a2e" stroke-width="1.5"/>
+  <rect x="40" y="50" width="76" height="24" rx="12" fill="#232328"/>
+  <text x="78" y="66" text-anchor="middle" fill="#ffc61a" font-size="11.5" font-weight="700">ขั้นที่ 1</text>
+  <text x="127" y="102" text-anchor="middle" fill="#f3f2ec" font-size="15" font-weight="700">รัน Bridge</text>
+  <rect x="40" y="118" width="174" height="30" rx="8" fill="#0b0b0c" stroke="#2a2a2e"/>
+  <text x="127" y="137" text-anchor="middle" fill="#a4a29a" font-family="JetBrains Mono, monospace" font-size="10.2">python3 sudd_bridge.py</text>
+  <text x="127" y="170" text-anchor="middle" fill="#a4a29a" font-size="11.5">127.0.0.1:8765 ในเครื่อง</text>
+  <text x="127" y="188" text-anchor="middle" fill="#a4a29a" font-size="11">เปิด Terminal ค้างไว้</text>
+
+  <line x1="230" y1="122" x2="256" y2="122" stroke="#ffc61a" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Step 2 -->
+  <rect x="262" y="34" width="206" height="176" rx="14" fill="#141416" stroke="#2a2a2e" stroke-width="1.5"/>
+  <rect x="278" y="50" width="76" height="24" rx="12" fill="#232328"/>
+  <text x="316" y="66" text-anchor="middle" fill="#ffc61a" font-size="11.5" font-weight="700">ขั้นที่ 2</text>
+  <text x="365" y="102" text-anchor="middle" fill="#f3f2ec" font-size="15" font-weight="700">พิมพ์ข้อความ</text>
+  <text x="365" y="130" text-anchor="middle" fill="#a4a29a" font-size="11.5">claude.ai · chatgpt.com</text>
+  <text x="365" y="148" text-anchor="middle" fill="#a4a29a" font-size="11.5">gemini.google.com</text>
+  <text x="365" y="174" text-anchor="middle" fill="#f3f2ec" font-size="11.5">พิมพ์ไทย / ภาษาอื่น</text>
+  <text x="365" y="191" text-anchor="middle" fill="#a4a29a" font-size="10.5">(อังกฤษล้วนจะข้ามให้เอง)</text>
+
+  <line x1="468" y1="122" x2="494" y2="122" stroke="#ffc61a" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Step 3 -->
+  <rect x="500" y="34" width="206" height="176" rx="14" fill="#1a1608" stroke="#ffc61a" stroke-width="2"/>
+  <rect x="516" y="50" width="76" height="24" rx="12" fill="#ffc61a"/>
+  <text x="554" y="66" text-anchor="middle" fill="#0b0b0c" font-size="11.5" font-weight="700">ขั้นที่ 3</text>
+  <text x="603" y="102" text-anchor="middle" fill="#ffc61a" font-size="15" font-weight="700">กลั่นก่อนส่ง</text>
+  <rect x="530" y="118" width="146" height="30" rx="8" fill="#0b0b0c" stroke="#ffc61a66"/>
+  <text x="603" y="137" text-anchor="middle" fill="#f3f2ec" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600">Alt + Shift + S</text>
+  <text x="603" y="170" text-anchor="middle" fill="#f3f2ec" font-size="11.5">หรือคลิกไอคอน sudd</text>
+  <text x="603" y="188" text-anchor="middle" fill="#a4a29a" font-size="10.8">+ ก๊อป clipboard สำรอง</text>
+
+  <line x1="706" y1="122" x2="732" y2="122" stroke="#ffc61a" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Step 4 -->
+  <rect x="738" y="34" width="198" height="176" rx="14" fill="#141416" stroke="#2a2a2e" stroke-width="1.5"/>
+  <rect x="754" y="50" width="76" height="24" rx="12" fill="#232328"/>
+  <text x="792" y="66" text-anchor="middle" fill="#ffc61a" font-size="11.5" font-weight="700">ขั้นที่ 4</text>
+  <text x="837" y="102" text-anchor="middle" fill="#f3f2ec" font-size="15" font-weight="700">กดส่งอังกฤษ</text>
+  <text x="837" y="130" text-anchor="middle" fill="#f3f2ec" font-size="11.5">ข้อความไทยไม่เข้า</text>
+  <text x="837" y="148" text-anchor="middle" fill="#f3f2ec" font-size="11.5">โมเดลหลักเลย</text>
+  <text x="837" y="174" text-anchor="middle" fill="#ffc61a" font-size="11.5" font-weight="600">ลด input token จริง</text>
+  <text x="837" y="191" text-anchor="middle" fill="#a4a29a" font-size="10.8">ดูยอด: /sudd tools</text>
+
+  <text x="480" y="232" text-anchor="middle" fill="#a4a29a" font-size="11.5">รองรับ Chrome, Brave, Edge, Arc, Vivaldi, Opera · ใช้แผนฟรีได้ · bridge อยู่ในเครื่อง 100%</text>
+</svg>
