@@ -17,6 +17,7 @@
 - **Token control:** set the input level and the reply level separately. Very short prompts can come out longer. *In chat auto mode the main model still receives your original message and loads the skill.*
 - **No model switching:** it never runs `/model`, so your prompt cache survives.
 - **Works with:** Claude Code, Antigravity (`agy`), Gemini CLI, OpenCode, Codex, JCode, Qwen, DeepSeek Harness (Mac/Windows), GLM, Kimi, and Trae.
+- **Chat apps and web too:** `sudd` includes two free pre-send tools — a macOS menu-bar hotkey and a browser extension — that distill text *before* it enters Claude, Gemini or ChatGPT (app or web), so input tokens are genuinely reduced there too (see [Desktop and web apps](#desktop-and-web-apps)).
 
 **Author:** Sufarwee Dunyamat (SufarweeDeDev) — Full Stack Developer, SEO Expert, SEM Specialist, DevOps — https://github.com/sufarwee — sufarwee@gmail.com  
 **Repo:** https://github.com/sufarwee/sudd-skill • **License:** Apache-2.0
@@ -101,21 +102,29 @@ I (the author) only have some of these tools. Please test the rest and send the 
 
 <table>
 <tr>
-<td width="33%" align="center" valign="top"><a href="https://raw.githubusercontent.com/sufarwee/sudd-skill/main/docs/assets/shots/claude-code.webp"><img src="https://raw.githubusercontent.com/sufarwee/sudd-skill/main/docs/assets/shots/claude-code.webp" alt="/sudd in Claude Code" width="100%"></a><br><sub>Claude Code</sub></td>
-<td width="33%" align="center" valign="top"><a href="https://raw.githubusercontent.com/sufarwee/sudd-skill/main/docs/assets/shots/antigravity-cli.webp"><img src="https://raw.githubusercontent.com/sufarwee/sudd-skill/main/docs/assets/shots/antigravity-cli.webp" alt="/sudd in Antigravity CLI" width="100%"></a><br><sub>Antigravity CLI</sub></td>
-<td width="33%" align="center" valign="top"><a href="https://raw.githubusercontent.com/sufarwee/sudd-skill/main/docs/assets/shots/antigravity-app.webp"><img src="https://raw.githubusercontent.com/sufarwee/sudd-skill/main/docs/assets/shots/antigravity-app.webp" alt="/sudd in Antigravity app" width="100%"></a><br><sub>Antigravity app</sub></td>
+<td width="50%" align="center" valign="top"><a href="https://raw.githubusercontent.com/sufarwee/sudd-skill/main/docs/assets/shots/claude-code.webp"><img src="https://raw.githubusercontent.com/sufarwee/sudd-skill/main/docs/assets/shots/claude-code.webp" alt="/sudd in Claude Code" width="100%"></a><br><sub>Claude Code CLI</sub></td>
+<td width="50%" align="center" valign="top"><a href="https://raw.githubusercontent.com/sufarwee/sudd-skill/main/docs/assets/shots/antigravity-cli.webp"><img src="https://raw.githubusercontent.com/sufarwee/sudd-skill/main/docs/assets/shots/antigravity-cli.webp" alt="/sudd in Antigravity CLI" width="100%"></a><br><sub>Antigravity CLI</sub></td>
 </tr>
 <tr>
-<td width="33%" align="center" valign="top"><a href="https://raw.githubusercontent.com/sufarwee/sudd-skill/main/docs/assets/shots/gemini-cli.webp"><img src="https://raw.githubusercontent.com/sufarwee/sudd-skill/main/docs/assets/shots/gemini-cli.webp" alt="/sudd in Gemini CLI" width="100%"></a><br><sub>Gemini CLI</sub></td>
-<td width="33%" align="center" valign="top"><a href="https://raw.githubusercontent.com/sufarwee/sudd-skill/main/docs/assets/shots/codex-app.webp"><img src="https://raw.githubusercontent.com/sufarwee/sudd-skill/main/docs/assets/shots/codex-app.webp" alt="/sudd in Codex (ChatGPT app)" width="100%"></a><br><sub>Codex (ChatGPT app)</sub></td>
-<td width="33%" align="center" valign="top"><a href="https://raw.githubusercontent.com/sufarwee/sudd-skill/main/docs/assets/shots/opencode-cli.webp"><img src="https://raw.githubusercontent.com/sufarwee/sudd-skill/main/docs/assets/shots/opencode-cli.webp" alt="/sudd in OpenCode CLI" width="100%"></a><br><sub>OpenCode CLI</sub></td>
-</tr>
-<tr>
-<td width="33%" align="center" valign="top"><a href="https://raw.githubusercontent.com/sufarwee/sudd-skill/main/docs/assets/shots/opencode-app.webp"><img src="https://raw.githubusercontent.com/sufarwee/sudd-skill/main/docs/assets/shots/opencode-app.webp" alt="/sudd in OpenCode app" width="100%"></a><br><sub>OpenCode app</sub></td>
-<td width="33%" align="center" valign="top"><a href="https://raw.githubusercontent.com/sufarwee/sudd-skill/main/docs/assets/shots/jcode.webp"><img src="https://raw.githubusercontent.com/sufarwee/sudd-skill/main/docs/assets/shots/jcode.webp" alt="/sudd in JCode" width="100%"></a><br><sub>JCode</sub></td>
-<td width="33%" align="center" valign="top"><a href="https://raw.githubusercontent.com/sufarwee/sudd-skill/main/docs/assets/shots/deepseek-harness.webp"><img src="https://raw.githubusercontent.com/sufarwee/sudd-skill/main/docs/assets/shots/deepseek-harness.webp" alt="/sudd in DeepSeek Harness" width="100%"></a><br><sub>DeepSeek Harness</sub></td>
+<td width="50%" align="center" valign="top"><a href="https://raw.githubusercontent.com/sufarwee/sudd-skill/main/docs/assets/shots/opencode-cli.webp"><img src="https://raw.githubusercontent.com/sufarwee/sudd-skill/main/docs/assets/shots/opencode-cli.webp" alt="/sudd in OpenCode CLI" width="100%"></a><br><sub>OpenCode CLI</sub></td>
+<td width="50%" align="center" valign="top"><a href="https://raw.githubusercontent.com/sufarwee/sudd-skill/main/docs/assets/shots/jcode.webp"><img src="https://raw.githubusercontent.com/sufarwee/sudd-skill/main/docs/assets/shots/jcode.webp" alt="/sudd in JCode" width="100%"></a><br><sub>JCode CLI</sub></td>
 </tr>
 </table>
+
+<details>
+<summary>Desktop app screenshots (4)</summary>
+<br>
+<table>
+<tr>
+<td width="50%" align="center" valign="top"><a href="https://raw.githubusercontent.com/sufarwee/sudd-skill/main/docs/assets/shots/codex-app.webp"><img src="https://raw.githubusercontent.com/sufarwee/sudd-skill/main/docs/assets/shots/codex-app.webp" alt="/sudd in Codex (ChatGPT app)" width="100%"></a><br><sub>Codex (ChatGPT app)</sub></td>
+<td width="50%" align="center" valign="top"><a href="https://raw.githubusercontent.com/sufarwee/sudd-skill/main/docs/assets/shots/antigravity-app.webp"><img src="https://raw.githubusercontent.com/sufarwee/sudd-skill/main/docs/assets/shots/antigravity-app.webp" alt="/sudd in Antigravity app" width="100%"></a><br><sub>Antigravity app</sub></td>
+</tr>
+<tr>
+<td width="50%" align="center" valign="top"><a href="https://raw.githubusercontent.com/sufarwee/sudd-skill/main/docs/assets/shots/opencode-app.webp"><img src="https://raw.githubusercontent.com/sufarwee/sudd-skill/main/docs/assets/shots/opencode-app.webp" alt="/sudd in OpenCode app" width="100%"></a><br><sub>OpenCode app</sub></td>
+<td width="50%" align="center" valign="top"><a href="https://raw.githubusercontent.com/sufarwee/sudd-skill/main/docs/assets/shots/deepseek-harness.webp"><img src="https://raw.githubusercontent.com/sufarwee/sudd-skill/main/docs/assets/shots/deepseek-harness.webp" alt="/sudd in DeepSeek Harness" width="100%"></a><br><sub>DeepSeek Harness</sub></td>
+</tr>
+</table>
+</details>
 
 ## Preview (Claude Code & Antigravity `agy` CLI)
 
@@ -133,6 +142,7 @@ I (the author) only have some of these tools. Please test the rest and send the 
 - **Auto rule:** added once to `CLAUDE.md`, `GEMINI.md`, `AGENTS.md`, and `QWEN.md`.
 - **Stats:** `~/.sudd/stats.json` and `history.jsonl`.
 - **Skill** (`SKILL.md` + `distill.py`):
+- **Pre-send tools** (macOS hotkey app source + browser extension): `hotkey/` and `extension/` in the repo; the engine scripts (`sudd_clip.py`, `sudd_bridge.py`) live in the skill's `scripts/` folder and are copied to every install.
 
 | Tool | Skill folder |
 | :--- | :--- |
@@ -349,12 +359,26 @@ python3 ~/.claude/skills/sudd/scripts/distill.py -h                    # Help
 
 ### Desktop and web apps
 
-These run the instructions only, not `distill.py`. Gemini and ChatGPT chat have no `/sudd` command: ask in plain words.
+These run instructions only, not `distill.py`. Gemini and ChatGPT chat have no `/sudd` command: ask in plain words.
 
 - **ChatGPT:** paste [`APP_PROMPT.md`](https://github.com/sufarwee/sudd-skill/blob/main/APP_PROMPT.md) into Settings → Personalization → Custom Instructions.
 - **Gemini (web and Mac app):** at [gemini.google.com](https://gemini.google.com/), go to Customize (or More) → Skills → Upload, and choose [`SKILL.md`](https://github.com/sufarwee/sudd-skill/blob/main/skills/sudd/SKILL.md). Or paste `APP_PROMPT.md` into a new Gem.
 - **Claude app, Chat tab:** upload `SKILL.md` under [Settings → Capabilities → Skills](https://claude.ai/settings/capabilities), or paste `APP_PROMPT.md` into a Project.
 - **Claude app, Code tab** (paid plans): picks up the installed skill automatically.
+
+**How much do chat apps actually save?** On any chat app the raw prompt reaches the main model *before* `sudd` can act, so the instructions/MCP route does **not** reduce input tokens (that turn costs slightly more). What still works everywhere:
+
+- **Output discipline** (`/sudd output level L0–L3`): the distilled English carries a "reply briefly / in the right language" constraint, so the main model answers concisely — fewer output tokens.
+- **Chores** ("list files in folder", …) save tokens anywhere the model can run them locally.
+
+**Pre-send tools (real input savings, no paid plan).** To cut the input too, `sudd` ships two tools that distill *before* the text enters any app, so the main model never sees the original:
+
+| Tool | Where it works | How it is used |
+|---|---|---|
+| **Menu-bar hotkey** ([`hotkey/`](hotkey/README.md)) | Any desktop app: Claude, Gemini, ChatGPT, DeepSeek Harness, Antigravity… | copy text → press **⌥⇧S** → clipboard becomes the English spec → **⌘V** |
+| **Browser extension** ([`extension/`](extension/README.md)) | claude.ai, chatgpt.com, gemini.google.com | click the toolbar icon or **Alt+Shift+S** to rewrite the composer before send |
+
+Both call the same `distill.py` with a source tag — `hotkey` / `extension` — that shows in `/sudd tools`, and reuse your configured lite provider, so the small model is cheap or free (OpenRouter `openrouter/free`, Google AI Studio, Ollama…). Start the extension's local bridge with `python3 ~/.claude/skills/sudd/scripts/sudd_bridge.py`; build the hotkey with `hotkey/build.sh`. Everything stays on your machine.
 
 ### Update and uninstall
 
@@ -399,6 +423,8 @@ uvx --from sudd-skill sudd-install
 ```bash
 pip install sudd-skill && sudd-install
 ```
+
+**แอปแชท + เว็บ (ประหยัด input จริง):** ในแอปแชท พรอมต์ดิบต้องเข้าโมเดลหลักก่อน คำสั่ง/instructions ในแอปไม่ลด input token (รอบนั้นแพงขึ้นเล็กน้อย) — วิธีลดจริงคือ**ดักก่อนส่ง**: ก๊อปข้อความไทย → กด **⌥⇧S** (hotkey macOS ใน `hotkey/`) → คลิปบอร์ดกลายเป็นอังกฤษ → แล้ว **⌘V** วางในแอปไหนก็ได้ หรือใช้ extension (`extension/`) rewrite ช่องพิมพ์บน claude.ai / chatgpt.com / gemini.google.com ก่อนส่ง ทั้งสองเรียก `distill.py` ตัวเดียวกับ CLI บันทึกสถิติแยกเป็น `hotkey` / `extension` ใน `/sudd tools` ใช้ได้กับแผนฟรี ไม่ต้องเปิดคอมทิ้ง
 
 อ่านฉบับเต็ม: [README.th.md](https://github.com/sufarwee/sudd-skill/blob/main/README.th.md)
 

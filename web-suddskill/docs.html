@@ -51,7 +51,7 @@ nav div{display:flex;gap:22px}
 h1,h2{font-family:var(--disp);font-weight:700;line-height:1.1;letter-spacing:-.025em;text-wrap:balance}
 h1{font-size:clamp(2.4rem,4.4vw,3.6rem)}
 h2{font-size:clamp(1.8rem,3.4vw,2.8rem);margin-bottom:14px}
-p{max-width:56ch;color:var(--dim)}
+p{color:var(--dim)}
 em{font-style:normal;color:var(--y)}
 .hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:24px;align-items:center;min-height:min(calc(100vh - 80px),760px);padding-bottom:48px}
 .hero p{margin:22px 0 30px}
@@ -80,7 +80,7 @@ figcaption{font-size:14px;color:var(--dim);margin-top:8px}
 .shot{width:100%;border:1px solid var(--line);border-radius:16px;display:block}
 .tools{display:flex;flex-wrap:wrap;gap:10px 30px;font:500 clamp(1.1rem,2.4vw,1.7rem) var(--disp);list-style:none;padding:0;margin-top:26px}
 .tools li:nth-child(3n+1){color:var(--y)}
-details{border-bottom:1px solid var(--line);padding:18px 0;max-width:760px}
+details{border-bottom:1px solid var(--line);padding:18px 0}
 summary{cursor:pointer;font:700 1.15rem var(--disp)}
 summary::marker{color:var(--y)}
 details p{margin-top:10px}
@@ -111,7 +111,7 @@ svg.mark{display:inline-block;width:.95em;height:1.34em;vertical-align:-.28em;ma
 </head>
 <body>
 <nav class="wrap"><a href="index.html" style="text-decoration:none"><b><svg class="mark" viewBox="14 0 68 96" aria-hidden="true"><path d="M52 4C56 22 78 34 78 60c0 18-13 31-30 31S18 78 18 61c0-13 7-22 14-29 1 8 4 13 9 15C38 30 42 15 52 4Z" fill="#ffc61a"/><path d="M48 4C60 25 79 41 79 61a31 30 0 0 1-62 0C17 41 36 25 48 4Z" fill="#0b0b0c" transform="translate(48 85) scale(.45) translate(-48 -91)"/></svg>sudd</b></a>
-  <div><a href="docs.html">Docs</a><a href="about.html">About</a><a class="lang" href="th/docs.html" lang="th">ไทย</a><a class="ghlink" href="https://github.com/sufarwee/sudd-skill" aria-label="GitHub repository" title="GitHub"><svg class="gh" viewBox="0 0 16 16" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a></div>
+  <div><a href="why-sudd.html">Why sudd</a><a href="docs.html">Docs</a><a href="about.html">About</a><a class="lang" href="th/docs.html" lang="th">ไทย</a><a class="ghlink" href="https://github.com/sufarwee/sudd-skill" aria-label="GitHub repository" title="GitHub"><svg class="gh" viewBox="0 0 16 16" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a></div>
 </nav>
 <div class="wrap docs"><aside aria-label="On this page"><a href="#install">Install</a><a href="#install-options">Install options</a><a href="#update">Update</a><a href="#uninstall">Uninstall</a><a href="#commands-in-chat">Commands in chat</a><a href="#word-trigger-file-and-web-dev-chores-that-cost-no-tokens">Word-trigger: file and web-dev chores that cost no tokens</a><a href="#terminal-commands">Terminal commands</a><a href="#where-you-see-the-stats">Where you see the stats</a><a href="#benchmark-should-replies-be-in-english">Benchmark: should replies be in English?</a><a href="#levels">Levels</a><a href="#settings-file">Settings file</a><a href="#providers">Providers</a><a href="#apps">Apps</a><a href="#troubleshooting">Troubleshooting</a></aside>
 <article><h1>Documentation</h1>
@@ -430,7 +430,7 @@ python3 <span class="pl-k">~</span>/.claude/skills/sudd/scripts/distill.py --upd
 <tr>
 <td>Last line of each reply, or <code>/sudd stats</code>
 </td>
-<td>Codex CLI, Gemini CLI, OpenCode, JCode, others (no custom status line support)</td>
+<td>Codex CLI, OpenCode, JCode, others (no custom status line support)</td>
 </tr>
 </tbody>
 </table>
@@ -744,7 +744,7 @@ python3 <span class="pl-k">~</span>/.claude/skills/sudd/scripts/distill.py --upd
 <tbody>
 <tr>
 <td><strong>Coding CLIs &amp; Agent Apps</strong></td>
-<td>Claude Code, Antigravity (<code>agy</code>), Gemini CLI, OpenCode, Codex CLI/App, JCode, Qwen CLI, DeepSeek Harness (Mac/Win), GLM, Kimi CLI, Trae</td>
+<td>Claude Code, Antigravity (<code>agy</code>), OpenCode, Codex CLI/App, JCode, Qwen CLI, DeepSeek Harness (Mac/Win), GLM, Kimi CLI, Trae</td>
 <td>Run <code>npx sudd-skill</code> once</td>
 <td>Re-run <code>npx sudd-skill</code> (or <code>npx sudd-skill --only=&lt;key&gt;</code>)</td>
 </tr>
