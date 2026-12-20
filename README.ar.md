@@ -375,3 +375,10 @@ Remove-Item -Recurse -Force "$HOME\.sudd","$HOME\.claude\skills\sudd","$HOME\.ge
 ## Word-trigger: مهام بلا رموز
 
 أضف كلمة تفعيل (الافتراضي `in folder` أو `ในโฟลเดอร์`) إلى طلبك فتُنفَّذ مهام الملفات والويب بشيفرة Python عادية دون استدعاء النموذج الرئيسي (صفر رموز ولا يمس ذاكرة الـ prompt cache). ما لا تعرفه الشيفرة يذهب إلى أصغر نموذج بصلاحية قراءة فقط. أمثلة: `find class LoginForm in folder`, `zip src in folder`. الإدارة: `/sudd trigger list|add|rm`. الجدول الكامل: [README.md](README.md#word-trigger-file-and-web-dev-chores-that-cost-no-tokens)
+<!-- sudd-v1.17-sync -->
+## تطبيقات سطح المكتب والويب (v1.17.0)
+
+- **أوامر Git بلا توكن (خطاف Claude Code 100% فقط):** `/sudd push` (أو `git push` مطابق تماماً) و `/sudd commit <msg>` (للملفات المُضافة بـ `git add` فقط). لا تعمل في `agy` أو تطبيقات سطح المكتب.
+- **تطبيقات سطح المكتب (Local MCP — جزئي):** لا يوجد pre-submit hook، لذلك يدخل النص الأصلي للنموذج الرئيسي أولاً. MCP مخصّص للأدوات والإحصاءات فقط.
+- **التوفير الحقيقي لتوكن الإدخال (خطط مجانية):** استخدم **macOS Hotkey (`hotkey/`, `⌥⇧S`)** لأي تطبيق أو موقع، أو **إضافة Chromium (`extension/`: Chrome، Brave، Edge، Arc، Vivaldi، Opera)** — تفعيل Developer mode ثم Load unpacked لمجلد `extension/` — للمواقع المدعومة فقط: `claude.ai`، `chatgpt.com`، `gemini.google.com`.
+- **المواقع/التطبيقات الأخرى (Qwen، DeepSeek، إلخ):** وضع التعليمات فقط عبر `APP_PROMPT.md` (بلا سكربت محلي أو إحصاءات `~/.sudd/`).

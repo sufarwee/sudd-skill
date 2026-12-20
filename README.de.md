@@ -301,3 +301,10 @@ Remove-Item -Recurse -Force "$HOME\.sudd","$HOME\.claude\skills\sudd","$HOME\.ge
 ## Word-trigger: Aufgaben ohne Tokens
 
 Mit einem Trigger-Wort (Standard `in folder` / `ในโฟลเดอร์`) im Prompt werden Datei- und Web-Aufgaben von reinem Python erledigt, ohne das Hauptmodell (0 Tokens, Prompt-Cache bleibt unberührt). Was der Code nicht kennt, geht an das kleinste Modell, nur lesend. Beispiele: `find class LoginForm in folder`, `zip src in folder`. Verwaltung: `/sudd trigger list|add|rm`. Vollständige Tabelle: [README.md](README.md#word-trigger-file-and-web-dev-chores-that-cost-no-tokens)
+<!-- sudd-v1.17-sync -->
+## Desktop-Apps & Web (v1.17.0)
+
+- **0-Token-Git (nur Claude Code Hook 100%):** `/sudd push` (oder exaktes `git push`) und `/sudd commit <msg>` (nur gestagte Änderungen, kein auto-add). Nicht verfügbar in `agy` oder Desktop-Apps.
+- **Desktop-Apps (Local MCP — teilweise):** Kein Pre-Submit-Hook — der Rohtext erreicht das Hauptmodell zuerst. MCP dient nur UX/Tools/Statistiken.
+- **Echte Input-Token-Ersparnis (auch Free-Plans):** **macOS Hotkey (`hotkey/`, `⌥⇧S`)** für jede App/Website oder **Chromium-Erweiterung (`extension/`: Chrome, Brave, Edge, Arc, Vivaldi, Opera)** — Developer mode aktivieren, dann *Load unpacked* auf `extension/` — nur für: `claude.ai`, `chatgpt.com`, `gemini.google.com`.
+- **Andere Web/Chat-Apps (Qwen, DeepSeek usw.):** Prompt-only via `APP_PROMPT.md` (kein lokales Skript, keine `~/.sudd/`-Statistik).

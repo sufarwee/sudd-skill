@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<!-- Sufarwee Dunyamat (SufarweeDeDev) — Full Stack Developer, SEO Expert, SEM Specialist, DevOps — https://github.com/sufarwee — sufarwee@gmail.com -->
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>คู่มือใช้งานบน Web &amp; Pre-send (Chrome/Brave Extension &amp; Hotkey) — sudd</title>
+<meta name="description" content="วิธีใช้ sudd บนเว็บแชท AI (claude.ai, chatgpt.com, gemini.google.com) ผ่าน Chromium extension หรือ APP_PROMPT.md และตารางข้อจำกัด Desktop App ตามความจริง">
+<meta name="author" content="Sufarwee Dunyamat (SufarweeDeDev)">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Crect width='96' height='96' rx='20' fill='%230b0b0c'/%3E%3Cg transform='translate(48 48) scale(.88) translate(-48 -48)'%3E%3Cpath d='M52 4C56 22 78 34 78 60c0 18-13 31-30 31S18 78 18 61c0-13 7-22 14-29 1 8 4 13 9 15C38 30 42 15 52 4Z' fill='%23ffc61a'/%3E%3Cpath d='M48 4C60 25 79 41 79 61a31 30 0 0 1-62 0C17 41 36 25 48 4Z' fill='%230b0b0c' transform='translate(48 85) scale(.45) translate(-48 -91)'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="canonical" href="https://sufarwee.github.io/sudd-skill/th/web-guide.html">
+<link rel="alternate" hreflang="en" href="https://sufarwee.github.io/sudd-skill/web-guide.html">
+<link rel="alternate" hreflang="th" href="https://sufarwee.github.io/sudd-skill/th/web-guide.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700&family=Sarabun:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0b0c;--panel:#141416;--line:#2a2a2e;--ink:#f3f2ec;--dim:#a4a29a;--y:#ffc61a;
+  --disp:"Lexend","Sarabun","Sukhumvit Set",sans-serif;--body:"Sarabun","Sukhumvit Set",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+*{box-sizing:border-box;margin:0}
+html{background:var(--bg);color:var(--ink);scroll-behavior:smooth;color-scheme:dark;scrollbar-color:var(--line) var(--bg)}
+body{font:400 17px/1.65 var(--body);overflow-x:hidden}
+::selection{background:var(--y);color:#000}
+a{color:inherit;text-underline-offset:4px;text-decoration-color:var(--line)}
+a:hover{text-decoration-color:var(--y)}
+:focus-visible{outline:2px solid var(--y);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+nav.wrap{--nav-y:36px;display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:max(var(--nav-y),env(safe-area-inset-top));font-size:15px}
+nav b{font:700 clamp(22px,2.4vw,28px) var(--disp);display:flex;align-items:center;gap:10px}
+nav b .mark{width:28px;height:28px;display:block}
+nav div{display:flex;gap:22px;align-items:center}
+.ghlink{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;margin:-8px 0;border:1px solid var(--line);border-radius:999px}
+.ghlink:hover{background:var(--y);color:#000;border-color:var(--y)}
+.gh{width:22px;height:22px}
+h1,h2,h3{font-family:var(--disp);font-weight:700;line-height:1.35;letter-spacing:-.01em}
+h1{font-size:clamp(1.9rem,3.6vw,2.7rem);margin:12px 0 16px}
+h2{font-size:clamp(1.4rem,2.4vw,1.85rem);margin-bottom:12px}
+h3{font-size:1.08rem;margin:22px 0 8px;color:var(--y)}
+p{color:var(--dim)}
+em{font-style:normal;color:var(--y)}
+header{padding:28px 0 36px}
+.lead{font-size:1.08rem;margin-bottom:18px}
+section{padding:48px 0;border-top:1px solid var(--line)}
+ol,ul{color:var(--dim);padding-left:22px;margin-top:10px}
+li{margin:8px 0}
+pre{font:400 13.5px/1.65 var(--mono);white-space:pre;overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 18px;color:var(--ink);margin-top:10px}
+code{font:400 .9em var(--mono);background:#1b1b1f;padding:2px 6px;border-radius:6px;color:var(--ink)}
+.table{overflow-x:auto;margin-top:16px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--ink);font-family:var(--disp);font-size:14px}
+td{color:var(--dim)}
+.callout{background:#17150d;border:1px solid #ffc61a55;border-radius:14px;padding:16px 20px;margin-top:18px;color:var(--ink);font-size:15px}
+.callout b{color:var(--y)}
+footer{border-top:1px solid var(--line);padding:32px 0 52px;font-size:14px;color:var(--dim)}
+.mark{width:22px;height:22px;vertical-align:middle}
+</style>
+</head>
+<body>
+<nav class="wrap">
+  <a href="index.html" style="text-decoration:none"><b><svg class="mark" viewBox="14 0 68 96" aria-hidden="true"><path d="M52 4C56 22 78 34 78 60c0 18-13 31-30 31S18 78 18 61c0-13 7-22 14-29 1 8 4 13 9 15C38 30 42 15 52 4Z" fill="#ffc61a"/><path d="M48 4C60 25 79 41 79 61a31 30 0 0 1-62 0C17 41 36 25 48 4Z" fill="#0b0b0c" transform="translate(48 85) scale(.45) translate(-48 -91)"/></svg>sudd</b></a>
+  <div><a href="why-sudd.html">ทำไมต้อง sudd</a><a href="docs.html">เอกสาร</a><a href="about.html">เกี่ยวกับ</a><a href="benchmark.html">แจ้งปัญหา</a><a class="lang" href="../web-guide.html" lang="en" aria-label="Switch to English" title="English"><img src="../assets/flags/gb.webp" width="22" height="15" alt="EN" style="display:block;border-radius:3px"></a><a class="ghlink" href="https://github.com/sufarwee/sudd-skill" aria-label="GitHub repository" title="GitHub"><svg class="gh" viewBox="0 0 16 16" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a></div>
+</nav>
+
+<main class="wrap">
+  <header>
+    <h1>คู่มือใช้งานบน <em>Web</em> &amp; ดักก่อนส่ง</h1>
+    <p class="lead">เว็บแชทและ Desktop App <b>ไม่มี pre-submit hook</b> — ข้อความไทยดิบจึงวิ่งเข้าโมเดลหลักก่อนเสมอ วิธีเดียวที่ลด <b>input token</b> ได้จริง (รวมแผนฟรี) คือกลั่นข้อความ<i>ก่อน</i>กดส่ง ด้วย Chromium extension หรือ macOS hotkey</p>
+    <div class="callout"><b>สถานะตามจริง:</b> Extension รองรับเฉพาะ <b>3 เว็บเท่านั้น</b> (<code>claude.ai</code>, <code>chatgpt.com</code>, <code>gemini.google.com</code>) ส่วน Qwen และ DeepSeek เว็บใช้ได้แค่ <code>APP_PROMPT.md</code></div>
+  </header>
+
+  <section id="extension">
+    <h2>1. ติดตั้ง Extension (Chrome, Brave, Edge, Arc, Vivaldi, Opera)</h2>
+    <ol>
+      <li>เปิด Terminal รัน local bridge ค้างไว้ระหว่างใช้งาน:
+        <pre>python3 ~/.claude/skills/sudd/scripts/sudd_bridge.py</pre>
+      </li>
+      <li>เปิดหน้าส่วนขยาย: <code>chrome://extensions</code>, <code>brave://extensions</code> หรือ <code>edge://extensions</code></li>
+      <li>เปิดสวิตช์ <b>Developer mode</b> (มุมขวาบน)</li>
+      <li>กด <b>Load unpacked</b> แล้วเลือกโฟลเดอร์ <code>extension/</code> ใน repo <code>sudd-skill</code></li>
+      <li>ปักหมุดไอคอน <b>sudd</b> เมื่อพิมพ์ภาษาไทยใน <code>claude.ai</code>, <code>chatgpt.com</code> หรือ <code>gemini.google.com</code> ให้คลิกไอคอนหรือกด <b>Alt+Shift+S</b> เพื่อ rewrite ก่อนส่ง (พร้อมก๊อปลง clipboard สำรองเสมอ)</li>
+    </ol>
+    <p style="margin-top:12px">bridge รับเฉพาะ <code>127.0.0.1:8765</code> ในเครื่อง และบันทึกสถิติแยกเป็น <code>extension</code> ใน <code>/sudd tools</code></p>
+  </section>
+
+  <section id="matrix">
+    <h2>2. ตารางสถานะ Web &amp; Desktop App ตามความจริง</h2>
+    <div class="table"><table>
+      <thead><tr><th>แพลตฟอร์ม</th><th>วิธีเชื่อมต่อ</th><th>ลด input token จริง?</th><th>เงื่อนไข / สถานะ</th></tr></thead>
+      <tbody>
+        <tr><td><b>Claude</b> (<code>claude.ai</code>)</td><td>Chromium extension</td><td>✅ ลดได้ (ดักก่อนส่ง)</td><td>ใช้แผนฟรีได้ · ต้องรัน bridge ค้างไว้</td></tr>
+        <tr><td><b>ChatGPT</b> (<code>chatgpt.com</code>)</td><td>Chromium extension</td><td>✅ ลดได้ (ดักก่อนส่ง)</td><td>ใช้แผนฟรีได้ · ต้องรัน bridge ค้างไว้</td></tr>
+        <tr><td><b>Gemini</b> (<code>gemini.google.com</code>)</td><td>Chromium extension</td><td>✅ ลดได้ (ดักก่อนส่ง)</td><td>ใช้แผนฟรีได้ · ต้องรัน bridge ค้างไว้</td></tr>
+        <tr><td><b>Qwen</b> / <b>DeepSeek</b> เว็บ</td><td><code>APP_PROMPT.md</code></td><td>❌ คุมเฉพาะ output</td><td>ไม่มีสคริปต์ในเครื่อง และไม่เก็บสถิติ <code>~/.sudd/</code></td></tr>
+        <tr><td><b>Claude App</b> (desktop)</td><td>Local MCP</td><td>❌ ไม่ลด (ดูสถิติ/tools)</td><td>แผนฟรี = แชท+MCP; โหมด Code/Cowork ต้องแผนจ่ายเงิน</td></tr>
+        <tr><td><b>Antigravity App</b></td><td>Skill + Local MCP</td><td>❌ ไม่ลด (ไม่มี hook)</td><td>ใช้ macOS hotkey (<code>⌥⇧S</code>) กลั่นก่อนวาง</td></tr>
+        <tr><td><b>DeepSeek Harness</b></td><td>Skill + Local MCP</td><td>❌ ไม่ลด (ไม่มี hook)</td><td>ใช้ macOS hotkey (<code>⌥⇧S</code>) กลั่นก่อนวาง</td></tr>
+        <tr><td><b>Freebuff</b></td><td>Local MCP config</td><td>❌ ยังไม่ทดสอบจริง</td><td>ลงทะเบียนที่ <code>~/.agents/mcp.json</code> แล้ว แต่ยังไม่มีเทสจริง</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section id="hotkey">
+    <h2>3. macOS Menu-Bar Hotkey (ใช้ได้ทุกแอปและทุกเว็บ)</h2>
+    <pre>cd hotkey &amp;&amp; ./build.sh &amp;&amp; open build/SuddHotkey.app</pre>
+    <p style="margin-top:12px">ก๊อปข้อความ (<code>⌘C</code>) → กด <b>⌥⇧S</b> → วางสเปกอังกฤษ (<code>⌘V</code>) ไม่ต้องขอสิทธิ์ Accessibility ใช้ได้กับแผนฟรีทุกแอป และนับสถิติแยกเป็น <code>hotkey</code> ใน <code>/sudd tools</code></p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><a href="index.html">← กลับหน้าแรก</a> · <a href="docs.html">เอกสาร</a> · <a href="why-sudd.html">ทำไมต้อง sudd</a> · <a href="about.html">เกี่ยวกับ</a> · <a href="https://github.com/sufarwee/sudd-skill/blob/main/APP_PROMPT.md">APP_PROMPT.md</a></p>
+    <p style="margin-top:8px">Apache-2.0 พัฒนาโดย <a href="https://github.com/sufarwee">Sufarwee Dunyamat (SufarweeDeDev)</a></p>
+  </div>
+</footer>
+</body>
+</html>

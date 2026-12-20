@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<!-- Sufarwee Dunyamat (SufarweeDeDev) — Full Stack Developer, SEO Expert, SEM Specialist, DevOps — https://github.com/sufarwee — sufarwee@gmail.com -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Web &amp; Pre-send Guide (Chrome/Chromium Extension &amp; Hotkey) — sudd</title>
+<meta name="description" content="How to use sudd on web AI chats (claude.ai, chatgpt.com, gemini.google.com) via the Chromium extension or APP_PROMPT.md, plus real Desktop App MCP limits.">
+<meta name="author" content="Sufarwee Dunyamat (SufarweeDeDev)">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Crect width='96' height='96' rx='20' fill='%230b0b0c'/%3E%3Cg transform='translate(48 48) scale(.88) translate(-48 -48)'%3E%3Cpath d='M52 4C56 22 78 34 78 60c0 18-13 31-30 31S18 78 18 61c0-13 7-22 14-29 1 8 4 13 9 15C38 30 42 15 52 4Z' fill='%23ffc61a'/%3E%3Cpath d='M48 4C60 25 79 41 79 61a31 30 0 0 1-62 0C17 41 36 25 48 4Z' fill='%230b0b0c' transform='translate(48 85) scale(.45) translate(-48 -91)'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="canonical" href="https://sufarwee.github.io/sudd-skill/web-guide.html">
+<link rel="alternate" hreflang="en" href="https://sufarwee.github.io/sudd-skill/web-guide.html">
+<link rel="alternate" hreflang="th" href="https://sufarwee.github.io/sudd-skill/th/web-guide.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700&family=Sarabun:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0b0c;--panel:#141416;--line:#2a2a2e;--ink:#f3f2ec;--dim:#a4a29a;--y:#ffc61a;
+  --disp:"Lexend","Sarabun","Sukhumvit Set",sans-serif;--body:"Sarabun","Sukhumvit Set",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+*{box-sizing:border-box;margin:0}
+html{background:var(--bg);color:var(--ink);scroll-behavior:smooth;color-scheme:dark;scrollbar-color:var(--line) var(--bg)}
+body{font:400 17px/1.65 var(--body);overflow-x:hidden}
+::selection{background:var(--y);color:#000}
+a{color:inherit;text-underline-offset:4px;text-decoration-color:var(--line)}
+a:hover{text-decoration-color:var(--y)}
+:focus-visible{outline:2px solid var(--y);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+nav.wrap{--nav-y:36px;display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:max(var(--nav-y),env(safe-area-inset-top));font-size:15px}
+nav b{font:700 clamp(22px,2.4vw,28px) var(--disp);display:flex;align-items:center;gap:10px}
+nav b .mark{width:28px;height:28px;display:block}
+nav div{display:flex;gap:22px;align-items:center}
+.ghlink{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;margin:-8px 0;border:1px solid var(--line);border-radius:999px}
+.ghlink:hover{background:var(--y);color:#000;border-color:var(--y)}
+.gh{width:22px;height:22px}
+h1,h2,h3{font-family:var(--disp);font-weight:700;line-height:1.2;letter-spacing:-.02em}
+h1{font-size:clamp(2rem,3.8vw,2.9rem);margin:12px 0 16px}
+h2{font-size:clamp(1.45rem,2.4vw,1.9rem);margin-bottom:12px}
+h3{font-size:1.08rem;margin:22px 0 8px;color:var(--y)}
+p{color:var(--dim)}
+em{font-style:normal;color:var(--y)}
+header{padding:28px 0 36px}
+.lead{font-size:1.08rem;margin-bottom:18px}
+section{padding:48px 0;border-top:1px solid var(--line)}
+ol,ul{color:var(--dim);padding-left:22px;margin-top:10px}
+li{margin:8px 0}
+pre{font:400 13.5px/1.65 var(--mono);white-space:pre;overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 18px;color:var(--ink);margin-top:10px}
+code{font:400 .9em var(--mono);background:#1b1b1f;padding:2px 6px;border-radius:6px;color:var(--ink)}
+.table{overflow-x:auto;margin-top:16px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--ink);font-family:var(--disp);font-size:14px}
+td{color:var(--dim)}
+.callout{background:#17150d;border:1px solid #ffc61a55;border-radius:14px;padding:16px 20px;margin-top:18px;color:var(--ink);font-size:15px}
+.callout b{color:var(--y)}
+footer{border-top:1px solid var(--line);padding:32px 0 52px;font-size:14px;color:var(--dim)}
+.mark{width:22px;height:22px;vertical-align:middle}
+</style>
+</head>
+<body>
+<nav class="wrap">
+  <a href="index.html" style="text-decoration:none"><b><svg class="mark" viewBox="14 0 68 96" aria-hidden="true"><path d="M52 4C56 22 78 34 78 60c0 18-13 31-30 31S18 78 18 61c0-13 7-22 14-29 1 8 4 13 9 15C38 30 42 15 52 4Z" fill="#ffc61a"/><path d="M48 4C60 25 79 41 79 61a31 30 0 0 1-62 0C17 41 36 25 48 4Z" fill="#0b0b0c" transform="translate(48 85) scale(.45) translate(-48 -91)"/></svg>sudd</b></a>
+  <div><a href="why-sudd.html">Why sudd</a><a href="docs.html">Docs</a><a href="about.html">About</a><a href="benchmark.html">Report</a><a class="lang" href="th/web-guide.html" lang="th" aria-label="Switch to Thai" title="ภาษาไทย"><img src="assets/flags/th.webp" width="22" height="15" alt="TH" style="display:block;border-radius:3px"></a><a class="ghlink" href="https://github.com/sufarwee/sudd-skill" aria-label="GitHub repository" title="GitHub"><svg class="gh" viewBox="0 0 16 16" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a></div>
+</nav>
+
+<main class="wrap">
+  <header>
+    <h1>Web &amp; <em>Pre-send</em> Guide</h1>
+    <p class="lead">Web and desktop chat apps have <b>no pre-submit hook</b> — raw non-English prompts reach the main model before any in-chat tool runs. To genuinely cut <b>input tokens</b> (including free plans), distill <em>before</em> sending using the Chromium extension or the macOS hotkey.</p>
+    <div class="callout"><b>Honest status:</b> The browser extension currently supports <b>3 web sites only</b> (<code>claude.ai</code>, <code>chatgpt.com</code>, <code>gemini.google.com</code>). Qwen and DeepSeek web are prompt-only via <code>APP_PROMPT.md</code>.</div>
+  </header>
+
+  <section id="extension">
+    <h2>1. Install the Chromium Extension (Chrome, Brave, Edge, Arc, Vivaldi, Opera)</h2>
+    <ol>
+      <li>Start the local bridge in Terminal (keep it running while using the extension):
+        <pre>python3 ~/.claude/skills/sudd/scripts/sudd_bridge.py</pre>
+      </li>
+      <li>Open your extensions page: <code>chrome://extensions</code>, <code>brave://extensions</code>, or <code>edge://extensions</code>.</li>
+      <li>Turn on <b>Developer mode</b> (top-right toggle).</li>
+      <li>Click <b>Load unpacked</b> and select the <code>extension/</code> folder inside your cloned <code>sudd-skill</code> repo.</li>
+      <li>Pin the <b>sudd</b> icon. On <code>claude.ai</code>, <code>chatgpt.com</code>, or <code>gemini.google.com</code>, type your non-English prompt and click the icon or press <b>Alt+Shift+S</b> to rewrite the composer before sending (always copies to clipboard as fallback).</li>
+    </ol>
+    <p style="margin-top:12px">The bridge binds strictly to <code>127.0.0.1:8765</code> and logs savings under <code>extension</code> in <code>/sudd tools</code>.</p>
+  </section>
+
+  <section id="matrix">
+    <h2>2. Web &amp; Desktop App Support Matrix</h2>
+    <div class="table"><table>
+      <thead><tr><th>Surface</th><th>Method</th><th>Cuts input tokens?</th><th>Conditions / Status</th></tr></thead>
+      <tbody>
+        <tr><td><b>Claude</b> (<code>claude.ai</code>)</td><td>Chromium extension</td><td>✅ Yes (pre-send)</td><td>Free plan OK · requires local bridge running</td></tr>
+        <tr><td><b>ChatGPT</b> (<code>chatgpt.com</code>)</td><td>Chromium extension</td><td>✅ Yes (pre-send)</td><td>Free plan OK · requires local bridge running</td></tr>
+        <tr><td><b>Gemini</b> (<code>gemini.google.com</code>)</td><td>Chromium extension</td><td>✅ Yes (pre-send)</td><td>Free plan OK · requires local bridge running</td></tr>
+        <tr><td><b>Qwen</b> / <b>DeepSeek</b> web</td><td><code>APP_PROMPT.md</code></td><td>❌ Output/behavior only</td><td>No local script, no <code>~/.sudd/</code> stats</td></tr>
+        <tr><td><b>Claude App</b> (desktop)</td><td>Local MCP</td><td>❌ No (UX/stats only)</td><td>Free = chat+MCP; Code/Cowork mode needs paid plan</td></tr>
+        <tr><td><b>Antigravity App</b></td><td>Skill + Local MCP</td><td>❌ No (no hook)</td><td>Use macOS hotkey (<code>⌥⇧S</code>) before pasting</td></tr>
+        <tr><td><b>DeepSeek Harness</b></td><td>Skill + Local MCP</td><td>❌ No (no hook)</td><td>Use macOS hotkey (<code>⌥⇧S</code>) before pasting</td></tr>
+        <tr><td><b>Freebuff</b></td><td>Local MCP config</td><td>❌ Untested</td><td>Registered at <code>~/.agents/mcp.json</code>; no live test yet</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section id="hotkey">
+    <h2>3. macOS Menu-Bar Hotkey (Any App or Website)</h2>
+    <pre>cd hotkey &amp;&amp; ./build.sh &amp;&amp; open build/SuddHotkey.app</pre>
+    <p style="margin-top:12px">Copy text (<code>⌘C</code>) → press <b>⌥⇧S</b> → paste crisp English (<code>⌘V</code>). No accessibility permission required, works on free plans everywhere, and logs savings under <code>hotkey</code> in <code>/sudd tools</code>.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><a href="index.html">← Back to home</a> · <a href="docs.html">Docs</a> · <a href="why-sudd.html">Why sudd</a> · <a href="about.html">About</a> · <a href="https://github.com/sufarwee/sudd-skill/blob/main/APP_PROMPT.md">APP_PROMPT.md</a></p>
+    <p style="margin-top:8px">Apache-2.0. Built by <a href="https://github.com/sufarwee">Sufarwee Dunyamat (SufarweeDeDev)</a></p>
+  </div>
+</footer>
+</body>
+</html>

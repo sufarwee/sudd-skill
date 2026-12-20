@@ -288,6 +288,8 @@ Put a trigger word (default `in folder` or `ในโฟลเดอร์`) in 
 | `all .css in folder` | every file with that extension |
 | `zip src in folder` / `unzip src.zip in folder` | new `.zip` / new folder, never overwrites; skips `.git`, `node_modules` |
 | `/sudd status`, `stats`, `help`, `commands`, `log` | the screen, from the hook |
+| `/sudd push` or exact `git push in folder` | 0-token `git push` (**Claude Code hook 100%**; exact match only, never matches prose) |
+| `/sudd commit <msg>` | 0-token `git commit` (**Claude Code hook 100%**; commits staged changes only, no auto-stage) |
 
 Anything else with a trigger word (for example "which image shows a red hat in folder") goes to the smallest model, read-only: Haiku on Claude Code, `gpt-5.6-luna` on Codex (the free-plan model; set `word_trigger_model` to change). `agy` is not working yet: headless mode refuses its shell commands. If the lite model fails, the prompt goes to your main model as normal, so nothing is lost.
 
@@ -376,7 +378,7 @@ These run instructions only, not `distill.py`. Gemini and ChatGPT chat have no `
 | Tool | Where it works | How it is used |
 |---|---|---|
 | **Menu-bar hotkey** ([`hotkey/`](hotkey/README.md)) | Any desktop app: Claude, Gemini, ChatGPT, DeepSeek Harness, Antigravity… | copy text → press **⌥⇧S** → clipboard becomes the English spec → **⌘V** |
-| **Browser extension** ([`extension/`](extension/README.md)) | claude.ai, chatgpt.com, gemini.google.com | click the toolbar icon or **Alt+Shift+S** to rewrite the composer before send |
+| **Browser extension** ([`extension/`](extension/README.md)) | Chromium browsers (Chrome, Brave, Edge, Arc, Vivaldi, Opera) on `claude.ai`, `chatgpt.com`, `gemini.google.com` | click the toolbar icon or **Alt+Shift+S** to rewrite the composer before send |
 
 Both call the same `distill.py` with a source tag — `hotkey` / `extension` — that shows in `/sudd tools`, and reuse your configured lite provider, so the small model is cheap or free (OpenRouter `openrouter/free`, Google AI Studio, Ollama…). Start the extension's local bridge with `python3 ~/.claude/skills/sudd/scripts/sudd_bridge.py`; build the hotkey with `hotkey/build.sh`. Everything stays on your machine.
 

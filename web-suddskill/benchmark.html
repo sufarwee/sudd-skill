@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<!-- Sufarwee Dunyamat (SufarweeDeDev) — Full Stack Developer, SEO Expert, SEM Specialist, DevOps — https://github.com/sufarwee — sufarwee@gmail.com -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Benchmark &amp; Report Issue — sudd</title>
+<meta name="description" content="Early Thai-output benchmark results for sudd (Claude Code &amp; Antigravity agy), plus how to submit your own benchmark or report a bug.">
+<meta name="author" content="Sufarwee Dunyamat (SufarweeDeDev)">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Crect width='96' height='96' rx='20' fill='%230b0b0c'/%3E%3Cg transform='translate(48 48) scale(.88) translate(-48 -48)'%3E%3Cpath d='M52 4C56 22 78 34 78 60c0 18-13 31-30 31S18 78 18 61c0-13 7-22 14-29 1 8 4 13 9 15C38 30 42 15 52 4Z' fill='%23ffc61a'/%3E%3Cpath d='M48 4C60 25 79 41 79 61a31 30 0 0 1-62 0C17 41 36 25 48 4Z' fill='%230b0b0c' transform='translate(48 85) scale(.45) translate(-48 -91)'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="canonical" href="https://sufarwee.github.io/sudd-skill/benchmark.html">
+<link rel="alternate" hreflang="en" href="https://sufarwee.github.io/sudd-skill/benchmark.html">
+<link rel="alternate" hreflang="th" href="https://sufarwee.github.io/sudd-skill/th/benchmark.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700&family=Sarabun:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0b0c;--panel:#141416;--line:#2a2a2e;--ink:#f3f2ec;--dim:#a4a29a;--y:#ffc61a;
+  --disp:"Lexend","Sarabun","Sukhumvit Set",sans-serif;--body:"Sarabun","Sukhumvit Set",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+*{box-sizing:border-box;margin:0}
+html{background:var(--bg);color:var(--ink);scroll-behavior:smooth;color-scheme:dark;scrollbar-color:var(--line) var(--bg)}
+body{font:400 17px/1.65 var(--body);overflow-x:hidden}
+::selection{background:var(--y);color:#000}
+a{color:inherit;text-underline-offset:4px;text-decoration-color:var(--line)}
+a:hover{text-decoration-color:var(--y)}
+:focus-visible{outline:2px solid var(--y);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+nav.wrap{--nav-y:36px;display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:max(var(--nav-y),env(safe-area-inset-top));font-size:15px}
+nav b{font:700 clamp(22px,2.4vw,28px) var(--disp);display:flex;align-items:center;gap:10px}
+nav b .mark{width:28px;height:28px;display:block}
+nav div{display:flex;gap:20px;align-items:center}
+.ghlink{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;margin:-8px 0;border:1px solid var(--line);border-radius:999px}
+.ghlink:hover{background:var(--y);color:#000;border-color:var(--y)}
+.gh{width:22px;height:22px}
+h1,h2,h3{font-family:var(--disp);font-weight:700;line-height:1.2;letter-spacing:-.02em}
+h1{font-size:clamp(2rem,3.8vw,2.9rem);margin:12px 0 16px}
+h2{font-size:clamp(1.45rem,2.4vw,1.9rem);margin-bottom:12px}
+p{color:var(--dim)}
+em{font-style:normal;color:var(--y)}
+header{padding:28px 0 32px}
+.jumps{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.jumps a{border:1px solid var(--line);border-radius:999px;padding:7px 16px;font:600 14px var(--disp);text-decoration:none;background:var(--panel)}
+.jumps a:hover{border-color:var(--y);color:var(--y)}
+section{padding:48px 0;border-top:1px solid var(--line)}
+.table{overflow-x:auto;margin-top:16px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--ink);font-family:var(--disp);font-size:14px}
+td{color:var(--dim)}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.btn{display:inline-block;padding:10px 20px;border-radius:999px;font:700 14.5px var(--disp);text-decoration:none}
+.btn.primary{background:var(--y);color:#000}
+.btn.ghost{border:1px solid var(--line);color:var(--ink);background:var(--panel)}
+.btn.ghost:hover{border-color:var(--y);color:var(--y)}
+code{font:400 .9em var(--mono);background:#1b1b1f;padding:2px 6px;border-radius:6px;color:var(--ink)}
+ul{color:var(--dim);padding-left:22px;margin-top:12px}
+li{margin:6px 0}
+.callout{background:#17150d;border:1px solid #ffc61a55;border-radius:14px;padding:16px 20px;margin-top:18px;color:var(--ink);font-size:15px}
+.callout b{color:var(--y)}
+footer{border-top:1px solid var(--line);padding:32px 0 52px;font-size:14px;color:var(--dim)}
+.mark{width:22px;height:22px;vertical-align:middle}
+</style>
+</head>
+<body>
+<nav class="wrap">
+  <a href="index.html" style="text-decoration:none"><b><svg class="mark" viewBox="14 0 68 96" aria-hidden="true"><path d="M52 4C56 22 78 34 78 60c0 18-13 31-30 31S18 78 18 61c0-13 7-22 14-29 1 8 4 13 9 15C38 30 42 15 52 4Z" fill="#ffc61a"/><path d="M48 4C60 25 79 41 79 61a31 30 0 0 1-62 0C17 41 36 25 48 4Z" fill="#0b0b0c" transform="translate(48 85) scale(.45) translate(-48 -91)"/></svg>sudd</b></a>
+  <div><a href="why-sudd.html">Why sudd</a><a href="docs.html">Docs</a><a href="about.html">About</a><a href="benchmark.html" style="color:var(--y)">Report</a><a class="lang" href="th/benchmark.html" lang="th" aria-label="Switch to Thai" title="ภาษาไทย"><img src="assets/flags/th.webp" width="22" height="15" alt="TH" style="display:block;border-radius:3px"></a><a class="ghlink" href="https://github.com/sufarwee/sudd-skill" aria-label="GitHub repository" title="GitHub"><svg class="gh" viewBox="0 0 16 16" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a></div>
+</nav>
+
+<main class="wrap">
+  <header>
+    <h1>Report Issue &amp; <em>Benchmark</em></h1>
+    <p>Report a bug across CLIs, desktop apps, or the browser extension — or check and submit benchmark measurements below.</p>
+    <div class="jumps">
+      <a href="#report">Report an Issue</a>
+      <a href="#results">Benchmark (Testing)</a>
+      <a href="#submit">Submit Benchmark</a>
+    </div>
+  </header>
+
+  <section id="report">
+    <h2>1. Report an Issue / Bug</h2>
+    <p>Found a broken status bar, wrong tool name in <code>/sudd tools</code>, extension selector glitch, or permission prompt? Let us know:</p>
+    <ul>
+      <li>Tool &amp; version (e.g. Claude Code, agy, OpenCode, Brave extension)</li>
+      <li>OS &amp; terminal (macOS / Linux / Windows · WezTerm, Ghostty, iTerm2, Terminal.app)</li>
+      <li>What you typed, what happened (paste or screenshot), and what you expected</li>
+    </ul>
+    <div class="actions">
+      <a class="btn primary" href="https://github.com/sufarwee/sudd-skill/issues/new?title=Bug%3A+%5Bshort+summary%5D&amp;body=Tool+%26+version%3A%0AOS+%26+terminal%3A%0AWhat+I+typed%3A%0AWhat+happened%3A%0AExpected%3A%0A">Open GitHub Issue →</a>
+      <a class="btn ghost" href="mailto:sufarwee@gmail.com?subject=sudd%20bug%20report">Email sufarwee@gmail.com</a>
+    </div>
+  </section>
+
+  <section id="results">
+    <h2>2. Benchmark Results <em>(Testing in Progress)</em></h2>
+    <div class="callout"><b>In progress:</b> We are still collecting more runs across models and CLIs. Treat the early table below as directional estimates only (raw notes: <code>bench/thai-output/RESULTS.md</code>).</div>
+    <p style="margin-top:12px">Compares primary-model output tokens: <b>M1</b> (distilled EN prompt, Thai reply) vs <b>M2a</b> (distilled EN prompt, English reply) + <b>M2b</b> (lite model translates back to Thai). For <code>agy</code>, net cost is <b>estimated</b> assuming lite output costs ~10–20% of primary output (<code>q/p ≈ 0.10–0.20</code>).</p>
+    <div class="table"><table>
+      <thead><tr><th>Platform / Primary model</th><th>Prompts</th><th>M1 Thai out</th><th>M2a EN out</th><th>EN saves</th><th>M2b Lite out</th><th>Est. net cost vs M1</th></tr></thead>
+      <tbody>
+        <tr><td>Claude Code · Opus</td><td>5</td><td>6,215</td><td>4,151</td><td>33%</td><td>20,083 (haiku)</td><td><b>~8% cheaper</b> ($0.276 vs $0.301)</td></tr>
+        <tr><td>Claude Code · Fable</td><td>2</td><td>1,572</td><td>1,108</td><td>30%</td><td>3,833 (haiku)</td><td><b>~42% lower</b> ($0.244 vs $0.423)*</td></tr>
+        <tr><td>agy · Gemini 4 Carbon Medium</td><td>5</td><td>5,514</td><td>4,217</td><td>24%</td><td>4,351 (Hydrogen Low)</td><td><b>~8–16% est. saved</b> (break-even <code>q/p &lt; 0.30</code>)</td></tr>
+        <tr><td>agy · Gemini 4 Carbon High</td><td>2</td><td>4,185</td><td>2,080</td><td>50%</td><td>856 (Hydrogen Low)</td><td><b>~46–48% est. saved</b>* (less thinking)</td></tr>
+        <tr><td>Claude Code · haiku</td><td>5</td><td>10,565</td><td>5,705</td><td>46%</td><td>20,083 (haiku)</td><td>Costs more (~+143%) — lite = primary</td></tr>
+        <tr><td>Alibaba Cloud (Qwen)</td><td>—</td><td>not run</td><td>not run</td><td>—</td><td>—</td><td>—</td></tr>
+      </tbody>
+    </table></div>
+    <p style="margin-top:12px"><b>*Caveat:</b> 2-prompt runs are sensitive to prompt-cache writes and thinking variance. <b>Takeaway:</b> English replies always use fewer primary output tokens; translating back only pays off when the lite model is much cheaper than the primary model (never pair Haiku with Haiku).</p>
+  </section>
+
+  <section id="submit">
+    <h2>3. Submit Your Benchmark</h2>
+    <p>Tested another CLI, language, or provider (e.g. Qwen, DeepSeek, OpenRouter, Ollama)? Share your numbers so everyone gets honest data.</p>
+    <ul>
+      <li>Include: tool &amp; version, primary model, lite model, input/output levels (<code>L0–L3</code>), number of prompts, and raw vs distilled tokens.</li>
+      <li><b>Never paste API keys or private prompts.</b></li>
+    </ul>
+    <div class="actions">
+      <a class="btn primary" href="https://github.com/sufarwee/sudd-skill/issues/new?title=Benchmark%3A+%5Btool%2Fmodel%5D&amp;body=Tool+%26+version%3A%0APrimary+model%3A%0ALite+model%3A%0ALevels+(input%2Foutput)%3A%0APrompts+tested%3A%0AResults+(tokens+%2F+cost)%3A%0A">Submit via GitHub Issue →</a>
+      <a class="btn ghost" href="mailto:sufarwee@gmail.com?subject=sudd%20benchmark%20result">Send via Email</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><a href="index.html">← Back to home</a> · <a href="docs.html">Docs</a> · <a href="web-guide.html">Web guide</a> · <a href="why-sudd.html">Why sudd</a> · <a href="about.html">About</a></p>
+    <p style="margin-top:8px">Apache-2.0. Built by <a href="https://github.com/sufarwee">Sufarwee Dunyamat (SufarweeDeDev)</a></p>
+  </div>
+</footer>
+</body>
+</html>

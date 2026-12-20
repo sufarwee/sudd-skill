@@ -301,3 +301,10 @@ Remove-Item -Recurse -Force "$HOME\.sudd","$HOME\.claude\skills\sudd","$HOME\.ge
 ## Word-trigger: tác vụ không tốn token
 
 Thêm từ kích hoạt (mặc định `in folder` / `ในโฟลเดอร์`) vào prompt, tác vụ tệp và web sẽ do Python thuần xử lý, không gọi mô hình chính (0 token, prompt cache không bị đụng tới). Việc code không nhận ra sẽ chuyển cho mô hình nhỏ nhất, chỉ đọc. Ví dụ: `find class LoginForm in folder`, `zip src in folder`. Quản lý: `/sudd trigger list|add|rm`. Bảng đầy đủ: [README.md](README.md#word-trigger-file-and-web-dev-chores-that-cost-no-tokens)
+<!-- sudd-v1.17-sync -->
+## Ứng dụng Desktop & Web (v1.17.0)
+
+- **Git 0-token (chỉ hook Claude Code 100%):** `/sudd push` (hoặc `git push` chính xác) và `/sudd commit <msg>` (chỉ file đã stage, không auto-add). Không hỗ trợ trên `agy` hoặc ứng dụng desktop.
+- **Ứng dụng Desktop (Local MCP — một phần):** Không có pre-submit hook — văn bản gốc đi thẳng vào model chính trước. MCP chỉ phục vụ UX/công cụ/thống kê.
+- **Giảm token đầu vào thật sự (gói miễn phí):** **Hotkey macOS (`hotkey/`, `⌥⇧S`)** cho mọi app/web, hoặc **tiện ích Chromium (`extension/`: Chrome, Brave, Edge, Arc, Vivaldi, Opera)** — bật Developer mode rồi *Load unpacked* thư mục `extension/` — chỉ hỗ trợ: `claude.ai`, `chatgpt.com`, `gemini.google.com`.
+- **Web/Chat khác (Qwen, DeepSeek, v.v.):** Chỉ prompt qua `APP_PROMPT.md` (không script cục bộ, không thống kê `~/.sudd/`).

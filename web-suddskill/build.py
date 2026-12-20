@@ -112,7 +112,7 @@ TH = {
     "Status line": "แถบสถานะ",
     "Claude Code, Antigravity (agy) and Qwen CLI. Turn it on with": "Claude Code, Antigravity (agy) และ Qwen CLI เปิดด้วย",
     "Last line of the reply": "บรรทัดสุดท้ายของคำตอบ",
-    "Codex, Gemini CLI, OpenCode, JCode and the rest, which have no custom status line.": "Codex, Gemini CLI, OpenCode, JCode และตัวอื่นที่ไม่มีแถบสถานะแบบกำหนดเอง ใช้",
+    "Codex, OpenCode, JCode and the rest, which have no custom status line.": "Codex, OpenCode, JCode และตัวอื่นที่ไม่มีแถบสถานะแบบกำหนดเอง ใช้",
     "shows the totals anywhere.": "ดูยอดรวมได้ทุกที่",
     "Install it": "ติดตั้งเลย",
     "Read the docs": "อ่านเอกสาร",

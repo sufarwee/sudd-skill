@@ -1,0 +1,26 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "marquee",
+        "value": "*",
+        "files": [
+          "web-suddskill/index.html"
+        ],
+        "createdAt": "2026-12-20T02:14:56.988Z",
+        "reason": "user confirmed: intentional language-flag auto-scroll marquee"
+      },
+      {
+        "rule": "marquee",
+        "value": "*",
+        "files": [
+          "web-suddskill/th/index.html"
+        ],
+        "createdAt": "2026-12-20T02:14:57.010Z",
+        "reason": "user confirmed: intentional language-flag auto-scroll marquee"
+      }
+    ]
+  }
+}

@@ -24,7 +24,7 @@ Slash command: `/sudd`
   - `api_base` / `api_key_env` / `translate_model`: optional overrides for OpenAI-compatible or Chinese cloud endpoints
   - Lite model keys: `claude_translate_model` (`"haiku"`), `agy_translate_model` (`"gemini-helium-low"`), `agy_fallback_model` (`"gemini-helium-medium"`), `openrouter_translate_model` (`"auto"` — checks `/auth/key`: `openrouter/free` on free tier, `openrouter_paid_model` [`"google/gemini-2.5-flash-lite"`] on paid tier, HTTP 402 fallback to `openrouter/free`), `opencode_translate_model` (`"auto-lite"`), `codex_translate_model` (`"auto-lite"`), `qwen_translate_model` (`"qwen3.8-flash"`), `dsh_translate_model` (`"deepseek-chat"`), `cloudflare_translate_model` (`"@cf/meta/llama-3.1-8b-instruct"`), `alibaba_translate_model` (`"qwen3.8-flash"`), `zhipu_translate_model` (`"glm-4.7-flash"`), `moonshot_translate_model` (`"moonshot-v1-8k"`), `volcengine_translate_model` (`"doubao-lite-4k"`), `minimax_translate_model` (`"MiniMax-Text-01"`), `siliconflow_translate_model` (`"Qwen/Qwen2.5-7B-Instruct"`)
 - **Quick Config Commands:**
-  - `/sudd help` (or bare `/sudd` with no prompt) -> Run `python3 <skill_dir>/scripts/distill.py --commands` and paste its full output verbatim in a code block (tool results are collapsed in the UI). One tool call, no extra commentary.
+  - `/sudd help` (aliases: `/sudd command`, `/sudd commands`, or bare `/sudd` with no prompt) -> Run `python3 <skill_dir>/scripts/distill.py --commands` and paste its full output verbatim in a code block (tool results are collapsed in the UI). One tool call, no extra commentary.
   - `/sudd set L0|L1|L2|L3` -> Update `level` in `~/.sudd/config.json` and confirm in 1 line.
   - `/sudd auto` | `/sudd manual` -> Switch `trigger_mode` between automatic non-English trigger and `/sudd`-only mode.
   - `/sudd lang auto|th` -> Update `source_lang` in `~/.sudd/config.json` and confirm in 1 line.
@@ -35,14 +35,12 @@ Slash command: `/sudd`
   - `/sudd output lang <auto|th|zh|ja|ko>` -> Update `output_lang` in `~/.sudd/config.json` and confirm in 1 line.
   - `/sudd provider <name>` -> Update `provider` in `~/.sudd/config.json` (`auto`, `claude`, `agy`, `gemini-cli`, `alibaba`, `deepseek`, `zhipu`, `moonshot`, `volcengine`, `minimax`, `siliconflow`, `openai-compat`, `qwen-cli`).
   - Screens (each has its own command; no information is repeated between them). Run `python3 <skill_dir>/scripts/distill.py --status <screen>` and paste the output verbatim in a code block (tool results are collapsed in the UI), no summary, no extra text. Always use a screen name (never a bare `--status`: a pseudo-terminal opens an interactive screen and the command fails):
-    - `/sudd status` -> `--status --plain`: settings only (provider, lite models, status bar, hook).
+    - `/sudd status` -> `--status --plain`: settings & active levels (provider, lite models, levels, status bar, hook).
+    - `/sudd stats [today|yesterday|week|month|all]` (aliases: `stat`, `usage`) -> `--status stats` (or `--status stats week|month`, `-s today|yesterday`): tokens saved, heatmap, streaks, daily/weekly/monthly breakdown.
     - `/sudd usage` -> `--status usage`: tokens saved today, yesterday, week, month, all time, last 7 days, by lite model.
-    - `/sudd stats` (alias `stat`) -> `--status stats`: activity (streaks, busiest day, totals).
     - `/sudd tools` (alias `sources`) -> `--status tools`: tokens saved per CLI.
     - `/sudd config` (alias `setting`) -> `--status config`: levels, language, output translate.
-    - In a real Terminal, `distill.py --status` (no screen) opens all of them as tabs (Tab/Shift+Tab, q).
-  - `/sudd stats today|yesterday` -> Run `python3 <skill_dir>/scripts/distill.py -s today` (or `yesterday`) and paste its 2-line output verbatim in a code block (tool results are collapsed in the UI).
-  - `/sudd stats` or `/sudd stats all` (`-s`) -> Run `python3 <skill_dir>/scripts/distill.py -s` and paste its full output verbatim in a code block (tool results are collapsed in the UI); overall + daily/weekly/monthly savings. One tool call, no extra commentary.
+    - In a real Terminal, `distill.py --status` (no screen) opens all of them as tabs (`←/→` or `Tab`/`Shift+Tab` switch tabs, `a`/`w`/`m` or `Space` switch All / Week / Month on Stats, `q` quits).
   - `/sudd reset` (`--reset`) -> Run `python3 <skill_dir>/scripts/distill.py --reset` to clear stats and history (a backup is kept in `~/.sudd/backup-*`; config untouched).
   - `/sudd statusline on|off` -> Run `python3 <skill_dir>/scripts/distill.py --statusline on|off` to add or remove the sudd status bar in Claude Code, agy and Qwen CLI settings (never touches another status line).
   - `/sudd trigger list|add <word>|rm <word>` -> Run `python3 <skill_dir>/scripts/distill.py --trigger ...`. A prompt containing a trigger word (default "in folder", "ในโฟลเดอร์") is answered by the hook without the main model: zero-token find file/class/word/css class/id/component/function/route/env/import/event/TODO, list/recent/largest/old files, zip, unzip; anything else goes to the smallest model, read-only. `raw:` skips it. Needs the hook on. See the README.
@@ -51,7 +49,8 @@ Slash command: `/sudd`
   - `/sudd log` (`-log`) -> Run `python3 <skill_dir>/scripts/distill.py -log` to show recent distill history.
   - `/sudd update` (`--update`) -> Run `python3 <skill_dir>/scripts/distill.py --update` to update skills while keeping `~/.sudd/config.json` & stats intact.
   - CLI debug/health flags: `distill.py --dry-run "<prompt>"` (preview meta prompt without calling LLM), `distill.py --level L0|L1|L2|L3 "<prompt>"`, `sudd-install --doctor` (verify installs & conflicts), `sudd-install --uninstall` (clean removal).
-  - Dev-workflow flags (run via `distill.py`, zero prompt bloat): `--commit` (1-line conventional commit from staged diff/stdin), `--review` (1-line-per-finding review), `--compress <file>` (dry-run context compression; `--apply` writes with `.bak-sudd`), `--min-chars <n>`, `--en-output on|off`, `--latin-detect on|off`.
+  - Dev-workflow flags (run via `distill.py`, zero prompt bloat): `--commit` (1-line conventional commit from staged diff/stdin), `--review` (1-line-per-finding review), `--compress <file>` (dry-run context compression; `--apply` writes with `.bak-sudd`), `--swarm` (distill goal once into a structured EN brief for parallel workers), `--min-chars <n>`, `--en-output on|off`, `--latin-detect on|off`.
+  - **Swarm / Multi-Agent:** Run `distill.py --swarm` once at the coordinator; set `SUDD_SWARM_WORKER=1` on workers so English briefs skip redundant re-distillation (file-locked `~/.sudd/` keeps concurrent stats & tier cache safe).
 
 ## 2. Compression Levels (Phase 1: Input)
 - **`L0` (Translate Only):** Accurate technical English translation without omitting any detail, requirement, or nuance.

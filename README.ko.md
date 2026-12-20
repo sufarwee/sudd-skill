@@ -301,3 +301,10 @@ Remove-Item -Recurse -Force "$HOME\.sudd","$HOME\.claude\skills\sudd","$HOME\.ge
 ## Word-trigger: 토큰 0 작업
 
 프롬프트에 트리거 단어(기본 `in folder` / `ในโฟลเดอร์`)를 넣으면 파일·웹 작업을 메인 모델 호출 없이 순수 Python이 처리합니다 (토큰 0, 프롬프트 캐시 영향 없음). 코드가 알아보지 못하면 가장 작은 모델이 읽기 전용으로 처리합니다. 예: `find class LoginForm in folder`, `zip src in folder`. 관리: `/sudd trigger list|add|rm`. 전체 표: [README.md](README.md#word-trigger-file-and-web-dev-chores-that-cost-no-tokens)
+<!-- sudd-v1.17-sync -->
+## 데스크톱 앱 & 웹 (v1.17.0)
+
+- **0토큰 Git (Claude Code hook 100% 전용):** `/sudd push` (또는 정확한 `git push`) 및 `/sudd commit <msg>` (staged 파일만 커밋, auto-add 없음). `agy` 및 데스크톱 앱 미지원.
+- **데스크톱 앱 (Local MCP — 부분 지원):** 전송 전 훅이 없어 원문이 먼저 메인 모델에 도달합니다. MCP는 UX/도구/통계 전용입니다.
+- **실제 입력 토큰 절감 (무료 플랜 가능):** 모든 앱/웹용 **macOS Hotkey (`hotkey/`, `⌥⇧S`)**, 또는 **Chromium 확장 프로그램 (`extension/`: Chrome, Brave, Edge, Arc, Vivaldi, Opera)** — Developer mode 켜고 `extension/` 폴더를 *Load unpacked* — 지원 사이트: `claude.ai`, `chatgpt.com`, `gemini.google.com`.
+- **기타 웹/채팅 (Qwen, DeepSeek 등):** `APP_PROMPT.md` 전용 (로컬 스크립트 및 `~/.sudd/` 통계 없음).

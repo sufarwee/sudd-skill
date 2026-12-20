@@ -259,6 +259,8 @@ python3 ~/.claude/skills/sudd/scripts/distill.py --provider alibaba "ช่ว�
 | `all .css in folder` | ทุกไฟล์ที่มีนามสกุลนั้น |
 | `zip src in folder` / `unzip src.zip in folder` | สร้าง `.zip` ใหม่ / โฟลเดอร์ใหม่ ไม่ทับของเดิม ข้าม `.git`, `node_modules` |
 | `/sudd status`, `stats`, `help`, `commands`, `log` | แสดงหน้าจอจาก hook |
+| `/sudd push` หรือ `git push ในโฟลเดอร์` (เป๊ะๆ) | `git push` แบบ 0 token (**เฉพาะ Claude Code hook 100%**; ไม่เผลอรันจากประโยคทั่วไป) |
+| `/sudd commit <msg>` | `git commit` แบบ 0 token (**เฉพาะ Claude Code hook 100%**; commit เฉพาะไฟล์ที่ stage แล้ว) |
 
 งานอื่นที่มีคำ trigger (เช่น "รูปไหนใส่หมวกแดง ในโฟลเดอร์") จะส่งให้โมเดลเล็กสุดแบบอ่านอย่างเดียว: Haiku บน Claude Code, `gpt-5.6-luna` บน Codex (โมเดลของบัญชีฟรี เปลี่ยนได้ที่ `word_trigger_model`) ส่วน `agy` ยังใช้ไม่ได้ เพราะโหมดไม่โต้ตอบปฏิเสธคำสั่ง shell ถ้าโมเดลเล็กล้มเหลว พรอมต์จะไปถึงโมเดลหลักตามปกติ จึงไม่มีอะไรหาย
 
@@ -334,6 +336,17 @@ python3 ~/.claude/skills/sudd/scripts/distill.py -h                    # วิ�
 - **Gemini (เว็บและแอป Mac):** ที่ [gemini.google.com](https://gemini.google.com/) ไปที่ Customize (หรือ More) → Skills → Upload แล้วเลือก [`SKILL.md`](https://github.com/sufarwee/sudd-skill/blob/main/skills/sudd/SKILL.md) หรือวาง `APP_PROMPT.md` ลงใน Gem ใหม่
 - **แอป Claude แท็บ Chat:** อัปโหลด `SKILL.md` ที่ [Settings → Capabilities → Skills](https://claude.ai/settings/capabilities) หรือวาง `APP_PROMPT.md` ลงใน Project
 - **แอป Claude แท็บ Code** (แพ็กเกจแบบชำระเงิน): ใช้ skill ที่ติดตั้งไว้โดยอัตโนมัติ
+
+**แอปแชทประหยัด token จริงแค่ไหน?** พรอมต์ดิบเข้าโมเดลหลักก่อนเสมอ ทาง instructions/MCP ในแอปจึง **ไม่ลด input token** (รอบนั้นแพงขึ้นเล็กน้อย) ส่วนที่ลดได้จริงทุกที่คือ output discipline (`/sudd output level L0–L3` — ตอบสั้น/ถูกภาษา) และ chores ที่รัน local
+
+**Pre-send tools (ลด input จริง ใช้แผนฟรีได้):** ดักกลั่น **ก่อน** ข้อความเข้าระบบ โมเดลหลักไม่เห็นต้นฉบับเลย
+
+| เครื่องมือ | ใช้ที่ไหน | วิธีใช้ |
+|---|---|---|
+| **Menu-bar hotkey** ([`hotkey/`](hotkey/README.md)) | Claude, Gemini, ChatGPT, DeepSeek Harness, Antigravity (ทุกแอป desktop) | ก๊อปข้อความ → กด **⌥⇧S** → คลิปบอร์ดเป็นอังกฤษ → **⌘V** |
+| **Browser extension** ([`extension/`](extension/README.md)) | เบราว์เซอร์ตระกูล Chromium (Chrome, Brave, Edge, Arc, Vivaldi, Opera) บน `claude.ai`, `chatgpt.com`, `gemini.google.com` | คลิกไอคอน (หรือ Alt+Shift+S) เพื่อ rewrite ช่องพิมพ์ก่อนส่ง |
+
+ทั้งสองเรียก `distill.py` เดียวกับ CLI บันทึกสถิติแยกเป็น `hotkey` / `extension` ใน `/sudd tools` และใช้ provider ราคาถูก/ฟรีที่คุณตั้งไว้ เริ่ม bridge ของ extension ด้วย `python3 ~/.claude/skills/sudd/scripts/sudd_bridge.py` สร้าง hotkey ด้วย `hotkey/build.sh` ทุกอย่างอยู่บนเครื่องคุณ
 
 ### อัปเดตและถอนการติดตั้ง
 

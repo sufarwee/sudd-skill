@@ -1,6 +1,6 @@
 {
   "name": "sudd-skill",
-  "version": "1.16.0",
+  "version": "1.17.0",
   "description": "sudd (sudd-skill) — Auto-translate and compress Thai & non-English prompts into crisp technical English via lite sub-process models for Claude Code, Antigravity (agy CLI), Gemini CLI, OpenCode, Codex CLI, JCode, Qwen CLI, DeepSeek Harness App (Mac + Windows), GLM CLI, Kimi CLI, and Trae.",
   "bin": {
     "sudd-skill": "bin/install.js",
@@ -9,6 +9,8 @@
   "files": [
     "bin/",
     "skills/",
+    "extension/",
+    "hotkey/",
     "!**/__pycache__/**",
     "!**/*.pyc",
     "README*.md",

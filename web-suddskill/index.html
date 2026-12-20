@@ -64,7 +64,8 @@ h1,h2{font-family:var(--disp);font-weight:700;line-height:1.1;letter-spacing:-.0
 h1{font-size:clamp(2.4rem,4vw,3.3rem)}
 html[lang=th] .hero h1{font-size:clamp(1.85rem,3vw,2.65rem);line-height:1.28}
 @media(min-width:640px){html[lang=th] .hero h1 em{white-space:nowrap}}
-h2{font-size:clamp(1.8rem,3.4vw,2.8rem);margin-bottom:14px}
+.h2-one{margin-bottom:24px;text-wrap:unset;font-size:clamp(1.3rem,2.25vw,1.98rem)}
+@media(min-width:960px){.h2-one{white-space:nowrap}}
 p{color:var(--dim)}
 em{font-style:normal;color:var(--y)}
 .hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:56px;align-items:center;min-height:min(calc(100vh - 80px),760px);padding-bottom:48px}
@@ -129,7 +130,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 56px;font-size:14px;color
 .box:hover{transform:translateY(-8px)}
 .flow{fill:none;stroke:var(--y);stroke-width:2.5;stroke-dasharray:3 17;stroke-linecap:round;animation:flow 1.1s linear infinite}
 @keyframes flow{to{stroke-dashoffset:-20}}
-@media(max-width:860px){.hero,.split,#security .split,.squeeze{grid-template-columns:minmax(0,1fr);gap:32px}nav.wrap{--nav-y:24px}.shots{grid-template-columns:minmax(0,1fr)}.squeeze svg{width:64px;margin:0 auto;transform:rotate(90deg)}.hero{min-height:0;padding-top:24px}nav div a:nth-child(n+5){display:none}section{padding:64px 0}}
+@media(max-width:860px){.hero,.split,#security .split,.squeeze{grid-template-columns:minmax(0,1fr);gap:32px}nav.wrap{--nav-y:24px}.shots{grid-template-columns:minmax(0,1fr)}.squeeze svg{width:64px;margin:0 auto;transform:rotate(90deg)}.hero{min-height:0;padding-top:24px}nav div a:not(.lang):not(.ghlink):nth-child(n+5){display:none}section{padding:64px 0}}
 @media(prefers-reduced-motion:reduce){.flow{animation:none}.box{transition:none}html{scroll-behavior:auto}}
 .ghlink{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;margin:-8px 0;border:1px solid var(--line);border-radius:999px}
 .ghlink:hover{background:var(--y);color:#000;border-color:var(--y)}nav div{align-items:center}.gh{width:22px;height:22px}
@@ -152,14 +153,14 @@ svg.mark{display:inline-block;width:.95em;height:1.34em;vertical-align:-.28em;ma
 </head>
 <body>
 <nav class="wrap"><b><svg class="mark" viewBox="14 0 68 96" aria-hidden="true"><path d="M52 4C56 22 78 34 78 60c0 18-13 31-30 31S18 78 18 61c0-13 7-22 14-29 1 8 4 13 9 15C38 30 42 15 52 4Z" fill="#ffc61a"/><path d="M48 4C60 25 79 41 79 61a31 30 0 0 1-62 0C17 41 36 25 48 4Z" fill="#0b0b0c" transform="translate(48 85) scale(.45) translate(-48 -91)"/></svg>sudd</b>
-  <div><a href="why-sudd.html">Why sudd</a><a href="docs.html">Docs</a><a href="about.html">About</a><a class="lang" href="th/index.html" lang="th">ไทย</a><a class="ghlink" href="https://github.com/sufarwee/sudd-skill" aria-label="GitHub repository" title="GitHub"><svg class="gh" viewBox="0 0 16 16" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a></div>
+  <div><a href="why-sudd.html">Why sudd</a><a href="docs.html">Docs</a><a href="about.html">About</a><a href="benchmark.html">Report</a><a class="lang" href="th/index.html" lang="th" aria-label="Switch to Thai" title="ภาษาไทย"><img src="assets/flags/th.webp" width="22" height="15" alt="TH" style="display:block;border-radius:3px"></a><a class="ghlink" href="https://github.com/sufarwee/sudd-skill" aria-label="GitHub repository" title="GitHub"><svg class="gh" viewBox="0 0 16 16" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a></div>
 </nav>
 
 <main>
 <div class="wrap hero">
   <div>
     <h1>Prompt your way.<br><em>Save every token.</em></h1>
-    <p>Describe the bug the way you would tell a teammate, in Thai, Japanese, Arabic or rambling English. sudd <b>distills and compresses</b> it into a tidy task spec before your coding AI starts work.</p>
+    <p>Describe the bug the way you would tell a teammate, in Thai, Japanese, Arabic or rambling English. sudd <b>distills and compresses</b> it into a tidy task spec before your coding AI starts work. <a href="why-sudd.html" style="color:var(--y);font-weight:700;text-decoration:underline;text-decoration-color:var(--y)">Why sudd — closing the gap nobody else did →</a></p>
     <div class="cmd" id="install">
       <div class="tabs" role="tablist" aria-label="Install with">
         <button role="tab" aria-selected="true" data-cmd="npx sudd-skill">npx</button>
@@ -245,7 +246,7 @@ Reply in the language you prompted in.</pre>
 <section><div class="wrap">
   <h2>Works where you already code</h2>
   <a href="assets/sudd-works-with.svg"><img class="diagram" loading="lazy" src="assets/sudd-works-with.svg" width="960" height="580" alt="sudd works with your CLIs and Apps. Left: all 10 CLI Tools unified (Claude Code (incl. Free CLI), Antigravity agy, Qwen CLI, Codex CLI, OpenCode, JCode, Kimi, GLM, Trae, DSH). Center: /sudd isometric core. Right: Desktop Apps (Claude App, Antigravity App, DeepSeek Harness, Freebuff). Bottom: Chat Apps* prompt-only (ChatGPT App, Gemini App, Qwen App, Kimi App)."></a>
-  <div class="extbar"><p><b>Desktop apps &amp; Web are partial (not full CLI parity).</b> Local MCP connects stats/tools, but chat apps have no pre-submit hook — raw non-English text still hits the main model first. For real input savings (including free plans), distill <em>before</em> sending with the macOS hotkey or browser extension (supported sites only).<br><span style="font-size:13.5px">*Closed chat &amp; web apps without the extension are prompt-only (<code>APP_PROMPT.md</code>) — no local script and no <code>~/.sudd/</code> stats.</span></p><div class="actions"><a class="btn primary" href="docs.html#apps">App guide →</a><a class="btn secondary" href="https://github.com/sufarwee/sudd-skill/blob/main/APP_PROMPT.md">Web guide*</a></div></div>
+  <div class="extbar"><p><b>Desktop apps &amp; Web are partial (not full CLI parity).</b> Local MCP connects stats/tools, but chat apps have no pre-submit hook — raw non-English text still hits the main model first. For real input savings (including free plans), distill <em>before</em> sending with the macOS hotkey or browser extension (supported sites only).<br><span style="font-size:13.5px">*Closed chat &amp; web apps without the extension are prompt-only (<code>APP_PROMPT.md</code>) — no local script and no <code>~/.sudd/</code> stats.</span></p><div class="actions"><a class="btn primary" href="docs.html#apps">App guide →</a><a class="btn secondary" href="web-guide.html">Web guide*</a></div></div>
   <ul class="apps" id="apps" style="margin-top:16px">
     <li><b>Desktop Apps (Local MCP — partial, no pre-submit hook)</b><span>Claude App, Antigravity App, DeepSeek Harness, Freebuff, Cursor, and Windsurf. Local MCP shares <code>~/.sudd/config.json</code>, tools, and stats, but cannot intercept prompts before they reach the main model — so it does <b>not</b> cut input tokens on its own (except Claude Code/Cowork mode on paid plans). Use the macOS hotkey/clipboard distiller (<code>hotkey/</code>) before pasting to cut input tokens for free.</span></li>
     <li><b>Web (partial — selected sites via extension) &amp; Chat Apps (prompt-only)</b><span>The browser extension (<code>extension/</code>) intercepts submit before sending on supported sites only (<code>claude.ai</code>, <code>gemini.google.com</code>, <code>chatgpt.com</code>). Other web/chat apps (Qwen, Kimi, mobile apps) only support pasting <a href="https://github.com/sufarwee/sudd-skill/blob/main/APP_PROMPT.md">APP_PROMPT.md</a> — behavioral/output-side only, with no local script or <code>~/.sudd/</code> stats.</span></li>
@@ -324,7 +325,7 @@ Reply in the language you prompted in.</pre>
 </div></section>
 
 <section id="zero-token"><div class="wrap">
-  <h2 style="margin-bottom:24px;text-wrap:unset">Custom Triggers — Git, New Folder &amp; Zip at <em>0 Tokens</em></h2>
+  <h2 class="h2-one">Custom Triggers — Git, New Folder &amp; Zip at <em>0 Tokens<sup>*</sup></em> · support Claude Code 100%</h2>
 </div><div class="wrap split">
   <div class="term" role="img" aria-label="Zero-token terminal chores and custom trigger words example">
     <div class="bar"><i></i><i></i><i></i><span>word-trigger · 0 main-model tokens</span></div>
@@ -352,6 +353,24 @@ Reply in the language you prompted in.</pre>
     </ul>
     <p style="margin-top:22px"><a class="btn" href="#install">Install it</a> <a class="btn ghost" href="docs.html">Read the docs</a></p>
   </div>
+</div><div class="wrap">
+  <details class="shots-more">
+    <summary>*Which Git commands are 0 tokens? (Claude Code 100% only)</summary>
+    <p style="margin-top:12px;font-size:14.5px"><b>Claude Code CLI (with hook) = 100% supported</b> for the 0-token commands below. Other CLIs (<code>agy</code>, OpenCode, Codex) and desktop apps do not expose a blocking pre-submit hook — run <code>!git ...</code> or Terminal commands directly for 0 tokens there.</p>
+    <div class="table" style="margin-top:14px"><table>
+      <thead><tr><th>Git command</th><th>Claude Code (hook)</th><th>agy / other CLIs</th><th>How to trigger / note</th></tr></thead>
+      <tbody>
+        <tr><td><code>git status</code></td><td>✅ 0 tokens</td><td>❌ Costs tokens</td><td>Read-only · trigger word (e.g. <code>in folder</code>)</td></tr>
+        <tr><td><code>git diff</code></td><td>✅ 0 tokens</td><td>❌ Costs tokens</td><td>Read-only · trigger word</td></tr>
+        <tr><td><code>git log short</code></td><td>✅ 0 tokens</td><td>❌ Costs tokens</td><td>Read-only · trigger word</td></tr>
+        <tr><td><code>git branch</code> (list)</td><td>✅ 0 tokens</td><td>❌ Costs tokens</td><td>Read-only · trigger word</td></tr>
+        <tr><td><code>/sudd push</code> / exact <code>git push</code></td><td>✅ 0 tokens</td><td>❌ Costs tokens</td><td>Exact match only (never triggers on casual sentences)</td></tr>
+        <tr><td><code>/sudd commit &lt;msg&gt;</code></td><td>✅ 0 tokens</td><td>❌ Costs tokens</td><td>Exact match · commits staged changes only (no auto-stage)</td></tr>
+        <tr><td><code>git worktree</code></td><td>❌ Costs tokens</td><td>❌ Costs tokens</td><td>Run in Terminal / <code>!git worktree</code> for 0 tokens</td></tr>
+        <tr><td><code>git branch</code> (create/delete)</td><td>❌ Costs tokens</td><td>❌ Costs tokens</td><td>Run in Terminal / <code>!git branch</code> for 0 tokens</td></tr>
+      </tbody>
+    </table></div>
+  </details>
 </div></section>
 
 <section id="security"><div class="wrap">
@@ -388,7 +407,7 @@ Reply in the language you prompted in.</pre>
 
 </main>
 
-<footer><div class="wrap"><p class="sign"><b><svg class="mark" viewBox="14 0 68 96" aria-hidden="true"><path d="M52 4C56 22 78 34 78 60c0 18-13 31-30 31S18 78 18 61c0-13 7-22 14-29 1 8 4 13 9 15C38 30 42 15 52 4Z" fill="#ffc61a"/><path d="M48 4C60 25 79 41 79 61a31 30 0 0 1-62 0C17 41 36 25 48 4Z" fill="#0b0b0c" transform="translate(48 85) scale(.45) translate(-48 -91)"/></svg>sudd</b> <span>Prompt your way. Save every token.</span></p><p style="margin-bottom:12px"><a href="https://github.com/sufarwee/sudd-skill"><svg class="gh" viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>github.com/sufarwee/sudd-skill</a> · <a href="https://www.npmjs.com/package/sudd-skill">npm</a> · <a href="https://pypi.org/project/sudd-skill/">PyPI</a></p>Apache-2.0. Built by <a href="https://github.com/sufarwee">Sufarwee Dunyamat (SufarweeDeDev)</a> — Full Stack Developer, SEO Expert, SEM Specialist, DevOps.</div></footer>
+<footer><div class="wrap"><p class="sign"><b><svg class="mark" viewBox="14 0 68 96" aria-hidden="true"><path d="M52 4C56 22 78 34 78 60c0 18-13 31-30 31S18 78 18 61c0-13 7-22 14-29 1 8 4 13 9 15C38 30 42 15 52 4Z" fill="#ffc61a"/><path d="M48 4C60 25 79 41 79 61a31 30 0 0 1-62 0C17 41 36 25 48 4Z" fill="#0b0b0c" transform="translate(48 85) scale(.45) translate(-48 -91)"/></svg>sudd</b> <span>Prompt your way. Save every token.</span></p><p style="margin-bottom:12px"><a href="https://github.com/sufarwee/sudd-skill"><svg class="gh" viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>github.com/sufarwee/sudd-skill</a> · <a href="https://www.npmjs.com/package/sudd-skill">npm</a> · <a href="https://pypi.org/project/sudd-skill/">PyPI</a> · <a href="benchmark.html">Benchmark &amp; Report</a></p>Apache-2.0. Built by <a href="https://github.com/sufarwee">Sufarwee Dunyamat (SufarweeDeDev)</a> — Full Stack Developer, SEO Expert, SEM Specialist, DevOps.</div></footer>
 
 <script>
 const NOTE=["translate only","drop filler","bullet list","ultra concise"];

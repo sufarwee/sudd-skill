@@ -301,3 +301,10 @@ Remove-Item -Recurse -Force "$HOME\.sudd","$HOME\.claude\skills\sudd","$HOME\.ge
 ## Word-trigger: トークン0の作業
 
 プロンプトにトリガー語 (既定は `in folder` / `ในโฟลเดอร์`) を入れると、ファイル・Web 作業はメインモデルを呼ばず純粋な Python が処理します (0 トークン、プロンプトキャッシュも影響なし)。コードで判別できないものは最小モデルが読み取り専用で処理。例: `find class LoginForm in folder`, `zip src in folder`。管理: `/sudd trigger list|add|rm`。完全な表: [README.md](README.md#word-trigger-file-and-web-dev-chores-that-cost-no-tokens)
+<!-- sudd-v1.17-sync -->
+## デスクトップアプリ & Web (v1.17.0)
+
+- **0トークン Git（Claude Code hook 100% のみ）:** `/sudd push`（または完全一致 `git push`）と `/sudd commit <msg>`（stage 済みのみ、auto-add なし）。`agy` やデスクトップアプリでは非対応。
+- **デスクトップアプリ（Local MCP — 一部対応）:** 送信前フックがないため原文が先にメインモデルへ送られます。MCP は UX・ツール・統計用です。
+- **実際の入力トークン削減（無料プラン可）:** どのアプリ/Webでも使える **macOS Hotkey（`hotkey/`、`⌥⇧S`）**、または **Chromium 拡張機能（`extension/`: Chrome・Brave・Edge・Arc・Vivaldi・Opera）**（Developer mode を有効にして `extension/` を *Load unpacked*）を使用。対応サイト: `claude.ai` / `chatgpt.com` / `gemini.google.com`。
+- **その他の Web/チャット（Qwen・DeepSeek など）:** `APP_PROMPT.md` のみ（ローカルスクリプト・`~/.sudd/` 統計なし）。

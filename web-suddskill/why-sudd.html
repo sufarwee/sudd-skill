@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<!-- Sufarwee Dunyamat (SufarweeDeDev) — Full Stack Developer, SEO Expert, SEM Specialist, DevOps — https://github.com/sufarwee — sufarwee@gmail.com -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!--seo-->
+<title>Why sudd: Fixing Layer 0 — How It Differs from caveman, headroom, and context-mode</title>
+<meta name="description" content="sudd works at Layer 0 before your prompt reaches the main model. Compare it with caveman, headroom, and context-mode and see how they stack without conflicts.">
+<meta name="author" content="Sufarwee Dunyamat (SufarweeDeDev)">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Crect width='96' height='96' rx='20' fill='%230b0b0c'/%3E%3Cg transform='translate(48 48) scale(.88) translate(-48 -48)'%3E%3Cpath d='M52 4C56 22 78 34 78 60c0 18-13 31-30 31S18 78 18 61c0-13 7-22 14-29 1 8 4 13 9 15C38 30 42 15 52 4Z' fill='%23ffc61a'/%3E%3Cpath d='M48 4C60 25 79 41 79 61a31 30 0 0 1-62 0C17 41 36 25 48 4Z' fill='%230b0b0c' transform='translate(48 85) scale(.45) translate(-48 -91)'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="canonical" href="https://sufarwee.github.io/sudd-skill/why-sudd.html">
+<link rel="alternate" hreflang="en" href="https://sufarwee.github.io/sudd-skill/why-sudd.html">
+<link rel="alternate" hreflang="th" href="https://sufarwee.github.io/sudd-skill/th/why-sudd.html">
+<link rel="alternate" hreflang="x-default" href="https://sufarwee.github.io/sudd-skill/why-sudd.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="sudd">
+<meta property="og:url" content="https://sufarwee.github.io/sudd-skill/why-sudd.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="th_TH">
+<meta property="og:title" content="Why sudd: Fixing Layer 0 Before Your Prompt Hits the Main Model">
+<meta property="og:description" content="Compare sudd (Layer 0) with caveman, headroom, and context-mode and see how they work together without conflicts.">
+<meta property="og:image" content="https://sufarwee.github.io/sudd-skill/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Why sudd: Fixing Layer 0 Before Your Prompt Hits the Main Model">
+<meta name="twitter:description" content="Compare sudd (Layer 0) with caveman, headroom, and context-mode and see how they work together without conflicts.">
+<meta name="twitter:image" content="https://sufarwee.github.io/sudd-skill/assets/og.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Why sudd: Fixing Layer 0 Before Your Prompt Hits the Main Model", "description": "Compare sudd (Layer 0) with caveman, headroom, and context-mode and see how they work together without conflicts.", "url": "https://sufarwee.github.io/sudd-skill/why-sudd.html", "inLanguage": "en", "author": {"@type": "Person", "name": "Sufarwee Dunyamat", "alternateName": "SufarweeDeDev", "url": "https://github.com/sufarwee"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "sudd", "item": "https://sufarwee.github.io/sudd-skill/"}, {"@type": "ListItem", "position": 2, "name": "Why sudd", "item": "https://sufarwee.github.io/sudd-skill/why-sudd.html"}]}]}</script>
+<!--/seo-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700&family=Sarabun:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0b0c;--panel:#141416;--line:#2a2a2e;--ink:#f3f2ec;--dim:#a4a29a;--y:#ffc61a;--ok:#3ecf8e;--warn:#f59e0b;
+  --disp:"Lexend","Sarabun","Sukhumvit Set",sans-serif;--body:"Sarabun","Sukhumvit Set",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+*{box-sizing:border-box;margin:0}
+html{background:var(--bg);color:var(--ink);scroll-behavior:smooth;color-scheme:dark;scrollbar-color:var(--line) var(--bg)}
+body{font:400 17px/1.68 var(--body);overflow-x:hidden}
+::selection{background:var(--y);color:#000}
+a{color:inherit;text-underline-offset:4px;text-decoration-color:var(--line)}
+a:hover{text-decoration-color:var(--y)}
+:focus-visible{outline:2px solid var(--y);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+nav.wrap{--nav-y:44px;display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:max(var(--nav-y),env(safe-area-inset-top));font-size:15px}
+nav b{font:700 clamp(24px,2.4vw,30px) var(--disp);display:flex;align-items:center;gap:10px}
+nav b .mark{width:.95em;height:1.34em;display:inline-block;vertical-align:-.28em}
+nav div{display:flex;gap:22px;align-items:center}
+nav a.active{color:var(--y);text-decoration:none;font-weight:600}
+.ghlink{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;margin:-8px 0;border:1px solid var(--line);border-radius:999px}
+.ghlink:hover{background:var(--y);color:#000;border-color:var(--y)}
+.gh{width:22px;height:22px}
+h1,h2,h3{font-family:var(--disp);font-weight:700;line-height:1.35;letter-spacing:0;text-wrap:balance}
+h1{font-size:clamp(2.2rem,4.4vw,3.3rem);margin:12px 0 18px;width:100%}
+h2{font-size:clamp(1.45rem,2.6vw,2rem);margin-bottom:12px;color:var(--ink)}
+h3{font-size:1.12rem;margin-bottom:8px;color:var(--ink)}
+p{max-width:none;color:var(--dim)}
+p b,li b,td b{color:var(--ink)}
+em{font-style:normal;color:var(--y)}
+header{padding:24px 0 42px}
+.lead{font-size:1.1rem;max-width:none;color:var(--dim)}
+.jumps{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 6px}
+.jumps a{border:1px solid var(--line);border-radius:999px;padding:7px 16px;font:600 14px var(--disp);text-decoration:none;background:var(--panel);color:var(--ink)}
+.jumps a:hover{border-color:var(--y);color:var(--y)}
+section{padding:52px 0;border-top:1px solid var(--line)}
+.diagram-box{margin-top:24px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;overflow-x:auto}
+.diagram-box svg{display:block;width:100%;height:auto;min-width:680px}
+.caption{margin-top:12px;font-size:14.5px;color:var(--dim)}
+.table-wrap{margin-top:22px;overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:8px}
+thead th:first-child{border-top-left-radius:10px}
+thead th:last-child{border-top-right-radius:10px}
+table{width:100%;border-collapse:collapse;font-size:15.5px;min-width:720px}
+th,td{padding:14px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:none}
+thead th{font:600 14px var(--disp);color:var(--ink);background:#1b1b1f}
+tr.hl td{background:#19160a}
+tr.hl td:first-child{color:var(--y);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px;margin-top:22px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+.card.ok{border-color:#3ecf8e55}
+.card .status{display:inline-block;font:600 13px var(--disp);padding:3px 10px;border-radius:999px;margin-bottom:10px;border:1px solid var(--line);color:var(--ok);background:#0f1d16}
+.card .status.note{color:var(--y);background:#1b170a;border-color:#ffc61a55}
+.card p{font-size:15.5px}
+.callout{background:#17150d;border:1px solid #ffc61a55;border-radius:14px;padding:18px 20px;margin-top:22px;color:var(--ink);font-size:15.5px}
+.callout b{color:var(--y)}
+.stack-list{display:grid;gap:14px;margin-top:20px}
+.stack-item{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:14px 20px;align-items:baseline;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 20px}
+.stack-item strong{font:700 16px var(--disp);color:var(--y)}
+.stack-item p{margin:0;max-width:none;font-size:15.5px}
+.install-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin-top:20px}
+.codewrap{position:relative;margin-top:10px}
+pre{font:400 14px/1.6 var(--mono);white-space:pre;overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;color:var(--ink)}
+.copy{position:absolute;top:10px;right:10px;background:#222226;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:4px 12px;font:600 12px var(--disp);cursor:pointer}
+.copy:hover{border-color:var(--y);color:var(--y)}
+code{font:400 .9em var(--mono);background:#1b1b1f;padding:2px 6px;border-radius:6px;color:var(--ink)}
+.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.btn{display:inline-block;padding:9px 18px;border-radius:999px;font:700 14px var(--disp);text-decoration:none}
+.btn.primary{background:var(--y);color:#000}
+.btn.secondary{background:#232328;border:1.5px solid var(--line);color:var(--ink)}
+.btn.secondary:hover{border-color:var(--y);color:var(--y)}
+footer{border-top:1px solid var(--line);padding:32px 0 52px;font-size:14px;color:var(--dim)}
+.mark{width:22px;height:22px;vertical-align:middle}
+@media(max-width:860px){
+  nav.wrap{--nav-y:24px}
+  nav div a:nth-child(n+5){display:none}
+}
+@media(max-width:720px){
+  .stack-item{grid-template-columns:1fr;gap:6px}
+}
+</style>
+</head>
+<body>
+<nav class="wrap">
+  <a href="index.html" style="text-decoration:none"><b><svg class="mark" viewBox="14 0 68 96" aria-hidden="true"><path d="M52 4C56 22 78 34 78 60c0 18-13 31-30 31S18 78 18 61c0-13 7-22 14-29 1 8 4 13 9 15C38 30 42 15 52 4Z" fill="#ffc61a"/><path d="M48 4C60 25 79 41 79 61a31 30 0 0 1-62 0C17 41 36 25 48 4Z" fill="#0b0b0c" transform="translate(48 85) scale(.45) translate(-48 -91)"/></svg>sudd</b></a>
+  <div><a class="active" href="why-sudd.html">Why sudd</a><a href="docs.html">Docs</a><a href="about.html">About</a><a href="benchmark.html">Report</a><a class="lang" href="th/why-sudd.html" lang="th" aria-label="Switch to Thai" title="ภาษาไทย"><img src="assets/flags/th.webp" width="22" height="15" alt="TH" style="display:block;border-radius:3px"></a><a class="ghlink" href="https://github.com/sufarwee/sudd-skill" aria-label="GitHub repository" title="GitHub"><svg class="gh" viewBox="0 0 16 16" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a></div>
+</nav>
+
+<main class="wrap">
+  <header id="top">
+    <h1>Plugging the <em>Layer 0 leak</em> nobody else touches</h1>
+    <p class="lead"><b>sudd</b> combines three <b>Layer 0</b> capabilities (before your prompt reaches the main model): (1) distilling and translating non-English prompts that cost 2–3× more tokens than English through an isolated lite-model sub-process without switching <code>/model</code> or breaking Prompt Cache, (2) handling simple file/class/zip lookups at <b>0 main-model tokens</b>, and (3) configuring <code>input level</code> separately from <code>output level</code> (<code>L0</code>–<code>L3</code>) across 11 CLIs and Local MCP desktop apps.</p>
+    <p class="lead" style="margin-top:12px">This page explains what problem <b>sudd</b> solves, how it compares with popular token-saving tools like <code>caveman</code>, <code>headroom</code>, and <code>context-mode</code>, and how to stack them cleanly without conflicts.</p>
+    <div class="jumps">
+      <a href="#layers">4-Layer Diagram</a>
+      <a href="#compare">Comparison Table</a>
+      <a href="#stack-together">Stacking Together</a>
+      <a href="#recommended">Recommended Combos</a>
+      <a href="#install">Install Now</a>
+    </div>
+  </header>
+
+  <section id="layers">
+    <h2>1. The 4-Layer Architecture in a Single Turn</h2>
+    <p>These tools complement rather than replace each other because each one intercepts a different phase of a single turn.</p>
+    <div class="diagram-box">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 320" role="img" aria-labelledby="lt ld" font-family="Lexend, Sarabun, ui-sans-serif, sans-serif">
+        <title id="lt">4-Layer execution order in a single turn</title>
+        <desc id="ld">Layer 0 is sudd distilling prompts before the main model and handling file chores at zero tokens; Layer 1 is context-mode or headroom for tool output, JSON, and logs; Layer 2 is caveman or sudd output_level for replies.</desc>
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#ffc61a"/>
+          </marker>
+        </defs>
+        <rect x="0" y="0" width="920" height="320" rx="12" fill="#0b0b0c"/>
+
+        <rect x="18" y="92" width="112" height="128" rx="12" fill="#141416" stroke="#2a2a2e" stroke-width="1.5"/>
+        <text x="74" y="138" text-anchor="middle" fill="#a4a29a" font-size="12" font-weight="600">User Input</text>
+        <text x="74" y="162" text-anchor="middle" fill="#f3f2ec" font-size="14" font-weight="700">Any Language</text>
+        <text x="74" y="182" text-anchor="middle" fill="#a4a29a" font-size="11.5">+ file chores</text>
+
+        <line x1="130" y1="156" x2="156" y2="156" stroke="#ffc61a" stroke-width="2" marker-end="url(#arr)"/>
+
+        <rect x="162" y="44" width="212" height="224" rx="14" fill="#1a1608" stroke="#ffc61a" stroke-width="2"/>
+        <rect x="176" y="58" width="184" height="28" rx="14" fill="#ffc61a"/>
+        <text x="268" y="76" text-anchor="middle" fill="#0b0b0c" font-size="11.5" font-weight="700">LAYER 0 · Pre-Model</text>
+        <text x="268" y="114" text-anchor="middle" fill="#ffc61a" font-size="22" font-weight="700">sudd</text>
+        <text x="268" y="140" text-anchor="middle" fill="#f3f2ec" font-size="13" font-weight="600">Distill prompt → EN spec</text>
+        <text x="268" y="160" text-anchor="middle" fill="#a4a29a" font-size="11.5">Isolated lite sub-process</text>
+        <text x="268" y="178" text-anchor="middle" fill="#a4a29a" font-size="11.5">No /model switch · Cache safe</text>
+        <line x1="184" y1="198" x2="352" y2="198" stroke="#2a2a2e" stroke-width="1"/>
+        <text x="268" y="220" text-anchor="middle" fill="#f3f2ec" font-size="12.5" font-weight="600">word-trigger (0 token)</text>
+        <text x="268" y="239" text-anchor="middle" fill="#a4a29a" font-size="11.5">Find files/classes/zip locally</text>
+
+        <line x1="374" y1="156" x2="400" y2="156" stroke="#ffc61a" stroke-width="2" marker-end="url(#arr)"/>
+
+        <rect x="406" y="44" width="212" height="224" rx="14" fill="#141416" stroke="#6b6a64" stroke-width="1.5"/>
+        <rect x="420" y="58" width="184" height="28" rx="14" fill="#232328"/>
+        <text x="512" y="76" text-anchor="middle" fill="#f3f2ec" font-size="11.5" font-weight="600">LAYER 1 · Context &amp; Tool</text>
+        <text x="512" y="114" text-anchor="middle" fill="#f3f2ec" font-size="16" font-weight="700">context-mode</text>
+        <text x="512" y="133" text-anchor="middle" fill="#a4a29a" font-size="11.5">Store raw tool output in SQLite</text>
+        <line x1="428" y1="156" x2="596" y2="156" stroke="#2a2a2e" stroke-width="1" stroke-dasharray="4,4"/>
+        <text x="512" y="176" text-anchor="middle" fill="#a4a29a" font-size="11.5">or choose</text>
+        <text x="512" y="206" text-anchor="middle" fill="#f3f2ec" font-size="16" font-weight="700">headroom</text>
+        <text x="512" y="226" text-anchor="middle" fill="#a4a29a" font-size="11.5">Compress JSON / Log / History</text>
+        <text x="512" y="246" text-anchor="middle" fill="#a4a29a" font-size="11">Pick one of the two</text>
+
+        <line x1="618" y1="156" x2="644" y2="156" stroke="#ffc61a" stroke-width="2" marker-end="url(#arr)"/>
+
+        <rect x="650" y="44" width="252" height="224" rx="14" fill="#141416" stroke="#6b6a64" stroke-width="1.5"/>
+        <rect x="684" y="58" width="184" height="28" rx="14" fill="#232328"/>
+        <text x="776" y="76" text-anchor="middle" fill="#f3f2ec" font-size="11.5" font-weight="600">LAYER 2 · Replies</text>
+        <text x="776" y="114" text-anchor="middle" fill="#f3f2ec" font-size="16" font-weight="700">caveman</text>
+        <text x="776" y="133" text-anchor="middle" fill="#a4a29a" font-size="11.5">Strip greetings &amp; filler output</text>
+        <text x="776" y="150" text-anchor="middle" fill="#a4a29a" font-size="11">(rules cost ~1,160 input tokens)</text>
+        <line x1="672" y1="172" x2="880" y2="172" stroke="#2a2a2e" stroke-width="1" stroke-dasharray="4,4"/>
+        <text x="776" y="196" text-anchor="middle" fill="#a4a29a" font-size="11.5">or built-in</text>
+        <text x="776" y="224" text-anchor="middle" fill="#ffc61a" font-size="14.5" font-weight="700">sudd output level L2/L3</text>
+        <text x="776" y="244" text-anchor="middle" fill="#a4a29a" font-size="11.5">Tighter replies, no extra rule bloat</text>
+
+        <text x="460" y="298" text-anchor="middle" fill="#a4a29a" font-size="12">Different layers • Different timing • sudd stacks cleanly with headroom or context-mode</text>
+      </svg>
+    </div>
+    <p class="caption">How a single prompt flows: <b>sudd</b> runs before the prompt reaches the main model, so it never interferes with tool-output sandboxes or HTTP proxies.</p>
+  </section>
+
+  <section id="compare">
+    <h2>2. Straightforward Comparison</h2>
+    <p>Each tool shines in a different context. Here is an honest breakdown so you can match the tool to the real bottleneck.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Tool</th>
+            <th>Leak it plugs</th>
+            <th>Layer</th>
+            <th>How it works</th>
+            <th>Real numbers in context</th>
+            <th>License &amp; caveats</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="hl">
+            <td>sudd</td>
+            <td>Verbose non-English prompts + simple file chores</td>
+            <td>Layer 0<br>(+ Output L0–L3 built-in)</td>
+            <td>Translates &amp; compresses prompts in an isolated lite sub-process; runs file/zip chores in pure Python</td>
+            <td>Cuts Thai→EN input ~40–50% in benchmarks; <code>word-trigger</code> uses <b>0 main-model tokens</b></td>
+            <td>Apache-2.0 · Pure Python stdlib · No <code>/model</code> switch · 11 CLIs &amp; Local MCP</td>
+          </tr>
+          <tr>
+            <td><b>caveman</b></td>
+            <td>Wordy assistant replies</td>
+            <td>Layer 2 (Output)</td>
+            <td>Adds rules forcing concise technical output without pleasantries</td>
+            <td>Claims ~65% fewer output tokens (up to 87%); <b>does not reduce thinking tokens</b></td>
+            <td>Apache-2.0 · Rules add ~1,160 input tokens per session · Not ideal for long docs</td>
+          </tr>
+          <tr>
+            <td><b>headroom</b></td>
+            <td>Bloated logs, JSON, and history</td>
+            <td>Layer 1 (Input proxy)</td>
+            <td>Local compression proxy sitting between your agent and LLM</td>
+            <td>Cuts JSON 60–95%; coding agent average <b>~20%</b></td>
+            <td>Apache-2.0 · Local only · Wraps via <code>headroom wrap claude</code></td>
+          </tr>
+          <tr>
+            <td><b>context-mode</b></td>
+            <td>Huge raw tool outputs</td>
+            <td>Layer 1 (Tool sandbox)</td>
+            <td>Runs tool calls in a sandbox, stores output in SQLite, returns only matched slices</td>
+            <td>Single debug case dropped ~70K → 817 tokens (not every task)</td>
+            <td><b>Elastic-2.0</b> (check commercial terms) · Requires Node 24.15.0+</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="stack-together">
+    <h2>3. Why They Stack Without Conflicts</h2>
+    <p>The golden rule for stacking token-saving tools is <b>never let two tools mutate the same surface</b>. Because <b>sudd</b> operates at Layer 0, it pairs cleanly with Layer 1 tools:</p>
+
+    <div class="grid">
+      <div class="card ok">
+        <span class="status">No conflict</span>
+        <h3>sudd + headroom</h3>
+        <p><b>sudd</b> compresses what <b>humans type</b> before the agent runs; <b>headroom</b> compresses <b>JSON / logs / history</b> at the HTTP proxy layer. Completely separate surfaces.</p>
+      </div>
+      <div class="card ok">
+        <span class="status">No conflict</span>
+        <h3>sudd + context-mode</h3>
+        <p><b>sudd</b> runs on prompt submit (<code>UserPromptSubmit</code>) before the model thinks; <b>context-mode</b> intercepts tool calls afterward and indexes output in SQLite.</p>
+      </div>
+      <div class="card">
+        <span class="status note">Compatible (1 tip)</span>
+        <h3>sudd + caveman</h3>
+        <p>When pairing both, set <code>sudd</code> to <code>output_level: L0</code> or <code>L1</code> to avoid duplicate output rules — <b>or</b> use <code>sudd</code> alone with <code>/sudd output level L2</code> (or <code>L3</code>) without paying ~1,160 tokens for extra rules.</p>
+      </div>
+    </div>
+
+    <div class="callout">
+      <b>Heads up:</b> Avoid enabling <b>headroom</b> and <b>context-mode</b> at the same time from day one — both target tool output, which makes debugging harder. Start with <b>sudd (Layer 0) + one Layer 1 tool</b> for 1–2 days.
+    </div>
+  </section>
+
+  <section id="recommended">
+    <h2>4. Recommended Combos by Workflow</h2>
+    <div class="stack-list">
+      <div class="stack-item">
+        <strong>sudd solo</strong>
+        <p>Best for developers prompting in Thai or other non-English languages who want concise replies via <code>/sudd output level L2</code> with zero extra plugins.</p>
+      </div>
+      <div class="stack-item">
+        <strong>sudd + context-mode</strong>
+        <p>Best for debugging workflows where test runners or logs dump tens of thousands of tokens — <code>sudd</code> trims prompts while <code>context-mode</code> keeps raw tool output out of context.</p>
+      </div>
+      <div class="stack-item">
+        <strong>sudd + headroom</strong>
+        <p>Best for API and data engineering with large JSON payloads and long histories — <code>sudd</code> handles human prompts while <code>headroom</code> compresses system payloads.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="install">
+    <h2>5. Get Started with sudd</h2>
+    <p>Pick the command for your workflow. All tools share one central config at <code>~/.sudd/config.json</code>.</p>
+    <div class="install-grid">
+      <div>
+        <h3>CLI &amp; Coding Apps</h3>
+        <p>Claude Code, Antigravity (<code>agy</code>), OpenCode, Codex, JCode, Qwen, DeepSeek Harness, GLM, Kimi, Trae</p>
+        <div class="codewrap"><button class="copy">Copy</button><pre>npx sudd-skill</pre></div>
+      </div>
+      <div>
+        <h3>Desktop Apps (Local MCP)</h3>
+        <p>Claude Desktop, Antigravity, DeepSeek Harness, Cursor, Windsurf (auto-registered without overwriting existing MCP servers)</p>
+        <div class="codewrap"><button class="copy">Copy</button><pre>npx sudd-skill --install-mcp</pre></div>
+      </div>
+    </div>
+    <div class="links">
+      <a class="btn primary" href="docs.html">Read full docs</a>
+      <a class="btn secondary" href="external-keys.html">External API Key guide</a>
+      <a class="btn secondary" href="https://github.com/sufarwee/sudd-skill">View source on GitHub</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><a href="index.html">← Home</a> · <a href="docs.html">Docs</a> · <a href="about.html">About</a> · <a href="external-keys.html">External Keys</a> · <a href="https://github.com/sufarwee/sudd-skill">GitHub</a></p>
+    <p style="margin-top:8px">Apache-2.0. Built by <a href="https://github.com/sufarwee">Sufarwee Dunyamat (SufarweeDeDev)</a></p>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll(".copy").forEach(btn=>{
+  btn.onclick=async()=>{
+    const text=btn.nextElementSibling.textContent;
+    try{await navigator.clipboard.writeText(text);btn.textContent="Copied"}
+    catch{btn.textContent="Copy failed"}
+    setTimeout(()=>btn.textContent="Copy",1500);
+  };
+});
+</script>
+</body>
+</html>

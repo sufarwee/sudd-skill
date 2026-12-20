@@ -21,3 +21,17 @@ Open-source CLI skill (`stdlib` Python, zero server/daemon) that reduces input a
 | `project.md` | Owner / agents | High-level project vision & doc map |
 | `task.md` | Owner / agents | Active roadmap & completed work |
 | `HANDOFF.md` | Owner / agents | Local session state & pending release notes (do not commit if keeping local-only) |
+
+## Platform Support & Limitations (CLI · Desktop App · Web)
+- **Auto-install on setup:** `npx sudd-skill`, `uvx` / `sudd-install`, and `curl | bash` auto-install skills and register Local MCP (`mcp_server.py`) for every supported CLI/app **already present** on the machine.
+- **Installed an app later?** Re-run `npx sudd-skill --yes` (or `sudd-install --yes` / `curl | bash`), or `npx sudd-skill --install-mcp` for MCP-only apps. Safe and non-destructive (preserves `~/.sudd/config.json` & stats). Restart the app or open a new session (no OS reboot needed).
+
+| Tier | Platforms | How it works | Limitation |
+|---|---|---|---|
+| **Coding CLIs** | Claude Code, agy, OpenCode, Codex, Qwen, DeepSeek Harness (`dsh`), Kimi CLI, GLM, Trae | Skills + `distill.py` | Only Claude Code currently has a pre-submit hook that distills *before* the main model |
+| **Local MCP (`stdio`) Desktop Apps** | Claude Desktop, Cursor, Windsurf, DeepSeek Harness, Freebuff | Auto-registered in app MCP JSON | No pre-submit hook: prompt hits the main model first before invoking `sudd_distill` |
+| **Remote MCP (`HTTPS`) Apps/Web** | ChatGPT App/Web, Kimi App | Needs HTTPS MCP / tunnel, or `APP_PROMPT.md` | Cannot connect to local `stdio` `mcp_server.py`; `APP_PROMPT.md` does not log `~/.sudd/` stats |
+| **Closed Consumer Apps/Web** | Meta AI App, Dola/Cici App, Gemini Web/App | `APP_PROMPT.md` Custom Instructions only | No user MCP support; no pre-submit token reduction or `~/.sudd/` stats |
+
+## Website Rules
+- Keep the auto-scrolling language-flag marquee on `web-suddskill/index.html` and `web-suddskill/th/index.html` (user-confirmed intentional design; suppressed via `.impeccable/config.json`).

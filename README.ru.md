@@ -301,3 +301,10 @@ Remove-Item -Recurse -Force "$HOME\.sudd","$HOME\.claude\skills\sudd","$HOME\.ge
 ## Word-trigger: задачи без токенов
 
 Добавьте слово-триггер (по умолчанию `in folder` / `ในโฟลเดอร์`) в промпт, и файловые и веб-задачи выполнит чистый Python без вызова основной модели (0 токенов, кэш промпта не затрагивается). Что код не распознал, уходит самой маленькой модели, только чтение. Примеры: `find class LoginForm in folder`, `zip src in folder`. Управление: `/sudd trigger list|add|rm`. Полная таблица: [README.md](README.md#word-trigger-file-and-web-dev-chores-that-cost-no-tokens)
+<!-- sudd-v1.17-sync -->
+## Десктоп-приложения и Web (v1.17.0)
+
+- **Git за 0 токенов (только hook Claude Code 100%):** `/sudd push` (или точный `git push`) и `/sudd commit <msg>` (только staged-изменения, без auto-add). Не работает в `agy` и десктоп-приложениях.
+- **Десктоп-приложения (Local MCP — частично):** Нет pre-submit hook — исходный текст сначала попадает в основную модель. MCP нужен только для UX/инструментов/статистики.
+- **Реальная экономия входных токенов (бесплатные планы):** **macOS Hotkey (`hotkey/`, `⌥⇧S`)** для любых приложений и сайтов или **расширение Chromium (`extension/`: Chrome, Brave, Edge, Arc, Vivaldi, Opera)** — включите Developer mode и нажмите *Load unpacked* для папки `extension/` — только для: `claude.ai`, `chatgpt.com`, `gemini.google.com`.
+- **Другие сайты/чаты (Qwen, DeepSeek и др.):** Только промпт `APP_PROMPT.md` (без локального скрипта и статистики `~/.sudd/`).

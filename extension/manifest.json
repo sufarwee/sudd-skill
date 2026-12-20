@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "sudd — pre-send prompt distiller",
+  "version": "1.0.0",
+  "description": "Distill Thai/non-English prompts into crisp English before they reach the model, cutting input tokens. Requires the local bridge (python3 sudd_bridge.py).",
+  "author": "Sufarwee Dunyamat (SufarweeDeDev)",
+  "permissions": ["activeTab", "scripting", "storage"],
+  "host_permissions": ["http://127.0.0.1/*", "http://localhost/*"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_title": "sudd: distill the composer" },
+  "commands": {
+    "distill": {
+      "suggested_key": { "default": "Alt+Shift+S", "mac": "Alt+Shift+S" },
+      "description": "Distill the current composer text"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://claude.ai/*",
+        "https://chatgpt.com/*",
+        "https://chat.openai.com/*",
+        "https://gemini.google.com/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

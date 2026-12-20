@@ -289,6 +289,7 @@ def get_mcp_targets(home):
         ("Cursor", os.path.join(home, ".cursor", "mcp.json")),
         ("Windsurf", os.path.join(home, ".codeium", "windsurf", "mcp_config.json")),
         ("Antigravity (agy)", os.path.join(home, ".gemini", "antigravity-cli", "mcp_config.json")),
+        ("Freebuff", os.path.join(home, ".agents", "mcp.json")),
     ]
     if sys.platform == "darwin":
         targets.insert(0, ("Claude Desktop", os.path.join(home, "Library", "Application Support", "Claude", "claude_desktop_config.json")))

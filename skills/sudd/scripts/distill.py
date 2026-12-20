@@ -472,7 +472,8 @@ def load_stats():
 
 SECRET_RE = re.compile(
     r"("
-    r"sk-[A-Za-z0-9_-]{12,}"
+    r"sk-[A-Za-z0-9_.-]{12,}"
+    r"|AQ\.[A-Za-z0-9_-]{20,}"
     r"|AIza[0-9A-Za-z_-]{20,}"
     r"|gh[pousr]_[A-Za-z0-9]{20,}"
     r"|github_pat_[A-Za-z0-9_]{20,}"
@@ -506,6 +507,8 @@ def _trim_history():
 def detect_source():
     """Best-effort name of the CLI that ran us. Claude Code is certain (CLAUDECODE=1); others come from env hints or the install folder."""
     env = os.environ
+    if env.get("SUDD_SOURCE"):
+        return env["SUDD_SOURCE"]
     if env.get("CLAUDECODE") == "1":
         return "Claude Code"
     if env.get("ANTIGRAVITY_AGENT"):
@@ -746,25 +749,27 @@ def show_stats(scope="all", as_json=False):
 
 COMMANDS = """⚡ sudd commands: cut tokens (type /sudd <command>)
 
-Daily
-  status                        Settings: provider, lite models, status bar, hook
-  usage                         Tokens saved: today, yesterday, week, month, last 7 days
-  stats                         Activity: streaks, busiest day, totals (alias: stat)
+Frequently used
+  status                        Settings & active levels (provider, lite models, status bar, hook)
+  stats [today|week|month|all]  Tokens saved, heatmap, streaks, daily/weekly/monthly (aliases: stat, usage)
+  set L0|L1|L2|L3               Input compression level
+  output on|off                 Answer in English, translate back
+  output level L0-L3            Reply length (L0 detailed ... L3 code-only)
+  trigger list|add <word>|rm <word>  Zero-token local triggers (find/list/zip/unzip)
+  auto | manual                 Auto-run on non-English | only on /sudd
+  raw: <prompt>                 Skip sudd for one message
+
+More screens
   tools                         Tokens saved per CLI (Claude Code, agy, Qwen)
   config                        Levels, language, output translate (alias: setting)
   stats today|yesterday         Only that day
   log                           Recent distilled prompts
-  set L0|L1|L2|L3               Input compression level
-  output on|off                 Answer in English, translate back
   show on|off                   Show the English version of your prompt (to check it or learn English). Default off.
                                 Claude Code: shown by the hook from the small model, no extra cost. Other CLIs: the main
                                 model prints it, which costs extra OUTPUT tokens at that model's output price (it differs
                                 by provider and model, often several times the input price): keep off unless you use a
                                 large model or want to check
-  output level L0-L3            Reply length (L0 detailed ... L3 code-only)
-  auto | manual                 Auto-run on non-English | only on /sudd
   <prompt>  |  L0|L2|L3 <prompt>   Distill one prompt now (optionally at a level)
-  raw: <prompt>                 Skip sudd for one message
 
 Setup
   provider <name>               Lite model backend (auto, claude, agy, alibaba...)
@@ -777,7 +782,7 @@ Setup
 Maintenance
   reset                         Clear stats (backup kept)
   update                        Update skills, keep config and stats
-  help                          This list
+  help  (alias: command)        This list
 """
 
 
@@ -832,22 +837,29 @@ def _heatmap(daily, weeks=14):
 
 
 def _status_tui():
-    """Interactive status screen for a real terminal: Tab/Shift+Tab or arrows switch tabs, Up/Down scroll, q quits."""
+    """Interactive status screen for a real terminal: Tab/Shift+Tab or arrows switch tabs, Up/Down scroll, a/w/m or Space switch Stats period, q quits."""
     import contextlib
     import curses
     import io
 
     tabs = [("Status", "status"), ("Config", "config"), ("Usage", "usage"), ("Tools", "tools"), ("Stats", "stats")]
+    periods = [("All", "all"), ("Week", "weekly"), ("Month", "monthly")]
     pages = []
+    stats_pages = []
     for _, name in tabs:
         buf = io.StringIO()
         with contextlib.redirect_stdout(buf):
             show_status(name)
         pages.append(buf.getvalue().rstrip().splitlines()[1:] if name != "all" else buf.getvalue().rstrip().splitlines()[1:])
+    for _, pname in periods:
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            show_status("stats", period=pname)
+        stats_pages.append(buf.getvalue().rstrip().splitlines()[1:])
 
     def run(scr):
         curses.curs_set(0)
-        cur, top = 0, 0
+        cur, top, period_idx = 0, 0, 0
         while True:
             h, w = scr.getmaxyx()
             scr.erase()
@@ -860,13 +872,18 @@ def _status_tui():
                 if x + len(txt) < w:
                     scr.addstr(0, x, txt, curses.A_REVERSE if i == cur else curses.A_NORMAL)
                 x += len(txt) + 1
-            body = pages[cur]
+            body = stats_pages[period_idx] if tabs[cur][1] == "stats" else pages[cur]
             room = max(1, h - 3)
             top = max(0, min(top, len(body) - room))
             for r, line in enumerate(body[top:top + room]):
                 scr.addnstr(2 + r, 0, line, w - 1)
             more = f"  ↑/↓ scroll ({top + 1}-{min(len(body), top + room)}/{len(body)})" if len(body) > room else ""
-            scr.addnstr(h - 1, 0, f"←/→ or Tab/Shift+Tab: switch tab · 1-5: jump · q: quit{more}", w - 1, curses.A_DIM)
+            if tabs[cur][1] == "stats":
+                ptxt = " ".join(f"[{lbl}]" if i == period_idx else lbl for i, (lbl, _) in enumerate(periods))
+                phelp = f" · a/w/m or Space: {ptxt}"
+            else:
+                phelp = ""
+            scr.addnstr(h - 1, 0, f"←/→ or Tab/Shift+Tab: switch tab · 1-5: jump{phelp} · q: quit{more}", w - 1, curses.A_DIM)
             scr.refresh()
             k = scr.getch()
             if k in (ord("q"), ord("Q"), 27):
@@ -877,6 +894,14 @@ def _status_tui():
                 cur, top = (cur - 1) % len(tabs), 0
             elif ord("1") <= k <= ord("5"):
                 cur, top = k - ord("1"), 0
+            elif tabs[cur][1] == "stats" and k in (ord("v"), ord("V"), ord(" ")):
+                period_idx, top = (period_idx + 1) % len(periods), 0
+            elif tabs[cur][1] == "stats" and k in (ord("a"), ord("A")):
+                period_idx, top = 0, 0
+            elif tabs[cur][1] == "stats" and k in (ord("w"), ord("W")):
+                period_idx, top = 1, 0
+            elif tabs[cur][1] == "stats" and k in (ord("m"), ord("M")):
+                period_idx, top = 2, 0
             elif k in (curses.KEY_DOWN, ord("j")):
                 top += 1
             elif k in (curses.KEY_UP, ord("k")):
@@ -889,12 +914,15 @@ def _status_tui():
     curses.wrapper(run)
 
 
-def show_status(tab="all"):
+def show_status(tab="all", period="all"):
     """Status screen like Claude Code's Settings tabs. Reads local files only, no model call."""
     plain = tab == "--plain"
     if tab == "all" and sys.stdin.isatty() and sys.stdout.isatty():
         return _status_tui()  # real terminal: tabs; chat tools and pipes get the static text below
     tab = "all" if plain else tab
+    period = {"week": "weekly", "month": "monthly", "day": "daily"}.get((period or "all").lower(), (period or "all").lower())
+    if period not in ("all", "daily", "weekly", "monthly"):
+        period = "all"
     cfg, s = load_config(), load_stats()
     entries = load_history_entries()
     daily, weekly, monthly = aggregate_periods(entries)
@@ -908,6 +936,7 @@ def show_status(tab="all"):
         ("Version", SUDD_VERSION),
         ("Provider", cfg.get("provider", "auto")),
         ("Lite models", models or "-"),
+        ("Levels", f"in={cfg.get('level', 'L1')} · out={cfg.get('output_level', 'L1')} · translate={'on' if cfg.get('output_translate') else 'off'}"),
         ("Trigger", f"{cfg.get('trigger_mode', 'auto')} (non-English prompts)" if cfg.get("trigger_mode", "auto") == "auto" else "manual (/sudd only)"),
         ("Status bar", f"Claude Code {_onoff('~/.claude/settings.json', 'distill.py --statusline')} · agy {_onoff('~/.gemini/antigravity-cli/settings.json', 'distill.py --statusline')} · Qwen {_onoff('~/.qwen/settings.json', 'distill.py --statusline')}"),
         ("Auto hook", f"Claude Code {_onoff('~/.claude/settings.json', 'prompt_hook.py')}"),
@@ -977,13 +1006,32 @@ def show_status(tab="all"):
     for e in entries:
         lv[e.get("level", "L1")] += 1
     fav = max(lv, key=lv.get) if lv else "-"
-    sections["stats"] = (_heatmap(daily) + "\n\n" if len(daily) >= 14 else "") + _kv([
+    stats_parts = []
+    if period == "weekly":
+        w_rows = [row(k, b) for k, b in sorted(weekly.items())[-8:]] if weekly else ["  No weekly data yet."]
+        stats_parts.append("  Period: Weekly (last 8 weeks)\n" + head + "\n" + "\n".join(w_rows))
+    elif period == "monthly":
+        m_rows = [row(k, b) for k, b in sorted(monthly.items())[-12:]] if monthly else ["  No monthly data yet."]
+        stats_parts.append("  Period: Monthly (last 12 months)\n" + head + "\n" + "\n".join(m_rows))
+    elif period == "daily":
+        d_rows = [row(k, b) for k, b in sorted(daily.items())[-7:]] if daily else ["  No daily data yet."]
+        stats_parts.append("  Period: Daily (last 7 days)\n" + head + "\n" + "\n".join(d_rows))
+    else:
+        stats_parts.append(sections["usage"])
+        if weekly:
+            stats_parts.append("  Weekly (last 4 weeks)\n" + "\n".join(row(k, b) for k, b in sorted(weekly.items())[-4:]))
+        if monthly:
+            stats_parts.append("  Monthly (last 6 months)\n" + "\n".join(row(k, b) for k, b in sorted(monthly.items())[-6:]))
+    if daily:
+        stats_parts.append(_heatmap(daily))
+    stats_parts.append(_kv([
         ("Active days", len(daily)),
         ("Most active day", top_day),
         ("Longest streak", f"{best} days"),
         ("Current streak", f"{cur} days"),
         ("Favorite level", fav),
-    ])
+    ]))
+    sections["stats"] = "\n\n".join(stats_parts)
     names = ("status", "config", "usage", "tools", "stats")
     tab = {"stat": "stats", "setting": "config", "settings": "config", "sources": "tools", "source": "tools"}.get(tab, tab)
     tab = tab if tab in names else "all"
@@ -1457,19 +1505,49 @@ def _files_by(cwd, key, reverse, n=20, keep=lambda f: True):
     return sorted(fs, key=key, reverse=reverse)[:n], len(fs)
 
 
+MAX_UNZIP_FILES = 5000
+MAX_UNZIP_BYTES = 200 * 1024 * 1024
+
+
+def _is_within(path, base):
+    real_base = os.path.realpath(base)
+    real_path = os.path.realpath(path)
+    try:
+        return os.path.commonpath([real_path, real_base]) == real_base
+    except ValueError:
+        return False
+
+
 def _unzip(m, text, cwd):
     src = os.path.join(cwd, m.group("z"))
+    if not _is_within(src, cwd):
+        return f"Blocked unsafe path outside current folder: {src}"
     if not os.path.isfile(src):
         return f"Not found: {src}"
     dest = _free_name(os.path.splitext(src)[0])
     with zipfile.ZipFile(src) as z:
-        z.extractall(dest)  # extractall drops absolute and .. parts
+        infos = z.infolist()
+        if len(infos) > MAX_UNZIP_FILES:
+            return f"Blocked zip archive: too many entries ({len(infos)} > {MAX_UNZIP_FILES})."
+        total_bytes = 0
+        for info in infos:
+            if (info.external_attr >> 16) & 0o170000 == 0o120000:
+                return f"Blocked unsafe symlink entry in zip: {info.filename}"
+            total_bytes += info.file_size
+            if total_bytes > MAX_UNZIP_BYTES:
+                return f"Blocked zip archive: uncompressed size exceeds limit ({MAX_UNZIP_BYTES} bytes)."
+            member_path = os.path.join(dest, info.filename)
+            if os.path.isabs(info.filename) or not _is_within(member_path, dest):
+                return f"Blocked unsafe path traversal entry in zip: {info.filename}"
+        z.extractall(dest)
     return f"Unzipped: {src}\n  -> {dest}"
 
 
 def _zip(m, text, cwd):
     rest = [t.strip("\"'“”") for t in text.split() if os.path.exists(os.path.join(cwd, t.strip("\"'“”")))]
     src = os.path.abspath(os.path.join(cwd, rest[0])) if rest else cwd
+    if not _is_within(src, cwd):
+        return f"Blocked unsafe path outside current folder: {src}"
     out = _free_name(src.rstrip(os.sep) + ".zip")
     files = [src] if os.path.isfile(src) else list(_walk(src))
     with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
@@ -1642,6 +1720,72 @@ def _git_branch(m, text, cwd):
     return _run_readonly_git(["branch", "--show-current"], cwd)
 
 
+def _git_diff(m, text, cwd):
+    return _run_readonly_git(["diff", "--stat"], cwd)
+
+
+def _git_push(m, text, cwd):
+    """Run exact-match `git push` (no arbitrary args, shell=False)."""
+    try:
+        r = subprocess.run(
+            ["git", "push"],
+            cwd=cwd,
+            capture_output=True,
+            text=True,
+            timeout=30,
+            stdin=subprocess.DEVNULL,
+        )
+    except (OSError, subprocess.SubprocessError) as err:
+        return f"git push unavailable: {err}"
+    out = "\n".join(p.strip() for p in (r.stdout, r.stderr) if p and p.strip())
+    if r.returncode != 0:
+        return f"git push failed:\n{out or f'exit {r.returncode}'}"
+    return out or "git push: up to date"
+
+
+def _git_commit(msg, cwd):
+    """Commit staged changes with a literal message (no auto-stage, shell=False)."""
+    msg = (msg or "").strip()
+    if len(msg) >= 2 and msg[0] == msg[-1] and msg[0] in ("\"", "'"):
+        msg = msg[1:-1].strip()
+    if not msg:
+        return "Usage: /sudd commit <message> (commits staged changes only; nothing auto-staged)"
+    try:
+        staged = subprocess.run(
+            ["git", "diff", "--cached", "--quiet"],
+            cwd=cwd,
+            capture_output=True,
+            text=True,
+            timeout=5,
+            stdin=subprocess.DEVNULL,
+        )
+        if staged.returncode == 0:
+            return "git commit: nothing staged (run `git add <files>` first)"
+        r = subprocess.run(
+            ["git", "commit", "-m", msg],
+            cwd=cwd,
+            capture_output=True,
+            text=True,
+            timeout=15,
+            stdin=subprocess.DEVNULL,
+        )
+    except (OSError, subprocess.SubprocessError) as err:
+        return f"git commit unavailable: {err}"
+    out = "\n".join(p.strip() for p in (r.stdout, r.stderr) if p and p.strip())
+    if r.returncode != 0:
+        return f"git commit failed:\n{out or f'exit {r.returncode}'}"
+    return out or "git commit: done"
+
+
+def _mkdir(m, text, cwd):
+    name = m.group("n").strip("\"'“”")
+    target = os.path.abspath(os.path.join(cwd, name))
+    if not name or os.path.isabs(name) or not _is_within(target, cwd):
+        return f"Blocked unsafe folder path outside current folder: {name}"
+    os.makedirs(target, exist_ok=True)
+    return f"Created folder: {target}"
+
+
 W = r"[\w-]+"
 Q = r"[\"“'‘]?"
 # Ordered rules: first match wins. To add a chore: write a function (m, text, cwd) -> str, add a (regex, function) row.
@@ -1650,6 +1794,9 @@ CHORES = [
     (r"(?:^|\s)(?:git\s+status|เช็ค\s*git\s*status)\b", _git_status),
     (r"(?:^|\s)(?:git\s+log\s+short|git\s+log\s+ล่าสุด|ดู\s*commit\s*ล่าสุด)\b", _git_log),
     (r"(?:^|\s)(?:git\s+branch|อยู่\s*branch\s*ไหน|เช็ค\s*branch)\b", _git_branch),
+    (r"(?:^|\s)(?:git\s+diff|ดู\s*git\s*diff|เช็ค\s*git\s*diff)\b", _git_diff),
+    (r"^\s*git\s+push\s*$", _git_push),
+    (r"(?:^|\s)(?:new\s+folder|mkdir|สร้างโฟลเดอร์)\s+[\"']?(?P<n>[^\s\"']+)[\"']?", _mkdir),
     (r"(?:\bunzip\b|แตกไฟล์|แตก zip)\s*[\"']?(?P<z>[^\s\"']+\.zip)", _unzip),
     (r"\bzip\b|ซิป|บีบอัด", _zip),
     (r"(?:css\s*class|คลาส\s*css|class\s*name|class\s*css)\s+\.?(?P<n>" + W + ")", _find_css),
@@ -1813,9 +1960,19 @@ def _detect_openrouter_is_free_tier(api_base, api_key):
             data = json.loads(resp.read().decode("utf-8"))
         is_free = (data.get("data") or {}).get("is_free_tier")
         if isinstance(is_free, bool):
-            cache[key_hash] = {"is_free_tier": is_free, "ts": time.time()}
             try:
-                _atomic_write_json(OPENROUTER_TIER_CACHE_PATH, cache)
+                with _sudd_lock():
+                    latest = {}
+                    try:
+                        with open(OPENROUTER_TIER_CACHE_PATH, encoding="utf-8") as fh:
+                            loaded = json.load(fh)
+                            if isinstance(loaded, dict):
+                                latest = loaded
+                    except (OSError, ValueError):
+                        latest = {}
+                    latest[key_hash] = {"is_free_tier": is_free, "ts": time.time()}
+                    _atomic_write_json(OPENROUTER_TIER_CACHE_PATH, latest)
+                    _chmod_600(OPENROUTER_TIER_CACHE_PATH)
             except OSError:
                 pass
             return is_free
@@ -2318,15 +2475,16 @@ def main():
             show_day(args[1])
             return
         for a in args[1:]:
-            if a in ("daily", "weekly", "monthly"):
-                scope = a
+            norm = {"week": "weekly", "month": "monthly", "day": "daily"}.get(a, a)
+            if norm in ("daily", "weekly", "monthly"):
+                scope = norm
         show_stats(scope=scope, as_json=as_json)
         return
     if args and args[0] == "--commands":
         show_commands()
         return
     if args and args[0] == "--status":
-        show_status(args[1] if len(args) > 1 else "all")
+        show_status(args[1] if len(args) > 1 else "all", period=args[2] if len(args) > 2 else "all")
         return
     if args and args[0] in ("-log", "--log"):
         show_log()
@@ -2448,11 +2606,15 @@ def main():
     out_lang = None
     dry_run = False
     force = False
+    swarm_mode = False
     remaining = []
     i = 0
     while i < len(args):
         a = args[i]
-        if a == "--provider":
+        if a == "--swarm":
+            swarm_mode = True
+            i += 1
+        elif a == "--provider":
             if i + 1 >= len(args):
                 print("Missing value for --provider", file=sys.stderr)
                 sys.exit(1)
@@ -2562,6 +2724,10 @@ English Response:
         print(raw_text)
         return
 
+    if os.environ.get("SUDD_SWARM_WORKER") == "1" and not swarm_mode and not force and not explicit_level and raw_text.isascii():
+        print(raw_text)
+        return
+
     min_chars = int(cfg.get("min_chars", 0) or 0)
     if not force and not dry_run and not explicit_level and min_chars > 0 and len(raw_text) < min_chars:
         print(raw_text)
@@ -2597,7 +2763,21 @@ English Response:
 
     reply_constraint += " " + OUTPUT_LEVEL_DIRECTIVES[output_level]
 
-    meta = f"""{rule}
+    if swarm_mode:
+        meta = f"""Distill this goal ONCE into a compact English multi-agent swarm brief for parallel workers.
+Strict Rules:
+- Output ONLY the brief (no intro, no markdown fences).
+- Use exact sections:
+  Goal: <1 line>
+  Scope: <files/modules/roles to split across workers>
+  Constraints: No git commands; preserve existing UI/colors/styles; keep SUDD_SWARM_WORKER=1 on workers so English briefs are not re-distilled.
+  Verification: <exact check/test command or criterion>
+- Keep every image tag/path ([Image #n], file paths) intact.
+
+Input:
+{raw_text}"""
+    else:
+        meta = f"""{rule}
 Strict Rules:
 - {out_rule} (no intro, no markdown fences).
 - Keep every image tag/path ([Image #n], file paths) anchored to its exact step.

@@ -35,14 +35,34 @@ Last updated: 2026-12-20
 - [x] Live-verified external API keys (redacted in memory only): Google AI Studio (`gemini-3.5-flash-lite` ✅), OpenRouter `auto` (`is_free_tier: True` → `openrouter/free` ✅), Alibaba Cloud Intl (`qwen3.8-flash` ✅).
 - [x] Unit & integration tests verified: **70/70 passing** (`python3 -m unittest discover -s tests`).
 
+## Completed (2026-12-20 Afternoon — Unified Stats/Heatmap, `/sudd command` & Freebuff MCP)
+- [x] Removed 14-day gate on `_heatmap(daily)` in `skills/sudd/scripts/distill.py` (heatmap now renders from day 1).
+- [x] Unified `/sudd stats [today|yesterday|week|month|all]` with Weekly/Monthly sections, compact `Levels` line in `--status --plain`, and Terminal TUI period switching (`a`/`w`/`m` or `Space` for All / Week / Month).
+- [x] Reorganized `--commands` with `Frequently used` at the top (added `trigger list|add <word>|rm <word>`, `set L0|L1|L2|L3`, `output on|off`, `output level L0-L3`) and added `/sudd command` alias + `week`/`month` routing in `skills/sudd/scripts/prompt_hook.py`.
+- [x] Cleaned up duplicate `/sudd stats` definition in `skills/sudd/SKILL.md` and documented aliases + TUI keys.
+- [x] Added **Freebuff** (`~/.agents/mcp.json`) to Local MCP targets in both `bin/install.js` and `src/sudd_skill/install.py`; synced all local CLI skills & MCP configs.
+- [x] Documented installer behavior (`npx` / `uv` / `curl`), post-install app re-run rule, and CLI/Desktop App/Web limitations in `HANDOFF.md` and `project.md`.
+- [x] Unit & integration tests verified: **83/83 passing** (`python3 -m unittest discover -s tests -v`).
+
+## Completed (2026-12-20 Late Afternoon — Screenshots, Web Layout, Claude Code 0-Token Git & SVG)
+- [x] Replaced 5 screenshots with fresh `/sudd` captures (`antigravity-cli`, `opencode-cli`, `antigravity-app` clean shot, `opencode-app`, `deepseek-harness`) and text-edited 3 legacy `pdistill` shots (`claude-code`, `codex-app`, `jcode`) in `web-suddskill/assets/shots/*.png` and `docs/assets/shots/*.webp` (1200×750). Dropped discontinued `gemini-cli` from README screenshots.
+- [x] Redesigned screenshots to **CLI-first 2×2 grid** with **Desktop Apps tucked in collapsible `<details>`** in `README.md`, `web-suddskill/index.html`, and `web-suddskill/th/index.html`.
+- [x] Fixed cramped half-width text globally across `web-suddskill/{,th/}{index,about,docs}.html` (removed `max-width: 56ch`/`60ch`/`74ch`/`760px`/`820px` caps) and deduped `#status` from 7 cards to 3 distinct patterns.
+- [x] Added safe exact-match 0-token git commands in Claude Code hook (`skills/sudd/scripts/prompt_hook.py` & `distill.py`): `/sudd push` (or exact `git push` + trigger word) and `/sudd commit <msg>` (staged changes only, no auto-stage, `shell=False`). Verified **89/89 unit tests passing**.
+- [x] Added single-line `#zero-token` heading (`Claude Code 100%`) and collapsible `<details>` Git comparison table (Claude Code hook vs `agy`/other CLIs) in EN & TH web pages.
+- [x] Updated `web-suddskill/assets/sudd-works-with.svg` and `web-suddskill/docs.md` to accurately show Desktop Apps = partial (Local MCP, no pre-submit hook), Web = `extension/` (3 sites only), and `hotkey/` pre-send.
+- [x] Syntax-checked `extension/` (`manifest.json`, `background.js`, `content.js`) and `hotkey/build.sh` (`OK`).
+- [x] Pushed web & screenshot batch `de7e006` to `origin/main` (remaining local working tree files left uncommitted for owner review).
+
 ## Pending / Next
 - [x] Sync updated `distill.py` and `SKILL.md` locally via `src/sudd_skill/install.py --yes` (`sudd doctor`: healthy, 0 issues).
 - [ ] Run `claude auth login` if official Anthropic Claude Code endpoint is needed (alternate `claude-qwen` / `claude-kimi` / `claude-deepseek` / `claude-glm` profiles already work).
 - [ ] Rotate the 3 API keys previously shared in chat.
+- [ ] Document "installed a new CLI/app later?" + CLI / Desktop App / Web limitations matrix in public `README.md`, `README.th.md`, and `web-suddskill/`.
 - [ ] Optional: add Kimi CLI (`tui.toml` `[status_line]`) to `STATUSLINE_TARGETS` in `distill.py`, and mark Gemini CLI as discontinued in public READMEs/website.
 - [ ] Optional: create OpenCode local TUI status bar plugin (`~/.config/opencode/plugins/sudd-status/index.ts`).
-- [ ] Create `benchmark.html` / `th/benchmark.html` (initial results from `bench/thai-output/RESULTS.md` + GitHub Issue / Email submission form).
-- [ ] Create `report.html` / `th/report.html` (bug/issue reporting via GitHub Issue template + `mailto:sufarwee@gmail.com` fallback) and link in nav/footer + `sitemap.xml`.
+- [x] Create combined `benchmark.html` / `th/benchmark.html` (initial results from `bench/thai-output/RESULTS.md` + GitHub Issue / Email submission & bug report sections), linked in nav & footer (`Bench & Report` / `ผลเทส & แจ้งปัญหา`).
+- [x] Create `web-guide.html` / `th/web-guide.html` (Chromium extension install for Chrome/Brave/Edge/Arc/Vivaldi/Opera, honest Web & Desktop App matrix, macOS hotkey) and Thai `sudd-works-with.th.svg`.
 - [ ] Complete `--commit`, `--review`, `--compress` live smoke tests and L2/L3 + `opusplan` benchmarks in `bench/thai-output/`.
 - [ ] Rollout: rename GitHub repo `prompt-distill` → `sudd-skill`, update git remote & push `main`, verify GitHub Pages, `npm publish` (`sudd-skill`) + deprecate `prompt-distill-skill`, update PyPI Trusted Publisher + release tag.
 - [ ] Optional: move `docs/assets/shots` & `docs/assets/install-npx.*` into `web-suddskill/assets/` and update `.github/workflows/pages.yml` before removing `docs/`.

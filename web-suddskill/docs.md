@@ -214,7 +214,7 @@ python3 ~/.claude/skills/sudd/scripts/distill.py --update                # Updat
 | Where you see the stats | CLI |
 |---|---|
 | Status bar (`--statusline on`) | Claude Code, Antigravity (agy), Qwen CLI |
-| Last line of each reply, or `/sudd stats` | Codex CLI, Gemini CLI, OpenCode, JCode, others (no custom status line support) |
+| Last line of each reply, or `/sudd stats` | Codex CLI, OpenCode, JCode, others (no custom status line support) |
 
 The status bar only reads `~/.sudd/stats.json`; it costs no tokens. The numbers grow when a prompt is distilled: automatically in Claude Code after `--hook on`, and when the model runs the skill in the other tools. Token counts are estimates from character counts.
 
@@ -287,9 +287,9 @@ Set with `/sudd provider <name>`. API keys are read from environment variables. 
 
 | Group | Examples | How to install | If you install the app later |
 |---|---|---|---|
-| **Coding CLIs & Agent Apps** | Claude Code, Antigravity (`agy`), Gemini CLI, OpenCode, Codex CLI/App, JCode, Qwen CLI, DeepSeek Harness (Mac/Win), GLM, Kimi CLI, Trae | Run `npx sudd-skill` once | Re-run `npx sudd-skill` (or `npx sudd-skill --only=<key>`) |
-| **Desktop Apps (Local MCP)** | Claude Desktop (Mac/Win), Antigravity (`agy`), Cursor, Windsurf, DeepSeek Harness (Mac/Win), Freebuff | Auto-registered by `npx sudd-skill` when the app folder exists (no URL needed; uses `stdio`) | Run `npx sudd-skill --install-mcp` (adds `sudd` safely with a `.bak-sudd` backup; does not touch other MCP servers) |
-| **Chat Apps / Web** | ChatGPT App, Gemini Web/Mac App, Claude Chat tab, Qwen App/Web, Kimi App/Web | Cannot be edited by `npx`. Copy the System Prompt from [`APP_PROMPT.md`](https://github.com/sufarwee/sudd-skill/blob/main/APP_PROMPT.md) into Custom Instructions / Gems (or upload `SKILL.md` in Claude/Gemini Skills) | Paste the System Prompt once inside the new app's settings |
+| **Coding CLIs & Agent Apps** | Claude Code, Antigravity (`agy`), OpenCode, Codex CLI/App, JCode, Qwen CLI, DeepSeek Harness (Mac/Win), GLM, Kimi CLI, Trae | Run `npx sudd-skill` once | Re-run `npx sudd-skill` (or `npx sudd-skill --only=<key>`) |
+| **Desktop Apps (Local MCP — partial)** | Claude Desktop (Mac/Win), Antigravity (`agy`), Cursor, Windsurf, DeepSeek Harness (Mac/Win), Freebuff | Auto-registered by `npx sudd-skill` when the app folder exists (`stdio`, no URL needed). **Note:** MCP has no pre-submit hook — UX/tools/stats only, does not cut input tokens by itself (use `hotkey/` ⌥⇧S before pasting). | Run `npx sudd-skill --install-mcp` (adds `sudd` safely with a `.bak-sudd` backup; does not touch other MCP servers) |
+| **Web (selected sites via extension) / Chat Apps** | Extension: `claude.ai`, `chatgpt.com`, `gemini.google.com` only. Others (Qwen, Kimi, mobile apps): prompt-only via [`APP_PROMPT.md`](https://github.com/sufarwee/sudd-skill/blob/main/APP_PROMPT.md) | Load unpacked `extension/` with `python3 ~/.claude/skills/sudd/scripts/sudd_bridge.py` for pre-send interception on the 3 supported sites; other apps use `APP_PROMPT.md` (no local script, no `~/.sudd/` stats). | Load `extension/` or paste `APP_PROMPT.md` in app settings |
 
 **Config paths (macOS / Windows):**
 - **Claude Desktop:** `~/Library/Application Support/Claude/claude_desktop_config.json` (macOS) · `%APPDATA%\Claude\claude_desktop_config.json` (Windows)
@@ -298,6 +298,26 @@ Set with `/sudd provider <name>`. API keys are read from environment variables. 
 - **DeepSeek Harness:** `~/Library/Application Support/DeepSeek Harness/mcp_config.json` (macOS) · `%APPDATA%\DeepSeek Harness\mcp_config.json` (Windows)
 
 To remove Local MCP entries cleanly: `npx sudd-skill --uninstall-mcp`. To print the raw JSON snippet instead: `npx sudd-skill --mcp-config`.
+
+### Pre-send tools (Chrome Extension & macOS Hotkey)
+
+Because desktop and web chat apps have no pre-submit hook, the only way to genuinely cut **input** tokens (including free plans) is to distill *before* sending:
+
+**Chrome / Chromium Extension (Chrome, Brave, Edge, Arc, Vivaldi, Opera)** — supported sites: `claude.ai`, `chatgpt.com`, `gemini.google.com`
+1. Start the local bridge (keep it running):
+   ```bash
+   python3 ~/.claude/skills/sudd/scripts/sudd_bridge.py
+   ```
+2. Open `chrome://extensions` (or `brave://extensions`, `edge://extensions`) in your browser.
+3. Turn on **Developer mode** (top-right toggle).
+4. Click **Load unpacked** and select the repo's `extension/` folder.
+5. Pin the `sudd` icon, then click it (or press **Alt+Shift+S**) when the composer has non-English text.
+
+**macOS Menu-Bar Hotkey** — works in any desktop app or web page
+```bash
+cd hotkey && ./build.sh && open build/SuddHotkey.app
+```
+Copy text (`⌘C`) → press **`⌥⇧S`** → paste the distilled English spec (`⌘V`). No accessibility permission required.
 
 ## Troubleshooting
 

@@ -318,6 +318,7 @@ function getMcpTargets() {
     { label: "Cursor", path: path.join(home, ".cursor", "mcp.json") },
     { label: "Windsurf", path: path.join(home, ".codeium", "windsurf", "mcp_config.json") },
     { label: "Antigravity (agy)", path: path.join(home, ".gemini", "antigravity-cli", "mcp_config.json") },
+    { label: "Freebuff", path: path.join(home, ".agents", "mcp.json") },
   ];
   if (process.platform === "darwin") {
     list.unshift({ label: "Claude Desktop", path: path.join(home, "Library", "Application Support", "Claude", "claude_desktop_config.json") });

@@ -67,7 +67,25 @@ class DistillTests(unittest.TestCase):
     def test_commands_list_shows_daily_commands_first(self):
         out = self._run_cli(["--commands"]).stdout
         self.assertLess(out.index("status"), out.index("provider"))
+        self.assertIn("Frequently used", out)
+        self.assertIn("trigger", out)
+        self.assertIn("output level", out)
+        self.assertIn("set L0|L1|L2|L3", out)
         self.assertIn("help", out)
+
+    def test_stats_heatmap_always_on_and_period_filters(self):
+        self.mod.record_stats("ช่วยแก้บั๊ก login ให้หน่อยครับ มันค้างมาก", "Fix login bug.", "L1", "haiku")
+        all_out = self._run_cli(["--status", "stats"]).stdout
+        self.assertIn("Less ░▒▓█ More", all_out)
+        self.assertIn("Active days", all_out)
+        week_out = self._run_cli(["--status", "stats", "week"]).stdout
+        self.assertIn("Period: Weekly", week_out)
+        self.assertIn("Less ░▒▓█ More", week_out)
+        month_out = self._run_cli(["--status", "stats", "month"]).stdout
+        self.assertIn("Period: Monthly", month_out)
+        self.assertIn("Less ░▒▓█ More", month_out)
+        self.assertIn("Weekly", self._run_cli(["-s", "week"]).stdout)
+        self.assertIn("Monthly", self._run_cli(["-s", "month"]).stdout)
 
     def test_stats_today_names_tokens(self):
         out = self._run_cli(["-s", "today"]).stdout
@@ -139,6 +157,13 @@ class DistillTests(unittest.TestCase):
             os.environ.pop("CLAUDECODE", None)
             os.environ.pop("ANTIGRAVITY_AGENT", None)
             self.assertEqual(self.mod.detect_source(), "DeepSeek Harness")
+
+    def test_detect_source_sudd_source_env(self):
+        # hotkey / extension set SUDD_SOURCE so their saves show under their own name in `/sudd tools`
+        with patch.dict(os.environ, {"SUDD_SOURCE": "hotkey"}, clear=False):
+            self.assertEqual(self.mod.detect_source(), "hotkey")
+        with patch.dict(os.environ, {"SUDD_SOURCE": "extension"}, clear=False):
+            self.assertEqual(self.mod.detect_source(), "extension")
 
     def test_dsh_alias_and_autodetect(self):
         self.assertEqual(self.mod.resolve_backend({}, "dsh"), "dsh-cli")
@@ -547,6 +572,7 @@ class DistillTests(unittest.TestCase):
                 os.environ.pop("SUDD_MODEL", None)
                 os.environ.pop("SUDD_API_KEY", None)
                 with patch.object(self.mod, "SUDD_DIR", tmp), \
+                     patch.object(self.mod, "LOCK_PATH", os.path.join(tmp, ".sudd.lock")), \
                      patch.object(self.mod, "OPENROUTER_TIER_CACHE_PATH", cache_path), \
                      patch("urllib.request.build_opener", return_value=_FakeOpener()):
                     out, model = self.mod.invoke_lite_model({"provider": "openrouter"}, "ช่วยแก้บั๊ก")
@@ -585,6 +611,7 @@ class DistillTests(unittest.TestCase):
                 os.environ.pop("SUDD_MODEL", None)
                 os.environ.pop("SUDD_API_KEY", None)
                 with patch.object(self.mod, "SUDD_DIR", tmp), \
+                     patch.object(self.mod, "LOCK_PATH", os.path.join(tmp, ".sudd.lock")), \
                      patch.object(self.mod, "OPENROUTER_TIER_CACHE_PATH", cache_path), \
                      patch("urllib.request.build_opener", return_value=_FakeOpener()):
                     out, model = self.mod.invoke_lite_model({"provider": "openrouter"}, "ช่วยแก้บั๊ก")
@@ -645,6 +672,7 @@ class DistillTests(unittest.TestCase):
                 os.environ.pop("SUDD_MODEL", None)
                 os.environ.pop("SUDD_API_KEY", None)
                 with patch.object(self.mod, "SUDD_DIR", tmp), \
+                     patch.object(self.mod, "LOCK_PATH", os.path.join(tmp, ".sudd.lock")), \
                      patch.object(self.mod, "OPENROUTER_TIER_CACHE_PATH", cache_path), \
                      patch("urllib.request.build_opener", return_value=_FakeOpener()):
                     out, model = self.mod.invoke_lite_model({"provider": "openrouter"}, "ช่วยแก้บั๊ก")
@@ -682,6 +710,7 @@ class DistillTests(unittest.TestCase):
                 os.environ.pop("SUDD_MODEL", None)
                 os.environ.pop("SUDD_API_KEY", None)
                 with patch.object(self.mod, "SUDD_DIR", tmp), \
+                     patch.object(self.mod, "LOCK_PATH", os.path.join(tmp, ".sudd.lock")), \
                      patch.object(self.mod, "OPENROUTER_TIER_CACHE_PATH", cache_path), \
                      patch("urllib.request.build_opener", return_value=_FakeOpener()):
                     out, model = self.mod.invoke_lite_model({"provider": "openrouter"}, "ช่วยแก้บั๊ก")

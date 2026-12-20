@@ -17,24 +17,57 @@ except (ValueError, AttributeError):
 # the lite sub-process runs its own hooks: SUDD_SUBPROCESS stops the recursion
 if os.environ.get("SUDD_SUBPROCESS") == "1" or not prompt or prompt.lower().startswith("raw:"):
     sys.exit(0)
+# swarm workers already receive a distilled English brief from the coordinator
+if os.environ.get("SUDD_SWARM_WORKER") == "1" and prompt.isascii():
+    sys.exit(0)
 script = os.path.join(os.path.dirname(os.path.abspath(__file__)), "distill.py")
 
 
+# zero-token exact-match git push/commit in Claude Code hook (shell=False, no auto-stage, never matches prose)
+git_cmd = re.match(r"^/sudd\s+(push|commit)\b(?:\s+(.*))?$", prompt, re.I | re.S)
+if git_cmd:
+    action, msg = git_cmd.group(1).lower(), (git_cmd.group(2) or "").strip()
+    cwd = hook_in.get("cwd") or None
+    try:
+        if action == "push":
+            r = subprocess.run(["git", "push"], cwd=cwd, capture_output=True, text=True, timeout=30, stdin=subprocess.DEVNULL)
+            out = "\n".join(p.strip() for p in (r.stdout, r.stderr) if p and p.strip())
+            reason = out or ("git push: up to date" if r.returncode == 0 else f"git push failed (exit {r.returncode})")
+        else:
+            if len(msg) >= 2 and msg[0] == msg[-1] and msg[0] in ("\"", "'"):
+                msg = msg[1:-1].strip()
+            if not msg:
+                reason = "Usage: /sudd commit <message> (commits staged changes only; nothing auto-staged)"
+            else:
+                staged = subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=cwd, capture_output=True, text=True, timeout=5, stdin=subprocess.DEVNULL)
+                if staged.returncode == 0:
+                    reason = "git commit: nothing staged (run `git add <files>` first)"
+                else:
+                    r = subprocess.run(["git", "commit", "-m", msg], cwd=cwd, capture_output=True, text=True, timeout=15, stdin=subprocess.DEVNULL)
+                    out = "\n".join(p.strip() for p in (r.stdout, r.stderr) if p and p.strip())
+                    reason = out or ("git commit: done" if r.returncode == 0 else f"git commit failed (exit {r.returncode})")
+        sys.stdout.buffer.write((json.dumps({"decision": "block", "reason": "sudd:\n" + reason}) + "\n").encode("utf-8"))
+        sys.exit(0)
+    except (OSError, subprocess.SubprocessError):
+        pass  # fail open: the main model handles it
+
 # read-only sudd screens need no model: run them here and show the output
-# (stats today|yesterday|daily|weekly|monthly|all keep the older -s report; a bare stats is the Stats screen)
 TABS = {"status": "--plain", "usage": "usage", "stat": "stats", "stats": "stats", "tools": "tools", "sources": "tools", "config": "config", "setting": "config", "settings": "config"}
-screen = re.match(r"^/sudd\s+(status|usage|stats?|tools|sources|config|settings?|help|commands|log)\b\s*(.*)$", prompt, re.I | re.S)
+screen = re.match(r"^/sudd\s+(status|usage|stats?|tools|sources|config|settings?|help|commands?|log)\b\s*(.*)$", prompt, re.I | re.S)
 if screen:
     name, rest = screen.group(1).lower(), screen.group(2).split()
-    period = [a for a in rest if a in ("today", "yesterday", "daily", "weekly", "monthly", "all")]
-    if name in ("stats", "stat") and period:
-        cmd = ["--stats"] + period
+    norm_map = {"week": "weekly", "month": "monthly", "day": "daily"}
+    period = [norm_map.get(a.lower(), a.lower()) for a in rest if a.lower() in ("today", "yesterday", "day", "daily", "week", "weekly", "month", "monthly", "all")]
+    if name in ("stats", "stat") and period and period[0] in ("today", "yesterday"):
+        cmd = ["--stats", period[0]]
+    elif name in ("stats", "stat") and period:
+        cmd = ["--status", "stats", period[0]]
     elif name == "status" and rest and rest[0] in TABS:
         cmd = ["--status", TABS[rest[0]]]  # /sudd status usage still works
     elif name in TABS:
         cmd = ["--status", TABS[name]]
     else:
-        cmd = {"help": ["--help"], "commands": ["--commands"], "log": ["--log"]}[name]
+        cmd = {"help": ["--commands"], "command": ["--commands"], "commands": ["--commands"], "log": ["--log"]}[name]
     try:
         t = subprocess.run([sys.executable, script] + cmd, capture_output=True, text=True, timeout=20, stdin=subprocess.DEVNULL)
         if t.returncode == 0 and t.stdout.strip():
