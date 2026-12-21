@@ -93,6 +93,18 @@ def trigger_words():
     return words if isinstance(words, list) else ["ในโฟลเดอร์", "in folder"]
 
 
+# Thai git words (whole prompt, spaces optional): handled by distill.py with no model call, never stages files
+_gw = re.sub("[\u200b\u200c\u200d\ufeff]", "", prompt)
+if re.fullmatch(r"\s*(commit\s*push|commit|push)\s*เลย\s*", _gw, re.I):
+    try:
+        t = subprocess.run([sys.executable, script, "--word-trigger"], input=_gw, capture_output=True, text=True,
+                           timeout=110, cwd=hook_in.get("cwd") or None)
+        if t.returncode == 0 and t.stdout.strip():
+            sys.stdout.buffer.write((json.dumps({"decision": "block", "reason": "sudd:\n" + t.stdout.strip()}) + "\n").encode("utf-8"))
+            sys.exit(0)
+    except (OSError, subprocess.SubprocessError):
+        pass  # fail open
+
 # word-trigger: the lite model does the file chore and the prompt is blocked, so the main model and its prompt cache are never touched
 if any(isinstance(w, str) and w and w.lower() in prompt.lower() for w in trigger_words()):
     try:
