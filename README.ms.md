@@ -301,6 +301,20 @@ Remove-Item -Recurse -Force "$HOME\.sudd","$HOME\.claude\skills\sudd","$HOME\.ge
 ## Word-trigger: tugas tanpa token
 
 Letakkan perkataan pencetus (lalai `in folder` / `ในโฟลเดอร์`) dalam prompt, maka tugas fail dan web dilakukan oleh Python biasa tanpa memanggil model utama (0 token, cache prompt tidak terusik). Apa yang tidak dikenali kod diserahkan kepada model terkecil, baca sahaja. Contoh: `find class LoginForm in folder`, `zip src in folder`. Urus: `/sudd trigger list|add|rm`. Jadual penuh: [README.md](README.md#word-trigger-file-and-web-dev-chores-that-cost-no-tokens)
+### Perkataan pencetus lalai, amaran dan had
+
+`/sudd trigger list` memaparkan semua perkataan pencetus. Lalai: `in folder`, `ในโฟลเดอร์` dan perkataan git `commit เลย`, `push เลย`, `commit push เลย` (seluruh prompt: commit fail staged / commit kemudian push; tidak pernah stage untuk anda).
+
+- **Jangan mulakan dengan `/`.** Claude Code membaca `/...` sebagai arahannya sendiri; `/push เลย` tidak berfungsi. Hanya `/sudd ...` sah.
+- Ruang dalam perkataan git tidak penting (`push เลย`, `pushเลย`); aksara lebar sifar diabaikan.
+- Seluruh prompt mesti sepadan: `push เลยนะ` bukan pencetus, ia pergi ke model dan guna token.
+- Jangan tambah pencetus yang sama dengan perkataan tugas (`zip`, `unzip`, `mkdir`, `move`, `git status`): sudd membuang pencetus sebelum padanan jadi tugas itu tidak berfungsi.
+- Senarai sendiri menggantikan semua lalai; tambah dengan `/sudd trigger add "<perkataan>"`.
+
+Baharu: `move demo to demo2 in folder` / `ย้าย demo ไป demo2 ในโฟลเดอร์` menamakan semula dalam folder semasa sahaja dan tidak pernah menimpa.
+
+Tidak boleh dengan 0 token: padam, timpa, commit dengan mesej sendiri (`/sudd commit <msg>`), `git worktree`, cipta/padam branch, `stash`, `reset`, `rebase` dan apa sahaja yang tiada dalam jadual. Taip biasa (guna token) atau jalankan di terminal dengan `!<arahan>`.
+
 <!-- sudd-v1.17-sync -->
 ## Aplikasi Desktop & Web (v1.17.0)
 

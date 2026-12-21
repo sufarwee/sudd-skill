@@ -301,6 +301,20 @@ Remove-Item -Recurse -Force "$HOME\.sudd","$HOME\.claude\skills\sudd","$HOME\.ge
 ## Word-trigger: attività senza token
 
 Con una parola trigger (default `in folder` / `ในโฟลเดอร์`) nel prompt, le attività su file e web sono risolte da Python puro senza chiamare il modello principale (0 token, cache del prompt intatta). Ciò che il codice non riconosce va al modello più piccolo, sola lettura. Esempi: `find class LoginForm in folder`, `zip src in folder`. Gestione: `/sudd trigger list|add|rm`. Tabella completa: [README.md](README.md#word-trigger-file-and-web-dev-chores-that-cost-no-tokens)
+### Parole trigger predefinite, avvisi e limiti
+
+`/sudd trigger list` mostra tutte le parole trigger. Predefinite: `in folder`, `ในโฟลเดอร์` e le parole git `commit เลย`, `push เลย`, `commit push เลย` (intero prompt: commit dei file staged / commit e push; non fa mai lo stage al posto tuo).
+
+- **Non iniziare con `/`.** Claude Code legge `/...` come un proprio comando; `/push เลย` non funziona. Vale solo `/sudd ...`.
+- Gli spazi nelle parole git non contano (`push เลย`, `pushเลย`); i caratteri a larghezza zero sono ignorati.
+- Deve coincidere tutto il prompt: `push เลยนะ` non è un trigger, va al modello e costa token.
+- Non aggiungere come trigger una parola che è anche di un'attività (`zip`, `unzip`, `mkdir`, `move`, `git status`): sudd toglie i trigger prima del confronto e l'attività smette di funzionare.
+- Una lista personale sostituisce del tutto quella predefinita; aggiungi con `/sudd trigger add "<parola>"`.
+
+Novità: `move demo to demo2 in folder` / `ย้าย demo ไป demo2 ในโฟลเดอร์` rinomina solo nella cartella corrente e non sovrascrive mai.
+
+Non possibile a 0 token: eliminare, sovrascrivere, commit con messaggio proprio (`/sudd commit <msg>`), `git worktree`, creare/eliminare branch, `stash`, `reset`, `rebase` e tutto ciò che non è nelle tabelle. Scrivilo normalmente (costa token) o eseguilo nel terminale con `!<comando>`.
+
 <!-- sudd-v1.17-sync -->
 ## App Desktop & Web (v1.17.0)
 

@@ -301,6 +301,20 @@ Remove-Item -Recurse -Force "$HOME\.sudd","$HOME\.claude\skills\sudd","$HOME\.ge
 ## Word-trigger: 零 token 任务
 
 在提示词里加入触发词 (默认 `in folder` / `ในโฟลเดอร์`)，文件和 Web 任务由纯 Python 完成，不调用主模型 (0 token，提示缓存不受影响)。代码无法识别的交给最小模型，只读。示例: `find class LoginForm in folder`, `zip src in folder`。管理: `/sudd trigger list|add|rm`。完整表格: [README.md](README.md#word-trigger-file-and-web-dev-chores-that-cost-no-tokens)
+### 默认触发词、注意事项与做不到的事
+
+`/sudd trigger list` 显示所有触发词。默认：`in folder`、`ในโฟลเดอร์` 以及 git 词 `commit เลย`、`push เลย`、`commit push เลย`（整条提示词：提交已暂存文件 / 提交后推送，绝不替你暂存）。
+
+- **不要以 `/` 开头。** Claude Code 把 `/...` 当作自己的斜杠命令，`/push เลย` 无效。只有 `/sudd ...` 可用。
+- git 词中的空格无所谓（`push เลย`、`pushเลย`），零宽字符会被忽略。
+- 必须整条提示词匹配：`push เลยนะ` 不是触发词，会交给模型并消耗 token。
+- 不要添加与任务词相同的触发词（`zip`、`unzip`、`mkdir`、`move`、`git status`）：sudd 匹配前会先删掉触发词，该任务就无法匹配。
+- 自己设置的列表会完全替换默认值；用 `/sudd trigger add "<词>"` 添加。
+
+新增：`move demo to demo2 in folder` / `ย้าย demo ไป demo2 ในโฟลเดอร์` 只在当前文件夹内重命名/移动，绝不覆盖。
+
+0 token 做不到：删除、覆盖、自定义消息提交（用 `/sudd commit <msg>`）、`git worktree`、创建/删除分支、`stash`、`reset`、`rebase`，以及表中没有的一切。请用普通句子提出（消耗 token），或在终端用 `!<命令>` 执行。
+
 <!-- sudd-v1.17-sync -->
 ## 桌面应用与 Web (v1.17.0)
 

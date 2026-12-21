@@ -8,7 +8,7 @@ Open-source CLI skill (`stdlib` Python, zero server/daemon) that reduces input a
 ## Layers (vs. output-only tools like Caveman)
 1. **Input Translation & Routing Layer:** Small isolated model (`haiku` / `ANTHROPIC_DEFAULT_HAIKU_MODEL` on alternate Claude endpoints, `agy/gemini-helium-low`, OpenRouter `auto` free/paid tier with HTTP 402 fallback, DeepSeek Harness `dsh --profile headless` with `DEEPSEEK_API_KEY` fallback, Qwen, GLM, Ollama, etc.) translates & compresses non-English prompts (and opt-in Latin-script prompts) before the main model sees them.
 2. **Output Discipline Layer (EN + non-EN):** Anti-drift `OUTPUT_LEVEL_DIRECTIVES` (`L2`/`L3`) applied both to distilled prompts and (via constant `additionalContext` in `prompt_hook.py`) to ASCII/English prompts.
-3. **Zero-Token Local Layer:** `word-trigger` hook handles read-only file, web, and allowlisted git status/log/branch queries directly in Python with `decision: block` (0 main-model tokens).
+3. **Zero-Token Local Layer:** `word-trigger` hook handles read-only file, web, and allowlisted git status/log/branch queries directly in Python with `decision: block` (0 main-model tokens). Also whole-prompt Thai git words (`commit เลย`, `push เลย`, `commit push เลย`, via `distill.py`, never auto-stage) and a locked `move A to B in folder` chore (inside cwd, never overwrites). Not available at 0 tokens: delete, overwrite, custom-message commit, worktree, branch create/delete, stash, reset, rebase.
 4. **Dev-Workflow Layer:** `--commit`, `--review`, and `--compress <file>` in `distill.py` keep `SKILL.md` lean while cutting tokens in common workflows.
 
 ## Documentation Map

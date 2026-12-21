@@ -1797,6 +1797,7 @@ def _git_auto_msg(cwd):
 def _git_thai_words(prompt, cwd):
     """Whole-prompt Thai git words: 'commit เลย' = commit staged | 'push เลย' / 'commit push เลย' = commit staged (if any), then push.
     Never stages files. Returns text, or None when the prompt is anything else."""
+    prompt = re.sub(r"[\u200b\u200c\u200d\ufeff]", "", prompt)  # zero-width chars some keyboards insert
     m = re.fullmatch(r"\s*(commit\s*push|commit|push)\s*เลย\s*", prompt, re.I)
     if not m:
         return None
@@ -1827,6 +1828,19 @@ def _mkdir(m, text, cwd):
     return f"Created folder: {target}"
 
 
+def _mv(m, text, cwd):
+    src, dst = (m.group(k).strip("\"'“”") for k in ("a", "b"))
+    a, b = os.path.abspath(os.path.join(cwd, src)), os.path.abspath(os.path.join(cwd, dst))
+    if os.path.isabs(src) or os.path.isabs(dst) or not (_is_within(a, cwd) and _is_within(b, cwd)):
+        return "Blocked unsafe path outside current folder"
+    if not os.path.exists(a):
+        return f"Move: not found: {src}"
+    if os.path.exists(b):
+        return f"Move: {dst} already exists (sudd never overwrites)"
+    os.rename(a, b)
+    return f"Moved: {src} -> {dst}"
+
+
 W = r"[\w-]+"
 Q = r"[\"“'‘]?"
 # Ordered rules: first match wins. To add a chore: write a function (m, text, cwd) -> str, add a (regex, function) row.
@@ -1837,6 +1851,7 @@ CHORES = [
     (r"(?:^|\s)(?:git\s+branch|อยู่\s*branch\s*ไหน|เช็ค\s*branch)\b", _git_branch),
     (r"(?:^|\s)(?:git\s+diff|ดู\s*git\s*diff|เช็ค\s*git\s*diff)\b", _git_diff),
     (r"^\s*git\s+push\s*$", _git_push),
+    (r"(?:^|\s)(?:move|mv|ย้าย(?:โฟลเดอร์|ไฟล์)?)\s+[\"']?(?P<a>[^\s\"']+)[\"']?\s+(?:to|ไป)\s+[\"']?(?P<b>[^\s\"']+)[\"']?\s*$", _mv),
     (r"(?:^|\s)(?:new\s+folder|mkdir|สร้างโฟลเดอร์)\s+[\"']?(?P<n>[^\s\"']+)[\"']?", _mkdir),
     (r"(?:\bunzip\b|แตกไฟล์|แตก zip)\s*[\"']?(?P<z>[^\s\"']+\.zip)", _unzip),
     (r"\bzip\b|ซิป|บีบอัด", _zip),

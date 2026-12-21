@@ -301,6 +301,20 @@ Remove-Item -Recurse -Force "$HOME\.sudd","$HOME\.claude\skills\sudd","$HOME\.ge
 ## Word-trigger : tâches sans tokens
 
 Avec un mot déclencheur (par défaut `in folder` / `ในโฟลเดอร์`) dans votre prompt, les tâches fichiers et web sont traitées par du Python pur sans appeler le modèle principal (0 token, cache du prompt intact). Ce que le code ne reconnaît pas va au plus petit modèle, en lecture seule. Exemples : `find class LoginForm in folder`, `zip src in folder`. Gestion : `/sudd trigger list|add|rm`. Tableau complet : [README.md](README.md#word-trigger-file-and-web-dev-chores-that-cost-no-tokens)
+### Mots déclencheurs par défaut, avertissements et limites
+
+`/sudd trigger list` affiche tous les mots déclencheurs. Par défaut : `in folder`, `ในโฟลเดอร์` et les mots git `commit เลย`, `push เลย`, `commit push เลย` (prompt entier : commit des fichiers stagés / commit puis push ; ne stage jamais à votre place).
+
+- **Ne commencez pas par `/`.** Claude Code lit `/...` comme sa propre commande ; `/push เลย` ne marche pas. Seul `/sudd ...` est valide.
+- Les espaces dans les mots git sont sans effet (`push เลย`, `pushเลย`) ; les caractères de largeur nulle sont ignorés.
+- Tout le prompt doit correspondre : `push เลยนะ` n'est pas un déclencheur, il va au modèle et coûte des tokens.
+- N'ajoutez pas comme déclencheur un mot qui sert aussi à une tâche (`zip`, `unzip`, `mkdir`, `move`, `git status`) : sudd retire les déclencheurs avant la correspondance et la tâche ne marche plus.
+- Une liste personnalisée remplace entièrement celle par défaut ; ajoutez avec `/sudd trigger add "<mot>"`.
+
+Nouveau : `move demo to demo2 in folder` / `ย้าย demo ไป demo2 ในโฟลเดอร์` renomme uniquement dans le dossier courant et n'écrase jamais.
+
+Impossible à 0 token : supprimer, écraser, commit avec message perso (`/sudd commit <msg>`), `git worktree`, créer/supprimer une branche, `stash`, `reset`, `rebase` et tout ce qui n'est pas dans les tableaux. Écrivez-le normalement (coûte des tokens) ou lancez-le dans le terminal avec `!<commande>`.
+
 <!-- sudd-v1.17-sync -->
 ## Applications de bureau & Web (v1.17.0)
 

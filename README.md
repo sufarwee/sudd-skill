@@ -339,6 +339,43 @@ Type one of these as the whole prompt to commit or push with zero tokens, throug
 - If you edited your trigger list, add the words with `/sudd trigger add "push เลย"` (new installs get them by default)
 - Other tools can call the skill directly: `printf '%s' 'push เลย' | python3 <skill_dir>/scripts/distill.py --word-trigger`
 
+### Default trigger words, warnings, and what cannot be done
+
+Run `/sudd trigger list` to see every trigger word now in use. A new install starts with these five:
+
+| Default word | Used for |
+|---|---|
+| `in folder` | file and web chores in your sentence (English) |
+| `ในโฟลเดอร์` | the same, in Thai |
+| `commit เลย` | commit staged files (whole prompt) |
+| `push เลย` | commit staged files if any, then push (whole prompt) |
+| `commit push เลย` | commit, then push (whole prompt) |
+
+> **Warning**
+> - **Do not start with `/`.** Claude Code reads `/...` as its own slash command, so `/push เลย` does not work. Only sudd's own commands use it: `/sudd push`, `/sudd commit <msg>`, `/sudd trigger ...`
+> - **Spaces do not matter in the git words.** `push เลย`, `pushเลย` and `commitpushเลย` all work. Zero-width spaces some keyboards insert are ignored too
+> - **The whole prompt must match.** `push เลยนะ` or `please push เลย` is not a trigger: it goes to the model and costs tokens
+> - **Do not add a trigger word that is also a chore word** such as `zip`, `unzip`, `mkdir`, `move` or `git status`. sudd removes trigger words from your prompt before matching, so that chore stops matching and falls to the model
+> - **A list you set yourself replaces the defaults.** After that, new default words are not added for you: use `/sudd trigger add "<word>"`
+
+**More chores, same trigger word**
+
+| You type | It does |
+|---|---|
+| `move demo to demo2 in folder` or `ย้าย demo ไป demo2 ในโฟลเดอร์` | renames or moves inside the current folder only; stops if the target exists (never overwrites) |
+
+**What cannot be done at 0 tokens**
+
+Each 0-token task is fixed Python in `CHORES`. sudd never builds a shell command from your sentence (that would allow command injection), so a task works only if it is in the tables above. These are not available:
+
+- delete files or folders (sudd only reports, for example `files older than 30 days in folder`)
+- overwrite an existing file or folder, or move anything outside the current folder
+- commit with your own message through a word (use `/sudd commit <msg>`)
+- `git worktree`, create or delete a branch, `git stash`, `git reset`, `git rebase`
+- any command that is not in a table
+
+For those, type the request as normal text (the main model runs it, costs tokens, and asks your permission) or run it in the terminal with `!<command>`.
+
 ## How to Use
 
 ### Compression Levels (`L1` Default)

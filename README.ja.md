@@ -301,6 +301,20 @@ Remove-Item -Recurse -Force "$HOME\.sudd","$HOME\.claude\skills\sudd","$HOME\.ge
 ## Word-trigger: トークン0の作業
 
 プロンプトにトリガー語 (既定は `in folder` / `ในโฟลเดอร์`) を入れると、ファイル・Web 作業はメインモデルを呼ばず純粋な Python が処理します (0 トークン、プロンプトキャッシュも影響なし)。コードで判別できないものは最小モデルが読み取り専用で処理。例: `find class LoginForm in folder`, `zip src in folder`。管理: `/sudd trigger list|add|rm`。完全な表: [README.md](README.md#word-trigger-file-and-web-dev-chores-that-cost-no-tokens)
+### デフォルトのトリガー語・注意・できないこと
+
+`/sudd trigger list` で全トリガー語を表示します。既定は `in folder`、`ในโฟลเดอร์`、git 用語 `commit เลย`、`push เลย`、`commit push เลย`（プロンプト全体: ステージ済みをコミット / コミットして push。自動ではステージしません）。
+
+- **`/` で始めない。** Claude Code は `/...` を自身のスラッシュコマンドとして扱うため `/push เลย` は動きません。使えるのは `/sudd ...` のみ。
+- git 用語の空白は問いません（`push เลย`、`pushเลย`）。ゼロ幅文字は無視されます。
+- プロンプト全体が一致する必要があります。`push เลยนะ` はトリガーにならず、モデルに渡ってトークンを消費します。
+- 作業用の語（`zip`、`unzip`、`mkdir`、`move`、`git status`）と同じトリガー語は追加しない: sudd は照合前にトリガー語を除去するため、その作業が一致しなくなります。
+- 自分で設定したリストは既定を丸ごと置き換えます。追加は `/sudd trigger add "<語>"`。
+
+新機能: `move demo to demo2 in folder` / `ย้าย demo ไป demo2 ในโฟลเดอร์` は現在のフォルダ内だけで名前変更/移動し、上書きは決してしません。
+
+トークン0でできないこと: 削除、上書き、独自メッセージでのコミット（`/sudd commit <msg>`）、`git worktree`、ブランチの作成/削除、`stash`、`reset`、`rebase`、表にない全て。通常の文で頼む（トークン消費）か、ターミナルで `!<コマンド>` を実行してください。
+
 <!-- sudd-v1.17-sync -->
 ## デスクトップアプリ & Web (v1.17.0)
 

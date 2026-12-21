@@ -301,6 +301,20 @@ Remove-Item -Recurse -Force "$HOME\.sudd","$HOME\.claude\skills\sudd","$HOME\.ge
 ## Word-trigger: tác vụ không tốn token
 
 Thêm từ kích hoạt (mặc định `in folder` / `ในโฟลเดอร์`) vào prompt, tác vụ tệp và web sẽ do Python thuần xử lý, không gọi mô hình chính (0 token, prompt cache không bị đụng tới). Việc code không nhận ra sẽ chuyển cho mô hình nhỏ nhất, chỉ đọc. Ví dụ: `find class LoginForm in folder`, `zip src in folder`. Quản lý: `/sudd trigger list|add|rm`. Bảng đầy đủ: [README.md](README.md#word-trigger-file-and-web-dev-chores-that-cost-no-tokens)
+### Từ kích hoạt mặc định, cảnh báo và giới hạn
+
+`/sudd trigger list` hiện mọi từ kích hoạt. Mặc định: `in folder`, `ในโฟลเดอร์` và các từ git `commit เลย`, `push เลย`, `commit push เลย` (cả prompt: commit tệp đã stage / commit rồi push; không bao giờ tự stage).
+
+- **Không bắt đầu bằng `/`.** Claude Code đọc `/...` là lệnh riêng của nó; `/push เลย` không chạy. Chỉ `/sudd ...` hợp lệ.
+- Khoảng trắng trong từ git không quan trọng (`push เลย`, `pushเลย`); ký tự độ rộng bằng 0 bị bỏ qua.
+- Cả prompt phải khớp: `push เลยนะ` không phải từ kích hoạt, sẽ đến mô hình và tốn token.
+- Không thêm từ kích hoạt trùng với từ của tác vụ (`zip`, `unzip`, `mkdir`, `move`, `git status`): sudd xoá từ kích hoạt trước khi so khớp nên tác vụ đó hết khớp.
+- Danh sách tự đặt thay thế hoàn toàn mặc định; thêm bằng `/sudd trigger add "<từ>"`.
+
+Mới: `move demo to demo2 in folder` / `ย้าย demo ไป demo2 ในโฟลเดอร์` chỉ đổi tên trong thư mục hiện tại và không bao giờ ghi đè.
+
+Không làm được với 0 token: xoá, ghi đè, commit với thông điệp riêng (`/sudd commit <msg>`), `git worktree`, tạo/xoá branch, `stash`, `reset`, `rebase` và mọi thứ không có trong bảng. Hãy gõ bình thường (tốn token) hoặc chạy trong terminal bằng `!<lệnh>`.
+
 <!-- sudd-v1.17-sync -->
 ## Ứng dụng Desktop & Web (v1.17.0)
 

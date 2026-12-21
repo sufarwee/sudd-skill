@@ -42,6 +42,6 @@
   "en_output_directive": true,
   "min_chars": 0,
   "latin_detect": false,
-  "word_triggers": ["ในโฟลเดอร์", "in folder"],
+  "word_triggers": ["ในโฟลเดอร์", "in folder", "commit push เลย", "commit เลย", "push เลย"],
   "word_trigger_model": "haiku"
 }

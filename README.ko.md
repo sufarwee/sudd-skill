@@ -301,6 +301,20 @@ Remove-Item -Recurse -Force "$HOME\.sudd","$HOME\.claude\skills\sudd","$HOME\.ge
 ## Word-trigger: 토큰 0 작업
 
 프롬프트에 트리거 단어(기본 `in folder` / `ในโฟลเดอร์`)를 넣으면 파일·웹 작업을 메인 모델 호출 없이 순수 Python이 처리합니다 (토큰 0, 프롬프트 캐시 영향 없음). 코드가 알아보지 못하면 가장 작은 모델이 읽기 전용으로 처리합니다. 예: `find class LoginForm in folder`, `zip src in folder`. 관리: `/sudd trigger list|add|rm`. 전체 표: [README.md](README.md#word-trigger-file-and-web-dev-chores-that-cost-no-tokens)
+### 기본 트리거 단어, 주의 사항, 불가능한 작업
+
+`/sudd trigger list`로 모든 트리거 단어를 봅니다. 기본값: `in folder`, `ในโฟลเดอร์`, git 단어 `commit เลย`, `push เลย`, `commit push เลย`(프롬프트 전체: 스테이징된 파일 커밋 / 커밋 후 push, 자동 스테이징 없음).
+
+- **`/`로 시작하지 마세요.** Claude Code는 `/...`를 자체 슬래시 명령으로 읽어 `/push เลย`는 동작하지 않습니다. `/sudd ...`만 가능합니다.
+- git 단어의 공백은 상관없습니다(`push เลย`, `pushเลย`). 제로 위드스 문자는 무시됩니다.
+- 프롬프트 전체가 일치해야 합니다. `push เลยนะ`는 트리거가 아니며 모델로 가서 토큰을 씁니다.
+- 작업 단어(`zip`, `unzip`, `mkdir`, `move`, `git status`)와 같은 트리거 단어는 추가하지 마세요. sudd가 매칭 전에 트리거 단어를 제거해 해당 작업이 동작하지 않습니다.
+- 직접 설정한 목록은 기본값을 완전히 대체합니다. 추가는 `/sudd trigger add "<단어>"`.
+
+신규: `move demo to demo2 in folder` / `ย้าย demo ไป demo2 ในโฟลเดอร์`는 현재 폴더 안에서만 이름 변경/이동하며 덮어쓰지 않습니다.
+
+토큰 0으로 불가능한 것: 삭제, 덮어쓰기, 직접 쓴 메시지로 커밋(`/sudd commit <msg>`), `git worktree`, 브랜치 생성/삭제, `stash`, `reset`, `rebase`, 표에 없는 모든 것. 일반 문장으로 요청하거나(토큰 소모) 터미널에서 `!<명령>`으로 실행하세요.
+
 <!-- sudd-v1.17-sync -->
 ## 데스크톱 앱 & 웹 (v1.17.0)
 

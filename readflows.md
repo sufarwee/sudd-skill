@@ -96,7 +96,7 @@ The router runs top to bottom and stops at the first path that matches.
 /sudd config    levels, language, output translation
 ```
 
-**Path 2: word-trigger.** If the prompt contains a trigger word (default `in folder`, `ในโฟลเดอร์`; edit with `/sudd trigger add|rm`), the hook runs `distill.py --word-trigger` in the session's working directory and blocks the prompt with the result. Inside, a two-level design (section 4).
+**Path 2: word-trigger.** If the prompt contains a trigger word (default `in folder`, `ในโฟลเดอร์`; edit with `/sudd trigger add|rm`), the hook runs `distill.py --word-trigger` in the session's working directory and blocks the prompt with the result. Inside, a two-level design (section 4). Default trigger words: `in folder`, `ในโฟลเดอร์`, `commit เลย`, `push เลย`, `commit push เลย` (the last three are whole-prompt git words handled first in `local_chore`, spaces optional, never auto-stage). Do not start a prompt with `/` (Claude Code reads it as its own command) and do not add a trigger word equal to a chore word such as `zip` (trigger words are removed before matching).
 
 **Path 3: ASCII-only prompts** exit untouched: English needs no translation. (`str.isascii()` is a deliberate shortcut: Latin-script text without accents passes through undistilled, whatever the language.)
 

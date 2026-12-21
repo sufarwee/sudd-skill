@@ -24,6 +24,9 @@
 1. ถ้า `SUDD_SUBPROCESS=1`, prompt ว่าง, หรือขึ้นต้นด้วย `raw:` → `exit 0` (ไม่แตะต้อง)
 2. ถ้าตรง `/sudd status|usage|stats|tools|config|help|log` → เรียก `distill.py` แล้วตอบ `{"decision": "block", "reason": ...}` (**0 main-model token**)
 3. ถ้าพบ `word_triggers` → เรียก `distill.py --word-trigger` (ลอง `local_chore()` ก่อน ถ้าไม่ตรงค่อยตกไป lite model) → `decision: block`
+   - `local_chore()` ตรวจคำ git ทั้งบรรทัดก่อน (`commit เลย`, `push เลย`, `commit push เลย`: วรรคไม่มีผล ตัด zero-width ทิ้ง ไม่ stage ให้) แล้วจึงลบคำ trigger ออกและจับคู่ `CHORES` (ตัวแรกที่ตรงชนะ รวมงาน `move A to B` ที่ล็อกในโฟลเดอร์ปัจจุบัน ไม่ทับของเดิม)
+   - ข้อควรระวัง: ห้ามตั้งคำ trigger ซ้ำกับคำของงาน (เช่น `zip`) เพราะถูกลบก่อนจับคู่ และห้ามขึ้นต้น prompt ด้วย `/`
+   - หมายเหตุ: คำ git ภาษาไทยอยู่ใน `distill.py` ไม่ใช่ใน hook จึงยังไม่ใช่ 0 token บน Claude Code จนกว่าจะเพิ่มใน `prompt_hook.py`
 4. ถ้า `prompt.isascii()`:
    - ถ้า `latin_detect: true` และเข้าข่ายภาษาสคริปต์ละติน → ส่งต่อไป `distill.py`
    - นอกนั้น ถ้า `en_output_directive: true` และ `output_level` เป็น `L2` หรือ `L3` → ส่ง `hookSpecificOutput.additionalContext` **ข้อความคงที่** (ไม่ทำให้ Prompt Cache หลุด)

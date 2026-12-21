@@ -301,6 +301,20 @@ Remove-Item -Recurse -Force "$HOME\.sudd","$HOME\.claude\skills\sudd","$HOME\.ge
 ## Word-trigger: Aufgaben ohne Tokens
 
 Mit einem Trigger-Wort (Standard `in folder` / `ในโฟลเดอร์`) im Prompt werden Datei- und Web-Aufgaben von reinem Python erledigt, ohne das Hauptmodell (0 Tokens, Prompt-Cache bleibt unberührt). Was der Code nicht kennt, geht an das kleinste Modell, nur lesend. Beispiele: `find class LoginForm in folder`, `zip src in folder`. Verwaltung: `/sudd trigger list|add|rm`. Vollständige Tabelle: [README.md](README.md#word-trigger-file-and-web-dev-chores-that-cost-no-tokens)
+### Standard-Trigger-Wörter, Warnungen und Grenzen
+
+`/sudd trigger list` zeigt alle Trigger-Wörter. Standard: `in folder`, `ในโฟลเดอร์` sowie die Git-Wörter `commit เลย`, `push เลย`, `commit push เลย` (ganzer Prompt: gestagte Dateien committen / committen und pushen; es wird nie automatisch gestaged).
+
+- **Nicht mit `/` beginnen.** Claude Code liest `/...` als eigenen Slash-Befehl; `/push เลย` funktioniert nicht. Nur `/sudd ...` ist erlaubt.
+- Leerzeichen in den Git-Wörtern sind egal (`push เลย`, `pushเลย`); Zero-Width-Zeichen werden ignoriert.
+- Der ganze Prompt muss passen: `push เลยนะ` ist kein Trigger, geht ans Modell und kostet Tokens.
+- Kein Trigger-Wort setzen, das auch ein Aufgabenwort ist (`zip`, `unzip`, `mkdir`, `move`, `git status`): sudd entfernt Trigger-Wörter vor dem Abgleich, die Aufgabe greift dann nicht mehr.
+- Eine selbst gesetzte Liste ersetzt die Standardwörter komplett; neue ergänzt `/sudd trigger add "<Wort>"`.
+
+Neu: `move demo to demo2 in folder` / `ย้าย demo ไป demo2 ในโฟลเดอร์` benennt nur im aktuellen Ordner um und überschreibt nie.
+
+Mit 0 Tokens nicht möglich: Löschen, Überschreiben, Commit mit eigener Nachricht (`/sudd commit <msg>`), `git worktree`, Branch anlegen/löschen, `stash`, `reset`, `rebase` und alles, was nicht in den Tabellen steht. Dafür normal schreiben (kostet Tokens) oder im Terminal mit `!<Befehl>` ausführen.
+
 <!-- sudd-v1.17-sync -->
 ## Desktop-Apps & Web (v1.17.0)
 

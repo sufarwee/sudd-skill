@@ -301,6 +301,20 @@ Remove-Item -Recurse -Force "$HOME\.sudd","$HOME\.claude\skills\sudd","$HOME\.ge
 ## Word-trigger: tugas tanpa token
 
 Tambahkan kata pemicu (default `in folder` / `ในโฟลเดอร์`) di prompt, maka tugas file dan web dikerjakan Python biasa tanpa memanggil model utama (0 token, prompt cache tidak tersentuh). Yang tidak dikenali kode diserahkan ke model terkecil, hanya baca. Contoh: `find class LoginForm in folder`, `zip src in folder`. Kelola: `/sudd trigger list|add|rm`. Tabel lengkap: [README.md](README.md#word-trigger-file-and-web-dev-chores-that-cost-no-tokens)
+### Kata pemicu default, peringatan, dan batasan
+
+`/sudd trigger list` menampilkan semua kata pemicu. Default: `in folder`, `ในโฟลเดอร์` dan kata git `commit เลย`, `push เลย`, `commit push เลย` (seluruh prompt: commit file staged / commit lalu push; tidak pernah men-stage untuk Anda).
+
+- **Jangan diawali `/`.** Claude Code membaca `/...` sebagai perintahnya sendiri; `/push เลย` tidak berfungsi. Hanya `/sudd ...` yang valid.
+- Spasi pada kata git tidak berpengaruh (`push เลย`, `pushเลย`); karakter lebar nol diabaikan.
+- Seluruh prompt harus cocok: `push เลยนะ` bukan pemicu, masuk ke model dan memakai token.
+- Jangan menambah kata pemicu yang sama dengan kata tugas (`zip`, `unzip`, `mkdir`, `move`, `git status`): sudd menghapus kata pemicu sebelum mencocokkan sehingga tugas itu tidak jalan.
+- Daftar buatan sendiri menggantikan seluruh default; tambahkan dengan `/sudd trigger add "<kata>"`.
+
+Baru: `move demo to demo2 in folder` / `ย้าย demo ไป demo2 ในโฟลเดอร์` mengganti nama hanya di folder saat ini dan tidak pernah menimpa.
+
+Tidak bisa dengan 0 token: menghapus, menimpa, commit dengan pesan sendiri (`/sudd commit <msg>`), `git worktree`, membuat/menghapus branch, `stash`, `reset`, `rebase`, dan apa pun yang tidak ada di tabel. Tulis biasa (memakai token) atau jalankan di terminal dengan `!<perintah>`.
+
 <!-- sudd-v1.17-sync -->
 ## Aplikasi Desktop & Web (v1.17.0)
 

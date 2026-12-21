@@ -22,9 +22,9 @@ Chores answer a prompt with plain code and cost no model tokens. They are read-o
 1. In `distill.py`, write `def _my_chore(m, text, cwd) -> str`. `m` is the regex match, `cwd` the folder to search. For a plain grep, write a builder returning `(compiled_regex, label, exts, names)` and wrap it with `_search(...)` as the others do.
 2. Add one `(regex, fn)` row to `CHORES`. Order matters: the first match wins, so put specific rules before general ones. Name the lookup `(?P<n>...)`.
 3. Add the prompt and the line you expect to `test_web_dev_chores` in `tests/test_plugin_hook.py`.
-4. Add a row to the table in `README.md` and `README.th.md`.
+4. Add a row to the table in `README.md` and `README.th.md` (and the same note in the other `README.*.md` translations).
 
-Rules for chores: never delete, move or overwrite; cap output (`CAP` lines); skip `SKIP_DIRS`; if the phrasing is unclear return `None` so the prompt falls through to the lite model.
+Rules for chores: never delete or overwrite; move only inside the current folder, and only to a path that does not exist; cap output (`CAP` lines); skip `SKIP_DIRS`; if the phrasing is unclear return `None` so the prompt falls through to the lite model.
 
 ## Other rules
 - Keep the author credit header in source files you create, and never remove anyone's credit.
