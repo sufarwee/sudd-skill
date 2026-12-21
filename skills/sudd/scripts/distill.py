@@ -1801,7 +1801,7 @@ CHORES = [
     (r"(?:^|\s)(?:git\s+log\s+short|git\s+log\s+ล่าสุด|ดู\s*commit\s*ล่าสุด)\b", _git_log),
     (r"(?:^|\s)(?:git\s+branch|อยู่\s*branch\s*ไหน|เช็ค\s*branch)\b", _git_branch),
     (r"(?:^|\s)(?:git\s+diff|ดู\s*git\s*diff|เช็ค\s*git\s*diff)\b", _git_diff),
-    (r"^\s*git\s+push\s*$", _git_push),
+    (r"^\s*(?:git\s+push|push\s*เลย)\s*$", _git_push),
     (r"(?:^|\s)(?:new\s+folder|mkdir|สร้างโฟลเดอร์)\s+[\"']?(?P<n>[^\s\"']+)[\"']?", _mkdir),
     (r"(?:\bunzip\b|แตกไฟล์|แตก zip)\s*[\"']?(?P<z>[^\s\"']+\.zip)", _unzip),
     (r"\bzip\b|ซิป|บีบอัด", _zip),

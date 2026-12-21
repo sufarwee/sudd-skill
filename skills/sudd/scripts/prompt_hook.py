@@ -25,6 +25,8 @@ script = os.path.join(os.path.dirname(os.path.abspath(__file__)), "distill.py")
 
 # zero-token exact-match git push/commit in Claude Code hook (shell=False, no auto-stage, never matches prose)
 git_cmd = re.match(r"^/sudd\s+(push|commit)\b(?:\s+(.*))?$", prompt, re.I | re.S)
+if not git_cmd and re.fullmatch(r"\s*push\s*เลย\s*", prompt, re.I):  # exact Thai trigger, same as /sudd push
+    git_cmd = re.match(r"(push)()", "push")
 if git_cmd:
     action, msg = git_cmd.group(1).lower(), (git_cmd.group(2) or "").strip()
     cwd = hook_in.get("cwd") or None
