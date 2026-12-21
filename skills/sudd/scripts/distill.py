@@ -1435,7 +1435,7 @@ def _run_cli(cmd, label, stdin_text=None, timeout=60):
     return res
 
 
-DEFAULT_WORD_TRIGGERS = ["ในโฟลเดอร์", "in folder"]
+DEFAULT_WORD_TRIGGERS = ["ในโฟลเดอร์", "in folder", "commit push เลย", "commit เลย", "push เลย"]
 WORD_TRIGGER_RULES = (
     "You do read-only file chores in the current folder: find files, find images by what they show (open them with Read), "
     "search a word or phrase in the files (Grep), and zip. Reply in the user's language, at most 8 lines. "
@@ -1783,6 +1783,41 @@ def _git_commit(msg, cwd):
     return out or "git commit: done"
 
 
+def _git_auto_msg(cwd):
+    """No model here, so the commit message is built from the staged file names."""
+    try:
+        r = subprocess.run(["git", "diff", "--cached", "--name-only"], cwd=cwd, capture_output=True, text=True, timeout=5, stdin=subprocess.DEVNULL)
+    except (OSError, subprocess.SubprocessError):
+        return "chore: update files"
+    names = [n for n in r.stdout.split("\n") if n.strip()]
+    shown = ", ".join(os.path.basename(n) for n in names[:3]) + (f" +{len(names) - 3} more" if len(names) > 3 else "")
+    return f"chore: update {len(names)} file{'s' if len(names) != 1 else ''} ({shown})"
+
+
+def _git_thai_words(prompt, cwd):
+    """Whole-prompt Thai git words: 'commit เลย' = commit staged | 'push เลย' / 'commit push เลย' = commit staged (if any), then push.
+    Never stages files. Returns text, or None when the prompt is anything else."""
+    m = re.fullmatch(r"\s*(commit\s*push|commit|push)\s*เลย\s*", prompt, re.I)
+    if not m:
+        return None
+    word = re.sub(r"\s+", " ", m.group(1).lower())
+    try:
+        has_staged = subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=cwd, capture_output=True, timeout=5, stdin=subprocess.DEVNULL).returncode != 0
+    except (OSError, subprocess.SubprocessError) as err:
+        return f"git unavailable: {err}"
+    out = []
+    if has_staged:
+        res = _git_commit(_git_auto_msg(cwd), cwd)
+        out.append(res)
+        if res.startswith("git commit failed") or "unavailable" in res:
+            return res
+    elif word == "commit":
+        return "git commit: nothing staged (run `git add <files>` first)"
+    if word != "commit":
+        out.append(_git_push(None, prompt, cwd))
+    return "\n".join(out)
+
+
 def _mkdir(m, text, cwd):
     name = m.group("n").strip("\"'“”")
     target = os.path.abspath(os.path.join(cwd, name))
@@ -1801,7 +1836,7 @@ CHORES = [
     (r"(?:^|\s)(?:git\s+log\s+short|git\s+log\s+ล่าสุด|ดู\s*commit\s*ล่าสุด)\b", _git_log),
     (r"(?:^|\s)(?:git\s+branch|อยู่\s*branch\s*ไหน|เช็ค\s*branch)\b", _git_branch),
     (r"(?:^|\s)(?:git\s+diff|ดู\s*git\s*diff|เช็ค\s*git\s*diff)\b", _git_diff),
-    (r"^\s*(?:git\s+push|push\s*เลย)\s*$", _git_push),
+    (r"^\s*git\s+push\s*$", _git_push),
     (r"(?:^|\s)(?:new\s+folder|mkdir|สร้างโฟลเดอร์)\s+[\"']?(?P<n>[^\s\"']+)[\"']?", _mkdir),
     (r"(?:\bunzip\b|แตกไฟล์|แตก zip)\s*[\"']?(?P<z>[^\s\"']+\.zip)", _unzip),
     (r"\bzip\b|ซิป|บีบอัด", _zip),
@@ -1834,6 +1869,9 @@ CHORES = [(re.compile(r, re.I), fn) for r, fn in CHORES]
 def local_chore(prompt, words, cwd):
     """Zero-token chores for web and file work. Returns text, or None to hand over to the lite model.
     shortcut: regex intent matching on the whole prompt, upgrade to the lite model only when a phrasing is missed (it falls through there)."""
+    thai_git = _git_thai_words(prompt, cwd)
+    if thai_git:
+        return thai_git
     text = prompt
     for w in sorted(words, key=len, reverse=True):
         text = re.sub(re.escape(w), " ", text, flags=re.I)

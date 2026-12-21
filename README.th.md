@@ -237,6 +237,31 @@ python3 ~/.claude/skills/sudd/scripts/distill.py --provider alibaba "ช่ว�
 
 ---
 
+## เริ่มที่นี่: พิมพ์คำสั่งอย่างไร
+
+sudd ไม่มีเมนูให้เลือกเลข 1 หรือ 2 ทุกหน้าจอและทุกงานคือ **คำที่คุณพิมพ์เอง** ดูแถวที่ตรงกับสิ่งที่อยากทำ:
+
+| อยากทำอะไร | พิมพ์ว่า | Token |
+|---|---|---|
+| ดูการตั้งค่า การใช้งาน สถิติ | `/sudd status`, `/sudd config`, `/sudd usage`, `/sudd tools`, `/sudd stats` | 0 (เปิด hook) |
+| หาหรือแสดงไฟล์ ค้นโค้ด zip | ประโยคปกติที่มี **คำ trigger** `ในโฟลเดอร์` เช่น `หา function login ในโฟลเดอร์` | 0 |
+| commit หรือ push | `commit เลย`, `push เลย`, `commit push เลย` | 0 |
+| ทำแบบเดียวกันจาก terminal | `python3 ~/.claude/skills/sudd/scripts/distill.py --status` | 0 |
+| อย่างอื่น | พิมพ์ได้เลย ภาษาอะไรก็ได้ | ปกติ |
+
+แท็บบนหน้าจอ status (`Status  Config  Usage  Tools  Stats`) เป็นแค่ป้ายชื่อ ไม่ใช่ปุ่ม จะเปิดหน้าไหนให้พิมพ์ชื่อต่อจาก `/sudd` เช่น `/sudd config`
+
+**Word-trigger คืออะไร?** คือคำในประโยค (ค่าเริ่มต้น `ในโฟลเดอร์` หรือ `in folder`) ที่บอก sudd ว่าให้ทำงานนี้ในเครื่อง ไม่ต้องเรียกโมเดล ดูรายการงานทั้งหมดที่ [Word-trigger](#s4-15950) คำสั่ง commit และ push ดูที่ [Git words](#git-words) คำสั่งแชตดูที่ [คำสั่งในแชตและ CLI](#s6-22369)
+
+| พิมพ์ | ผลลัพธ์ |
+|---|---|
+| `list todo in folder` | ทุกบรรทัด `TODO` / `FIXME` |
+| `find function login in folder` | ตำแหน่งที่ประกาศ `login` |
+| `zip src in folder` | สร้าง `src.zip` ใหม่ ไม่ทับของเดิม |
+| `files older than 30 days in folder` | รายงานเท่านั้น sudd ไม่ลบให้ |
+
+เพิ่มคำ trigger ของคุณเองด้วย `/sudd trigger add "<คำ>"` ดูรายการด้วย `/sudd trigger list` คำสั่งลบอย่าง `!rm <folder>` ไม่มีโดยตั้งใจ: sudd รายงานอย่างเดียว ลบไฟล์ให้ตัดสินใจเอง
+
 ## Word-trigger: งานไฟล์และงานเว็บที่ไม่เสียโทเค็น
 
 ใส่คำ trigger (ค่าเริ่มต้น `in folder` หรือ `ในโฟลเดอร์`) ในพรอมต์ แล้ว hook จะตอบให้ **โดยไม่เรียกโมเดลหลัก** ไม่เสียโทเค็นของโมเดลหลัก และ prompt cache 5 นาที / 1 ชั่วโมงไม่ถูกแตะ ต้องเปิด hook ก่อน (`/sudd hook on`) พิมพ์ `raw:` นำหน้าเพื่อข้าม จัดการคำด้วย `/sudd trigger list|add <คำ>|rm <คำ>` ตอนติดตั้งมีคำถามให้เลือกเปิดหรือปิด
@@ -269,13 +294,46 @@ python3 ~/.claude/skills/sudd/scripts/distill.py --provider alibaba "ช่ว�
 | `zip src in folder` / `unzip src.zip in folder` | สร้าง `.zip` ใหม่ / โฟลเดอร์ใหม่ ไม่ทับของเดิม ข้าม `.git`, `node_modules` |
 | `/sudd status`, `stats`, `help`, `commands`, `log` | แสดงหน้าจอจาก hook |
 | `/sudd push` หรือ `git push ในโฟลเดอร์` (เป๊ะๆ) | `git push` แบบ 0 token (**เฉพาะ Claude Code hook 100%**; ไม่เผลอรันจากประโยคทั่วไป) |
+| `commit เลย` / `push เลย` / `commit push เลย` (ทั้งบรรทัด) | commit ไฟล์ที่ stage แล้ว แล้ว push แบบ 0 token ข้อความ commit สร้างจากชื่อไฟล์ ไม่ stage ให้เอง (ดู [Git words](#git-words-commit-เลย-push-เลย-commit-push-เลย)) |
 | `/sudd commit <msg>` | `git commit` แบบ 0 token (**เฉพาะ Claude Code hook 100%**; commit เฉพาะไฟล์ที่ stage แล้ว) |
 
 งานอื่นที่มีคำ trigger (เช่น "รูปไหนใส่หมวกแดง ในโฟลเดอร์") จะส่งให้โมเดลเล็กสุดแบบอ่านอย่างเดียว: Haiku บน Claude Code, `gpt-5.6-luna` บน Codex (โมเดลของบัญชีฟรี เปลี่ยนได้ที่ `word_trigger_model`) ส่วน `agy` ยังใช้ไม่ได้ เพราะโหมดไม่โต้ตอบปฏิเสธคำสั่ง shell ถ้าโมเดลเล็กล้มเหลว พรอมต์จะไปถึงโมเดลหลักตามปกติ จึงไม่มีอะไรหาย
 
 ข้อจำกัด: ใช้ regex ทีละบรรทัด จึงไม่เจอ tag ที่ขึ้นหลายบรรทัด และ class ที่สร้างในโค้ด (`"btn-" + type`) ผลลัพธ์จำกัด 50 บรรทัด ข้ามไฟล์ใหญ่กว่า 2 MB และไฟล์ที่ไม่ใช่ข้อความ ไม่ลบหรือย้ายไฟล์ใดๆ
 
-**เพิ่มงานใหม่** (ดู `CONTRIBUTING.md`): เขียน `fn(m, text, cwd) -> str` ใน `skills/sudd/scripts/distill.py` แล้วเพิ่มแถว `(regex, fn)` ใน `CHORES`
+**เพิ่มงานใหม่** (ดู `CONTRIBUTING.md`):
+
+1. เขียน `fn(m, text, cwd) -> str` ใน `skills/sudd/scripts/distill.py`
+2. เพิ่มแถว `(regex, fn)` ใน `CHORES`
+
+### Git words: `commit เลย`, `push เลย`, `commit push เลย`
+
+พิมพ์คำเหล่านี้เป็น prompt ทั้งบรรทัด เพื่อ commit หรือ push แบบ 0 token ผ่าน skill (`distill.py`) ไม่ต้องให้โมเดลหลักทำ
+
+| พิมพ์ | ทำอะไร |
+|---|---|
+| `commit เลย` | commit เฉพาะไฟล์ที่ stage แล้ว |
+| `push เลย` | commit ไฟล์ที่ stage แล้ว (ถ้ามี) แล้ว push |
+| `commit push เลย` | commit ไฟล์ที่ stage แล้ว แล้ว push |
+
+**วิธีใช้ใน terminal**
+
+1. เปิด Claude Code ในโฟลเดอร์โปรเจกต์ (`claude`)
+2. stage ไฟล์ที่จะส่งเอง เช่น `git add index.html style.css`
+3. พิมพ์ `commit เลย`, `push เลย` หรือ `commit push เลย` แล้วกด Enter
+
+![commit เลย](web-suddskill/assets/shots/trigger-commit.webp)
+
+![commit push เลย](web-suddskill/assets/shots/trigger-commit-push.webp)
+
+![push เลย](web-suddskill/assets/shots/trigger-push.webp)
+
+**ข้อควรรู้**
+- ไม่ stage ไฟล์ให้เอง ถ้าไม่มีไฟล์ที่ stage ไว้ `commit เลย` จะแจ้งว่า nothing staged
+- ข้อความ commit สร้างอัตโนมัติจากชื่อไฟล์ เช่น `chore: update 2 files (index.html, style.css)` เพราะขั้นนี้ไม่ใช้โมเดล ถ้าจะตั้งข้อความเอง ใช้ `/sudd commit <msg>`
+- ต้องพิมพ์ให้ตรงทั้งบรรทัด เช่น `push เลยนะ` จะไม่ trigger และไปถึงโมเดลตามปกติ (เสีย token)
+- ถ้าเคยตั้งรายการ trigger เองไว้ ให้เพิ่มคำด้วย `/sudd trigger add "push เลย"` (ผู้ใช้ใหม่ได้คำเหล่านี้เป็นค่าเริ่มต้น)
+- ใช้ในเครื่องมืออื่นผ่าน skill ได้: `printf '%s' 'push เลย' | python3 <skill_dir>/scripts/distill.py --word-trigger`
 
 ## วิธีใช้
 

@@ -151,7 +151,10 @@ svg.mark{display:inline-block;width:.95em;height:1.34em;vertical-align:-.28em;ma
 .extbar .btn.primary{background:var(--y);color:#000}
 .extbar .btn.secondary{background:#232328;border:1.5px solid var(--y);color:var(--ink)}
 .extbar .btn.secondary:hover{background:var(--y);color:#000}
-/*nav-m*/@media(max-width:700px){nav.wrap{flex-wrap:wrap;align-items:center;row-gap:10px;column-gap:8px;--nav-y:18px}nav.wrap>div{display:contents}nav.wrap>b,nav.wrap>a:has(>b){margin-right:auto}nav.wrap>div a.lang,nav.wrap>div a.ghlink{order:1}nav.wrap>div a.ghlink{width:36px;height:36px;margin:0;padding:0}nav.wrap::after{content:"";order:1;flex-basis:100%;height:0}nav.wrap>div a:not(.lang):not(.ghlink){order:2;flex:1 1 auto;text-align:center;white-space:nowrap;font-size:14px;padding:9px 4px;border:1px solid var(--line);border-radius:12px;text-decoration:none}}@media(max-width:360px){nav.wrap>div a:not(.lang):not(.ghlink){font-size:12.5px;padding:9px 2px;border-radius:10px}nav.wrap{column-gap:4px}}
+/*nav-m*/table th,table td{line-height:1.7}@media(max-width:700px){nav.wrap{flex-wrap:wrap;align-items:center;row-gap:8px;column-gap:8px;--nav-y:18px}nav.wrap>div{display:contents}nav.wrap>b,nav.wrap>a:has(>b){margin-right:auto}nav.wrap>div a.lang,nav.wrap>div a.ghlink{order:1}nav.wrap>div a.ghlink{width:36px;height:36px;margin:0;padding:0;border-color:transparent}nav.wrap::after{content:"";order:1;flex-basis:100%;height:0}nav.wrap>div a:not(.lang):not(.ghlink){order:2;flex:1 1 auto;text-align:center;white-space:nowrap;font-size:14px;padding:11px 4px;border:0;border-radius:12px;text-decoration:none}nav.wrap>div a{-webkit-tap-highlight-color:transparent}nav.wrap>div a:active{background:var(--panel,#141416)}.tabs{overflow-x:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}.tabs button{flex:1 1 auto;padding:13px 6px;font-size:14.5px;white-space:nowrap}.table th,.table td{white-space:nowrap;padding-inline:14px}article table{font-size:14px}article th,article td{padding:9px 14px}article th,article td:first-child,article td code{white-space:nowrap}article pre{white-space:pre;overflow-wrap:normal;word-break:normal;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:14px 16px;font-size:13px}article pre code{font:500 13px/1.75 var(--mono);white-space:pre}.code pre{padding:48px 16px 14px}.code button{top:10px;right:10px}}@media(max-width:360px){nav.wrap>div a:not(.lang):not(.ghlink){font-size:12.5px;padding:11px 2px;border-radius:10px}nav.wrap{column-gap:4px}}
+/*th-m*/html[lang=th] h1,html[lang=th] h2,html[lang=th] h3,html[lang=th] h4{line-height:1.5}html[lang=th] aside a{line-height:1.9}aside a{line-height:1.8}article p,article li{text-wrap:pretty}article code.k{white-space:nowrap}html[lang=th] article{line-height:1.8}
+.shotscroll{overflow-x:auto;background:#000}.shotscroll img{display:block;width:100%;min-width:720px;height:auto}
+.plat td:first-child{font-weight:600}.plat td{vertical-align:top}
 </style>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-P3DD2N64"></script>
 <script>
@@ -278,16 +281,33 @@ Reply in Thai (your prompt language).</pre>
   <ul class="tools"><li>Claude Code CLI (รองรับ Free CLI)</li><li>Antigravity CLI and app</li><li>OpenCode CLI and app</li><li>Codex CLI and app</li><li>JCode CLI</li><li>Qwen CLI</li><li>DeepSeek Harness app and CLI</li><li>GLM CLI</li><li>Kimi CLI</li><li>Trae</li></ul>
 </div></section>
 
+<section id="platforms"><div class="wrap">
+  <h2>อะไรใช้ได้ที่ไหน</h2>
+  <p>sudd ตัวเดียวกัน บนทุกเครื่องมือที่คุณใช้ รองรับไม่ได้แปลว่าลด input token เสมอไป ตารางนี้บอกว่าแต่ละที่ได้อะไรจริง</p>
+  <div class="table"><table class="plat">
+<thead><tr><th>แพลตฟอร์ม</th><th>ลด input ก่อนส่ง</th><th>ลด output</th><th>แสดงยอดประหยัด</th><th>git และงานไฟล์ 0 token</th></tr></thead>
+<tbody>
+<tr><td>Claude Code CLI (มี hook)</td><td>✅ เพิ่มสเปก EN ให้</td><td>✅</td><td>แถบด้านล่าง</td><td>✅ git, commit, push, ไฟล์</td></tr>
+<tr><td>Claude Desktop app (Local MCP)</td><td>❌ ข้อความดิบเข้าโมเดลก่อน</td><td>✅</td><td>/sudd stats ในแชต</td><td>⚠️ ผ่าน MCP tools</td></tr>
+<tr><td>Claude web (claude.ai)</td><td>✅ extension หรือ hotkey</td><td>⚠️ with APP_PROMPT</td><td>—</td><td>❌</td></tr>
+<tr><td>Antigravity (agy) CLI</td><td>❌</td><td>✅</td><td>แถบสถานะ</td><td>⚠️ เสีย token</td></tr>
+<tr><td>Antigravity app</td><td>❌</td><td>✅</td><td>/sudd stats ในแชต</td><td>⚠️ ผ่าน MCP tools</td></tr>
+<tr><td>Antigravity IDE</td><td colspan="4">ยังไม่ได้ทดสอบ</td></tr>
+<tr><td>Gemini web</td><td>✅ extension หรือ hotkey</td><td>⚠️ with APP_PROMPT</td><td>—</td><td>❌</td></tr>
+<tr><td>Codex CLI</td><td>❌</td><td>✅</td><td>บรรทัดท้ายคำตอบ</td><td>⚠️ เสีย token</td></tr>
+<tr><td>ChatGPT app</td><td>✅ hotkey บน macOS</td><td>⚠️ with APP_PROMPT</td><td>—</td><td>❌</td></tr>
+<tr><td>ChatGPT web</td><td>✅ extension หรือ hotkey</td><td>⚠️ with APP_PROMPT</td><td>—</td><td>❌</td></tr>
+<tr><td>OpenCode, JCode, Qwen, GLM, Kimi, Trae, DeepSeek Harness</td><td>❌</td><td>✅</td><td>บรรทัดท้ายคำตอบ (Qwen: แถบสถานะ)</td><td>⚠️ เสีย token</td></tr>
+<tr><td>แอปแชตอื่น (Qwen, DeepSeek เว็บ, แอปมือถือ)</td><td>⚠️ hotkey บน macOS เท่านั้น</td><td>⚠️ APP_PROMPT.md only</td><td>—</td><td>❌</td></tr>
+</tbody></table></div>
+  <p class="note" style="margin-top:12px"><b>✅</b> ใช้ได้ · <b>⚠️</b> ได้บางส่วนหรือเสีย token · <b>❌</b> ไม่มี แอปแชตไม่มี hook ก่อนส่ง จึงมีเพียง hotkey บน macOS (ใช้ได้ทุกแอป) และ extension บน Chromium (<code>claude.ai</code>, <code>chatgpt.com</code>, <code>gemini.google.com</code>) ที่ลด input ก่อนส่งได้จริง hook ของ Claude Code เพิ่มสเปกอังกฤษที่ชัดขึ้นไว้ข้างพรอมต์ดิบ แถบ ⚡ เป็นค่าประมาณ Freebuff ลงทะเบียนไว้แต่ยังไม่ได้ทดสอบ</p>
+</div></section>
+
 <section id="status"><div class="wrap">
   <h2>ยอดที่ประหยัด แสดงบนหน้าจอตลอด<sup>*</sup></h2>
   <p>แถบสถานะแสดงยอดที่ sudd ประหยัดได้ใต้ทุก prompt ไม่เสีย token เพราะแค่อ่านไฟล์สถิติเล็กๆ ในเครื่อง</p>
   <p class="note" style="margin-top:8px"><b>*ทำไมบางตัวไม่แสดงตรง footer:</b> เครื่องมืออื่นไม่ได้เปิด API แถบสถานะด้วยข้อจำกัดด้าน UI/ความปลอดภัย แต่พิมพ์ <code>/sudd stats</code> หรือ <code>/sudd status</code> ดูข้างในได้ตลอด — หรือถ้าอยากใช้ API ค่ายอื่นพร้อมแถบสถานะตลอดเวลา สามารถชี้ endpoint ผ่าน <b>Claude Code</b> ได้ · <a href="external-keys.html">คู่มือ External Key</a> · <a href="docs.html#s5-20811">เอกสารเพิ่มเติม →</a></p>
-  <figure class="statusfig"><div class="terms"><div class="term" role="img" aria-label="Claude Code, Antigravity CLI, and Qwen CLI terminal footer status line"><div class="bar"><i></i><i></i><i></i><span>Claude Code · Antigravity CLI · Qwen CLI</span></div><pre><span class="d">&gt; fix the promo code on checkout</span>
-<span class="y">⚡ sudd [L1] █████░░░░░ 52% saved</span>
-
-<span class="d">──────────────────────────────────────────</span>
-<b>sudd saved 46% (9820→5310 tokens) | 20 prompt today | 138 total</b>
-<span class="d">⏵⏵ auto mode on (shift+tab to cycle)</span></pre></div><div class="term" role="img" aria-label="OpenCode, Codex CLI, JCode, and others inline reply status line"><div class="bar"><i></i><i></i><i></i><span>OpenCode · Codex · JCode · others</span></div><pre><span class="d">&gt; explain git branch</span>
+  <figure class="statusfig"><div class="terms"><div class="term" role="img" aria-label="Claude Code, Antigravity CLI, and Qwen CLI terminal footer status line"><div class="bar"><i></i><i></i><i></i><span>Claude Code · Antigravity CLI · Qwen CLI</span></div><div class="shotscroll"><img src="../assets/shots/claude-code-statusline.webp" width="1696" height="288" loading="lazy" alt="Claude Code terminal with the sudd footer: sudd saved 36% (10503 to 6672 tokens), 11 prompts today, 121 total"></div></div><div class="term" role="img" aria-label="OpenCode, Codex CLI, JCode, and others inline reply status line"><div class="bar"><i></i><i></i><i></i><span>OpenCode · Codex · JCode · others</span></div><pre><span class="d">&gt; explain git branch</span>
 <span class="d">Distilled (EN): Briefly explain what a git branch is.</span>
 <span class="y">⚡ sudd [L1] ███████░░░ -18% tokens (~24→20) • haiku (cache intact)</span>
 
@@ -416,7 +436,7 @@ Reply in Thai (your prompt language).</pre>
 
 </main>
 
-<footer><div class="wrap"><p class="sign"><b><svg class="mark" viewBox="14 0 68 96" aria-hidden="true"><path d="M52 4C56 22 78 34 78 60c0 18-13 31-30 31S18 78 18 61c0-13 7-22 14-29 1 8 4 13 9 15C38 30 42 15 52 4Z" fill="#ffc61a"/><path d="M48 4C60 25 79 41 79 61a31 30 0 0 1-62 0C17 41 36 25 48 4Z" fill="#0b0b0c" transform="translate(48 85) scale(.45) translate(-48 -91)"/></svg>sudd</b> <span>Prompt สไตล์คุณ แต่ประหยัด token มากขึ้น</span></p><p style="margin-bottom:12px"><a href="https://github.com/sufarwee/sudd-skill"><svg class="gh" viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>github.com/sufarwee/sudd-skill</a> · <a href="https://www.npmjs.com/package/sudd-skill">npm</a> · <a href="https://pypi.org/project/sudd-skill/">PyPI</a> · <a href="benchmark.html">ผลเทส &amp; แจ้งปัญหา</a></p>Apache-2.0 พัฒนาโดย <a href="https://github.com/sufarwee">Sufarwee Dunyamat (SufarweeDeDev)</a> — Full Stack Developer, SEO Expert, SEM Specialist, DevOps.</div></footer>
+<footer><div class="wrap"><p class="sign"><b><svg class="mark" viewBox="14 0 68 96" aria-hidden="true"><path d="M52 4C56 22 78 34 78 60c0 18-13 31-30 31S18 78 18 61c0-13 7-22 14-29 1 8 4 13 9 15C38 30 42 15 52 4Z" fill="#ffc61a"/><path d="M48 4C60 25 79 41 79 61a31 30 0 0 1-62 0C17 41 36 25 48 4Z" fill="#0b0b0c" transform="translate(48 85) scale(.45) translate(-48 -91)"/></svg>sudd</b> <span>Prompt สไตล์คุณ แต่ประหยัด token มากขึ้น</span></p><p style="margin-bottom:12px"><a href="https://github.com/sufarwee/sudd-skill"><svg class="gh" viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>github.com/sufarwee/sudd-skill</a> · <a href="https://www.npmjs.com/package/sudd-skill">npm</a> · <a href="https://pypi.org/project/sudd-skill/">PyPI</a></p>Apache-2.0 พัฒนาโดย <a href="https://github.com/sufarwee">Sufarwee Dunyamat (SufarweeDeDev)</a> — Full Stack Developer, SEO Expert, SEM Specialist, DevOps.</div></footer>
 
 <script>
 const NOTE=["แปลอย่างเดียว","ตัดคำสร้อย","เป็นข้อๆ","กระชับสั้นที่สุด"];

@@ -298,13 +298,46 @@ Put a trigger word (default `in folder` or `ในโฟลเดอร์`) in 
 | `zip src in folder` / `unzip src.zip in folder` | new `.zip` / new folder, never overwrites; skips `.git`, `node_modules` |
 | `/sudd status`, `stats`, `help`, `commands`, `log` | the screen, from the hook |
 | `/sudd push` or exact `git push in folder` | 0-token `git push` (**Claude Code hook 100%**; exact match only, never matches prose) |
+| `commit เลย` / `push เลย` / `commit push เลย` (whole prompt) | 0-token commit of staged files, then push; auto message from file names, never stages (see [Git words](#git-words-commit-เลย-push-เลย-commit-push-เลย)) |
 | `/sudd commit <msg>` | 0-token `git commit` (**Claude Code hook 100%**; commits staged changes only, no auto-stage) |
 
 Anything else with a trigger word (for example "which image shows a red hat in folder") goes to the smallest model, read-only: Haiku on Claude Code, `gpt-5.6-luna` on Codex (the free-plan model; set `word_trigger_model` to change). `agy` is not working yet: headless mode refuses its shell commands. If the lite model fails, the prompt goes to your main model as normal, so nothing is lost.
 
 Limits: regex on one line at a time, so tags split over several lines and class names built in code (`"btn-" + type`) are missed. Results are capped at 50 lines; files over 2 MB and non-text files are skipped. It never deletes or moves anything.
 
-**Adding a chore** (see `CONTRIBUTING.md`): write `fn(m, text, cwd) -> str` in `skills/sudd/scripts/distill.py` and add one `(regex, fn)` row to `CHORES`.
+**Adding a chore** (see `CONTRIBUTING.md`):
+
+1. Write `fn(m, text, cwd) -> str` in `skills/sudd/scripts/distill.py`
+2. Add one `(regex, fn)` row to `CHORES`
+
+### Git words: `commit เลย`, `push เลย`, `commit push เลย`
+
+Type one of these as the whole prompt to commit or push with zero tokens, through the skill (`distill.py`). The main model never sees it.
+
+| Type | What it does |
+|---|---|
+| `commit เลย` | commits the staged files only |
+| `push เลย` | commits the staged files (if any), then pushes |
+| `commit push เลย` | commits the staged files, then pushes |
+
+**How to use it in the terminal**
+
+1. Open Claude Code in the project folder (`claude`)
+2. Stage the files you want yourself, for example `git add index.html style.css`
+3. Type `commit เลย`, `push เลย` or `commit push เลย` and press Enter
+
+![commit เลย](web-suddskill/assets/shots/trigger-commit.webp)
+
+![commit push เลย](web-suddskill/assets/shots/trigger-commit-push.webp)
+
+![push เลย](web-suddskill/assets/shots/trigger-push.webp)
+
+**Good to know**
+- It never stages files. With nothing staged, `commit เลย` says so and stops
+- The commit message is built from the staged file names, for example `chore: update 2 files (index.html, style.css)`, because no model runs here. For your own message use `/sudd commit <msg>`
+- The whole prompt must match. `push เลยนะ` does not trigger and goes to the model as usual (costs tokens)
+- If you edited your trigger list, add the words with `/sudd trigger add "push เลย"` (new installs get them by default)
+- Other tools can call the skill directly: `printf '%s' 'push เลย' | python3 <skill_dir>/scripts/distill.py --word-trigger`
 
 ## How to Use
 

@@ -108,7 +108,8 @@ footer .gh{display:inline-block;width:18px;height:18px;vertical-align:-3px;margi
 svg.mark{display:inline-block;width:.95em;height:1.34em;vertical-align:-.28em;margin-right:.3em}
 .about{max-width:760px;padding-top:24px;padding-bottom:96px}.about img{width:150px;height:auto;display:block;margin:0 0 28px}.about h1{font-size:clamp(2rem,4vw,3rem);margin-bottom:14px}.about .lede{font-size:1.2rem;margin-bottom:40px}.about h2{font-size:1.3rem;line-height:1.4;margin:36px 0 10px;color:var(--y)}.about p{max-width:none;color:var(--ink);font-size:1.1rem}.about .by{margin-top:44px;color:var(--dim);font-size:15px}
 :lang(th) h1,:lang(th) h2{letter-spacing:0;line-height:1.3}
-/*nav-m*/@media(max-width:700px){nav.wrap{flex-wrap:wrap;align-items:center;row-gap:10px;column-gap:8px;--nav-y:18px}nav.wrap>div{display:contents}nav.wrap>b,nav.wrap>a:has(>b){margin-right:auto}nav.wrap>div a.lang,nav.wrap>div a.ghlink{order:1}nav.wrap>div a.ghlink{width:36px;height:36px;margin:0;padding:0}nav.wrap::after{content:"";order:1;flex-basis:100%;height:0}nav.wrap>div a:not(.lang):not(.ghlink){order:2;flex:1 1 auto;text-align:center;white-space:nowrap;font-size:14px;padding:9px 4px;border:1px solid var(--line);border-radius:12px;text-decoration:none}}@media(max-width:360px){nav.wrap>div a:not(.lang):not(.ghlink){font-size:12.5px;padding:9px 2px;border-radius:10px}nav.wrap{column-gap:4px}}
+/*nav-m*/table th,table td{line-height:1.7}@media(max-width:700px){nav.wrap{flex-wrap:wrap;align-items:center;row-gap:8px;column-gap:8px;--nav-y:18px}nav.wrap>div{display:contents}nav.wrap>b,nav.wrap>a:has(>b){margin-right:auto}nav.wrap>div a.lang,nav.wrap>div a.ghlink{order:1}nav.wrap>div a.ghlink{width:36px;height:36px;margin:0;padding:0;border-color:transparent}nav.wrap::after{content:"";order:1;flex-basis:100%;height:0}nav.wrap>div a:not(.lang):not(.ghlink){order:2;flex:1 1 auto;text-align:center;white-space:nowrap;font-size:14px;padding:11px 4px;border:0;border-radius:12px;text-decoration:none}nav.wrap>div a{-webkit-tap-highlight-color:transparent}nav.wrap>div a:active{background:var(--panel,#141416)}.tabs{overflow-x:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}.tabs button{flex:1 1 auto;padding:13px 6px;font-size:14.5px;white-space:nowrap}.table th,.table td{white-space:nowrap;padding-inline:14px}article table{font-size:14px}article th,article td{padding:9px 14px}article th,article td:first-child,article td code{white-space:nowrap}article pre{white-space:pre;overflow-wrap:normal;word-break:normal;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:14px 16px;font-size:13px}article pre code{font:500 13px/1.75 var(--mono);white-space:pre}.code pre{padding:48px 16px 14px}.code button{top:10px;right:10px}}@media(max-width:360px){nav.wrap>div a:not(.lang):not(.ghlink){font-size:12.5px;padding:11px 2px;border-radius:10px}nav.wrap{column-gap:4px}}
+/*th-m*/html[lang=th] h1,html[lang=th] h2,html[lang=th] h3,html[lang=th] h4{line-height:1.5}html[lang=th] aside a{line-height:1.9}aside a{line-height:1.8}article p,article li{text-wrap:pretty}article code.k{white-space:nowrap}html[lang=th] article{line-height:1.8}
 </style>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-P3DD2N64"></script>
 <script>
@@ -121,24 +122,24 @@ svg.mark{display:inline-block;width:.95em;height:1.34em;vertical-align:-.28em;ma
 <nav class="wrap"><a href="index.html" style="text-decoration:none"><b><svg class="mark" viewBox="14 0 68 96" aria-hidden="true"><path d="M52 4C56 22 78 34 78 60c0 18-13 31-30 31S18 78 18 61c0-13 7-22 14-29 1 8 4 13 9 15C38 30 42 15 52 4Z" fill="#ffc61a"/><path d="M48 4C60 25 79 41 79 61a31 30 0 0 1-62 0C17 41 36 25 48 4Z" fill="#0b0b0c" transform="translate(48 85) scale(.45) translate(-48 -91)"/></svg>sudd</b></a>
   <div><a href="why-sudd.html">ทำไมต้อง sudd</a><a href="docs.html">เอกสาร</a><a href="about.html">เกี่ยวกับ</a><a href="benchmark.html">แจ้งปัญหา</a><a class="lang" href="../docs.html" lang="en" aria-label="Switch to English" title="English"><img src="../assets/flags/gb.webp" width="22" height="15" alt="EN" style="display:block;border-radius:3px"></a><a class="ghlink" href="https://github.com/sufarwee/sudd-skill" aria-label="GitHub repository" title="GitHub"><svg class="gh" viewBox="0 0 16 16" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a></div>
 </nav>
-<div class="wrap docs"><aside aria-label="ในหน้านี้"><a href="#s0-30">ติดตั้งด่วน</a><a href="#s1-4057">สถานะการทดสอบและขอความช่วยเหลือ</a><a href="#s2-5647">สิ่งที่ถูกติดตั้ง</a><a href="#s3-7945">หลักการทำงาน</a><a href="#s4-15950">Word-trigger: งานไฟล์และงานเว็บที่ไม่เสียโทเค็น</a><a href="#s5-20811">วิธีใช้</a></aside>
+<div class="wrap docs"><aside aria-label="ในหน้านี้"><a href="#s0-30">ติดตั้งด่วน</a><a href="#s1-4057">สถานะการทดสอบและขอความช่วยเหลือ</a><a href="#s2-5647">สิ่งที่ถูกติดตั้ง</a><a href="#s3-7945">หลักการทำงาน</a><a href="#start-here">เริ่มที่นี่: พิมพ์คำสั่งอย่างไร</a><a href="#s4-15950">Word-trigger: งานไฟล์และงานเว็บที่ไม่เสียโทเค็น</a><a href="#s5-20811">วิธีใช้</a></aside>
 <article><h1>เอกสารการใช้งาน</h1>
 <div class="markdown-heading"><h2 id="s0-30">ติดตั้งด่วน</h2><a id="user-content-ติดตั้งด่วน" class="anchor" aria-label="Permalink: ติดตั้งด่วน" href="#ติดตั้งด่วน"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <div class="markdown-heading"><h3 id="s1-280">NPX (Node.js)</h3><a id="user-content-npx-nodejs" class="anchor" aria-label="Permalink: NPX (Node.js)" href="#npx-nodejs"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <div class="highlight highlight-source-shell"><pre>npx sudd-skill</pre></div>
-<p><em>วาง → Enter → <code>y</code> → <code>1</code> → <code>1</code> → เสร็จ</em></p>
+<p><em>วาง → Enter → <code class="k">y</code> → <code class="k">1</code> → <code class="k">1</code> → เสร็จ</em></p>
 <div class="markdown-heading"><h3 id="s1-707">CURL / PowerShell</h3><a id="user-content-curl--powershell" class="anchor" aria-label="Permalink: CURL / PowerShell" href="#curl--powershell"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p><strong>macOS / Linux:</strong></p>
 <div class="highlight highlight-source-shell"><pre>curl -fsSL https://raw.githubusercontent.com/sufarwee/sudd-skill/main/install.sh <span class="pl-k">|</span> bash</pre></div>
 <p><strong>Windows (PowerShell):</strong></p>
 <div class="highlight highlight-source-powershell"><pre>irm https:<span class="pl-k">//</span><span class="pl-c1">raw.githubusercontent.com</span><span class="pl-k">/</span>sufarwee<span class="pl-k">/</span>prompt<span class="pl-k">-</span>distill<span class="pl-k">/</span>main<span class="pl-k">/</span>install.ps1 <span class="pl-k">|</span> iex</pre></div>
-<p><em>วาง → Enter → <code>1</code> → <code>1</code> → เสร็จ</em></p>
+<p><em>วาง → Enter → <code class="k">1</code> → <code class="k">1</code> → เสร็จ</em></p>
 <div class="markdown-heading"><h3 id="s1-1677">UVX (Python)</h3><a id="user-content-uvx-python" class="anchor" aria-label="Permalink: UVX (Python)" href="#uvx-python"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <div class="highlight highlight-source-shell"><pre>uvx --from sudd-skill sudd-install</pre></div>
-<p><em>วาง → Enter → <code>1</code> → <code>1</code> → เสร็จ</em></p>
+<p><em>วาง → Enter → <code class="k">1</code> → <code class="k">1</code> → เสร็จ</em></p>
 <div class="markdown-heading"><h3 id="s1-2103">PIP (Python)</h3><a id="user-content-pip-python" class="anchor" aria-label="Permalink: PIP (Python)" href="#pip-python"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <div class="highlight highlight-source-shell"><pre>pip install sudd-skill <span class="pl-k">&amp;&amp;</span> sudd-install</pre></div>
-<p><em>วาง → Enter → <code>1</code> → <code>1</code> → เสร็จ</em></p>
+<p><em>วาง → Enter → <code class="k">1</code> → <code class="k">1</code> → เสร็จ</em></p>
 <div class="markdown-heading"><h3 id="s1-2567">ตัวเลือกการติดตั้ง</h3><a id="user-content-ตัวเลือกการติดตั้ง" class="anchor" aria-label="Permalink: ตัวเลือกการติดตั้ง" href="#ตัวเลือกการติดตั้ง"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <div class="highlight highlight-source-shell"><pre>npx sudd-skill --manual                                            <span class="pl-c"><span class="pl-c">#</span> ทำงานเฉพาะเมื่อพิมพ์ /sudd</span>
 npx sudd-skill --output-translate                                  <span class="pl-c"><span class="pl-c">#</span> Add-on: เปิดการแปลคำตอบแบบกำหนดเอง</span>
@@ -159,8 +160,8 @@ npx sudd-skill --only=claude,agy,gemini,opencode,jcode,qwen,dsh,glm,kimi  <span 
 </thead>
 <tbody>
 <tr>
-<td>ทดสอบแล้วกับคำสั่งชุด 1.14 (<code>/sudd status</code>, stats, tools)</td>
-<td>Claude Code, OpenCode, Antigravity (<code>agy</code>), Codex CLI (<code>codex exec</code>)</td>
+<td>ทดสอบแล้วกับคำสั่งชุด 1.14 (<code class="k">/sudd status</code>, stats, tools)</td>
+<td>Claude Code, OpenCode, Antigravity (<code class="k">agy</code>), Codex CLI (<code class="k">codex exec</code>)</td>
 </tr>
 <tr>
 <td>เคยใช้ได้ในเวอร์ชันก่อน (ดูภาพด้านบน) แต่ยังไม่ได้ทดสอบคำสั่งใหม่ซ้ำ</td>
@@ -168,24 +169,24 @@ npx sudd-skill --only=claude,agy,gemini,opencode,jcode,qwen,dsh,glm,kimi  <span 
 </tr>
 <tr>
 <td>ยังไม่เคยทดสอบ (ไม่มีโปรแกรมหรือบัญชี)</td>
-<td>Qwen CLI, <code>dsh</code>, GLM CLI, Kimi CLI, Trae</td>
+<td>Qwen CLI, <code class="k">dsh</code>, GLM CLI, Kimi CLI, Trae</td>
 </tr>
 </tbody>
 </table>
-<p><strong>วิธีช่วย:</strong> ติดตั้ง เปิด session ใหม่ แล้วรัน <code>/sudd status</code>, <code>/sudd help</code> และส่งพรอมต์ภาษาที่ไม่ใช่อังกฤษหนึ่งข้อความ จากนั้นเปิด issue ที่ <a href="https://github.com/sufarwee/sudd-skill/issues">https://github.com/sufarwee/sudd-skill/issues</a> พร้อมบอก: ชื่อและเวอร์ชันเครื่องมือ, ระบบปฏิบัติการ, Terminal (iTerm2, Ghostty, WezTerm, Terminal.app, Windows Terminal), สิ่งที่พิมพ์, สิ่งที่เห็น (วางข้อความหรือภาพ) และสิ่งที่คาดหวัง จุดที่อยากให้สังเกต: ตาราง status ไม่ขึ้น, มีหน้าต่างขอสิทธิ์, หรือแท็บ "tools" ระบุชื่อ CLI ผิด</p>
+<p><strong>วิธีช่วย:</strong> ติดตั้ง เปิด session ใหม่ แล้วรัน <code class="k">/sudd status</code>, <code class="k">/sudd help</code> และส่งพรอมต์ภาษาที่ไม่ใช่อังกฤษหนึ่งข้อความ จากนั้นเปิด issue ที่ <a href="https://github.com/sufarwee/sudd-skill/issues">https://github.com/sufarwee/sudd-skill/issues</a> พร้อมบอก: ชื่อและเวอร์ชันเครื่องมือ, ระบบปฏิบัติการ, Terminal (iTerm2, Ghostty, WezTerm, Terminal.app, Windows Terminal), สิ่งที่พิมพ์, สิ่งที่เห็น (วางข้อความหรือภาพ) และสิ่งที่คาดหวัง จุดที่อยากให้สังเกต: ตาราง status ไม่ขึ้น, มีหน้าต่างขอสิทธิ์, หรือแท็บ "tools" ระบุชื่อ CLI ผิด</p>
 <div class="markdown-heading"><h2 id="s2-5647">สิ่งที่ถูกติดตั้ง</h2><a id="user-content-สิ่งที่ถูกติดตั้ง" class="anchor" aria-label="Permalink: สิ่งที่ถูกติดตั้ง" href="#สิ่งที่ถูกติดตั้ง"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <ul>
 <li>
-<strong>ไฟล์ตั้งค่า:</strong> <code>~/.sudd/config.json</code> ใช้ร่วมกันทุก CLI ค่าเริ่มต้น: <code>level: "L1"</code>, <code>trigger_mode: "auto"</code>, <code>output_translate: false</code>, <code>output_level: "L1"</code>, <code>provider: "auto"</code>
+<strong>ไฟล์ตั้งค่า:</strong> <code class="k">~/.sudd/config.json</code> ใช้ร่วมกันทุก CLI ค่าเริ่มต้น: <code class="k">level: "L1"</code>, <code class="k">trigger_mode: "auto"</code>, <code class="k">output_translate: false</code>, <code class="k">output_level: "L1"</code>, <code class="k">provider: "auto"</code>
 </li>
 <li>
-<strong>กฎ auto:</strong> เพิ่มครั้งเดียวลงใน <code>CLAUDE.md</code>, <code>GEMINI.md</code>, <code>AGENTS.md</code> และ <code>QWEN.md</code>
+<strong>กฎ auto:</strong> เพิ่มครั้งเดียวลงใน <code class="k">CLAUDE.md</code>, <code class="k">GEMINI.md</code>, <code class="k">AGENTS.md</code> และ <code class="k">QWEN.md</code>
 </li>
 <li>
-<strong>สถิติ:</strong> <code>~/.sudd/stats.json</code> และ <code>history.jsonl</code>
+<strong>สถิติ:</strong> <code class="k">~/.sudd/stats.json</code> และ <code class="k">history.jsonl</code>
 </li>
 <li>
-<strong>Skill</strong> (<code>SKILL.md</code> + <code>distill.py</code>):</li>
+<strong>Skill</strong> (<code class="k">SKILL.md</code> + <code class="k">distill.py</code>):</li>
 </ul>
 <table>
 <thead>
@@ -197,54 +198,54 @@ npx sudd-skill --only=claude,agy,gemini,opencode,jcode,qwen,dsh,glm,kimi  <span 
 <tbody>
 <tr>
 <td align="left">Claude Code</td>
-<td align="left"><code>~/.claude/skills/sudd</code></td>
+<td align="left"><code class="k">~/.claude/skills/sudd</code></td>
 </tr>
 <tr>
-<td align="left">Antigravity (<code>agy</code>)</td>
+<td align="left">Antigravity (<code class="k">agy</code>)</td>
 <td align="left">
-<code>~/.gemini/config/skills/sudd</code>, <code>~/.agents/skills/sudd</code>
+<code class="k">~/.gemini/config/skills/sudd</code>, <code class="k">~/.agents/skills/sudd</code>
 </td>
 </tr>
 <tr>
 <td align="left">OpenCode</td>
-<td align="left"><code>~/.config/opencode/skills/sudd</code></td>
+<td align="left"><code class="k">~/.config/opencode/skills/sudd</code></td>
 </tr>
 <tr>
 <td align="left">Codex CLI</td>
-<td align="left"><code>~/.codex/skills/sudd</code></td>
+<td align="left"><code class="k">~/.codex/skills/sudd</code></td>
 </tr>
 <tr>
 <td align="left">JCode</td>
-<td align="left"><code>~/.jcode/skills/sudd</code></td>
+<td align="left"><code class="k">~/.jcode/skills/sudd</code></td>
 </tr>
 <tr>
 <td align="left">Qwen CLI</td>
-<td align="left"><code>~/.qwen/skills/sudd</code></td>
+<td align="left"><code class="k">~/.qwen/skills/sudd</code></td>
 </tr>
 <tr>
-<td align="left">DeepSeek Harness / <code>dsh</code>
+<td align="left">DeepSeek Harness / <code class="k">dsh</code>
 </td>
 <td align="left">
-<code>~/.dsh/skills/sudd</code> (และโฟลเดอร์ข้อมูลของแอป ถ้าติดตั้งไว้)</td>
+<code class="k">~/.dsh/skills/sudd</code> (และโฟลเดอร์ข้อมูลของแอป ถ้าติดตั้งไว้)</td>
 </tr>
 <tr>
 <td align="left">GLM CLI</td>
-<td align="left"><code>~/.glm/skills/sudd</code></td>
+<td align="left"><code class="k">~/.glm/skills/sudd</code></td>
 </tr>
 <tr>
 <td align="left">Kimi CLI</td>
-<td align="left"><code>~/.kimi/skills/sudd</code></td>
+<td align="left"><code class="k">~/.kimi/skills/sudd</code></td>
 </tr>
 <tr>
 <td align="left">Trae</td>
-<td align="left"><code>~/.trae/skills/sudd</code></td>
+<td align="left"><code class="k">~/.trae/skills/sudd</code></td>
 </tr>
 </tbody>
 </table>
 <hr>
 <div class="markdown-heading"><h2 id="s3-7945">หลักการทำงาน</h2><a id="user-content-หลักการทำงาน" class="anchor" aria-label="Permalink: หลักการทำงาน" href="#หลักการทำงาน"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <div class="markdown-heading"><h3 id="s4-8199">การย่อข้อความขาเข้า</h3><a id="user-content-การย่อข้อความขาเข้า" class="anchor" aria-label="Permalink: การย่อข้อความขาเข้า" href="#การย่อข้อความขาเข้า"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
-<p>ข้อความภาษาไทยและ CJK อาจใช้ token มากกว่าภาษาอังกฤษ 2–3× <code>sudd</code> แปลและย่อข้อความด้วยโมเดลเล็กในโปรเซสแยก:</p>
+<p>ข้อความภาษาไทยและ CJK อาจใช้ token มากกว่าภาษาอังกฤษ 2–3× <code class="k">sudd</code> แปลและย่อข้อความด้วยโมเดลเล็กในโปรเซสแยก:</p>
 <table>
 <thead>
 <tr>
@@ -256,39 +257,39 @@ npx sudd-skill --only=claude,agy,gemini,opencode,jcode,qwen,dsh,glm,kimi  <span 
 <tr>
 <td align="left">Claude Code</td>
 <td align="left">
-<code>haiku</code> (<code>claude -p --model haiku</code>)</td>
+<code class="k">haiku</code> (<code class="k">claude -p --model haiku</code>)</td>
 </tr>
 <tr>
 <td align="left">Antigravity</td>
 <td align="left">
-<code>gemini-helium-low</code> และสำรองด้วย <code>gemini-helium-medium</code>
+<code class="k">gemini-helium-low</code> และสำรองด้วย <code class="k">gemini-helium-medium</code>
 </td>
 </tr>
 <tr>
 <td align="left">OpenCode, Codex, Qwen, DeepSeek Harness, Trae, Kimi, JCode, GLM</td>
 <td align="left">
-<code>auto-lite</code> หรือผู้ให้บริการ cloud ของคุณ</td>
+<code class="k">auto-lite</code> หรือผู้ให้บริการ cloud ของคุณ</td>
 </tr>
 </tbody>
 </table>
-<p>หากต้องการประหยัดโควตา Haiku ให้เลือก Gemini Flash-Lite ผ่าน <code>agy</code> CLI ตอนติดตั้งครั้งแรก ด้วย <code>--provider=agy</code> หรือด้วย <code>/sudd provider agy</code></p>
+<p>หากต้องการประหยัดโควตา Haiku ให้เลือก Gemini Flash-Lite ผ่าน <code class="k">agy</code> CLI ตอนติดตั้งครั้งแรก ด้วย <code class="k">--provider=agy</code> หรือด้วย <code class="k">/sudd provider agy</code></p>
 <p>ทุกครั้งที่รันจะแสดงยอดที่ประหยัดได้:</p>
 <pre lang="text"><code>⚡ sudd [L1] ████████░░ 76% saved this prompt (~142→34 tokens) • haiku (cache intact)
 </code></pre>
 <p>การอ้างอิงรูปภาพและพาธไฟล์จะอยู่กับขั้นตอนของมัน และคำขอที่มีหลายเรื่องจะถูกแยกเป็นงานที่มีหมายเลข</p>
 <div class="markdown-heading"><h3 id="s4-9662">การแปลคำตอบ (ตัวเลือกเสริม)</h3><a id="user-content-การแปลคำตอบ-ตัวเลือกเสริม" class="anchor" aria-label="Permalink: การแปลคำตอบ (ตัวเลือกเสริม)" href="#การแปลคำตอบ-ตัวเลือกเสริม"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
-<p>output token ของโมเดลเรือธงแพงกว่า input token 3–5× เปิดฟีเจอร์นี้ด้วย <code>/sudd output on</code>: โมเดลหลักตอบเป็นภาษาอังกฤษ จากนั้นโมเดลเล็กแปลคำตอบทั้งหมดเป็นภาษาของคุณโดยไม่สรุป</p>
-<p>เมื่อปิดอยู่ (ค่าเริ่มต้น) โมเดลหลักจะตอบเป็นภาษาของคุณ และ <code>sudd</code> ไม่ยุ่งกับ output</p>
-<p>ความยาวคำตอบตั้งแยกจากระดับของข้อความขาเข้า: <code>/sudd output level L0|L1|L2|L3</code></p>
+<p>output token ของโมเดลเรือธงแพงกว่า input token 3–5× เปิดฟีเจอร์นี้ด้วย <code class="k">/sudd output on</code>: โมเดลหลักตอบเป็นภาษาอังกฤษ จากนั้นโมเดลเล็กแปลคำตอบทั้งหมดเป็นภาษาของคุณโดยไม่สรุป</p>
+<p>เมื่อปิดอยู่ (ค่าเริ่มต้น) โมเดลหลักจะตอบเป็นภาษาของคุณ และ <code class="k">sudd</code> ไม่ยุ่งกับ output</p>
+<p>ความยาวคำตอบตั้งแยกจากระดับของข้อความขาเข้า: <code class="k">/sudd output level L0|L1|L2|L3</code></p>
 <p><strong>วัดจริง:</strong> รายงาน bug ข้อความเดียวกันบน Claude Sonnet 5.5 ภาษาไทยใช้ 98 token ภาษาอังกฤษ 42 token (บน Gemini Flash 33 และ 30) วัดเมื่อธันวาคม 2026 การแปลคำตอบจะประหยัดเงินหรือไม่ขึ้นกับโมเดลและความยาวคำตอบ เพราะขั้นตอนแปลก็ใช้ token</p>
-<p><strong>เบนช์มาร์กเบื้องต้น (ตัวอย่างเล็ก):</strong> คำตอบภาษาอังกฤษใช้ output token ของโมเดลหลักน้อยกว่าคำตอบภาษาไทย 24–50% แต่การแปลกลับเป็นไทยจะคุ้มก็ต่อเมื่อโมเดลเล็กถูกกว่าโมเดลหลักมาก แนะนำให้ปิดไว้ก่อนจนกว่าจะวัดผลกับการใช้งานของคุณเอง ดูตารางและข้อจำกัดที่ <a href="https://github.com/sufarwee/sudd-skill/blob/main/bench/thai-output/RESULTS.md"><code>bench/thai-output/RESULTS.md</code></a></p>
-<p><strong>ควรเปิด <code>/sudd output on</code> เมื่อไหร่? (<code>output_translate</code> ปิดเป็นค่าเริ่มต้น <code>false</code>):</strong></p>
+<p><strong>เบนช์มาร์กเบื้องต้น (ตัวอย่างเล็ก):</strong> คำตอบภาษาอังกฤษใช้ output token ของโมเดลหลักน้อยกว่าคำตอบภาษาไทย 24–50% แต่การแปลกลับเป็นไทยจะคุ้มก็ต่อเมื่อโมเดลเล็กถูกกว่าโมเดลหลักมาก แนะนำให้ปิดไว้ก่อนจนกว่าจะวัดผลกับการใช้งานของคุณเอง ดูตารางและข้อจำกัดที่ <a href="https://github.com/sufarwee/sudd-skill/blob/main/bench/thai-output/RESULTS.md"><code class="k">bench/thai-output/RESULTS.md</code></a></p>
+<p><strong>ควรเปิด <code class="k">/sudd output on</code> เมื่อไหร่? (<code class="k">output_translate</code> ปิดเป็นค่าเริ่มต้น <code class="k">false</code>):</strong></p>
 <table>
 <thead>
 <tr>
 <th>รูปแบบการใช้งาน</th>
 <th>ระดับโมเดลหลัก</th>
-<th>ตัวแปล (<code>lite</code>)</th>
+<th>ตัวแปล (<code class="k">lite</code>)</th>
 <th>คำแนะนำ</th>
 <th>ผลต่อค่าใช้จ่าย / โควตา (ประมาณ)</th>
 </tr>
@@ -298,7 +299,7 @@ npx sudd-skill --only=claude,agy,gemini,opencode,jcode,qwen,dsh,glm,kimi  <span 
 <td><strong>จ่ายตาม API (ค่ายเดียวกัน)</strong></td>
 <td><strong>รุ่นบนสุด / Flagship</strong> (เช่น Opus หรือรุ่นแพงสุดที่แพงกว่าตัวแปล ≥10×)</td>
 <td>โมเดลเล็กในค่าย (เช่น Haiku)</td>
-<td>เปิดได้ (<strong>ON</strong> <code>/sudd output on</code>)</td>
+<td>เปิดได้ (<strong>ON</strong> <code class="k">/sudd output on</code>)</td>
 <td>ถูกลง ~15–38%</td>
 </tr>
 <tr>
@@ -333,18 +334,18 @@ npx sudd-skill --only=claude,agy,gemini,opencode,jcode,qwen,dsh,glm,kimi  <span 
 <td><strong>External Lite Model (ถูกมาก/ฟรี)</strong></td>
 <td><strong>รุ่นบนสุด / Flagship และรุ่นกลาง</strong></td>
 <td>Cloudflare Workers AI (ฟรี), GLM Flash (ฟรี), Qwen Flash, DeepSeek, Ollama</td>
-<td>แนะนำให้เปิด (<strong>ON</strong> <code>/sudd output on</code>)</td>
+<td>แนะนำให้เปิด (<strong>ON</strong> <code class="k">/sudd output on</code>)</td>
 <td><strong>ถูกลง ~35–55%</strong> (ยืดโควตารุ่นแพงได้ ~1.5×–2×)</td>
 </tr>
 </tbody>
 </table>
 <div class="markdown-heading"><h3 id="s4-11039">ผู้ให้บริการอื่น</h3><a id="user-content-ผู้ให้บริการอื่น" class="anchor" aria-label="Permalink: ผู้ให้บริการอื่น" href="#ผู้ให้บริการอื่น"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
-<p><code>distill.py</code> ไม่ต้องใช้ Python package ใดๆ เลือกผู้ให้บริการด้วย <code>/sudd provider &lt;name&gt;</code>: ต้องการดูขั้นตอนตั้งค่าทีละขั้นสำหรับ Claude Code + Gemini, Claude Code + OpenRouter และ agy &amp; OpenCode + OpenRouter? ดูที่ <a href="external-keys.html">คู่มือ External Key →</a></p>
+<p><code class="k">distill.py</code> ไม่ต้องใช้ Python package ใดๆ เลือกผู้ให้บริการด้วย <code class="k">/sudd provider &lt;name&gt;</code>: ต้องการดูขั้นตอนตั้งค่าทีละขั้นสำหรับ Claude Code + Gemini, Claude Code + OpenRouter และ agy &amp; OpenCode + OpenRouter? ดูที่ <a href="external-keys.html">คู่มือ External Key →</a></p>
 <table>
 <thead>
 <tr>
 <th align="left">ผู้ให้บริการ</th>
-<th align="left">ค่า <code>provider</code>
+<th align="left">ค่า <code class="k">provider</code>
 </th>
 <th align="left">โมเดลเล็กเริ่มต้น</th>
 <th align="left">การยืนยันตัวตน / Env Var</th>
@@ -352,117 +353,117 @@ npx sudd-skill --only=claude,agy,gemini,opencode,jcode,qwen,dsh,glm,kimi  <span 
 </thead>
 <tbody>
 <tr>
-<td align="left"><strong>Antigravity (<code>agy</code> CLI)</strong></td>
-<td align="left"><code>agy</code></td>
-<td align="left"><code>gemini-helium-low</code></td>
+<td align="left"><strong>Antigravity (<code class="k">agy</code> CLI)</strong></td>
+<td align="left"><code class="k">agy</code></td>
+<td align="left"><code class="k">gemini-helium-low</code></td>
 <td align="left">
-<code>agy</code> CLI</td>
+<code class="k">agy</code> CLI</td>
 </tr>
 <tr>
 <td align="left"><strong>Google AI Studio</strong></td>
 <td align="left">
-<code>google</code> / <code>aistudio</code>
+<code class="k">google</code> / <code class="k">aistudio</code>
 </td>
-<td align="left"><code>gemini-3.5-flash-lite</code></td>
+<td align="left"><code class="k">gemini-3.5-flash-lite</code></td>
 <td align="left">
-<code>GEMINI_API_KEY</code> หรือ <code>GOOGLE_API_KEY</code>
+<code class="k">GEMINI_API_KEY</code> หรือ <code class="k">GOOGLE_API_KEY</code>
 </td>
 </tr>
 <tr>
 <td align="left"><strong>OpenRouter</strong></td>
-<td align="left"><code>openrouter</code></td>
-<td align="left"><code>auto</code> (<code>openrouter/free</code> ฟรี / <code>google/gemini-2.5-flash-lite</code> จ่ายเงิน, fallback HTTP 402)</td>
-<td align="left"><code>OPENROUTER_API_KEY</code></td>
+<td align="left"><code class="k">openrouter</code></td>
+<td align="left"><code class="k">auto</code> (<code class="k">openrouter/free</code> ฟรี / <code class="k">google/gemini-2.5-flash-lite</code> จ่ายเงิน, fallback HTTP 402)</td>
+<td align="left"><code class="k">OPENROUTER_API_KEY</code></td>
 </tr>
 <tr>
 <td align="left"><strong>Google Cloud Vertex AI</strong></td>
 <td align="left">
-<code>vertex</code> / <code>vertexai</code>
+<code class="k">vertex</code> / <code class="k">vertexai</code>
 </td>
-<td align="left"><code>google/gemini-3.5-flash-lite</code></td>
+<td align="left"><code class="k">google/gemini-3.5-flash-lite</code></td>
 <td align="left">
-<code>GOOGLE_CLOUD_PROJECT</code> + <code>gcloud auth</code> หรือ <code>VERTEX_API_KEY</code>
+<code class="k">GOOGLE_CLOUD_PROJECT</code> + <code class="k">gcloud auth</code> หรือ <code class="k">VERTEX_API_KEY</code>
 </td>
 </tr>
 <tr>
 <td align="left"><strong>Cloudflare Workers AI</strong></td>
 <td align="left">
-<code>cloudflare</code> / <code>workers-ai</code>
+<code class="k">cloudflare</code> / <code class="k">workers-ai</code>
 </td>
-<td align="left"><code>@cf/meta/llama-3.1-8b-instruct</code></td>
+<td align="left"><code class="k">@cf/meta/llama-3.1-8b-instruct</code></td>
 <td align="left">
-<code>CLOUDFLARE_API_TOKEN</code> + <code>CLOUDFLARE_ACCOUNT_ID</code> (+ <code>CLOUDFLARE_GATEWAY_ID</code> ไม่บังคับ)</td>
+<code class="k">CLOUDFLARE_API_TOKEN</code> + <code class="k">CLOUDFLARE_ACCOUNT_ID</code> (+ <code class="k">CLOUDFLARE_GATEWAY_ID</code> ไม่บังคับ)</td>
 </tr>
 <tr>
 <td align="left"><strong>Local LLM (Ollama / LM Studio)</strong></td>
 <td align="left">
-<code>local</code> / <code>ollama</code> / <code>lmstudio</code>
+<code class="k">local</code> / <code class="k">ollama</code> / <code class="k">lmstudio</code>
 </td>
-<td align="left"><code>qwen2.5:7b</code></td>
-<td align="left">ไม่ต้องใช้ (<code>LOCAL_LLM_BASE</code> ไม่บังคับ)</td>
+<td align="left"><code class="k">qwen2.5:7b</code></td>
+<td align="left">ไม่ต้องใช้ (<code class="k">LOCAL_LLM_BASE</code> ไม่บังคับ)</td>
 </tr>
 <tr>
 <td align="left"><strong>Alibaba Cloud (DashScope CN)</strong></td>
 <td align="left">
-<code>alibaba</code> / <code>dashscope</code>
+<code class="k">alibaba</code> / <code class="k">dashscope</code>
 </td>
-<td align="left"><code>qwen3.8-flash</code></td>
-<td align="left"><code>DASHSCOPE_API_KEY</code></td>
+<td align="left"><code class="k">qwen3.8-flash</code></td>
+<td align="left"><code class="k">DASHSCOPE_API_KEY</code></td>
 </tr>
 <tr>
 <td align="left"><strong>Alibaba Cloud (DashScope Intl)</strong></td>
-<td align="left"><code>alibaba-intl</code></td>
-<td align="left"><code>qwen3.8-flash</code></td>
-<td align="left"><code>DASHSCOPE_API_KEY</code></td>
+<td align="left"><code class="k">alibaba-intl</code></td>
+<td align="left"><code class="k">qwen3.8-flash</code></td>
+<td align="left"><code class="k">DASHSCOPE_API_KEY</code></td>
 </tr>
 <tr>
 <td align="left"><strong>DeepSeek</strong></td>
-<td align="left"><code>deepseek</code></td>
-<td align="left"><code>deepseek-chat</code></td>
-<td align="left"><code>DEEPSEEK_API_KEY</code></td>
+<td align="left"><code class="k">deepseek</code></td>
+<td align="left"><code class="k">deepseek-chat</code></td>
+<td align="left"><code class="k">DEEPSEEK_API_KEY</code></td>
 </tr>
 <tr>
 <td align="left"><strong>Zhipu AI (GLM / BigModel)</strong></td>
 <td align="left">
-<code>zhipu</code> / <code>glm</code>
+<code class="k">zhipu</code> / <code class="k">glm</code>
 </td>
-<td align="left"><code>glm-4.7-flash</code></td>
-<td align="left"><code>ZHIPU_API_KEY</code></td>
+<td align="left"><code class="k">glm-4.7-flash</code></td>
+<td align="left"><code class="k">ZHIPU_API_KEY</code></td>
 </tr>
 <tr>
 <td align="left"><strong>Moonshot AI (Kimi)</strong></td>
 <td align="left">
-<code>moonshot</code> / <code>kimi</code>
+<code class="k">moonshot</code> / <code class="k">kimi</code>
 </td>
-<td align="left"><code>moonshot-v1-8k</code></td>
-<td align="left"><code>MOONSHOT_API_KEY</code></td>
+<td align="left"><code class="k">moonshot-v1-8k</code></td>
+<td align="left"><code class="k">MOONSHOT_API_KEY</code></td>
 </tr>
 <tr>
 <td align="left"><strong>Volcano Engine (Doubao / Ark)</strong></td>
 <td align="left">
-<code>volcengine</code> / <code>doubao</code>
+<code class="k">volcengine</code> / <code class="k">doubao</code>
 </td>
-<td align="left"><code>doubao-lite-4k</code></td>
-<td align="left"><code>ARK_API_KEY</code></td>
+<td align="left"><code class="k">doubao-lite-4k</code></td>
+<td align="left"><code class="k">ARK_API_KEY</code></td>
 </tr>
 <tr>
 <td align="left"><strong>MiniMax</strong></td>
-<td align="left"><code>minimax</code></td>
-<td align="left"><code>MiniMax-Text-01</code></td>
-<td align="left"><code>MINIMAX_API_KEY</code></td>
+<td align="left"><code class="k">minimax</code></td>
+<td align="left"><code class="k">MiniMax-Text-01</code></td>
+<td align="left"><code class="k">MINIMAX_API_KEY</code></td>
 </tr>
 <tr>
 <td align="left"><strong>SiliconFlow</strong></td>
-<td align="left"><code>siliconflow</code></td>
-<td align="left"><code>Qwen/Qwen2.5-7B-Instruct</code></td>
-<td align="left"><code>SILICONFLOW_API_KEY</code></td>
+<td align="left"><code class="k">siliconflow</code></td>
+<td align="left"><code class="k">Qwen/Qwen2.5-7B-Instruct</code></td>
+<td align="left"><code class="k">SILICONFLOW_API_KEY</code></td>
 </tr>
 <tr>
 <td align="left"><strong>Custom OpenAI-Compatible</strong></td>
-<td align="left"><code>openai-compat</code></td>
-<td align="left"><code>SUDD_MODEL</code></td>
+<td align="left"><code class="k">openai-compat</code></td>
+<td align="left"><code class="k">SUDD_MODEL</code></td>
 <td align="left">
-<code>SUDD_API_KEY</code> (+ <code>SUDD_API_BASE</code>)</td>
+<code class="k">SUDD_API_KEY</code> (+ <code class="k">SUDD_API_BASE</code>)</td>
 </tr>
 </tbody>
 </table>
@@ -470,11 +471,33 @@ npx sudd-skill --only=claude,agy,gemini,opencode,jcode,qwen,dsh,glm,kimi  <span 
 <div class="highlight highlight-source-shell"><pre><span class="pl-k">export</span> DASHSCOPE_API_KEY=<span class="pl-s"><span class="pl-pds">"</span>sk-...<span class="pl-pds">"</span></span>
 python3 <span class="pl-k">~</span>/.claude/skills/sudd/scripts/distill.py --provider alibaba <span class="pl-s"><span class="pl-pds">"</span>ช่วยแก้ bug login ให้หน่อย<span class="pl-pds">"</span></span></pre></div>
 <blockquote>
-<p><strong>API key:</strong> ส่งผ่าน environment variable <code>sudd</code> ไม่เขียน key ลงในไฟล์ตั้งค่า และปิดบังข้อมูลลับในประวัติ หากไม่ต้องการใช้ key เลย ให้ใช้ <code>--provider=agy</code> หรือ <code>--provider=local</code></p>
+<p><strong>API key:</strong> ส่งผ่าน environment variable <code class="k">sudd</code> ไม่เขียน key ลงในไฟล์ตั้งค่า และปิดบังข้อมูลลับในประวัติ หากไม่ต้องการใช้ key เลย ให้ใช้ <code class="k">--provider=agy</code> หรือ <code class="k">--provider=local</code></p>
 </blockquote>
 <hr>
+<div class="markdown-heading"><h2 id="start-here">เริ่มที่นี่: พิมพ์คำสั่งอย่างไร</h2></div>
+<p>sudd ไม่มีเมนูให้เลือกเลข 1 หรือ 2 ทุกหน้าจอและทุกงานคือ <strong>คำที่คุณพิมพ์เอง</strong> ดูแถวที่ตรงกับสิ่งที่อยากทำ:</p>
+<table>
+<thead><tr><th>อยากทำอะไร</th><th>พิมพ์ว่า</th><th>Token</th></tr></thead>
+<tbody>
+<tr><td>ดูการตั้งค่า การใช้งาน สถิติ</td><td><code class="k">/sudd status</code>, <code class="k">/sudd config</code>, <code class="k">/sudd usage</code>, <code class="k">/sudd tools</code>, <code class="k">/sudd stats</code></td><td>0 (เปิด hook)</td></tr>
+<tr><td>หาหรือแสดงไฟล์ ค้นโค้ด zip</td><td>ประโยคปกติที่มี <strong>คำ trigger</strong> <code class="k">ในโฟลเดอร์</code> เช่น <code class="k">หา function login ในโฟลเดอร์</code></td><td>0</td></tr>
+<tr><td>commit หรือ push</td><td><code class="k">commit เลย</code>, <code class="k">push เลย</code>, <code class="k">commit push เลย</code></td><td>0</td></tr>
+<tr><td>ทำแบบเดียวกันจาก terminal</td><td><code>python3 ~/.claude/skills/sudd/scripts/distill.py --status</code></td><td>0</td></tr>
+<tr><td>อย่างอื่น</td><td>พิมพ์ได้เลย ภาษาอะไรก็ได้</td><td>ปกติ</td></tr>
+</tbody></table>
+<p>แท็บบนหน้าจอ status (<code>Status  Config  Usage  Tools  Stats</code>) เป็นแค่ป้ายชื่อ ไม่ใช่ปุ่ม จะเปิดหน้าไหนให้พิมพ์ชื่อต่อจาก <code class="k">/sudd</code> เช่น <code class="k">/sudd config</code></p>
+<p><strong>Word-trigger คืออะไร?</strong> คือคำในประโยค (ค่าเริ่มต้น <code class="k">ในโฟลเดอร์</code> หรือ <code class="k">in folder</code>) ที่บอก sudd ว่าให้ทำงานนี้ในเครื่อง ไม่ต้องเรียกโมเดล ดูรายการงานทั้งหมดที่ <a href="#s4-15950">Word-trigger</a> คำสั่ง commit และ push ดูที่ <a href="#git-words">Git words</a> คำสั่งแชตดูที่ <a href="#s6-22369">คำสั่งในแชตและ CLI</a></p>
+<table>
+<thead><tr><th>พิมพ์</th><th>ผลลัพธ์</th></tr></thead>
+<tbody>
+<tr><td><code class="k">list todo in folder</code></td><td>ทุกบรรทัด <code class="k">TODO</code> / <code class="k">FIXME</code></td></tr>
+<tr><td><code class="k">find function login in folder</code></td><td>ตำแหน่งที่ประกาศ <code class="k">login</code></td></tr>
+<tr><td><code class="k">zip src in folder</code></td><td>สร้าง <code class="k">src.zip</code> ใหม่ ไม่ทับของเดิม</td></tr>
+<tr><td><code class="k">files older than 30 days in folder</code></td><td>รายงานเท่านั้น sudd ไม่ลบให้</td></tr>
+</tbody></table>
+<p>เพิ่มคำ trigger ของคุณเองด้วย <code class="k">/sudd trigger add "&lt;คำ&gt;"</code> ดูรายการด้วย <code class="k">/sudd trigger list</code> คำสั่งลบอย่าง <code class="k">!rm &lt;folder&gt;</code> ไม่มีโดยตั้งใจ: sudd รายงานอย่างเดียว ลบไฟล์ให้ตัดสินใจเอง</p>
 <div class="markdown-heading"><h2 id="s4-15950">Word-trigger: งานไฟล์และงานเว็บที่ไม่เสียโทเค็น</h2><a id="user-content-word-trigger-งานไฟล์และงานเว็บที่ไม่เสียโทเค็น" class="anchor" aria-label="Permalink: Word-trigger: งานไฟล์และงานเว็บที่ไม่เสียโทเค็น" href="#word-trigger-งานไฟล์และงานเว็บที่ไม่เสียโทเค็น"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
-<p>ใส่คำ trigger (ค่าเริ่มต้น <code>in folder</code> หรือ <code>ในโฟลเดอร์</code>) ในพรอมต์ แล้ว hook จะตอบให้ <strong>โดยไม่เรียกโมเดลหลัก</strong> ไม่เสียโทเค็นของโมเดลหลัก และ prompt cache 5 นาที / 1 ชั่วโมงไม่ถูกแตะ ต้องเปิด hook ก่อน (<code>/sudd hook on</code>) พิมพ์ <code>raw:</code> นำหน้าเพื่อข้าม จัดการคำด้วย <code>/sudd trigger list|add &lt;คำ&gt;|rm &lt;คำ&gt;</code> ตอนติดตั้งมีคำถามให้เลือกเปิดหรือปิด</p>
+<p>ใส่คำ trigger (ค่าเริ่มต้น <code class="k">in folder</code> หรือ <code class="k">ในโฟลเดอร์</code>) ในพรอมต์ แล้ว hook จะตอบให้ <strong>โดยไม่เรียกโมเดลหลัก</strong> ไม่เสียโทเค็นของโมเดลหลัก และ prompt cache 5 นาที / 1 ชั่วโมงไม่ถูกแตะ ต้องเปิด hook ก่อน (<code class="k">/sudd hook on</code>) พิมพ์ <code class="k">raw:</code> นำหน้าเพื่อข้าม จัดการคำด้วย <code>/sudd trigger list|add &lt;คำ&gt;|rm &lt;คำ&gt;</code> ตอนติดตั้งมีคำถามให้เลือกเปิดหรือปิด</p>
 <p><strong>ไม่เสียโทเค็นเลย (Python ล้วน ใช้ได้ทุก provider อ่านอย่างเดียว ยกเว้น zip/unzip):</strong></p>
 <table>
 <thead>
@@ -485,127 +508,158 @@ python3 <span class="pl-k">~</span>/.claude/skills/sudd/scripts/distill.py --pro
 </thead>
 <tbody>
 <tr>
-<td><code>find file notes in folder</code></td>
-<td>ไฟล์ที่ชื่อมีคำว่า <code>notes</code>
+<td><code class="k">find file notes in folder</code></td>
+<td>ไฟล์ที่ชื่อมีคำว่า <code class="k">notes</code>
 </td>
 </tr>
 <tr>
-<td><code>find class LoginForm in folder</code></td>
-<td>ที่ประกาศ <code>class</code> / <code>interface</code> / <code>struct</code>
+<td><code class="k">find class LoginForm in folder</code></td>
+<td>ที่ประกาศ <code class="k">class</code> / <code class="k">interface</code> / <code class="k">struct</code>
 </td>
 </tr>
 <tr>
 <td>
-<code>หาคำว่า ส่งฟอร์ม ในโฟลเดอร์นี้อยู่ไฟล์ไหน</code> หรือ <code>"ส่งฟอร์ม" in folder</code>
+<code>หาคำว่า ส่งฟอร์ม ในโฟลเดอร์นี้อยู่ไฟล์ไหน</code> หรือ <code class="k">"ส่งฟอร์ม" in folder</code>
 </td>
 <td>ทุกบรรทัดที่มีคำนั้น พร้อม path และเลขบรรทัด</td>
 </tr>
 <tr>
 <td><code>find css class btn-primary in folder</code></td>
-<td>ที่กำหนด <code>.btn-primary</code> (css/scss/less) และที่ใช้งาน</td>
+<td>ที่กำหนด <code class="k">.btn-primary</code> (css/scss/less) และที่ใช้งาน</td>
 </tr>
 <tr>
-<td><code>find div class card in folder</code></td>
+<td><code class="k">find div class card in folder</code></td>
 <td>
-<code>&lt;div class="card"&gt;</code> (tag อื่นได้ เช่น span, a, button, li, h1)</td>
+<code class="k">&lt;div class="card"&gt;</code> (tag อื่นได้ เช่น span, a, button, li, h1)</td>
 </tr>
 <tr>
-<td><code>find id top in folder</code></td>
+<td><code class="k">find id top in folder</code></td>
 <td>
-<code>id="top"</code> และ <code>#top {</code>
+<code class="k">id="top"</code> และ <code class="k">#top {</code>
 </td>
 </tr>
 <tr>
-<td><code>find component Navbar in folder</code></td>
-<td>ที่ประกาศ และที่ใช้ <code>&lt;Navbar</code>
+<td><code class="k">find component Navbar in folder</code></td>
+<td>ที่ประกาศ และที่ใช้ <code class="k">&lt;Navbar</code>
 </td>
 </tr>
 <tr>
-<td><code>find function submitForm in folder</code></td>
-<td>ที่ประกาศ <code>function</code> / <code>def</code> / arrow function</td>
+<td><code class="k">find function submitForm in folder</code></td>
+<td>ที่ประกาศ <code class="k">function</code> / <code class="k">def</code> / arrow function</td>
 </tr>
 <tr>
-<td><code>find api /api/users in folder</code></td>
+<td><code class="k">find api /api/users in folder</code></td>
 <td>ที่มี route หรือ URL นั้น</td>
 </tr>
 <tr>
-<td><code>find env DATABASE_URL in folder</code></td>
+<td><code class="k">find env DATABASE_URL in folder</code></td>
 <td>
-<code>.env</code> และโค้ดที่อ่านค่านี้</td>
+<code class="k">.env</code> และโค้ดที่อ่านค่านี้</td>
 </tr>
 <tr>
-<td><code>who imports Navbar in folder</code></td>
-<td>บรรทัด <code>import</code> / <code>require</code> / <code>from</code>
+<td><code class="k">who imports Navbar in folder</code></td>
+<td>บรรทัด <code class="k">import</code> / <code class="k">require</code> / <code class="k">from</code>
 </td>
 </tr>
 <tr>
-<td><code>find event click in folder</code></td>
+<td><code class="k">find event click in folder</code></td>
 <td>
-<code>onClick=</code>, <code>addEventListener('click'</code>, <code>@click</code>
+<code class="k">onClick=</code>, <code class="k">addEventListener('click'</code>, <code class="k">@click</code>
 </td>
 </tr>
 <tr>
-<td><code>img without alt in folder</code></td>
+<td><code class="k">img without alt in folder</code></td>
 <td>
-<code>&lt;img&gt;</code> ที่ไม่มี <code>alt</code>
+<code class="k">&lt;img&gt;</code> ที่ไม่มี <code class="k">alt</code>
 </td>
 </tr>
 <tr>
-<td><code>find meta description in folder</code></td>
-<td><code>&lt;meta name="description"&gt;</code></td>
+<td><code class="k">find meta description in folder</code></td>
+<td><code class="k">&lt;meta name="description"&gt;</code></td>
 </tr>
 <tr>
-<td><code>find package axios in folder</code></td>
+<td><code class="k">find package axios in folder</code></td>
 <td>
-<code>package.json</code>, <code>pyproject.toml</code>, <code>requirements.txt</code> ...</td>
+<code class="k">package.json</code>, <code class="k">pyproject.toml</code>, <code class="k">requirements.txt</code> ...</td>
 </tr>
 <tr>
-<td><code>list todo in folder</code></td>
-<td>บรรทัด <code>TODO</code> / <code>FIXME</code>
+<td><code class="k">list todo in folder</code></td>
+<td>บรรทัด <code class="k">TODO</code> / <code class="k">FIXME</code>
 </td>
 </tr>
 <tr>
-<td><code>list files in folder</code></td>
+<td><code class="k">list files in folder</code></td>
 <td>โครงสร้างไฟล์ลึก 3 ระดับ</td>
 </tr>
 <tr>
 <td>
-<code>recent files in folder</code> / <code>largest files in folder</code>
+<code class="k">recent files in folder</code> / <code class="k">largest files in folder</code>
 </td>
 <td>20 ไฟล์ล่าสุด / ใหญ่สุด</td>
 </tr>
 <tr>
-<td><code>how many files in folder</code></td>
+<td><code class="k">how many files in folder</code></td>
 <td>จำนวนไฟล์ และ 10 นามสกุลที่พบมากสุด</td>
 </tr>
 <tr>
-<td><code>files older than 30 days in folder</code></td>
+<td><code class="k">files older than 30 days in folder</code></td>
 <td>รายงานเท่านั้น <strong>คุณ</strong> เป็นคนตัดสินใจลบเอง</td>
 </tr>
 <tr>
-<td><code>all .css in folder</code></td>
+<td><code class="k">all .css in folder</code></td>
 <td>ทุกไฟล์ที่มีนามสกุลนั้น</td>
 </tr>
 <tr>
 <td>
-<code>zip src in folder</code> / <code>unzip src.zip in folder</code>
+<code class="k">zip src in folder</code> / <code class="k">unzip src.zip in folder</code>
 </td>
-<td>สร้าง <code>.zip</code> ใหม่ / โฟลเดอร์ใหม่ ไม่ทับของเดิม ข้าม <code>.git</code>, <code>node_modules</code>
+<td>สร้าง <code class="k">.zip</code> ใหม่ / โฟลเดอร์ใหม่ ไม่ทับของเดิม ข้าม <code class="k">.git</code>, <code class="k">node_modules</code>
 </td>
 </tr>
 <tr>
 <td>
-<code>/sudd status</code>, <code>stats</code>, <code>help</code>, <code>commands</code>, <code>log</code>
+<code class="k">/sudd status</code>, <code class="k">stats</code>, <code class="k">help</code>, <code class="k">commands</code>, <code class="k">log</code>
 </td>
 <td>แสดงหน้าจอจาก hook</td>
 </tr>
 </tbody>
 </table>
-<p>งานอื่นที่มีคำ trigger (เช่น "รูปไหนใส่หมวกแดง ในโฟลเดอร์") จะส่งให้โมเดลเล็กสุดแบบอ่านอย่างเดียว: Haiku บน Claude Code, <code>gpt-5.6-luna</code> บน Codex (โมเดลของบัญชีฟรี เปลี่ยนได้ที่ <code>word_trigger_model</code>) ส่วน <code>agy</code> ยังใช้ไม่ได้ เพราะโหมดไม่โต้ตอบปฏิเสธคำสั่ง shell ถ้าโมเดลเล็กล้มเหลว พรอมต์จะไปถึงโมเดลหลักตามปกติ จึงไม่มีอะไรหาย</p>
-<p>ข้อจำกัด: ใช้ regex ทีละบรรทัด จึงไม่เจอ tag ที่ขึ้นหลายบรรทัด และ class ที่สร้างในโค้ด (<code>"btn-" + type</code>) ผลลัพธ์จำกัด 50 บรรทัด ข้ามไฟล์ใหญ่กว่า 2 MB และไฟล์ที่ไม่ใช่ข้อความ ไม่ลบหรือย้ายไฟล์ใดๆ</p>
-<p><strong>เพิ่มงานใหม่</strong> (ดู <code>CONTRIBUTING.md</code>): เขียน <code>fn(m, text, cwd) -&gt; str</code> ใน <code>skills/sudd/scripts/distill.py</code> แล้วเพิ่มแถว <code>(regex, fn)</code> ใน <code>CHORES</code></p>
+<p>งานอื่นที่มีคำ trigger (เช่น "รูปไหนใส่หมวกแดง ในโฟลเดอร์") จะส่งให้โมเดลเล็กสุดแบบอ่านอย่างเดียว: Haiku บน Claude Code, <code class="k">gpt-5.6-luna</code> บน Codex (โมเดลของบัญชีฟรี เปลี่ยนได้ที่ <code class="k">word_trigger_model</code>) ส่วน <code class="k">agy</code> ยังใช้ไม่ได้ เพราะโหมดไม่โต้ตอบปฏิเสธคำสั่ง shell ถ้าโมเดลเล็กล้มเหลว พรอมต์จะไปถึงโมเดลหลักตามปกติ จึงไม่มีอะไรหาย</p>
+<p>ข้อจำกัด: ใช้ regex ทีละบรรทัด จึงไม่เจอ tag ที่ขึ้นหลายบรรทัด และ class ที่สร้างในโค้ด (<code class="k">"btn-" + type</code>) ผลลัพธ์จำกัด 50 บรรทัด ข้ามไฟล์ใหญ่กว่า 2 MB และไฟล์ที่ไม่ใช่ข้อความ ไม่ลบหรือย้ายไฟล์ใดๆ</p>
+<p><strong>เพิ่มงานใหม่</strong> (ดู <code class="k">CONTRIBUTING.md</code>):</p>
+<ol>
+<li>เขียน <code class="k">fn(m, text, cwd) -&gt; str</code> ใน <code class="k">skills/sudd/scripts/distill.py</code></li>
+<li>เพิ่มแถว <code class="k">(regex, fn)</code> ใน <code class="k">CHORES</code></li>
+</ol>
+
+<h3 id="git-words">Git words: <code class="k">commit เลย</code>, <code class="k">push เลย</code>, <code class="k">commit push เลย</code></h3>
+<p>พิมพ์คำเหล่านี้เป็น prompt ทั้งบรรทัด เพื่อ commit หรือ push แบบ 0 token ผ่าน skill (<code class="k">distill.py</code>) ไม่ต้องให้โมเดลหลักทำ</p>
+<table>
+<thead><tr><th>พิมพ์</th><th>ทำอะไร</th></tr></thead>
+<tbody>
+<tr><td><code class="k">commit เลย</code></td><td>commit เฉพาะไฟล์ที่ stage แล้ว</td></tr>
+<tr><td><code class="k">push เลย</code></td><td>commit ไฟล์ที่ stage แล้ว (ถ้ามี) แล้ว push</td></tr>
+<tr><td><code class="k">commit push เลย</code></td><td>commit ไฟล์ที่ stage แล้ว แล้ว push</td></tr>
+</tbody></table>
+<p><strong>วิธีใช้ใน terminal</strong></p>
+<ol>
+<li>เปิด Claude Code ในโฟลเดอร์โปรเจกต์ (<code class="k">claude</code>)</li>
+<li>stage ไฟล์ที่จะส่งเอง เช่น <code class="k">git add index.html style.css</code></li>
+<li>พิมพ์ <code class="k">commit เลย</code>, <code class="k">push เลย</code> หรือ <code class="k">commit push เลย</code> แล้วกด Enter</li>
+</ol>
+<p><img src="../assets/shots/trigger-commit.webp" alt="commit เลย" width="760" style="max-width:100%;height:auto;border-radius:14px" loading="lazy"></p>
+<p><img src="../assets/shots/trigger-commit-push.webp" alt="commit push เลย" width="760" style="max-width:100%;height:auto;border-radius:14px" loading="lazy"></p>
+<p><img src="../assets/shots/trigger-push.webp" alt="push เลย" width="760" style="max-width:100%;height:auto;border-radius:14px" loading="lazy"></p>
+<p><strong>ข้อควรรู้</strong></p>
+<ul>
+<li>ไม่ stage ไฟล์ให้เอง ถ้าไม่มีไฟล์ที่ stage ไว้ <code class="k">commit เลย</code> จะแจ้งว่า nothing staged</li>
+<li>ข้อความ commit สร้างอัตโนมัติจากชื่อไฟล์ เช่น <code>chore: update 2 files (index.html, style.css)</code> เพราะขั้นนี้ไม่ใช้โมเดล ถ้าจะตั้งข้อความเอง ใช้ <code class="k">/sudd commit &lt;msg&gt;</code></li>
+<li>ต้องพิมพ์ให้ตรงทั้งบรรทัด เช่น <code class="k">push เลยนะ</code> จะไม่ trigger และไปถึงโมเดลตามปกติ (เสีย token)</li>
+<li>ถ้าเคยตั้งรายการ trigger เองไว้ ให้เพิ่มคำด้วย <code class="k">/sudd trigger add "push เลย"</code> (ผู้ใช้ใหม่ได้คำเหล่านี้เป็นค่าเริ่มต้น)</li>
+<li>ใช้ในเครื่องมืออื่นผ่าน skill ได้: <code>printf '%s' 'push เลย' | python3 &lt;skill_dir&gt;/scripts/distill.py --word-trigger</code></li>
+</ul>
 <div class="markdown-heading"><h2 id="s5-20811">วิธีใช้</h2><a id="user-content-วิธีใช้" class="anchor" aria-label="Permalink: วิธีใช้" href="#วิธีใช้"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
-<div class="markdown-heading"><h3 id="s6-21045">ระดับการย่อ (ค่าเริ่มต้น <code>L1</code>)</h3><a id="user-content-ระดับการย่อ-ค่าเริ่มต้น-l1" class="anchor" aria-label="Permalink: ระดับการย่อ (ค่าเริ่มต้น L1)" href="#ระดับการย่อ-ค่าเริ่มต้น-l1"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h3 id="s6-21045">ระดับการย่อ (ค่าเริ่มต้น <code class="k">L1</code>)</h3><a id="user-content-ระดับการย่อ-ค่าเริ่มต้น-l1" class="anchor" aria-label="Permalink: ระดับการย่อ (ค่าเริ่มต้น L1)" href="#ระดับการย่อ-ค่าเริ่มต้น-l1"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <table>
 <thead>
 <tr>
@@ -616,24 +670,24 @@ python3 <span class="pl-k">~</span>/.claude/skills/sudd/scripts/distill.py --pro
 </thead>
 <tbody>
 <tr>
-<td align="left"><strong><code>L0</code></strong></td>
+<td align="left"><strong><code class="k">L0</code></strong></td>
 <td align="left"><strong>Full Detail</strong></td>
 <td align="left">แปลเป็นภาษาอังกฤษเชิงเทคนิคอย่างแม่นยำ ไม่ตัดรายละเอียดใดๆ</td>
 </tr>
 <tr>
-<td align="left"><strong><code>L1</code></strong></td>
+<td align="left"><strong><code class="k">L1</code></strong></td>
 <td align="left"><strong>Balanced <em>(ค่าเริ่มต้น)</em></strong></td>
 <td align="left">ภาษาอังกฤษกระชับ ย่อเบาๆ เก็บพาธ error และ edge case ทั้งหมด</td>
 </tr>
 <tr>
-<td align="left"><strong><code>L2</code></strong></td>
+<td align="left"><strong><code class="k">L2</code></strong></td>
 <td align="left"><strong>Key Bullets</strong></td>
 <td align="left">จัดเป็น bullet ภาษาอังกฤษสั้นๆ 3–5 ข้อ โดยเก็บความต้องการครบทุกข้อ</td>
 </tr>
 <tr>
-<td align="left"><strong><code>L3</code></strong></td>
+<td align="left"><strong><code class="k">L3</code></strong></td>
 <td align="left"><strong>Ultra Short</strong></td>
-<td align="left">กลั่นเหลือ 1–3 บรรทัดแบบกระชับสุด (ความยาวคำตอบตั้งแยกด้วย <code>output_level</code>)</td>
+<td align="left">กลั่นเหลือ 1–3 บรรทัดแบบกระชับสุด (ความยาวคำตอบตั้งแยกด้วย <code class="k">output_level</code>)</td>
 </tr>
 </tbody>
 </table>
@@ -664,7 +718,7 @@ python3 <span class="pl-k">~</span>/.claude/skills/sudd/scripts/distill.py --pro
 raw: &lt;prompt&gt;                  # ข้าม sudd เฉพาะข้อความเดียว
 </code></pre>
 <p>โครงสร้างการทำงานสำหรับนักพัฒนา: <a href="readflows.md">readflows.md</a> (hook, ช่องทางส่งข้อความ, บทเรียนเรื่อง sandbox)</p>
-<p>สถิติ, add-on แปลคำตอบ และประวัติใน terminal (<code>distill.py</code>):</p>
+<p>สถิติ, add-on แปลคำตอบ และประวัติใน terminal (<code class="k">distill.py</code>):</p>
 <div class="highlight highlight-source-shell"><pre>python3 <span class="pl-k">~</span>/.claude/skills/sudd/scripts/distill.py -s                    <span class="pl-c"><span class="pl-c">#</span> ภาพรวม + แยกรายวัน / สัปดาห์ / เดือน</span>
 python3 <span class="pl-k">~</span>/.claude/skills/sudd/scripts/distill.py -s daily              <span class="pl-c"><span class="pl-c">#</span> เฉพาะรายวัน (หรือ: weekly, monthly, --json)</span>
 python3 <span class="pl-k">~</span>/.claude/skills/sudd/scripts/distill.py -log                  <span class="pl-c"><span class="pl-c">#</span> ประวัติล่าสุด (10 รายการ)</span>
@@ -684,25 +738,25 @@ python3 <span class="pl-k">~</span>/.claude/skills/sudd/scripts/distill.py -h   
 </thead>
 <tbody>
 <tr>
-<td>แถบสถานะ (<code>--statusline on</code>)</td>
+<td>แถบสถานะ (<code class="k">--statusline on</code>)</td>
 <td>Claude Code, Antigravity (agy), Qwen CLI</td>
 </tr>
 <tr>
-<td>บรรทัดท้ายของแต่ละคำตอบ หรือ <code>/sudd stats</code>
+<td>บรรทัดท้ายของแต่ละคำตอบ หรือ <code class="k">/sudd stats</code>
 </td>
 <td>Codex CLI, OpenCode, JCode, อื่นๆ (ไม่รองรับ status line แบบกำหนดเอง)</td>
 </tr>
 </tbody>
 </table>
 <div class="markdown-heading"><h3 id="s6-27417">แอป Desktop และ Web</h3><a id="user-content-แอป-desktop-และ-web" class="anchor" aria-label="Permalink: แอป Desktop และ Web" href="#แอป-desktop-และ-web"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
-<p>แอปเหล่านี้ทำงานตามคำสั่งในข้อความเท่านั้น ไม่ได้รัน <code>distill.py</code> Gemini และ ChatGPT แบบแชตไม่มีคำสั่ง <code>/sudd</code> ให้พิมพ์สั่งเป็นข้อความธรรมดา</p>
+<p>แอปเหล่านี้ทำงานตามคำสั่งในข้อความเท่านั้น ไม่ได้รัน <code class="k">distill.py</code> Gemini และ ChatGPT แบบแชตไม่มีคำสั่ง <code class="k">/sudd</code> ให้พิมพ์สั่งเป็นข้อความธรรมดา</p>
 <ul>
 <li>
-<strong>ChatGPT:</strong> วาง <a href="https://github.com/sufarwee/sudd-skill/blob/main/APP_PROMPT.md"><code>APP_PROMPT.md</code></a> ใน Settings → Personalization → Custom Instructions</li>
+<strong>ChatGPT:</strong> วาง <a href="https://github.com/sufarwee/sudd-skill/blob/main/APP_PROMPT.md"><code class="k">APP_PROMPT.md</code></a> ใน Settings → Personalization → Custom Instructions</li>
 <li>
-<strong>Gemini (เว็บและแอป Mac):</strong> ที่ <a href="https://gemini.google.com/" rel="nofollow">gemini.google.com</a> ไปที่ Customize (หรือ More) → Skills → Upload แล้วเลือก <a href="https://github.com/sufarwee/sudd-skill/blob/main/skills/sudd/SKILL.md"><code>SKILL.md</code></a> หรือวาง <code>APP_PROMPT.md</code> ลงใน Gem ใหม่</li>
+<strong>Gemini (เว็บและแอป Mac):</strong> ที่ <a href="https://gemini.google.com/" rel="nofollow">gemini.google.com</a> ไปที่ Customize (หรือ More) → Skills → Upload แล้วเลือก <a href="https://github.com/sufarwee/sudd-skill/blob/main/skills/sudd/SKILL.md"><code class="k">SKILL.md</code></a> หรือวาง <code class="k">APP_PROMPT.md</code> ลงใน Gem ใหม่</li>
 <li>
-<strong>แอป Claude แท็บ Chat:</strong> อัปโหลด <code>SKILL.md</code> ที่ <a href="https://claude.ai/settings/capabilities" rel="nofollow">Settings → Capabilities → Skills</a> หรือวาง <code>APP_PROMPT.md</code> ลงใน Project</li>
+<strong>แอป Claude แท็บ Chat:</strong> อัปโหลด <code class="k">SKILL.md</code> ที่ <a href="https://claude.ai/settings/capabilities" rel="nofollow">Settings → Capabilities → Skills</a> หรือวาง <code class="k">APP_PROMPT.md</code> ลงใน Project</li>
 <li>
 <strong>แอป Claude แท็บ Code</strong> (แพ็กเกจแบบชำระเงิน): ใช้ skill ที่ติดตั้งไว้โดยอัตโนมัติ</li>
 </ul>
@@ -718,38 +772,38 @@ python3 <span class="pl-k">~</span>/.claude/skills/sudd/scripts/distill.py -h   
 </thead>
 <tbody>
 <tr>
-<td align="left"><code>npx</code></td>
-<td align="left"><code>npx --yes sudd-skill@latest</code></td>
-<td align="left"><code>npx sudd-skill --uninstall --purge</code></td>
+<td align="left"><code class="k">npx</code></td>
+<td align="left"><code class="k">npx --yes sudd-skill@latest</code></td>
+<td align="left"><code class="k">npx sudd-skill --uninstall --purge</code></td>
 </tr>
 <tr>
-<td align="left"><code>uvx</code></td>
+<td align="left"><code class="k">uvx</code></td>
 <td align="left"><code>uvx --refresh --from sudd-skill sudd-install</code></td>
 <td align="left"><code>uvx --from sudd-skill sudd-install --uninstall --purge</code></td>
 </tr>
 <tr>
-<td align="left"><code>pip</code></td>
+<td align="left"><code class="k">pip</code></td>
 <td align="left"><code>pip install -U sudd-skill &amp;&amp; sudd-install</code></td>
 <td align="left"><code>sudd-install --uninstall --purge &amp;&amp; pip uninstall -y sudd-skill</code></td>
 </tr>
 <tr>
 <td align="left">
-<code>curl</code> / <code>irm</code>
+<code class="k">curl</code> / <code class="k">irm</code>
 </td>
 <td align="left">รันคำสั่งติดตั้งอีกครั้ง</td>
 <td align="left">
-<code>npx sudd-skill --uninstall --purge</code> (ต้องมี Node.js)</td>
+<code class="k">npx sudd-skill --uninstall --purge</code> (ต้องมี Node.js)</td>
 </tr>
 </tbody>
 </table>
 <p>คุณอัปเดตจากการติดตั้งแบบใดก็ได้ด้วย <code>python3 ~/.claude/skills/sudd/scripts/distill.py --update</code> (Claude Code)</p>
-<p>หากไม่มี Node.js ให้ลบไฟล์ด้วยตนเอง แล้วลบบล็อก <code>SUDD_AUTO_RULE</code> ออกจาก <code>CLAUDE.md</code>, <code>GEMINI.md</code>, <code>AGENTS.md</code> หรือ <code>QWEN.md</code></p>
-<p>ลบไฟล์ skill (macOS / Linux) (+ <code>~/.sudd</code>):</p>
+<p>หากไม่มี Node.js ให้ลบไฟล์ด้วยตนเอง แล้วลบบล็อก <code class="k">SUDD_AUTO_RULE</code> ออกจาก <code class="k">CLAUDE.md</code>, <code class="k">GEMINI.md</code>, <code class="k">AGENTS.md</code> หรือ <code class="k">QWEN.md</code></p>
+<p>ลบไฟล์ skill (macOS / Linux) (+ <code class="k">~/.sudd</code>):</p>
 <div class="highlight highlight-source-shell"><pre>rm -rf <span class="pl-k">~</span>/.sudd <span class="pl-k">~</span>/.claude/skills/sudd <span class="pl-k">~</span>/.gemini/config/skills/sudd <span class="pl-k">~</span>/.agents/skills/sudd <span class="pl-k">~</span>/.config/opencode/skills/sudd <span class="pl-k">~</span>/.codex/skills/sudd <span class="pl-k">~</span>/.jcode/skills/sudd <span class="pl-k">~</span>/.qwen/skills/sudd <span class="pl-k">~</span>/.dsh/skills/sudd <span class="pl-k">~</span>/.glm/skills/sudd <span class="pl-k">~</span>/.kimi/skills/sudd <span class="pl-k">~</span>/.trae/skills/sudd <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$HOME</span>/Library/Application Support/DeepSeek Harness/skills/sudd<span class="pl-pds">"</span></span></pre></div>
-<p>ลบไฟล์ skill (Windows PowerShell) (+ <code>~/.sudd</code>):</p>
+<p>ลบไฟล์ skill (Windows PowerShell) (+ <code class="k">~/.sudd</code>):</p>
 <div class="highlight highlight-source-powershell"><pre><span class="pl-c1">Remove-Item</span> <span class="pl-k">-</span>Recurse <span class="pl-k">-</span>Force <span class="pl-s"><span class="pl-pds">"</span><span class="pl-c1">$HOME</span>\.sudd<span class="pl-pds">"</span></span><span class="pl-k">,</span><span class="pl-s"><span class="pl-pds">"</span><span class="pl-c1">$HOME</span>\.claude\skills\sudd<span class="pl-pds">"</span></span><span class="pl-k">,</span><span class="pl-s"><span class="pl-pds">"</span><span class="pl-c1">$HOME</span>\.gemini\config\skills\sudd<span class="pl-pds">"</span></span><span class="pl-k">,</span><span class="pl-s"><span class="pl-pds">"</span><span class="pl-c1">$HOME</span>\.agents\skills\sudd<span class="pl-pds">"</span></span><span class="pl-k">,</span><span class="pl-s"><span class="pl-pds">"</span><span class="pl-c1">$HOME</span>\.config\opencode\skills\sudd<span class="pl-pds">"</span></span><span class="pl-k">,</span><span class="pl-s"><span class="pl-pds">"</span><span class="pl-c1">$HOME</span>\.codex\skills\sudd<span class="pl-pds">"</span></span><span class="pl-k">,</span><span class="pl-s"><span class="pl-pds">"</span><span class="pl-c1">$HOME</span>\.jcode\skills\sudd<span class="pl-pds">"</span></span><span class="pl-k">,</span><span class="pl-s"><span class="pl-pds">"</span><span class="pl-c1">$HOME</span>\.qwen\skills\sudd<span class="pl-pds">"</span></span><span class="pl-k">,</span><span class="pl-s"><span class="pl-pds">"</span><span class="pl-c1">$HOME</span>\.dsh\skills\sudd<span class="pl-pds">"</span></span><span class="pl-k">,</span><span class="pl-s"><span class="pl-pds">"</span><span class="pl-c1">$HOME</span>\.glm\skills\sudd<span class="pl-pds">"</span></span><span class="pl-k">,</span><span class="pl-s"><span class="pl-pds">"</span><span class="pl-c1">$HOME</span>\.kimi\skills\sudd<span class="pl-pds">"</span></span><span class="pl-k">,</span><span class="pl-s"><span class="pl-pds">"</span><span class="pl-c1">$HOME</span>\.trae\skills\sudd<span class="pl-pds">"</span></span><span class="pl-k">,</span><span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$<span class="pl-c1">env:</span>APPDATA</span>\DeepSeek Harness\skills\sudd<span class="pl-pds">"</span></span> <span class="pl-k">-</span>ErrorAction SilentlyContinue</pre></div>
 <div class="markdown-heading"><h2 id="apps">การใช้งานบน App และโปรแกรม (macOS / Windows)</h2><a id="user-content-apps" class="anchor" aria-label="Permalink: Apps" href="#apps"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
-<p>รัน <code>npx sudd-skill</code> ครั้งเดียวจะติดตั้ง skill ให้ CLI <strong>และ</strong> ผูก Local MCP ให้ Desktop App ที่ตรวจพบในเครื่องอัตโนมัติ โดยแบ่งออกเป็น 3 กลุ่มชัดเจน:</p>
+<p>รัน <code class="k">npx sudd-skill</code> ครั้งเดียวจะติดตั้ง skill ให้ CLI <strong>และ</strong> ผูก Local MCP ให้ Desktop App ที่ตรวจพบในเครื่องอัตโนมัติ โดยแบ่งออกเป็น 3 กลุ่มชัดเจน:</p>
 <table>
 <thead>
 <tr>
@@ -762,20 +816,20 @@ python3 <span class="pl-k">~</span>/.claude/skills/sudd/scripts/distill.py -h   
 <tbody>
 <tr>
 <td><strong>1. Coding CLIs &amp; Agent Apps</strong></td>
-<td>Claude Code, Antigravity (<code>agy</code>), OpenCode, Codex CLI/App, JCode, Qwen CLI, DeepSeek Harness (Mac/Win), GLM, Kimi CLI, Trae</td>
-<td>รัน <code>npx sudd-skill</code> ครั้งเดียว</td>
-<td>รัน <code>npx sudd-skill</code> ซ้ำ (หรือ <code>npx sudd-skill --only=&lt;key&gt;</code>)</td>
+<td>Claude Code, Antigravity (<code class="k">agy</code>), OpenCode, Codex CLI/App, JCode, Qwen CLI, DeepSeek Harness (Mac/Win), GLM, Kimi CLI, Trae</td>
+<td>รัน <code class="k">npx sudd-skill</code> ครั้งเดียว</td>
+<td>รัน <code class="k">npx sudd-skill</code> ซ้ำ (หรือ <code class="k">npx sudd-skill --only=&lt;key&gt;</code>)</td>
 </tr>
 <tr>
 <td><strong>2. Desktop Apps (Local MCP)</strong></td>
-<td>Claude Desktop (Mac/Win), Antigravity (<code>agy</code>), Cursor, Windsurf, DeepSeek Harness (Mac/Win), Freebuff</td>
-<td><code>npx sudd-skill</code> ผูกให้อัตโนมัติเมื่อพบโฟลเดอร์แอป (ไม่ต้องตั้ง URL ใช้ <code>stdio</code> ในเครื่อง)</td>
-<td>รัน <code>npx sudd-skill --install-mcp</code> (เพิ่ม <code>sudd</code> พร้อมสำรอง <code>.bak-sudd</code> ไม่ทับ MCP เดิม)</td>
+<td>Claude Desktop (Mac/Win), Antigravity (<code class="k">agy</code>), Cursor, Windsurf, DeepSeek Harness (Mac/Win), Freebuff</td>
+<td><code class="k">npx sudd-skill</code> ผูกให้อัตโนมัติเมื่อพบโฟลเดอร์แอป (ไม่ต้องตั้ง URL ใช้ <code class="k">stdio</code> ในเครื่อง)</td>
+<td>รัน <code class="k">npx sudd-skill --install-mcp</code> (เพิ่ม <code class="k">sudd</code> พร้อมสำรอง <code class="k">.bak-sudd</code> ไม่ทับ MCP เดิม)</td>
 </tr>
 <tr>
 <td><strong>3. Chat Apps / Web</strong></td>
 <td>ChatGPT App, Gemini Web/Mac App, Claude แท็บ Chat, Qwen App/Web, Kimi App/Web</td>
-<td><code>npx</code> เข้าไปแก้ไม่ได้ ให้คัดลอก System Prompt จาก <a href="https://github.com/sufarwee/sudd-skill/blob/main/APP_PROMPT.md"><code>APP_PROMPT.md</code></a> ไปวางใน Custom Instructions / Gems (หรืออัปโหลด <code>SKILL.md</code> ใน Claude/Gemini Skills)</td>
+<td><code class="k">npx</code> เข้าไปแก้ไม่ได้ ให้คัดลอก System Prompt จาก <a href="https://github.com/sufarwee/sudd-skill/blob/main/APP_PROMPT.md"><code class="k">APP_PROMPT.md</code></a> ไปวางใน Custom Instructions / Gems (หรืออัปโหลด <code class="k">SKILL.md</code> ใน Claude/Gemini Skills)</td>
 <td>นำ System Prompt ไปวางในตั้งค่าของแอปใหม่ 1 ครั้ง</td>
 </tr>
 </tbody>
@@ -783,34 +837,34 @@ python3 <span class="pl-k">~</span>/.claude/skills/sudd/scripts/distill.py -h   
 <p><strong>ตำแหน่งไฟล์ config MCP (macOS / Windows):</strong></p>
 <ul>
 <li><strong>Claude Desktop:</strong> <code>~/Library/Application Support/Claude/claude_desktop_config.json</code> (macOS) · <code>%APPDATA%\Claude\claude_desktop_config.json</code> (Windows)</li>
-<li><strong>Cursor / Windsurf:</strong> <code>~/.cursor/mcp.json</code> · <code>~/.codeium/windsurf/mcp_config.json</code></li>
-<li><strong>Antigravity (<code>agy</code>):</strong> <code>~/.gemini/antigravity-cli/mcp_config.json</code></li>
+<li><strong>Cursor / Windsurf:</strong> <code class="k">~/.cursor/mcp.json</code> · <code>~/.codeium/windsurf/mcp_config.json</code></li>
+<li><strong>Antigravity (<code class="k">agy</code>):</strong> <code>~/.gemini/antigravity-cli/mcp_config.json</code></li>
 <li><strong>DeepSeek Harness:</strong> <code>~/Library/Application Support/DeepSeek Harness/mcp_config.json</code> (macOS) · <code>%APPDATA%\DeepSeek Harness\mcp_config.json</code> (Windows)</li>
 </ul>
-<p>ถอนเฉพาะ Local MCP: <code>npx sudd-skill --uninstall-mcp</code> · ดู JSON สำหรับ copy เอง: <code>npx sudd-skill --mcp-config</code></p>
+<p>ถอนเฉพาะ Local MCP: <code class="k">npx sudd-skill --uninstall-mcp</code> · ดู JSON สำหรับ copy เอง: <code class="k">npx sudd-skill --mcp-config</code></p>
 <h3 id="pre-send">เครื่องมือดักก่อนส่ง (Chrome Extension &amp; macOS Hotkey)</h3>
 <p>เพราะแอปเดสก์ท็อปและเว็บแชทไม่มี pre-submit hook วิธีเดียวที่จะลด <b>input token</b> ได้จริง (รวมแผนฟรี) คือกลั่นข้อความ<i>ก่อน</i>กดส่ง:</p>
-<p><b>Chrome / Chromium Extension (Chrome, Brave, Edge, Arc, Vivaldi, Opera)</b> — รองรับเฉพาะ <code>claude.ai</code>, <code>chatgpt.com</code>, <code>gemini.google.com</code></p>
+<p><b>Chrome / Chromium Extension (Chrome, Brave, Edge, Arc, Vivaldi, Opera)</b> — รองรับเฉพาะ <code class="k">claude.ai</code>, <code class="k">chatgpt.com</code>, <code class="k">gemini.google.com</code></p>
 <ol>
 <li>รัน local bridge ค้างไว้: <code>python3 ~/.claude/skills/sudd/scripts/sudd_bridge.py</code></li>
-<li>เปิดหน้า <code>chrome://extensions</code> (หรือ <code>brave://extensions</code>, <code>edge://extensions</code>) ในเบราว์เซอร์</li>
+<li>เปิดหน้า <code class="k">chrome://extensions</code> (หรือ <code class="k">brave://extensions</code>, <code class="k">edge://extensions</code>) ในเบราว์เซอร์</li>
 <li>เปิดสวิตช์ <b>Developer mode</b> (มุมขวาบน)</li>
-<li>กด <b>Load unpacked</b> แล้วเลือกโฟลเดอร์ <code>extension/</code> ใน repo</li>
-<li>ปักหมุดไอคอน <code>sudd</code> แล้วคลิก (หรือกด <b>Alt+Shift+S</b>) เมื่อมีข้อความไทย/ภาษาอื่นในช่องพิมพ์</li>
+<li>กด <b>Load unpacked</b> แล้วเลือกโฟลเดอร์ <code class="k">extension/</code> ใน repo</li>
+<li>ปักหมุดไอคอน <code class="k">sudd</code> แล้วคลิก (หรือกด <b>Alt+Shift+S</b>) เมื่อมีข้อความไทย/ภาษาอื่นในช่องพิมพ์</li>
 </ol>
-<p><b>macOS Menu-Bar Hotkey</b> — ใช้ได้ทุกแอปและทุกเว็บ: <code>cd hotkey &amp;&amp; ./build.sh &amp;&amp; open build/SuddHotkey.app</code> ก๊อปข้อความ (<code>⌘C</code>) → กด <b>⌥⇧S</b> → วางสเปกอังกฤษ (<code>⌘V</code>)</p>
+<p><b>macOS Menu-Bar Hotkey</b> — ใช้ได้ทุกแอปและทุกเว็บ: <code>cd hotkey &amp;&amp; ./build.sh &amp;&amp; open build/SuddHotkey.app</code> ก๊อปข้อความ (<code class="k">⌘C</code>) → กด <b>⌥⇧S</b> → วางสเปกอังกฤษ (<code class="k">⌘V</code>)</p>
 <h3 id="shortcuts">ปุ่มลัดคีย์บอร์ด (macOS &amp; Windows)</h3>
 <table>
 <thead><tr><th>การทำงาน</th><th>macOS</th><th>Windows / Linux</th><th>หมายเหตุ</th></tr></thead>
 <tbody>
-<tr><td><b>Chromium Extension</b> (กลั่นช่องพิมพ์)</td><td><code>Option + Shift + S</code> (<code>⌥⇧S</code>)</td><td><code>Alt + Shift + S</code></td><td>เปลี่ยนปุ่มลัดได้ที่ <code>chrome://extensions/shortcuts</code> (หรือ <code>brave://extensions/shortcuts</code>)</td></tr>
-<tr><td><b>Menu-Bar Hotkey</b> (<code>SuddHotkey.app</code>)</td><td><code>Option + Shift + S</code> (<code>⌥⇧S</code>)</td><td>ยังไม่มีตัวแอป</td><td>เฉพาะ macOS; ใช้ได้กับทุกแอปและทุกเว็บ</td></tr>
-<tr><td><b>คัดลอกข้อความ</b> (ก่อนกด hotkey)</td><td><code>⌘C</code></td><td><code>Ctrl + C</code></td><td>—</td></tr>
-<tr><td><b>วางภาษาอังกฤษ</b> (หรือค่าสำรอง)</td><td><code>⌘V</code></td><td><code>Ctrl + V</code></td><td>Extension ก๊อปลง clipboard สำรองไว้เสมอ</td></tr>
+<tr><td><b>Chromium Extension</b> (กลั่นช่องพิมพ์)</td><td><code class="k">Option + Shift + S</code> (<code class="k">⌥⇧S</code>)</td><td><code class="k">Alt + Shift + S</code></td><td>เปลี่ยนปุ่มลัดได้ที่ <code class="k">chrome://extensions/shortcuts</code> (หรือ <code class="k">brave://extensions/shortcuts</code>)</td></tr>
+<tr><td><b>Menu-Bar Hotkey</b> (<code class="k">SuddHotkey.app</code>)</td><td><code class="k">Option + Shift + S</code> (<code class="k">⌥⇧S</code>)</td><td>ยังไม่มีตัวแอป</td><td>เฉพาะ macOS; ใช้ได้กับทุกแอปและทุกเว็บ</td></tr>
+<tr><td><b>คัดลอกข้อความ</b> (ก่อนกด hotkey)</td><td><code class="k">⌘C</code></td><td><code class="k">Ctrl + C</code></td><td>—</td></tr>
+<tr><td><b>วางภาษาอังกฤษ</b> (หรือค่าสำรอง)</td><td><code class="k">⌘V</code></td><td><code class="k">Ctrl + V</code></td><td>Extension ก๊อปลง clipboard สำรองไว้เสมอ</td></tr>
 </tbody>
 </table>
 <h3 id="agents-md">กฎโปรเจกต์สำหรับ AI Agent (AGENTS.md)</h3>
-<p>หากต้องการให้ AI coding agent (Claude Code, <code>agy</code>, Codex, OpenCode, Cursor) ยึดข้อเท็จจริงเรื่องแพลตฟอร์มและมาตรฐานเลย์เอาต์เดียวกับ <code>sudd-skill</code> สามารถดาวน์โหลด <code>AGENTS.md</code> ไปวางไว้ที่ root ของโปรเจกต์ได้:</p>
+<p>หากต้องการให้ AI coding agent (Claude Code, <code class="k">agy</code>, Codex, OpenCode, Cursor) ยึดข้อเท็จจริงเรื่องแพลตฟอร์มและมาตรฐานเลย์เอาต์เดียวกับ <code class="k">sudd-skill</code> สามารถดาวน์โหลด <code class="k">AGENTS.md</code> ไปวางไว้ที่ root ของโปรเจกต์ได้:</p>
 <p style="margin-top:12px"><a href="../assets/downloads/AGENTS.md" download style="display:inline-block;padding:9px 18px;border-radius:999px;background:var(--y);color:#000;font:700 14px var(--disp);text-decoration:none">ดาวน์โหลด AGENTS.md</a> &nbsp;·&nbsp; <a href="../assets/downloads/sudd-extension.zip" download>ดาวน์โหลด sudd-extension.zip</a> &nbsp;·&nbsp; <a href="../assets/downloads/APP_PROMPT.md" download>ดาวน์โหลด APP_PROMPT.md</a></p>
 <hr>
 <p><strong>ผู้พัฒนาและผู้ดูแล:</strong> Sufarwee Dunyamat (SufarweeDeDev) — Full Stack Developer, SEO Expert, SEM Specialist, DevOps — <a href="https://github.com/sufarwee">https://github.com/sufarwee</a> — <a href="mailto:sufarwee@gmail.com">sufarwee@gmail.com</a></p>

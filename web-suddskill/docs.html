@@ -107,7 +107,8 @@ footer .gh{display:inline-block;width:18px;height:18px;vertical-align:-3px;margi
 .sign{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;max-width:none;margin-bottom:14px}.sign b{font:700 22px var(--disp);color:var(--ink)}.sign i{font-style:normal;color:var(--y)}.sign span{font:500 17px var(--disp);color:var(--ink)}
 svg.mark{display:inline-block;width:.95em;height:1.34em;vertical-align:-.28em;margin-right:.3em}
 .about{max-width:760px;padding-top:24px;padding-bottom:96px}.about img{width:150px;height:auto;display:block;margin:0 0 28px}.about h1{font-size:clamp(2rem,4vw,3rem);margin-bottom:14px}.about .lede{font-size:1.2rem;margin-bottom:40px}.about h2{font-size:1.3rem;line-height:1.4;margin:36px 0 10px;color:var(--y)}.about p{max-width:none;color:var(--ink);font-size:1.1rem}.about .by{margin-top:44px;color:var(--dim);font-size:15px}
-/*nav-m*/@media(max-width:700px){nav.wrap{flex-wrap:wrap;align-items:center;row-gap:10px;column-gap:8px;--nav-y:18px}nav.wrap>div{display:contents}nav.wrap>b,nav.wrap>a:has(>b){margin-right:auto}nav.wrap>div a.lang,nav.wrap>div a.ghlink{order:1}nav.wrap>div a.ghlink{width:36px;height:36px;margin:0;padding:0}nav.wrap::after{content:"";order:1;flex-basis:100%;height:0}nav.wrap>div a:not(.lang):not(.ghlink){order:2;flex:1 1 auto;text-align:center;white-space:nowrap;font-size:14px;padding:9px 4px;border:1px solid var(--line);border-radius:12px;text-decoration:none}}@media(max-width:360px){nav.wrap>div a:not(.lang):not(.ghlink){font-size:12.5px;padding:9px 2px;border-radius:10px}nav.wrap{column-gap:4px}}
+/*nav-m*/table th,table td{line-height:1.7}@media(max-width:700px){nav.wrap{flex-wrap:wrap;align-items:center;row-gap:8px;column-gap:8px;--nav-y:18px}nav.wrap>div{display:contents}nav.wrap>b,nav.wrap>a:has(>b){margin-right:auto}nav.wrap>div a.lang,nav.wrap>div a.ghlink{order:1}nav.wrap>div a.ghlink{width:36px;height:36px;margin:0;padding:0;border-color:transparent}nav.wrap::after{content:"";order:1;flex-basis:100%;height:0}nav.wrap>div a:not(.lang):not(.ghlink){order:2;flex:1 1 auto;text-align:center;white-space:nowrap;font-size:14px;padding:11px 4px;border:0;border-radius:12px;text-decoration:none}nav.wrap>div a{-webkit-tap-highlight-color:transparent}nav.wrap>div a:active{background:var(--panel,#141416)}.tabs{overflow-x:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}.tabs button{flex:1 1 auto;padding:13px 6px;font-size:14.5px;white-space:nowrap}.table th,.table td{white-space:nowrap;padding-inline:14px}article table{font-size:14px}article th,article td{padding:9px 14px}article th,article td:first-child,article td code{white-space:nowrap}article pre{white-space:pre;overflow-wrap:normal;word-break:normal;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:14px 16px;font-size:13px}article pre code{font:500 13px/1.75 var(--mono);white-space:pre}.code pre{padding:48px 16px 14px}.code button{top:10px;right:10px}}@media(max-width:360px){nav.wrap>div a:not(.lang):not(.ghlink){font-size:12.5px;padding:11px 2px;border-radius:10px}nav.wrap{column-gap:4px}}
+/*th-m*/html[lang=th] h1,html[lang=th] h2,html[lang=th] h3,html[lang=th] h4{line-height:1.5}html[lang=th] aside a{line-height:1.9}aside a{line-height:1.8}article p,article li{text-wrap:pretty}article code.k{white-space:nowrap}html[lang=th] article{line-height:1.8}
 </style>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-P3DD2N64"></script>
 <script>
@@ -120,7 +121,7 @@ svg.mark{display:inline-block;width:.95em;height:1.34em;vertical-align:-.28em;ma
 <nav class="wrap"><a href="index.html" style="text-decoration:none"><b><svg class="mark" viewBox="14 0 68 96" aria-hidden="true"><path d="M52 4C56 22 78 34 78 60c0 18-13 31-30 31S18 78 18 61c0-13 7-22 14-29 1 8 4 13 9 15C38 30 42 15 52 4Z" fill="#ffc61a"/><path d="M48 4C60 25 79 41 79 61a31 30 0 0 1-62 0C17 41 36 25 48 4Z" fill="#0b0b0c" transform="translate(48 85) scale(.45) translate(-48 -91)"/></svg>sudd</b></a>
   <div><a href="why-sudd.html">Why sudd</a><a href="docs.html">Docs</a><a href="about.html">About</a><a href="benchmark.html">Report</a><a class="lang" href="th/docs.html" lang="th" aria-label="Switch to Thai" title="ภาษาไทย"><img src="assets/flags/th.webp" width="22" height="15" alt="TH" style="display:block;border-radius:3px"></a><a class="ghlink" href="https://github.com/sufarwee/sudd-skill" aria-label="GitHub repository" title="GitHub"><svg class="gh" viewBox="0 0 16 16" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a></div>
 </nav>
-<div class="wrap docs"><aside aria-label="On this page"><a href="#install">Install</a><a href="#install-options">Install options</a><a href="#update">Update</a><a href="#uninstall">Uninstall</a><a href="#commands-in-chat">Commands in chat</a><a href="#word-trigger-file-and-web-dev-chores-that-cost-no-tokens">Word-trigger: file and web-dev chores that cost no tokens</a><a href="#terminal-commands">Terminal commands</a><a href="#where-you-see-the-stats">Where you see the stats</a><a href="#benchmark-should-replies-be-in-english">Benchmark: should replies be in English?</a><a href="#levels">Levels</a><a href="#settings-file">Settings file</a><a href="#providers">Providers</a><a href="#apps">Apps</a><a href="#troubleshooting">Troubleshooting</a></aside>
+<div class="wrap docs"><aside aria-label="On this page"><a href="#install">Install</a><a href="#install-options">Install options</a><a href="#update">Update</a><a href="#uninstall">Uninstall</a><a href="#start-here">Start here: how to type a command</a><a href="#commands-in-chat">Commands in chat</a><a href="#word-trigger-file-and-web-dev-chores-that-cost-no-tokens">Word-trigger: file and web-dev chores that cost no tokens</a><a href="#terminal-commands">Terminal commands</a><a href="#where-you-see-the-stats">Where you see the stats</a><a href="#benchmark-should-replies-be-in-english">Benchmark: should replies be in English?</a><a href="#levels">Levels</a><a href="#settings-file">Settings file</a><a href="#providers">Providers</a><a href="#apps">Apps</a><a href="#troubleshooting">Troubleshooting</a></aside>
 <article><h1>Documentation</h1>
 
 <div class="markdown-heading"><h2 id="install">Install</h2><a id="user-content-install" class="anchor" aria-label="Permalink: Install" href="#install"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
@@ -135,9 +136,9 @@ svg.mark{display:inline-block;width:.95em;height:1.34em;vertical-align:-.28em;ma
 <div class="highlight highlight-source-shell"><pre>pip install sudd-skill <span class="pl-k">&amp;&amp;</span> sudd-install</pre></div>
 <p>Windows PowerShell:</p>
 <div class="highlight highlight-source-powershell"><pre>irm https:<span class="pl-k">//</span><span class="pl-c1">raw.githubusercontent.com</span><span class="pl-k">/</span>sufarwee<span class="pl-k">/</span>prompt<span class="pl-k">-</span>distill<span class="pl-k">/</span>main<span class="pl-k">/</span>install.ps1 <span class="pl-k">|</span> iex</pre></div>
-<p>Restart your CLI, then type <code>/sudd</code>.</p>
+<p>Restart your CLI, then type <code class="k">/sudd</code>.</p>
 <div class="markdown-heading"><h2 id="install-options">Install options</h2><a id="user-content-install-options" class="anchor" aria-label="Permalink: Install options" href="#install-options"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
-<p>Add these after <code>npx sudd-skill</code> or <code>sudd-install</code>. With curl, write <code>| bash -s -- --manual</code>.</p>
+<p>Add these after <code class="k">npx sudd-skill</code> or <code class="k">sudd-install</code>. With curl, write <code class="k">| bash -s -- --manual</code>.</p>
 <table>
 <thead>
 <tr>
@@ -148,51 +149,51 @@ svg.mark{display:inline-block;width:.95em;height:1.34em;vertical-align:-.28em;ma
 <tbody>
 <tr>
 <td>
-<code>--yes</code> or <code>-y</code>
+<code class="k">--yes</code> or <code class="k">-y</code>
 </td>
 <td>Skip the questions and use the defaults</td>
 </tr>
 <tr>
 <td>
-<code>--level=L0</code> … <code>--level=L3</code>
+<code class="k">--level=L0</code> … <code class="k">--level=L3</code>
 </td>
 <td>Set the default compression level</td>
 </tr>
 <tr>
-<td><code>--manual</code></td>
-<td>Run only when you type <code>/sudd</code>
+<td><code class="k">--manual</code></td>
+<td>Run only when you type <code class="k">/sudd</code>
 </td>
 </tr>
 <tr>
-<td><code>--auto</code></td>
+<td><code class="k">--auto</code></td>
 <td>Run on non-English prompts (default)</td>
 </tr>
 <tr>
 <td>
-<code>--output-translate</code> / <code>--no-output-translate</code>
+<code class="k">--output-translate</code> / <code class="k">--no-output-translate</code>
 </td>
 <td>Turn reply translation on or off</td>
 </tr>
 <tr>
-<td><code>--provider=&lt;name&gt;</code></td>
+<td><code class="k">--provider=&lt;name&gt;</code></td>
 <td>Choose the backend, see <a href="#providers">Providers</a>
 </td>
 </tr>
 <tr>
-<td><code>--installed-only</code></td>
+<td><code class="k">--installed-only</code></td>
 <td>Install only for tools found on this machine</td>
 </tr>
 <tr>
-<td><code>--only=claude,agy</code></td>
+<td><code class="k">--only=claude,agy</code></td>
 <td>Install for the named tools. Keys: <code>claude, agy, gemini, opencode, codex, jcode, qwen, dsh, glm, kimi, trae</code>
 </td>
 </tr>
 <tr>
-<td><code>--doctor</code></td>
+<td><code class="k">--doctor</code></td>
 <td>Check installs, permissions and conflicts</td>
 </tr>
 <tr>
-<td><code>--help</code></td>
+<td><code class="k">--help</code></td>
 <td>Show usage</td>
 </tr>
 </tbody>
@@ -209,7 +210,7 @@ svg.mark{display:inline-block;width:.95em;height:1.34em;vertical-align:-.28em;ma
 <tbody>
 <tr>
 <td>npx</td>
-<td><code>npx --yes sudd-skill@latest</code></td>
+<td><code class="k">npx --yes sudd-skill@latest</code></td>
 </tr>
 <tr>
 <td>uvx</td>
@@ -225,12 +226,12 @@ svg.mark{display:inline-block;width:.95em;height:1.34em;vertical-align:-.28em;ma
 </tr>
 </tbody>
 </table>
-<p>From Claude Code, <code>/sudd update</code> also works. To only check for a new version:</p>
+<p>From Claude Code, <code class="k">/sudd update</code> also works. To only check for a new version:</p>
 <div class="highlight highlight-source-shell"><pre>python3 <span class="pl-k">~</span>/.claude/skills/sudd/scripts/distill.py --update --check</pre></div>
 <div class="markdown-heading"><h2 id="uninstall">Uninstall</h2><a id="user-content-uninstall" class="anchor" aria-label="Permalink: Uninstall" href="#uninstall"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <div class="markdown-heading"><h3 id="normal-remove-the-skill-keep-your-settings">Normal: remove the skill, keep your settings</h3><a id="user-content-normal-remove-the-skill-keep-your-settings" class="anchor" aria-label="Permalink: Normal: remove the skill, keep your settings" href="#normal-remove-the-skill-keep-your-settings"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <div class="highlight highlight-source-shell"><pre>npx sudd-skill --uninstall</pre></div>
-<p>Removes the skill files and the auto-rule block. <code>~/.sudd</code> (settings and stats) stays, so a reinstall picks up where you left off.</p>
+<p>Removes the skill files and the auto-rule block. <code class="k">~/.sudd</code> (settings and stats) stays, so a reinstall picks up where you left off.</p>
 <div class="markdown-heading"><h3 id="clean-remove-everything">Clean: remove everything</h3><a id="user-content-clean-remove-everything" class="anchor" aria-label="Permalink: Clean: remove everything" href="#clean-remove-everything"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <div class="highlight highlight-source-shell"><pre>npx sudd-skill --uninstall --purge</pre></div>
 <p>Without Node.js:</p>
@@ -240,11 +241,33 @@ svg.mark{display:inline-block;width:.95em;height:1.34em;vertical-align:-.28em;ma
 <div class="markdown-heading"><h3 id="advanced-one-tool-only">Advanced: one tool only</h3><a id="user-content-advanced-one-tool-only" class="anchor" aria-label="Permalink: Advanced: one tool only" href="#advanced-one-tool-only"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <div class="highlight highlight-source-shell"><pre>npx sudd-skill --uninstall --only=opencode</pre></div>
 <div class="markdown-heading"><h3 id="advanced-delete-by-hand">Advanced: delete by hand</h3><a id="user-content-advanced-delete-by-hand" class="anchor" aria-label="Permalink: Advanced: delete by hand" href="#advanced-delete-by-hand"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
-<p>Use this only if the commands above cannot run. Afterwards remove the <code>SUDD_AUTO_RULE</code> block from <code>CLAUDE.md</code>, <code>GEMINI.md</code>, <code>AGENTS.md</code> or <code>QWEN.md</code>.</p>
+<p>Use this only if the commands above cannot run. Afterwards remove the <code class="k">SUDD_AUTO_RULE</code> block from <code class="k">CLAUDE.md</code>, <code class="k">GEMINI.md</code>, <code class="k">AGENTS.md</code> or <code class="k">QWEN.md</code>.</p>
 <p>macOS and Linux:</p>
 <div class="highlight highlight-source-shell"><pre>rm -rf <span class="pl-k">~</span>/.sudd <span class="pl-k">~</span>/.claude/skills/sudd <span class="pl-k">~</span>/.gemini/config/skills/sudd <span class="pl-k">~</span>/.agents/skills/sudd <span class="pl-k">~</span>/.config/opencode/skills/sudd <span class="pl-k">~</span>/.codex/skills/sudd <span class="pl-k">~</span>/.jcode/skills/sudd <span class="pl-k">~</span>/.qwen/skills/sudd <span class="pl-k">~</span>/.dsh/skills/sudd <span class="pl-k">~</span>/.glm/skills/sudd <span class="pl-k">~</span>/.kimi/skills/sudd <span class="pl-k">~</span>/.trae/skills/sudd <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$HOME</span>/Library/Application Support/DeepSeek Harness/skills/sudd<span class="pl-pds">"</span></span></pre></div>
 <p>Windows PowerShell:</p>
 <div class="highlight highlight-source-powershell"><pre><span class="pl-c1">Remove-Item</span> <span class="pl-k">-</span>Recurse <span class="pl-k">-</span>Force <span class="pl-s"><span class="pl-pds">"</span><span class="pl-c1">$HOME</span>\.sudd<span class="pl-pds">"</span></span><span class="pl-k">,</span><span class="pl-s"><span class="pl-pds">"</span><span class="pl-c1">$HOME</span>\.claude\skills\sudd<span class="pl-pds">"</span></span><span class="pl-k">,</span><span class="pl-s"><span class="pl-pds">"</span><span class="pl-c1">$HOME</span>\.gemini\config\skills\sudd<span class="pl-pds">"</span></span><span class="pl-k">,</span><span class="pl-s"><span class="pl-pds">"</span><span class="pl-c1">$HOME</span>\.agents\skills\sudd<span class="pl-pds">"</span></span><span class="pl-k">,</span><span class="pl-s"><span class="pl-pds">"</span><span class="pl-c1">$HOME</span>\.config\opencode\skills\sudd<span class="pl-pds">"</span></span><span class="pl-k">,</span><span class="pl-s"><span class="pl-pds">"</span><span class="pl-c1">$HOME</span>\.codex\skills\sudd<span class="pl-pds">"</span></span><span class="pl-k">,</span><span class="pl-s"><span class="pl-pds">"</span><span class="pl-c1">$HOME</span>\.jcode\skills\sudd<span class="pl-pds">"</span></span><span class="pl-k">,</span><span class="pl-s"><span class="pl-pds">"</span><span class="pl-c1">$HOME</span>\.qwen\skills\sudd<span class="pl-pds">"</span></span><span class="pl-k">,</span><span class="pl-s"><span class="pl-pds">"</span><span class="pl-c1">$HOME</span>\.dsh\skills\sudd<span class="pl-pds">"</span></span><span class="pl-k">,</span><span class="pl-s"><span class="pl-pds">"</span><span class="pl-c1">$HOME</span>\.glm\skills\sudd<span class="pl-pds">"</span></span><span class="pl-k">,</span><span class="pl-s"><span class="pl-pds">"</span><span class="pl-c1">$HOME</span>\.kimi\skills\sudd<span class="pl-pds">"</span></span><span class="pl-k">,</span><span class="pl-s"><span class="pl-pds">"</span><span class="pl-c1">$HOME</span>\.trae\skills\sudd<span class="pl-pds">"</span></span><span class="pl-k">,</span><span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$<span class="pl-c1">env:</span>APPDATA</span>\DeepSeek Harness\skills\sudd<span class="pl-pds">"</span></span> <span class="pl-k">-</span>ErrorAction SilentlyContinue</pre></div>
+<div class="markdown-heading"><h2 id="start-here">Start here: how to type a command</h2></div>
+<p>sudd has no menu where you pick 1 or 2. Every screen and every chore is <strong>a word you type</strong>. Find the row that matches what you want:</p>
+<table>
+<thead><tr><th>I want to</th><th>Type this</th><th>Tokens</th></tr></thead>
+<tbody>
+<tr><td>See settings, usage or stats</td><td><code class="k">/sudd status</code>, <code class="k">/sudd config</code>, <code class="k">/sudd usage</code>, <code class="k">/sudd tools</code>, <code class="k">/sudd stats</code></td><td>0 (hook on)</td></tr>
+<tr><td>Find or list files, search code, zip</td><td>a normal sentence that contains the <strong>trigger word</strong> <code class="k">in folder</code>, e.g. <code class="k">find function login in folder</code></td><td>0</td></tr>
+<tr><td>Commit or push</td><td><code class="k">commit เลย</code>, <code class="k">push เลย</code>, <code class="k">commit push เลย</code></td><td>0</td></tr>
+<tr><td>Run the same from a terminal</td><td><code>python3 ~/.claude/skills/sudd/scripts/distill.py --status</code></td><td>0</td></tr>
+<tr><td>Anything else</td><td>just type it, in any language</td><td>normal</td></tr>
+</tbody></table>
+<p>The tabs on the status screen (<code>Status  Config  Usage  Tools  Stats</code>) are labels, not buttons. To open one, type its name after <code class="k">/sudd</code>, for example <code class="k">/sudd config</code>.</p>
+<p><strong>What is a Word-trigger?</strong> A word inside your sentence (default <code class="k">in folder</code> or <code class="k">ในโฟลเดอร์</code>) that tells sudd: do this chore on your machine, do not call the model. Full list of chores: <a href="#word-trigger-file-and-web-dev-chores-that-cost-no-tokens">Word-trigger</a>. Git words: <a href="#git-words">commit and push</a>. Slash commands: <a href="#commands-in-chat">Commands in chat</a>.</p>
+<table>
+<thead><tr><th>Type</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td><code class="k">list todo in folder</code></td><td>every <code class="k">TODO</code> / <code class="k">FIXME</code> line</td></tr>
+<tr><td><code class="k">find function login in folder</code></td><td>where <code class="k">login</code> is defined</td></tr>
+<tr><td><code class="k">zip src in folder</code></td><td>a new <code class="k">src.zip</code>, never overwrites</td></tr>
+<tr><td><code class="k">files older than 30 days in folder</code></td><td>a report only, sudd never deletes</td></tr>
+</tbody></table>
+<p>Add your own trigger word with <code class="k">/sudd trigger add "&lt;word&gt;"</code>, see them with <code class="k">/sudd trigger list</code>. A delete command such as <code class="k">!rm &lt;folder&gt;</code> does not exist on purpose: sudd only reports, you delete files yourself.</p>
 <div class="markdown-heading"><h2 id="commands-in-chat">Commands in chat</h2><a id="user-content-commands-in-chat" class="anchor" aria-label="Permalink: Commands in chat" href="#commands-in-chat"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <pre lang="text"><code>/sudd &lt;prompt&gt;             # Run immediately (works in both auto &amp; manual modes)
 /sudd L0|L2|L3 &lt;prompt&gt;    # Override compression level for one prompt
@@ -274,7 +297,7 @@ raw: &lt;prompt&gt;                  # Bypass sudd for a single message
 /sudd update               # Update the skill
 </code></pre>
 <div class="markdown-heading"><h2 id="word-trigger-file-and-web-dev-chores-that-cost-no-tokens">Word-trigger: file and web-dev chores that cost no tokens</h2><a id="user-content-word-trigger-file-and-web-dev-chores-that-cost-no-tokens" class="anchor" aria-label="Permalink: Word-trigger: file and web-dev chores that cost no tokens" href="#word-trigger-file-and-web-dev-chores-that-cost-no-tokens"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
-<p>Put a trigger word (default <code>in folder</code> or <code>ในโฟลเดอร์</code>) in a prompt and the hook answers it <strong>without calling your main model</strong>: no main-model tokens, and your 5-minute and 1-hour prompt cache stays untouched. It needs the hook (<code>/sudd hook on</code>). Start a prompt with <code>raw:</code> to skip it. Manage the words with <code>/sudd trigger list|add &lt;word&gt;|rm &lt;word&gt;</code>; the installer asks whether to turn it on.</p>
+<p>Put a trigger word (default <code class="k">in folder</code> or <code class="k">ในโฟลเดอร์</code>) in a prompt and the hook answers it <strong>without calling your main model</strong>: no main-model tokens, and your 5-minute and 1-hour prompt cache stays untouched. It needs the hook (<code class="k">/sudd hook on</code>). Start a prompt with <code class="k">raw:</code> to skip it. Manage the words with <code>/sudd trigger list|add &lt;word&gt;|rm &lt;word&gt;</code>; the installer asks whether to turn it on.</p>
 <p><strong>Zero tokens (plain Python, any provider, read-only except zip/unzip):</strong></p>
 <table>
 <thead>
@@ -285,125 +308,156 @@ raw: &lt;prompt&gt;                  # Bypass sudd for a single message
 </thead>
 <tbody>
 <tr>
-<td><code>find file notes in folder</code></td>
-<td>files whose name contains <code>notes</code>
+<td><code class="k">find file notes in folder</code></td>
+<td>files whose name contains <code class="k">notes</code>
 </td>
 </tr>
 <tr>
-<td><code>find class LoginForm in folder</code></td>
+<td><code class="k">find class LoginForm in folder</code></td>
 <td>
-<code>class</code>/<code>interface</code>/<code>struct</code> definitions</td>
+<code class="k">class</code>/<code class="k">interface</code>/<code class="k">struct</code> definitions</td>
 </tr>
 <tr>
 <td>
-<code>หาคำว่า ส่งฟอร์ม ในโฟลเดอร์นี้อยู่ไฟล์ไหน</code> or <code>"ส่งฟอร์ม" in folder</code>
+<code>หาคำว่า ส่งฟอร์ม ในโฟลเดอร์นี้อยู่ไฟล์ไหน</code> or <code class="k">"ส่งฟอร์ม" in folder</code>
 </td>
 <td>every line with that text, path and line number</td>
 </tr>
 <tr>
 <td><code>find css class btn-primary in folder</code></td>
-<td>where <code>.btn-primary</code> is defined (css/scss/less) and where it is used</td>
+<td>where <code class="k">.btn-primary</code> is defined (css/scss/less) and where it is used</td>
 </tr>
 <tr>
-<td><code>find div class card in folder</code></td>
+<td><code class="k">find div class card in folder</code></td>
 <td>
-<code>&lt;div class="card"&gt;</code> (any tag: span, a, button, li, h1...)</td>
+<code class="k">&lt;div class="card"&gt;</code> (any tag: span, a, button, li, h1...)</td>
 </tr>
 <tr>
-<td><code>find id top in folder</code></td>
+<td><code class="k">find id top in folder</code></td>
 <td>
-<code>id="top"</code> and <code>#top {</code>
+<code class="k">id="top"</code> and <code class="k">#top {</code>
 </td>
 </tr>
 <tr>
-<td><code>find component Navbar in folder</code></td>
-<td>definition and <code>&lt;Navbar</code> uses</td>
+<td><code class="k">find component Navbar in folder</code></td>
+<td>definition and <code class="k">&lt;Navbar</code> uses</td>
 </tr>
 <tr>
-<td><code>find function submitForm in folder</code></td>
+<td><code class="k">find function submitForm in folder</code></td>
 <td>
-<code>function</code> / <code>def</code> / arrow-function definitions</td>
+<code class="k">function</code> / <code class="k">def</code> / arrow-function definitions</td>
 </tr>
 <tr>
-<td><code>find api /api/users in folder</code></td>
+<td><code class="k">find api /api/users in folder</code></td>
 <td>where that route or URL string appears</td>
 </tr>
 <tr>
-<td><code>find env DATABASE_URL in folder</code></td>
+<td><code class="k">find env DATABASE_URL in folder</code></td>
 <td>
-<code>.env</code> and code that reads it</td>
+<code class="k">.env</code> and code that reads it</td>
 </tr>
 <tr>
-<td><code>who imports Navbar in folder</code></td>
+<td><code class="k">who imports Navbar in folder</code></td>
 <td>
-<code>import</code> / <code>require</code> / <code>from</code> lines</td>
+<code class="k">import</code> / <code class="k">require</code> / <code class="k">from</code> lines</td>
 </tr>
 <tr>
-<td><code>find event click in folder</code></td>
+<td><code class="k">find event click in folder</code></td>
 <td>
-<code>onClick=</code>, <code>addEventListener('click'</code>, <code>@click</code>
+<code class="k">onClick=</code>, <code class="k">addEventListener('click'</code>, <code class="k">@click</code>
 </td>
 </tr>
 <tr>
-<td><code>img without alt in folder</code></td>
+<td><code class="k">img without alt in folder</code></td>
 <td>
-<code>&lt;img&gt;</code> tags with no <code>alt</code>
+<code class="k">&lt;img&gt;</code> tags with no <code class="k">alt</code>
 </td>
 </tr>
 <tr>
-<td><code>find meta description in folder</code></td>
-<td><code>&lt;meta name="description"&gt;</code></td>
+<td><code class="k">find meta description in folder</code></td>
+<td><code class="k">&lt;meta name="description"&gt;</code></td>
 </tr>
 <tr>
-<td><code>find package axios in folder</code></td>
+<td><code class="k">find package axios in folder</code></td>
 <td>
-<code>package.json</code>, <code>pyproject.toml</code>, <code>requirements.txt</code> ...</td>
+<code class="k">package.json</code>, <code class="k">pyproject.toml</code>, <code class="k">requirements.txt</code> ...</td>
 </tr>
 <tr>
-<td><code>list todo in folder</code></td>
+<td><code class="k">list todo in folder</code></td>
 <td>
-<code>TODO</code> / <code>FIXME</code> lines</td>
+<code class="k">TODO</code> / <code class="k">FIXME</code> lines</td>
 </tr>
 <tr>
-<td><code>list files in folder</code></td>
+<td><code class="k">list files in folder</code></td>
 <td>tree, 3 levels deep</td>
 </tr>
 <tr>
 <td>
-<code>recent files in folder</code> / <code>largest files in folder</code>
+<code class="k">recent files in folder</code> / <code class="k">largest files in folder</code>
 </td>
 <td>20 newest / biggest files</td>
 </tr>
 <tr>
-<td><code>how many files in folder</code></td>
+<td><code class="k">how many files in folder</code></td>
 <td>total and top 10 extensions</td>
 </tr>
 <tr>
-<td><code>files older than 30 days in folder</code></td>
+<td><code class="k">files older than 30 days in folder</code></td>
 <td>report only; <strong>you</strong> decide what to delete</td>
 </tr>
 <tr>
-<td><code>all .css in folder</code></td>
+<td><code class="k">all .css in folder</code></td>
 <td>every file with that extension</td>
 </tr>
 <tr>
 <td>
-<code>zip src in folder</code> / <code>unzip src.zip in folder</code>
+<code class="k">zip src in folder</code> / <code class="k">unzip src.zip in folder</code>
 </td>
-<td>new <code>.zip</code> / new folder, never overwrites; skips <code>.git</code>, <code>node_modules</code>
+<td>new <code class="k">.zip</code> / new folder, never overwrites; skips <code class="k">.git</code>, <code class="k">node_modules</code>
 </td>
 </tr>
 <tr>
 <td>
-<code>/sudd status</code>, <code>stats</code>, <code>help</code>, <code>commands</code>, <code>log</code>
+<code class="k">/sudd status</code>, <code class="k">stats</code>, <code class="k">help</code>, <code class="k">commands</code>, <code class="k">log</code>
 </td>
 <td>the screen, from the hook</td>
 </tr>
 </tbody>
 </table>
-<p>Anything else with a trigger word (for example "which image shows a red hat in folder") goes to the smallest model, read-only: Haiku on Claude Code, <code>gpt-5.6-luna</code> on Codex (the free-plan model; set <code>word_trigger_model</code> to change). <code>agy</code> is not working yet: headless mode refuses its shell commands. If the lite model fails, the prompt goes to your main model as normal, so nothing is lost.</p>
-<p>Limits: regex on one line at a time, so tags split over several lines and class names built in code (<code>"btn-" + type</code>) are missed. Results are capped at 50 lines; files over 2 MB and non-text files are skipped. It never deletes or moves anything.</p>
-<p><strong>Adding a chore</strong> (see <code>CONTRIBUTING.md</code>): write <code>fn(m, text, cwd) -&gt; str</code> in <code>skills/sudd/scripts/distill.py</code> and add one <code>(regex, fn)</code> row to <code>CHORES</code>.</p>
+<p>Anything else with a trigger word (for example "which image shows a red hat in folder") goes to the smallest model, read-only: Haiku on Claude Code, <code class="k">gpt-5.6-luna</code> on Codex (the free-plan model; set <code class="k">word_trigger_model</code> to change). <code class="k">agy</code> is not working yet: headless mode refuses its shell commands. If the lite model fails, the prompt goes to your main model as normal, so nothing is lost.</p>
+<p>Limits: regex on one line at a time, so tags split over several lines and class names built in code (<code class="k">"btn-" + type</code>) are missed. Results are capped at 50 lines; files over 2 MB and non-text files are skipped. It never deletes or moves anything.</p>
+<p><strong>Adding a chore</strong> (see <code class="k">CONTRIBUTING.md</code>):</p>
+<ol>
+<li>Write <code class="k">fn(m, text, cwd) -&gt; str</code> in <code class="k">skills/sudd/scripts/distill.py</code></li>
+<li>Add one <code class="k">(regex, fn)</code> row to <code class="k">CHORES</code></li>
+</ol>
+
+<h3 id="git-words">Git words: <code class="k">commit เลย</code>, <code class="k">push เลย</code>, <code class="k">commit push เลย</code></h3>
+<p>Type one of these as the whole prompt to commit or push with zero tokens, through the skill (<code class="k">distill.py</code>). The main model never sees it.</p>
+<table>
+<thead><tr><th>Type</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code class="k">commit เลย</code></td><td>commits the staged files only</td></tr>
+<tr><td><code class="k">push เลย</code></td><td>commits the staged files (if any), then pushes</td></tr>
+<tr><td><code class="k">commit push เลย</code></td><td>commits the staged files, then pushes</td></tr>
+</tbody></table>
+<p><strong>How to use it in the terminal</strong></p>
+<ol>
+<li>Open Claude Code in the project folder (<code class="k">claude</code>)</li>
+<li>Stage the files you want yourself, for example <code class="k">git add index.html style.css</code></li>
+<li>Type <code class="k">commit เลย</code>, <code class="k">push เลย</code> or <code class="k">commit push เลย</code> and press Enter</li>
+</ol>
+<p><img src="assets/shots/trigger-commit.webp" alt="commit เลย" width="760" style="max-width:100%;height:auto;border-radius:14px" loading="lazy"></p>
+<p><img src="assets/shots/trigger-commit-push.webp" alt="commit push เลย" width="760" style="max-width:100%;height:auto;border-radius:14px" loading="lazy"></p>
+<p><img src="assets/shots/trigger-push.webp" alt="push เลย" width="760" style="max-width:100%;height:auto;border-radius:14px" loading="lazy"></p>
+<p><strong>Good to know</strong></p>
+<ul>
+<li>It never stages files. With nothing staged, <code class="k">commit เลย</code> says so and stops</li>
+<li>The commit message is built from the staged file names, for example <code>chore: update 2 files (index.html, style.css)</code>, because no model runs here. For your own message use <code class="k">/sudd commit &lt;msg&gt;</code></li>
+<li>The whole prompt must match. <code class="k">push เลยนะ</code> does not trigger and goes to the model as usual (costs tokens)</li>
+<li>If you edited your trigger list, add the words with <code class="k">/sudd trigger add "push เลย"</code> (new installs get them by default)</li>
+<li>Other tools can call the skill directly: <code>printf '%s' 'push เลย' | python3 &lt;skill_dir&gt;/scripts/distill.py --word-trigger</code></li>
+</ul>
 <div class="markdown-heading"><h2 id="terminal-commands">Terminal commands</h2><a id="user-content-terminal-commands" class="anchor" aria-label="Permalink: Terminal commands" href="#terminal-commands"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <div class="highlight highlight-source-shell"><pre>python3 <span class="pl-k">~</span>/.claude/skills/sudd/scripts/distill.py -h                      <span class="pl-c"><span class="pl-c">#</span> Help</span>
 python3 <span class="pl-k">~</span>/.claude/skills/sudd/scripts/distill.py -v                      <span class="pl-c"><span class="pl-c">#</span> Version</span>
@@ -431,26 +485,26 @@ python3 <span class="pl-k">~</span>/.claude/skills/sudd/scripts/distill.py --upd
 </thead>
 <tbody>
 <tr>
-<td>Status bar (<code>--statusline on</code>)</td>
+<td>Status bar (<code class="k">--statusline on</code>)</td>
 <td>Claude Code, Antigravity (agy), Qwen CLI</td>
 </tr>
 <tr>
-<td>Last line of each reply, or <code>/sudd stats</code>
+<td>Last line of each reply, or <code class="k">/sudd stats</code>
 </td>
 <td>Codex CLI, OpenCode, JCode, others (no custom status line support)</td>
 </tr>
 </tbody>
 </table>
-<p>The status bar only reads <code>~/.sudd/stats.json</code>; it costs no tokens. The numbers grow when a prompt is distilled: automatically in Claude Code after <code>--hook on</code>, and when the model runs the skill in the other tools. Token counts are estimates from character counts.</p>
+<p>The status bar only reads <code class="k">~/.sudd/stats.json</code>; it costs no tokens. The numbers grow when a prompt is distilled: automatically in Claude Code after <code class="k">--hook on</code>, and when the model runs the skill in the other tools. Token counts are estimates from character counts.</p>
 <div class="markdown-heading"><h2 id="benchmark-should-replies-be-in-english">Benchmark: should replies be in English?</h2><a id="user-content-benchmark-should-replies-be-in-english" class="anchor" aria-label="Permalink: Benchmark: should replies be in English?" href="#benchmark-should-replies-be-in-english"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <p>A small early test (5 Thai prompts, one run each) found English replies used 24% to 50% fewer output tokens of the main model than Thai replies, but translating the reply back only pays off when the small model is much cheaper than the main one. Keep output translation off unless you measure a gain. Tables, setup and limits: <a href="https://github.com/sufarwee/sudd-skill/blob/main/bench/thai-output/RESULTS.md">bench/thai-output/RESULTS.md</a>.</p>
-<p><strong>When to turn <code>/sudd output on</code> (<code>output_translate</code> is <code>false</code> by default):</strong></p>
+<p><strong>When to turn <code class="k">/sudd output on</code> (<code class="k">output_translate</code> is <code class="k">false</code> by default):</strong></p>
 <table>
 <thead>
 <tr>
 <th>Setup / Billing</th>
 <th>Main Model Tier</th>
-<th>Translator (<code>lite</code>)</th>
+<th>Translator (<code class="k">lite</code>)</th>
 <th>Recommended Setting</th>
 <th>Estimated Impact</th>
 </tr>
@@ -460,7 +514,7 @@ python3 <span class="pl-k">~</span>/.claude/skills/sudd/scripts/distill.py --upd
 <td><strong>Pay-per-API (same provider)</strong></td>
 <td><strong>Top-tier / Flagship</strong> (e.g. Opus, highest flagship ≥10× lite price)</td>
 <td>In-house small model (e.g. Haiku)</td>
-<td>Optional <strong>ON</strong> (<code>/sudd output on</code>)</td>
+<td>Optional <strong>ON</strong> (<code class="k">/sudd output on</code>)</td>
 <td>~15–38% lower output cost</td>
 </tr>
 <tr>
@@ -495,7 +549,7 @@ python3 <span class="pl-k">~</span>/.claude/skills/sudd/scripts/distill.py --upd
 <td><strong>External Lite Model (cheap or free)</strong></td>
 <td><strong>Top-tier / Flagship &amp; Mid-tier</strong></td>
 <td>Cloudflare Workers AI (free), GLM Flash (free), Qwen Flash, DeepSeek, Ollama</td>
-<td>Recommended <strong>ON</strong> (<code>/sudd output on</code>)</td>
+<td>Recommended <strong>ON</strong> (<code class="k">/sudd output on</code>)</td>
 <td><strong>~35–55% lower output cost</strong> (~1.5×–2× quota stretch)</td>
 </tr>
 </tbody>
@@ -511,29 +565,29 @@ python3 <span class="pl-k">~</span>/.claude/skills/sudd/scripts/distill.py --upd
 </thead>
 <tbody>
 <tr>
-<td align="left"><strong><code>L0</code></strong></td>
+<td align="left"><strong><code class="k">L0</code></strong></td>
 <td align="left"><strong>Full Detail</strong></td>
 <td align="left">Accurate technical English translation without omitting any detail.</td>
 </tr>
 <tr>
-<td align="left"><strong><code>L1</code></strong></td>
+<td align="left"><strong><code class="k">L1</code></strong></td>
 <td align="left"><strong>Balanced <em>(Default)</em></strong></td>
 <td align="left">Crisp English with light compression; keeps all paths, errors, and edge cases.</td>
 </tr>
 <tr>
-<td align="left"><strong><code>L2</code></strong></td>
+<td align="left"><strong><code class="k">L2</code></strong></td>
 <td align="left"><strong>Key Bullets</strong></td>
 <td align="left">Structured into 3–5 concise English bullet points preserving every requirement.</td>
 </tr>
 <tr>
-<td align="left"><strong><code>L3</code></strong></td>
+<td align="left"><strong><code class="k">L3</code></strong></td>
 <td align="left"><strong>Ultra Short</strong></td>
-<td align="left">Distilled into 1–3 ultra-compact lines (reply length is set separately by <code>output_level</code>).</td>
+<td align="left">Distilled into 1–3 ultra-compact lines (reply length is set separately by <code class="k">output_level</code>).</td>
 </tr>
 </tbody>
 </table>
 <div class="markdown-heading"><h2 id="settings-file">Settings file</h2><a id="user-content-settings-file" class="anchor" aria-label="Permalink: Settings file" href="#settings-file"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
-<p>All tools read <code>~/.sudd/config.json</code>.</p>
+<p>All tools read <code class="k">~/.sudd/config.json</code>.</p>
 <table>
 <thead>
 <tr>
@@ -544,65 +598,65 @@ python3 <span class="pl-k">~</span>/.claude/skills/sudd/scripts/distill.py --upd
 </thead>
 <tbody>
 <tr>
-<td><code>level</code></td>
-<td><code>L1</code></td>
+<td><code class="k">level</code></td>
+<td><code class="k">L1</code></td>
 <td>
-<code>L0</code> to <code>L3</code>
+<code class="k">L0</code> to <code class="k">L3</code>
 </td>
 </tr>
 <tr>
-<td><code>trigger_mode</code></td>
-<td><code>auto</code></td>
+<td><code class="k">trigger_mode</code></td>
+<td><code class="k">auto</code></td>
 <td>
-<code>auto</code>, <code>manual</code>
+<code class="k">auto</code>, <code class="k">manual</code>
 </td>
 </tr>
 <tr>
-<td><code>source_lang</code></td>
-<td><code>auto</code></td>
+<td><code class="k">source_lang</code></td>
+<td><code class="k">auto</code></td>
 <td>
-<code>auto</code>, <code>th</code>, <code>non-en</code>
+<code class="k">auto</code>, <code class="k">th</code>, <code class="k">non-en</code>
 </td>
 </tr>
 <tr>
-<td><code>target_lang</code></td>
-<td><code>en</code></td>
+<td><code class="k">target_lang</code></td>
+<td><code class="k">en</code></td>
 <td>
-<code>en</code>, <code>same</code> (compress without translating)</td>
+<code class="k">en</code>, <code class="k">same</code> (compress without translating)</td>
 </tr>
 <tr>
-<td><code>output_translate</code></td>
-<td><code>false</code></td>
+<td><code class="k">output_translate</code></td>
+<td><code class="k">false</code></td>
 <td>
-<code>true</code>, <code>false</code>
+<code class="k">true</code>, <code class="k">false</code>
 </td>
 </tr>
 <tr>
-<td><code>output_level</code></td>
-<td><code>L1</code></td>
+<td><code class="k">output_level</code></td>
+<td><code class="k">L1</code></td>
 <td>
-<code>L0</code> to <code>L3</code>
+<code class="k">L0</code> to <code class="k">L3</code>
 </td>
 </tr>
 <tr>
-<td><code>output_lang</code></td>
-<td><code>auto</code></td>
+<td><code class="k">output_lang</code></td>
+<td><code class="k">auto</code></td>
 <td>
-<code>auto</code>, <code>th</code>, <code>zh</code>, <code>ja</code>, <code>ko</code> and others</td>
+<code class="k">auto</code>, <code class="k">th</code>, <code class="k">zh</code>, <code class="k">ja</code>, <code class="k">ko</code> and others</td>
 </tr>
 <tr>
-<td><code>provider</code></td>
-<td><code>auto</code></td>
+<td><code class="k">provider</code></td>
+<td><code class="k">auto</code></td>
 <td>see Providers</td>
 </tr>
 <tr>
-<td><code>translate_model</code></td>
+<td><code class="k">translate_model</code></td>
 <td>empty</td>
 <td>any model ID for the chosen provider</td>
 </tr>
 <tr>
 <td>
-<code>api_base</code>, <code>api_key_env</code>
+<code class="k">api_base</code>, <code class="k">api_key_env</code>
 </td>
 <td>empty</td>
 <td>for OpenAI-compatible endpoints</td>
@@ -610,12 +664,12 @@ python3 <span class="pl-k">~</span>/.claude/skills/sudd/scripts/distill.py --upd
 </tbody>
 </table>
 <div class="markdown-heading"><h2 id="providers">Providers</h2><a id="user-content-providers" class="anchor" aria-label="Permalink: Providers" href="#providers"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
-<p>Set with <code>/sudd provider &lt;name&gt;</code>. API keys are read from environment variables. Need a step-by-step setup for Claude Code + Gemini, Claude Code + OpenRouter, or agy &amp; OpenCode + OpenRouter? See the <a href="external-keys.html">External key guide →</a></p>
+<p>Set with <code class="k">/sudd provider &lt;name&gt;</code>. API keys are read from environment variables. Need a step-by-step setup for Claude Code + Gemini, Claude Code + OpenRouter, or agy &amp; OpenCode + OpenRouter? See the <a href="external-keys.html">External key guide →</a></p>
 <table>
 <thead>
 <tr>
 <th align="left">Provider</th>
-<th align="left">Config <code>provider</code>
+<th align="left">Config <code class="k">provider</code>
 </th>
 <th align="left">Default Lite Model</th>
 <th align="left">Auth / Env Var</th>
@@ -623,122 +677,122 @@ python3 <span class="pl-k">~</span>/.claude/skills/sudd/scripts/distill.py --upd
 </thead>
 <tbody>
 <tr>
-<td align="left"><strong>Antigravity (<code>agy</code> CLI)</strong></td>
-<td align="left"><code>agy</code></td>
-<td align="left"><code>gemini-helium-low</code></td>
+<td align="left"><strong>Antigravity (<code class="k">agy</code> CLI)</strong></td>
+<td align="left"><code class="k">agy</code></td>
+<td align="left"><code class="k">gemini-helium-low</code></td>
 <td align="left">
-<code>agy</code> CLI</td>
+<code class="k">agy</code> CLI</td>
 </tr>
 <tr>
 <td align="left"><strong>Google AI Studio</strong></td>
 <td align="left">
-<code>google</code> / <code>aistudio</code>
+<code class="k">google</code> / <code class="k">aistudio</code>
 </td>
-<td align="left"><code>gemini-3.5-flash-lite</code></td>
+<td align="left"><code class="k">gemini-3.5-flash-lite</code></td>
 <td align="left">
-<code>GEMINI_API_KEY</code> or <code>GOOGLE_API_KEY</code>
+<code class="k">GEMINI_API_KEY</code> or <code class="k">GOOGLE_API_KEY</code>
 </td>
 </tr>
 <tr>
 <td align="left"><strong>OpenRouter</strong></td>
-<td align="left"><code>openrouter</code></td>
-<td align="left"><code>auto</code> (<code>openrouter/free</code> free tier / <code>google/gemini-2.5-flash-lite</code> paid tier, HTTP 402 fallback)</td>
-<td align="left"><code>OPENROUTER_API_KEY</code></td>
+<td align="left"><code class="k">openrouter</code></td>
+<td align="left"><code class="k">auto</code> (<code class="k">openrouter/free</code> free tier / <code class="k">google/gemini-2.5-flash-lite</code> paid tier, HTTP 402 fallback)</td>
+<td align="left"><code class="k">OPENROUTER_API_KEY</code></td>
 </tr>
 <tr>
 <td align="left"><strong>Google Cloud Vertex AI</strong></td>
 <td align="left">
-<code>vertex</code> / <code>vertexai</code>
+<code class="k">vertex</code> / <code class="k">vertexai</code>
 </td>
-<td align="left"><code>google/gemini-3.5-flash-lite</code></td>
+<td align="left"><code class="k">google/gemini-3.5-flash-lite</code></td>
 <td align="left">
-<code>GOOGLE_CLOUD_PROJECT</code> + <code>gcloud auth</code> or <code>VERTEX_API_KEY</code>
+<code class="k">GOOGLE_CLOUD_PROJECT</code> + <code class="k">gcloud auth</code> or <code class="k">VERTEX_API_KEY</code>
 </td>
 </tr>
 <tr>
 <td align="left"><strong>Cloudflare Workers AI</strong></td>
 <td align="left">
-<code>cloudflare</code> / <code>workers-ai</code>
+<code class="k">cloudflare</code> / <code class="k">workers-ai</code>
 </td>
-<td align="left"><code>@cf/meta/llama-3.1-8b-instruct</code></td>
+<td align="left"><code class="k">@cf/meta/llama-3.1-8b-instruct</code></td>
 <td align="left">
-<code>CLOUDFLARE_API_TOKEN</code> + <code>CLOUDFLARE_ACCOUNT_ID</code> (+ optional <code>CLOUDFLARE_GATEWAY_ID</code>)</td>
+<code class="k">CLOUDFLARE_API_TOKEN</code> + <code class="k">CLOUDFLARE_ACCOUNT_ID</code> (+ optional <code class="k">CLOUDFLARE_GATEWAY_ID</code>)</td>
 </tr>
 <tr>
 <td align="left"><strong>Local LLM (Ollama / LM Studio)</strong></td>
 <td align="left">
-<code>local</code> / <code>ollama</code> / <code>lmstudio</code>
+<code class="k">local</code> / <code class="k">ollama</code> / <code class="k">lmstudio</code>
 </td>
-<td align="left"><code>qwen2.5:7b</code></td>
-<td align="left">None (<code>LOCAL_LLM_BASE</code> optional)</td>
+<td align="left"><code class="k">qwen2.5:7b</code></td>
+<td align="left">None (<code class="k">LOCAL_LLM_BASE</code> optional)</td>
 </tr>
 <tr>
 <td align="left"><strong>Alibaba Cloud (DashScope CN)</strong></td>
 <td align="left">
-<code>alibaba</code> / <code>dashscope</code>
+<code class="k">alibaba</code> / <code class="k">dashscope</code>
 </td>
-<td align="left"><code>qwen3.8-flash</code></td>
-<td align="left"><code>DASHSCOPE_API_KEY</code></td>
+<td align="left"><code class="k">qwen3.8-flash</code></td>
+<td align="left"><code class="k">DASHSCOPE_API_KEY</code></td>
 </tr>
 <tr>
 <td align="left"><strong>Alibaba Cloud (DashScope Intl)</strong></td>
-<td align="left"><code>alibaba-intl</code></td>
-<td align="left"><code>qwen3.8-flash</code></td>
-<td align="left"><code>DASHSCOPE_API_KEY</code></td>
+<td align="left"><code class="k">alibaba-intl</code></td>
+<td align="left"><code class="k">qwen3.8-flash</code></td>
+<td align="left"><code class="k">DASHSCOPE_API_KEY</code></td>
 </tr>
 <tr>
 <td align="left"><strong>DeepSeek</strong></td>
-<td align="left"><code>deepseek</code></td>
-<td align="left"><code>deepseek-chat</code></td>
-<td align="left"><code>DEEPSEEK_API_KEY</code></td>
+<td align="left"><code class="k">deepseek</code></td>
+<td align="left"><code class="k">deepseek-chat</code></td>
+<td align="left"><code class="k">DEEPSEEK_API_KEY</code></td>
 </tr>
 <tr>
 <td align="left"><strong>Zhipu AI (GLM / BigModel)</strong></td>
 <td align="left">
-<code>zhipu</code> / <code>glm</code>
+<code class="k">zhipu</code> / <code class="k">glm</code>
 </td>
-<td align="left"><code>glm-4.7-flash</code></td>
-<td align="left"><code>ZHIPU_API_KEY</code></td>
+<td align="left"><code class="k">glm-4.7-flash</code></td>
+<td align="left"><code class="k">ZHIPU_API_KEY</code></td>
 </tr>
 <tr>
 <td align="left"><strong>Moonshot AI (Kimi)</strong></td>
 <td align="left">
-<code>moonshot</code> / <code>kimi</code>
+<code class="k">moonshot</code> / <code class="k">kimi</code>
 </td>
-<td align="left"><code>moonshot-v1-8k</code></td>
-<td align="left"><code>MOONSHOT_API_KEY</code></td>
+<td align="left"><code class="k">moonshot-v1-8k</code></td>
+<td align="left"><code class="k">MOONSHOT_API_KEY</code></td>
 </tr>
 <tr>
 <td align="left"><strong>Volcano Engine (Doubao / Ark)</strong></td>
 <td align="left">
-<code>volcengine</code> / <code>doubao</code>
+<code class="k">volcengine</code> / <code class="k">doubao</code>
 </td>
-<td align="left"><code>doubao-lite-4k</code></td>
-<td align="left"><code>ARK_API_KEY</code></td>
+<td align="left"><code class="k">doubao-lite-4k</code></td>
+<td align="left"><code class="k">ARK_API_KEY</code></td>
 </tr>
 <tr>
 <td align="left"><strong>MiniMax</strong></td>
-<td align="left"><code>minimax</code></td>
-<td align="left"><code>MiniMax-Text-01</code></td>
-<td align="left"><code>MINIMAX_API_KEY</code></td>
+<td align="left"><code class="k">minimax</code></td>
+<td align="left"><code class="k">MiniMax-Text-01</code></td>
+<td align="left"><code class="k">MINIMAX_API_KEY</code></td>
 </tr>
 <tr>
 <td align="left"><strong>SiliconFlow</strong></td>
-<td align="left"><code>siliconflow</code></td>
-<td align="left"><code>Qwen/Qwen2.5-7B-Instruct</code></td>
-<td align="left"><code>SILICONFLOW_API_KEY</code></td>
+<td align="left"><code class="k">siliconflow</code></td>
+<td align="left"><code class="k">Qwen/Qwen2.5-7B-Instruct</code></td>
+<td align="left"><code class="k">SILICONFLOW_API_KEY</code></td>
 </tr>
 <tr>
 <td align="left"><strong>Custom OpenAI-Compatible</strong></td>
-<td align="left"><code>openai-compat</code></td>
-<td align="left"><code>SUDD_MODEL</code></td>
+<td align="left"><code class="k">openai-compat</code></td>
+<td align="left"><code class="k">SUDD_MODEL</code></td>
 <td align="left">
-<code>SUDD_API_KEY</code> (+ <code>SUDD_API_BASE</code>)</td>
+<code class="k">SUDD_API_KEY</code> (+ <code class="k">SUDD_API_BASE</code>)</td>
 </tr>
 </tbody>
 </table>
 <div class="markdown-heading"><h2 id="apps">Apps</h2><a id="user-content-apps" class="anchor" aria-label="Permalink: Apps" href="#apps"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
-<p><code>npx sudd-skill</code> installs CLI skills <strong>and</strong> automatically registers Local MCP for any supported Desktop Apps already present on macOS or Windows. Apps fall into 3 groups:</p>
+<p><code class="k">npx sudd-skill</code> installs CLI skills <strong>and</strong> automatically registers Local MCP for any supported Desktop Apps already present on macOS or Windows. Apps fall into 3 groups:</p>
 <table>
 <thead>
 <tr>
@@ -751,20 +805,20 @@ python3 <span class="pl-k">~</span>/.claude/skills/sudd/scripts/distill.py --upd
 <tbody>
 <tr>
 <td><strong>Coding CLIs &amp; Agent Apps</strong></td>
-<td>Claude Code, Antigravity (<code>agy</code>), OpenCode, Codex CLI/App, JCode, Qwen CLI, DeepSeek Harness (Mac/Win), GLM, Kimi CLI, Trae</td>
-<td>Run <code>npx sudd-skill</code> once</td>
-<td>Re-run <code>npx sudd-skill</code> (or <code>npx sudd-skill --only=&lt;key&gt;</code>)</td>
+<td>Claude Code, Antigravity (<code class="k">agy</code>), OpenCode, Codex CLI/App, JCode, Qwen CLI, DeepSeek Harness (Mac/Win), GLM, Kimi CLI, Trae</td>
+<td>Run <code class="k">npx sudd-skill</code> once</td>
+<td>Re-run <code class="k">npx sudd-skill</code> (or <code class="k">npx sudd-skill --only=&lt;key&gt;</code>)</td>
 </tr>
 <tr>
 <td><strong>Desktop Apps (Local MCP)</strong></td>
-<td>Claude Desktop (Mac/Win), Antigravity (<code>agy</code>), Cursor, Windsurf, DeepSeek Harness (Mac/Win), Freebuff</td>
-<td>Auto-registered by <code>npx sudd-skill</code> when the app folder exists (no URL needed; uses <code>stdio</code>)</td>
-<td>Run <code>npx sudd-skill --install-mcp</code> (adds <code>sudd</code> safely with a <code>.bak-sudd</code> backup; keeps other MCP servers)</td>
+<td>Claude Desktop (Mac/Win), Antigravity (<code class="k">agy</code>), Cursor, Windsurf, DeepSeek Harness (Mac/Win), Freebuff</td>
+<td>Auto-registered by <code class="k">npx sudd-skill</code> when the app folder exists (no URL needed; uses <code class="k">stdio</code>)</td>
+<td>Run <code class="k">npx sudd-skill --install-mcp</code> (adds <code class="k">sudd</code> safely with a <code class="k">.bak-sudd</code> backup; keeps other MCP servers)</td>
 </tr>
 <tr>
 <td><strong>Chat Apps / Web</strong></td>
 <td>ChatGPT App, Gemini Web/Mac App, Claude Chat tab, Qwen App/Web, Kimi App/Web</td>
-<td>Cannot be edited by <code>npx</code>. Copy the System Prompt from <a href="https://github.com/sufarwee/sudd-skill/blob/main/APP_PROMPT.md"><code>APP_PROMPT.md</code></a> into Custom Instructions / Gems (or upload <code>SKILL.md</code> in Claude/Gemini Skills)</td>
+<td>Cannot be edited by <code class="k">npx</code>. Copy the System Prompt from <a href="https://github.com/sufarwee/sudd-skill/blob/main/APP_PROMPT.md"><code class="k">APP_PROMPT.md</code></a> into Custom Instructions / Gems (or upload <code class="k">SKILL.md</code> in Claude/Gemini Skills)</td>
 <td>Paste the System Prompt once inside the new app's settings</td>
 </tr>
 </tbody>
@@ -772,34 +826,34 @@ python3 <span class="pl-k">~</span>/.claude/skills/sudd/scripts/distill.py --upd
 <p><strong>Config paths (macOS / Windows):</strong></p>
 <ul>
 <li><strong>Claude Desktop:</strong> <code>~/Library/Application Support/Claude/claude_desktop_config.json</code> (macOS) · <code>%APPDATA%\Claude\claude_desktop_config.json</code> (Windows)</li>
-<li><strong>Cursor / Windsurf:</strong> <code>~/.cursor/mcp.json</code> · <code>~/.codeium/windsurf/mcp_config.json</code></li>
-<li><strong>Antigravity (<code>agy</code>):</strong> <code>~/.gemini/antigravity-cli/mcp_config.json</code></li>
+<li><strong>Cursor / Windsurf:</strong> <code class="k">~/.cursor/mcp.json</code> · <code>~/.codeium/windsurf/mcp_config.json</code></li>
+<li><strong>Antigravity (<code class="k">agy</code>):</strong> <code>~/.gemini/antigravity-cli/mcp_config.json</code></li>
 <li><strong>DeepSeek Harness:</strong> <code>~/Library/Application Support/DeepSeek Harness/mcp_config.json</code> (macOS) · <code>%APPDATA%\DeepSeek Harness\mcp_config.json</code> (Windows)</li>
 </ul>
-<p>To remove Local MCP entries cleanly: <code>npx sudd-skill --uninstall-mcp</code>. To print the raw JSON snippet instead: <code>npx sudd-skill --mcp-config</code>.</p>
+<p>To remove Local MCP entries cleanly: <code class="k">npx sudd-skill --uninstall-mcp</code>. To print the raw JSON snippet instead: <code class="k">npx sudd-skill --mcp-config</code>.</p>
 <h3 id="pre-send">Pre-send tools (Chrome Extension &amp; macOS Hotkey)</h3>
 <p>Because desktop and web chat apps have no pre-submit hook, the only way to genuinely cut <b>input</b> tokens (including free plans) is to distill <i>before</i> sending:</p>
-<p><b>Chrome / Chromium Extension (Chrome, Brave, Edge, Arc, Vivaldi, Opera)</b> — supported sites: <code>claude.ai</code>, <code>chatgpt.com</code>, <code>gemini.google.com</code></p>
+<p><b>Chrome / Chromium Extension (Chrome, Brave, Edge, Arc, Vivaldi, Opera)</b> — supported sites: <code class="k">claude.ai</code>, <code class="k">chatgpt.com</code>, <code class="k">gemini.google.com</code></p>
 <ol>
 <li>Start the local bridge (keep it running): <code>python3 ~/.claude/skills/sudd/scripts/sudd_bridge.py</code></li>
-<li>Open <code>chrome://extensions</code> (or <code>brave://extensions</code>, <code>edge://extensions</code>) in your browser.</li>
+<li>Open <code class="k">chrome://extensions</code> (or <code class="k">brave://extensions</code>, <code class="k">edge://extensions</code>) in your browser.</li>
 <li>Turn on <b>Developer mode</b> (top-right toggle).</li>
-<li>Click <b>Load unpacked</b> and select the repo's <code>extension/</code> folder.</li>
-<li>Pin the <code>sudd</code> icon, then click it (or press <b>Alt+Shift+S</b>) when the composer has non-English text.</li>
+<li>Click <b>Load unpacked</b> and select the repo's <code class="k">extension/</code> folder.</li>
+<li>Pin the <code class="k">sudd</code> icon, then click it (or press <b>Alt+Shift+S</b>) when the composer has non-English text.</li>
 </ol>
-<p><b>macOS Menu-Bar Hotkey</b> — works in any desktop app or web page: <code>cd hotkey &amp;&amp; ./build.sh &amp;&amp; open build/SuddHotkey.app</code>. Copy text (<code>⌘C</code>) → press <b>⌥⇧S</b> → paste the distilled English spec (<code>⌘V</code>).</p>
+<p><b>macOS Menu-Bar Hotkey</b> — works in any desktop app or web page: <code>cd hotkey &amp;&amp; ./build.sh &amp;&amp; open build/SuddHotkey.app</code>. Copy text (<code class="k">⌘C</code>) → press <b>⌥⇧S</b> → paste the distilled English spec (<code class="k">⌘V</code>).</p>
 <h3 id="shortcuts">Keyboard Shortcuts (macOS &amp; Windows)</h3>
 <table>
 <thead><tr><th>Action</th><th>macOS</th><th>Windows / Linux</th><th>Notes</th></tr></thead>
 <tbody>
-<tr><td><b>Chromium Extension</b> (distill composer)</td><td><code>Option + Shift + S</code> (<code>⌥⇧S</code>)</td><td><code>Alt + Shift + S</code></td><td>Change keyboard shortcut at <code>chrome://extensions/shortcuts</code> (or <code>brave://extensions/shortcuts</code>)</td></tr>
-<tr><td><b>Menu-Bar Hotkey</b> (<code>SuddHotkey.app</code>)</td><td><code>Option + Shift + S</code> (<code>⌥⇧S</code>)</td><td>Not built yet</td><td>macOS only; works in any desktop app or website</td></tr>
-<tr><td><b>Copy text</b> (before hotkey)</td><td><code>⌘C</code></td><td><code>Ctrl + C</code></td><td>—</td></tr>
-<tr><td><b>Paste distilled English</b> (or backup)</td><td><code>⌘V</code></td><td><code>Ctrl + V</code></td><td>Extension always copies distilled text to clipboard as fallback</td></tr>
+<tr><td><b>Chromium Extension</b> (distill composer)</td><td><code class="k">Option + Shift + S</code> (<code class="k">⌥⇧S</code>)</td><td><code class="k">Alt + Shift + S</code></td><td>Change keyboard shortcut at <code class="k">chrome://extensions/shortcuts</code> (or <code class="k">brave://extensions/shortcuts</code>)</td></tr>
+<tr><td><b>Menu-Bar Hotkey</b> (<code class="k">SuddHotkey.app</code>)</td><td><code class="k">Option + Shift + S</code> (<code class="k">⌥⇧S</code>)</td><td>Not built yet</td><td>macOS only; works in any desktop app or website</td></tr>
+<tr><td><b>Copy text</b> (before hotkey)</td><td><code class="k">⌘C</code></td><td><code class="k">Ctrl + C</code></td><td>—</td></tr>
+<tr><td><b>Paste distilled English</b> (or backup)</td><td><code class="k">⌘V</code></td><td><code class="k">Ctrl + V</code></td><td>Extension always copies distilled text to clipboard as fallback</td></tr>
 </tbody>
 </table>
 <h3 id="agents-md">Project Rules (AGENTS.md)</h3>
-<p>Want your AI coding agent (Claude Code, <code>agy</code>, Codex, OpenCode, Cursor) to keep the same honest platform limits and layout conventions when working on <code>sudd-skill</code>? Place <code>AGENTS.md</code> in the repository root:</p>
+<p>Want your AI coding agent (Claude Code, <code class="k">agy</code>, Codex, OpenCode, Cursor) to keep the same honest platform limits and layout conventions when working on <code class="k">sudd-skill</code>? Place <code class="k">AGENTS.md</code> in the repository root:</p>
 <p style="margin-top:12px"><a href="assets/downloads/AGENTS.md" download style="display:inline-block;padding:9px 18px;border-radius:999px;background:var(--y);color:#000;font:700 14px var(--disp);text-decoration:none">Download AGENTS.md</a> &nbsp;·&nbsp; <a href="assets/downloads/sudd-extension.zip" download>Download sudd-extension.zip</a> &nbsp;·&nbsp; <a href="assets/downloads/APP_PROMPT.md" download>Download APP_PROMPT.md</a></p>
 <div class="markdown-heading"><h2 id="troubleshooting">Troubleshooting</h2><a id="user-content-troubleshooting" class="anchor" aria-label="Permalink: Troubleshooting" href="#troubleshooting"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <table>
@@ -812,22 +866,22 @@ python3 <span class="pl-k">~</span>/.claude/skills/sudd/scripts/distill.py --upd
 <tbody>
 <tr>
 <td>
-<code>/sudd</code> does not appear</td>
-<td>Restart the CLI, then run <code>npx sudd-skill --doctor</code>
+<code class="k">/sudd</code> does not appear</td>
+<td>Restart the CLI, then run <code class="k">npx sudd-skill --doctor</code>
 </td>
 </tr>
 <tr>
 <td>The installer asked no questions</td>
-<td>Run it in a normal terminal, or pass options such as <code>--level=L2</code>
+<td>Run it in a normal terminal, or pass options such as <code class="k">--level=L2</code>
 </td>
 </tr>
 <tr>
 <td>A model is "no longer available"</td>
-<td>Update, then check <code>translate_model</code> in the settings file</td>
+<td>Update, then check <code class="k">translate_model</code> in the settings file</td>
 </tr>
 <tr>
 <td>One message should skip sudd</td>
-<td>Start it with <code>raw:</code>
+<td>Start it with <code class="k">raw:</code>
 </td>
 </tr>
 </tbody>

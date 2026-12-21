@@ -119,6 +119,31 @@ Windows PowerShell:
 Remove-Item -Recurse -Force "$HOME\.sudd","$HOME\.claude\skills\sudd","$HOME\.gemini\config\skills\sudd","$HOME\.agents\skills\sudd","$HOME\.config\opencode\skills\sudd","$HOME\.codex\skills\sudd","$HOME\.jcode\skills\sudd","$HOME\.qwen\skills\sudd","$HOME\.dsh\skills\sudd","$HOME\.glm\skills\sudd","$HOME\.kimi\skills\sudd","$HOME\.trae\skills\sudd","$env:APPDATA\DeepSeek Harness\skills\sudd" -ErrorAction SilentlyContinue
 ```
 
+## Start here: how to type a command
+
+sudd has no menu where you pick 1 or 2. Every screen and every chore is **a word you type**. Find the row that matches what you want:
+
+| I want to | Type this | Tokens |
+|---|---|---|
+| See settings, usage or stats | `/sudd status`, `/sudd config`, `/sudd usage`, `/sudd tools`, `/sudd stats` | 0 (hook on) |
+| Find or list files, search code, zip | a normal sentence that contains the **trigger word** `in folder`, e.g. `find function login in folder` | 0 |
+| Commit or push | `commit เลย`, `push เลย`, `commit push เลย` | 0 |
+| Run the same from a terminal | `python3 ~/.claude/skills/sudd/scripts/distill.py --status` | 0 |
+| Anything else | just type it, in any language | normal |
+
+The tabs on the status screen (`Status  Config  Usage  Tools  Stats`) are labels, not buttons. To open one, type its name after `/sudd`, for example `/sudd config`.
+
+**What is a Word-trigger?** A word inside your sentence (default `in folder` or `ในโฟลเดอร์`) that tells sudd: do this chore on your machine, do not call the model. Full list of chores: [Word-trigger](#word-trigger-file-and-web-dev-chores-that-cost-no-tokens). Git words: [commit and push](#git-words). Slash commands: [Commands in chat](#commands-in-chat).
+
+| Type | Result |
+|---|---|
+| `list todo in folder` | every `TODO` / `FIXME` line |
+| `find function login in folder` | where `login` is defined |
+| `zip src in folder` | a new `src.zip`, never overwrites |
+| `files older than 30 days in folder` | a report only, sudd never deletes |
+
+Add your own trigger word with `/sudd trigger add "<word>"`, see them with `/sudd trigger list`. A delete command such as `!rm <folder>` does not exist on purpose: sudd only reports, you delete files yourself.
+
 ## Commands in chat
 
 ```text
@@ -186,7 +211,39 @@ Anything else with a trigger word (for example "which image shows a red hat in f
 
 Limits: regex on one line at a time, so tags split over several lines and class names built in code (`"btn-" + type`) are missed. Results are capped at 50 lines; files over 2 MB and non-text files are skipped. It never deletes or moves anything.
 
-**Adding a chore** (see `CONTRIBUTING.md`): write `fn(m, text, cwd) -> str` in `skills/sudd/scripts/distill.py` and add one `(regex, fn)` row to `CHORES`.
+**Adding a chore** (see `CONTRIBUTING.md`):
+
+1. Write `fn(m, text, cwd) -> str` in `skills/sudd/scripts/distill.py`
+2. Add one `(regex, fn)` row to `CHORES`
+
+### Git words: `commit เลย`, `push เลย`, `commit push เลย`
+
+Type one of these as the whole prompt to commit or push with zero tokens, through the skill (`distill.py`). The main model never sees it.
+
+| Type | What it does |
+|---|---|
+| `commit เลย` | commits the staged files only |
+| `push เลย` | commits the staged files (if any), then pushes |
+| `commit push เลย` | commits the staged files, then pushes |
+
+**How to use it in the terminal**
+
+1. Open Claude Code in the project folder (`claude`)
+2. Stage the files you want yourself, for example `git add index.html style.css`
+3. Type `commit เลย`, `push เลย` or `commit push เลย` and press Enter
+
+![commit เลย](assets/shots/trigger-commit.webp)
+
+![commit push เลย](assets/shots/trigger-commit-push.webp)
+
+![push เลย](assets/shots/trigger-push.webp)
+
+**Good to know**
+- It never stages files. With nothing staged, `commit เลย` says so and stops
+- The commit message is built from the staged file names, for example `chore: update 2 files (index.html, style.css)`, because no model runs here. For your own message use `/sudd commit <msg>`
+- The whole prompt must match. `push เลยนะ` does not trigger and goes to the model as usual (costs tokens)
+- If you edited your trigger list, add the words with `/sudd trigger add "push เลย"` (new installs get them by default)
+- Other tools can call the skill directly: `printf '%s' 'push เลย' | python3 <skill_dir>/scripts/distill.py --word-trigger`
 
 ## Terminal commands
 
@@ -318,6 +375,15 @@ Because desktop and web chat apps have no pre-submit hook, the only way to genui
 cd hotkey && ./build.sh && open build/SuddHotkey.app
 ```
 Copy text (`⌘C`) → press **`⌥⇧S`** → paste the distilled English spec (`⌘V`). No accessibility permission required.
+
+### Keyboard Shortcuts (macOS & Windows)
+
+| Action | macOS | Windows / Linux | Notes |
+|---|---|---|---|
+| **Chromium Extension** (distill composer) | `Option + Shift + S` (`⌥⇧S`) | `Alt + Shift + S` | Change shortcut at `chrome://extensions/shortcuts` (or `brave://extensions/shortcuts`) |
+| **Menu-Bar Hotkey** (`SuddHotkey.app`) | `Option + Shift + S` (`⌥⇧S`) | Not built yet | macOS only; works in any desktop app or website |
+| **Copy text** (before hotkey) | `⌘C` | `Ctrl + C` | — |
+| **Paste distilled English** (or clipboard backup) | `⌘V` | `Ctrl + V` | Backup copy is always written by extension |
 
 ### Project Rules (`AGENTS.md`)
 
