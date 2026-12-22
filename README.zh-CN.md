@@ -172,6 +172,10 @@ npx sudd-skill --only=claude,agy,gemini,opencode,jcode,qwen,dsh,glm,kimi  # 指�
 
 **早期基准测试 (小样本)：** 英文回答比泰文回答少用 24%–50% 的主模型输出 token。只有当小模型便宜得多时，翻译回来才划算。在你自己测过之前请保持关闭。表格与局限： [`bench/thai-output/RESULTS.md`](bench/thai-output/RESULTS.md)
 
+### 实验性：向主模型发送简短英文（本地代理，仅 Claude Code）
+
+`python3 ~/.claude/skills/sudd/scripts/sudd_proxy.py run claude` 会在 127.0.0.1 启动本地代理，只把最新一条提示改写为简短英文再发给 API，之前的轮次按字节原样重放，使提示缓存保持有效。出错时发送原文。仅用 `claude -p` 测试过；不支持 agy 和 Codex。实测数字：一次 Claude Code 请求约 98k 输入 token（skills、工具、上下文），所以改写只能节省几十个 token。除您已在使用的 Anthropic API 外，不会向任何地方发送内容。
+
 ### 其他提供商
 
 `distill.py` 不需要任何 Python 包。用 `/sudd provider <name>` 选择提供商：

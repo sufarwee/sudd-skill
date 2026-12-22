@@ -172,6 +172,10 @@ Haiku 할당량을 아끼려면 `agy` CLI를 통한 Gemini 4 Hydrogen를 선택�
 
 **초기 벤치마크 (작은 표본):** 영어 답변은 태국어 답변보다 메인 모델 출력 토큰이 24~50% 적었습니다. 다시 번역하는 단계는 작은 모델이 훨씬 저렴할 때만 이득입니다. 직접 측정하기 전까지는 꺼 두세요. 표와 한계: [`bench/thai-output/RESULTS.md`](bench/thai-output/RESULTS.md)
 
+### 실험적: 메인 모델에 짧은 영어 보내기 (로컬 프록시, Claude Code 전용)
+
+`python3 ~/.claude/skills/sudd/scripts/sudd_proxy.py run claude` 는 127.0.0.1 에 로컬 프록시를 띄워 최신 프롬프트만 짧은 영어로 바꿔 API 로 보내고, 이전 턴은 바이트 단위로 동일하게 재전송해 프롬프트 캐시를 유지합니다. 오류가 나면 원문을 보냅니다. `claude -p` 로만 테스트했으며 agy 와 Codex 는 지원하지 않습니다. 실제 수치: Claude Code 요청 한 번은 입력 약 98k 토큰(skills, 도구, 컨텍스트)이라 다시 쓰기로 줄어드는 것은 수십 토큰에 불과합니다. 이미 쓰는 Anthropic API 외에는 아무것도 전송하지 않습니다.
+
 ### 기타 프로바이더
 
 `distill.py`는 Python 패키지가 필요 없습니다. `/sudd provider <name>`으로 프로바이더를 선택하세요.

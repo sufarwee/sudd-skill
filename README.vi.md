@@ -172,6 +172,10 @@ Khi tắt (mặc định), model chính trả lời bằng ngôn ngữ của b�
 
 **Benchmark ban đầu (mẫu nhỏ):** câu trả lời tiếng Anh dùng ít token đầu ra của mô hình chính hơn 24–50% so với tiếng Thái. Dịch ngược chỉ có lợi khi mô hình nhỏ rẻ hơn nhiều. Hãy để tắt cho đến khi bạn tự đo. Bảng và giới hạn: [`bench/thai-output/RESULTS.md`](bench/thai-output/RESULTS.md)
 
+### Thử nghiệm: gửi tiếng Anh ngắn cho model chính (proxy cục bộ, chỉ Claude Code)
+
+`python3 ~/.claude/skills/sudd/scripts/sudd_proxy.py run claude` chạy một proxy cục bộ tại 127.0.0.1, chỉ viết lại prompt mới nhất thành tiếng Anh ngắn trước khi tới API, và phát lại các lượt cũ giống hệt từng byte để prompt cache còn hợp lệ. Khi có lỗi, văn bản gốc được gửi đi. Chỉ thử với `claude -p`; agy và Codex không được hỗ trợ. Số liệu thật: một yêu cầu Claude Code khoảng 98k token đầu vào (skills, công cụ, ngữ cảnh), nên việc viết lại chỉ tiết kiệm vài chục token. Không gửi gì ngoài API Anthropic bạn đã dùng.
+
 ### Nhà cung cấp khác
 
 `distill.py` không cần gói Python nào. Chọn nhà cung cấp bằng `/sudd provider <name>`:

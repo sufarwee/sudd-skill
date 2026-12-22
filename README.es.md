@@ -172,6 +172,10 @@ La longitud de la respuesta se configura aparte del nivel de entrada: `/sudd out
 
 **Benchmark inicial (muestra pequeña):** las respuestas en inglés usaron entre 24 % y 50 % menos tokens de salida del modelo principal que en tailandés. Volver a traducir solo compensa si el modelo pequeño es mucho más barato. Déjalo desactivado hasta medirlo en tu uso. Tablas y límites: [`bench/thai-output/RESULTS.md`](bench/thai-output/RESULTS.md)
 
+### Experimental: enviar inglés corto al modelo principal (proxy local, solo Claude Code)
+
+`python3 ~/.claude/skills/sudd/scripts/sudd_proxy.py run claude` inicia un proxy local en 127.0.0.1, reescribe solo el último prompt a inglés corto antes de que llegue a la API y reenvía los turnos anteriores idénticos byte a byte para que la caché de prompts siga siendo válida. Ante cualquier error envía el original. Probado solo con `claude -p`; agy y Codex no están soportados. Cifras reales: una petición de Claude Code son unos 98k tokens de entrada (skills, herramientas, contexto), así que la reescritura ahorra apenas decenas de tokens. No se envía nada salvo a la API de Anthropic que ya usas.
+
 ### Otros proveedores
 
 `distill.py` no necesita paquetes de Python. Elige un proveedor con `/sudd provider <name>`:

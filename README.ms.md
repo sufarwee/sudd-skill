@@ -172,6 +172,10 @@ Panjang balasan ditetapkan berasingan daripada tahap input: `/sudd output level 
 
 **Penanda aras awal (sampel kecil):** jawapan bahasa Inggeris menggunakan 24–50% token output model utama yang lebih sedikit berbanding bahasa Thai. Menterjemah semula hanya berbaloi jika model kecil jauh lebih murah. Biarkan dimatikan sehingga anda mengukurnya sendiri. Jadual dan had: [`bench/thai-output/RESULTS.md`](bench/thai-output/RESULTS.md)
 
+### Eksperimen: hantar bahasa Inggeris ringkas kepada model utama (proksi tempatan, Claude Code sahaja)
+
+`python3 ~/.claude/skills/sudd/scripts/sudd_proxy.py run claude` memulakan proksi tempatan di 127.0.0.1, menulis semula hanya prompt terkini kepada bahasa Inggeris ringkas sebelum sampai ke API, dan memainkan semula giliran lama sama bait demi bait supaya prompt cache kekal sah. Jika berlaku ralat, teks asal dihantar. Hanya diuji dengan `claude -p`; agy dan Codex tidak disokong. Angka sebenar: satu permintaan Claude Code lebih kurang 98k token input (skills, alat, konteks), jadi penulisan semula hanya menjimatkan puluhan token. Tiada apa-apa dihantar selain ke API Anthropic yang sudah anda guna.
+
 ### Penyedia lain
 
 `distill.py` tidak memerlukan pakej Python. Pilih penyedia dengan `/sudd provider <name>`:
