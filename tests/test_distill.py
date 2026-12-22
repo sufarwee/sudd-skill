@@ -44,6 +44,24 @@ class DistillTests(unittest.TestCase):
             os.environ["HOME"] = self._orig_home
         self.tmp_home.cleanup()
 
+    def test_hook_toggle_covers_codex_and_qwen_only_when_installed(self):
+        home = self.tmp_home.name
+        self.mod.toggle_hook(True)
+        self.assertFalse(os.path.exists(os.path.join(home, ".codex", "hooks.json")))  # no Codex skill: untouched
+        for cli, hooks_file in ((".codex", "hooks.json"), (".qwen", "settings.json")):
+            os.makedirs(os.path.join(home, cli, "skills", "sudd", "scripts"))
+            open(os.path.join(home, cli, "skills", "sudd", "scripts", "prompt_hook.py"), "w").close()
+        self.mod.toggle_hook(True)
+        self.mod.toggle_hook(True)  # idempotent
+        for cli, hooks_file in ((".codex", "hooks.json"), (".qwen", "settings.json")):
+            with open(os.path.join(home, cli, hooks_file), encoding="utf-8") as f:
+                groups = json.load(f)["hooks"]["UserPromptSubmit"]
+            self.assertEqual(len(groups), 1)
+            self.assertIn(cli, groups[0]["hooks"][0]["command"])
+        self.mod.toggle_hook(False)
+        with open(os.path.join(home, ".codex", "hooks.json"), encoding="utf-8") as f:
+            self.assertNotIn("UserPromptSubmit", json.load(f)["hooks"])
+
     def test_status_screen_is_one_screen_and_needs_no_stats(self):
         r = self._run_cli(["--status"], cfg={"level": "L2", "provider": "agy"})
         self.assertEqual(r.returncode, 0)

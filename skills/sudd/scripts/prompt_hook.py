@@ -23,6 +23,18 @@ if os.environ.get("SUDD_SWARM_WORKER") == "1" and prompt.isascii():
 script = os.path.join(os.path.dirname(os.path.abspath(__file__)), "distill.py")
 
 
+# Thai git words (whole prompt, spaces optional): handled by distill.py with no model call, never stages files
+_gw = re.sub("[\u200b\u200c\u200d\ufeff]", "", prompt)
+if re.fullmatch(r"\s*(?:/sudd\s+)?(commit\s*push|commit|push)\s*เลย\s*", _gw, re.I):
+    try:
+        t = subprocess.run([sys.executable, script, "--word-trigger"], input=re.sub(r"^\s*/sudd\s+", "", _gw, flags=re.I), capture_output=True, text=True,
+                           timeout=110, cwd=hook_in.get("cwd") or None)
+        if t.returncode == 0 and t.stdout.strip():
+            sys.stdout.buffer.write((json.dumps({"decision": "block", "reason": "sudd:\n" + t.stdout.strip()}) + "\n").encode("utf-8"))
+            sys.exit(0)
+    except (OSError, subprocess.SubprocessError):
+        pass  # fail open
+
 # zero-token exact-match git push/commit in Claude Code hook (shell=False, no auto-stage, never matches prose)
 git_cmd = re.match(r"^/sudd\s+(push|commit)\b(?:\s+(.*))?$", prompt, re.I | re.S)
 if git_cmd:
@@ -50,6 +62,18 @@ if git_cmd:
         sys.exit(0)
     except (OSError, subprocess.SubprocessError):
         pass  # fail open: the main model handles it
+
+# /sudd trigger list|add|rm (aliases: wordtrigger, word-trigger): config only, no model
+trig = re.match(r"^/sudd\s+(?:word-?)?triggers?\b\s*(.*)$", prompt, re.I | re.S)
+if trig:
+    try:
+        t = subprocess.run([sys.executable, script, "--trigger"] + (trig.group(1).split() or ["list"]), capture_output=True, text=True, timeout=20, stdin=subprocess.DEVNULL)
+        out = (t.stdout or t.stderr).strip()
+        if out:
+            sys.stdout.buffer.write((json.dumps({"decision": "block", "reason": out}) + "\n").encode("utf-8"))
+            sys.exit(0)
+    except (OSError, subprocess.SubprocessError):
+        pass  # fail open: the skill answers it
 
 # read-only sudd screens need no model: run them here and show the output
 TABS = {"status": "--plain", "usage": "usage", "stat": "stats", "stats": "stats", "tools": "tools", "sources": "tools", "config": "config", "setting": "config", "settings": "config"}
@@ -92,18 +116,6 @@ def trigger_words():
         words = None
     return words if isinstance(words, list) else ["ในโฟลเดอร์", "in folder"]
 
-
-# Thai git words (whole prompt, spaces optional): handled by distill.py with no model call, never stages files
-_gw = re.sub("[\u200b\u200c\u200d\ufeff]", "", prompt)
-if re.fullmatch(r"\s*(commit\s*push|commit|push)\s*เลย\s*", _gw, re.I):
-    try:
-        t = subprocess.run([sys.executable, script, "--word-trigger"], input=_gw, capture_output=True, text=True,
-                           timeout=110, cwd=hook_in.get("cwd") or None)
-        if t.returncode == 0 and t.stdout.strip():
-            sys.stdout.buffer.write((json.dumps({"decision": "block", "reason": "sudd:\n" + t.stdout.strip()}) + "\n").encode("utf-8"))
-            sys.exit(0)
-    except (OSError, subprocess.SubprocessError):
-        pass  # fail open
 
 # word-trigger: the lite model does the file chore and the prompt is blocked, so the main model and its prompt cache are never touched
 if any(isinstance(w, str) and w and w.lower() in prompt.lower() for w in trigger_words()):
@@ -171,6 +183,13 @@ if prompt.isascii():
         sys.exit(0)
 else:
     cfg = load_hook_config()
+    if os.environ.get("SUDD_PROXY"):
+        # sudd_proxy.py rewrites this prompt to short English before the API sees it: do not translate twice, keep only the short output rule
+        out_lvl = str(cfg.get("output_level", "L1")).strip().upper()
+        if out_lvl in EN_OUTPUT_DIRECTIVES and not prompt.lower().startswith("/sudd"):
+            out = {"hookSpecificOutput": {"hookEventName": "UserPromptSubmit", "additionalContext": EN_OUTPUT_DIRECTIVES[out_lvl]}}
+            sys.stdout.buffer.write((json.dumps(out, ensure_ascii=False) + "\n").encode("utf-8"))
+        sys.exit(0)
     min_chars = int(cfg.get("min_chars", 0) or 0)
     if min_chars > 0 and len(prompt) < min_chars:
         sys.exit(0)

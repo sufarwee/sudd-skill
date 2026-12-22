@@ -205,6 +205,10 @@ output token ของโมเดลเรือธงแพงกว่า inp
 | **แพ็กเกจ Subscription** (Pro/Max/CLI) | **รุ่นกลาง / เล็ก** | โมเดลเล็กในค่าย | ปิดไว้ (**OFF** *ค่าเริ่มต้น*) | ไม่ค่อยคุ้มกับเวลาที่เพิ่ม |
 | **External Lite Model (ถูกมาก/ฟรี)** | **รุ่นบนสุด / Flagship และรุ่นกลาง** | Cloudflare Workers AI (ฟรี), GLM Flash (ฟรี), Qwen Flash, DeepSeek, Ollama | แนะนำให้เปิด (**ON** `/sudd output on`) | **ถูกลง ~35–55%** (ยืดโควตารุ่นแพงได้ ~1.5×–2×) |
 
+### ทดลอง: ส่งอังกฤษสั้นให้โมเดลหลัก (proxy ในเครื่อง, เฉพาะ Claude Code)
+
+`python3 ~/.claude/skills/sudd/scripts/sudd_proxy.py run claude` เปิด proxy ที่ 127.0.0.1 แปลเฉพาะพรอมต์ล่าสุดเป็นอังกฤษสั้นก่อนถึง API และส่งเทิร์นเก่าซ้ำแบบเหมือนเดิมทุกไบต์ เพื่อไม่ทำลาย prompt cache ถ้าผิดพลาดจะส่งข้อความเดิม ทดสอบกับ `claude -p` เท่านั้น ไม่รองรับ agy และ Codex ตัวเลขจริง: คำขอ Claude Code หนึ่งครั้งประมาณ 98k input token (skills, tools, บริบท) การแปลพรอมต์จึงประหยัดแค่หลักสิบ token ซึ่งน้อยมาก ไม่ส่งข้อมูลไปที่อื่นนอกจาก Anthropic API ที่ใช้อยู่แล้ว
+
 ### ผู้ให้บริการอื่น
 
 `distill.py` ไม่ต้องใช้ Python package ใดๆ เลือกผู้ให้บริการด้วย `/sudd provider <name>`:
@@ -371,6 +375,40 @@ sudd ไม่มีเมนูให้เลือกเลข 1 หรือ
 - คำสั่งอื่นใดที่ไม่อยู่ในตาราง
 
 ถ้าต้องการงานเหล่านี้ พิมพ์เป็นประโยคปกติ (โมเดลหลักทำให้ เสีย token และขออนุญาตคุณ) หรือรันใน terminal ด้วย `!<คำสั่ง>`
+
+### วิธีเพิ่มหรือสร้าง word trigger ใหม่
+
+**ก. เพิ่มคำ trigger (ไม่ต้องเขียนโค้ด ใช้เวลา 1 นาที)**
+
+1. เลือกวลีสั้นๆ ที่ไม่ซ้ำกับคำของงาน (ห้ามใช้ `zip`, `unzip`, `mkdir`, `move`, `git status`) เช่น `in project`
+2. พิมพ์ `/sudd trigger add "in project"` (ใน Claude Code ทำงานแบบ 0 token ใช้ `/sudd wordtrigger add ...` ก็ได้)
+3. ตรวจด้วย `/sudd trigger list` จะแสดงคำทั้งหมด คำ git และงานทั้งหมด
+4. ใช้ในประโยค: `list todo in project`
+5. ลบเมื่อไรก็ได้: `/sudd trigger rm "in project"`
+
+ใช้ได้ตั้งแต่ prompt ถัดไปทันที ไม่ต้อง restart หรือติดตั้งใหม่ รายการถูกเก็บใน `~/.sudd/config.json` และ `/sudd update` ไม่ลบทิ้ง
+
+คำ trigger แค่สลับ prompt ไปเส้นทางในเครื่อง ส่วนที่ทำได้จริงถูกกำหนดโดยงาน (chore) ถ้าอยากสอน sudd งานใหม่ ให้สร้าง chore (ข้อ ข)
+
+**ข. สร้าง chore ใหม่ (เขียนโค้ด สำหรับนักพัฒนา)**
+
+1. เปิด `skills/sudd/scripts/distill.py` เขียนฟังก์ชัน `fn(m, text, cwd) -> str` (ดูแบบอย่างจาก `_mkdir` หรือ `_mv`)
+2. เพิ่มแถว `(regex, fn)` ใน `CHORES` ตัวแรกที่ตรงชนะ จึงวางกฎเฉพาะก่อนกฎทั่วไป ตั้งชื่อสิ่งที่ค้นหาเป็น `(?P<n>...)`
+3. ทำให้ปลอดภัย: อยู่ในโฟลเดอร์ปัจจุบัน (`_is_within`), ห้ามลบหรือทับ, จำกัดความยาวผลลัพธ์, ถ้าไม่แน่ใจให้ return `None`
+4. เพิ่ม prompt และบรรทัดที่คาดหวังใน `test_web_dev_chores` ที่ `tests/test_plugin_hook.py` แล้วรัน `python3 -m unittest discover -s tests`
+5. copy สคริปต์ไปที่ `~/.claude/skills/sudd/scripts/` ใช้ได้ตั้งแต่ prompt ถัดไปทันที ไม่ต้อง restart เพราะ hook เริ่มโปรเซสใหม่ทุกครั้งที่ส่ง prompt
+
+```python
+def _hello(m, text, cwd):
+    return f"hello {m.group('n')}"
+
+# ใน CHORES ก่อนกฎทั่วไป:
+(r"(?:^|\s)hello\s+(?P<n>\w+)", _hello),
+```
+
+**ต้อง restart เมื่อไร?** เฉพาะตอนเปิด hook ครั้งแรก (`/sudd hook on`) เพราะ Claude Code อ่านค่า hook ตอนเริ่ม session ให้เปิด session ใหม่ครั้งเดียว ส่วนการเพิ่มคำหรือแก้ chore ไม่ต้อง restart **คำเตือน:** `/sudd update` หรือการติดตั้งใหม่จะเขียนสคริปต์ทับ chore ที่เขียนไว้เฉพาะใน `~/.claude/skills/sudd/scripts/` จะหาย ให้เก็บไว้ใน repo (ส่ง pull request) แล้วติดตั้งจาก repo
+
+จากนั้น `hello world in folder` จะตอบ `hello world` โดยไม่เรียกโมเดล ใช้ได้เช่นกัน: `/sudd commit push เลย` และ `/sudd wordtrigger list` (รับคำนำหน้า `/sudd`)
 
 ## วิธีใช้
 

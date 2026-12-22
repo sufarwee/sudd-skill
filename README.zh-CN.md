@@ -316,6 +316,36 @@ Remove-Item -Recurse -Force "$HOME\.sudd","$HOME\.claude\skills\sudd","$HOME\.ge
 0 token 做不到：删除、覆盖、自定义消息提交（用 `/sudd commit <msg>`）、`git worktree`、创建/删除分支、`stash`、`reset`、`rebase`，以及表中没有的一切。请用普通句子提出（消耗 token），或在终端用 `!<命令>` 执行。
 
 <!-- sudd-v1.17-sync -->
+### 如何添加或创建新的 word trigger
+
+**A. 添加触发词(无需代码,1 分钟)**
+
+1. 选一个不是 chore 词的短语(不要用 `zip`、`unzip`、`mkdir`、`move`、`git status`)。例如:`in project`
+2. 运行 `/sudd trigger add "in project"`(在 Claude Code 中 0 token;`/sudd wordtrigger add ...` 也可以)
+3. 检查:`/sudd trigger list` 会列出所有词、git 词和所有 chore
+4. 在句子中使用:`list todo in project`
+5. 随时删除:`/sudd trigger rm "in project"`
+
+下一条提示词起立即生效:无需重启或重装。列表保存在 `~/.sudd/config.json`,`/sudd update` 会保留它。
+
+触发词只是把提示词切换到本地路径。能做什么由 chore 决定。要让 sudd 学会新任务,请创建 chore(B)。
+
+**B. 创建新的 chore(代码,面向开发者)**
+
+1. 打开 `skills/sudd/scripts/distill.py`,编写函数 `fn(m, text, cwd) -> str`(参考 `_mkdir` 或 `_mv`)
+2. 在 `CHORES` 中添加一行 `(regex, fn)`。第一个匹配者优先,所以具体规则放在通用规则之前。把要查找的内容命名为 `(?P<n>...)`
+3. 保持安全:只在 `cwd` 内(`_is_within`),绝不删除或覆盖,限制输出长度,拿不准就返回 `None`
+4. 在 `tests/test_plugin_hook.py` 的 `test_web_dev_chores` 中加入提示词和期望输出,然后运行 `python3 -m unittest discover -s tests`
+5. 把脚本复制到 `~/.claude/skills/sudd/scripts/`。无需重启,下一条提示词即生效:hook 每次提示词都会启动新进程
+
+```python
+def _hello(m, text, cwd):
+    return f"hello {m.group('n')}"
+
+# in CHORES, before the general rules:
+(r"(?:^|\s)hello\s+(?P<n>\w+)", _hello),
+```
+
 ## 桌面应用与 Web (v1.17.0)
 
 - **0-token Git（仅 Claude Code hook 100%）：** `/sudd push`（或精确匹配 `git push`）和 `/sudd commit <msg>`（仅提交已 stage 的改动，不自动 add）。`agy` 与桌面应用不支持。

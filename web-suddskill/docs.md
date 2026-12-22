@@ -162,7 +162,7 @@ Add your own trigger word with `/sudd trigger add "<word>"`, see them with `/sud
 /sudd stats daily|weekly|monthly  # Savings by day / week / month
 /sudd reset               # Clear stats and history (backup kept)
 /sudd statusline on|off   # Show or hide the status bar (Claude Code, agy, Qwen CLI)
-/sudd hook on|off         # Auto-distill and count every non-English prompt (Claude Code only; open a new session)
+/sudd hook on|off         # Auto-distill and count every non-English prompt (Claude Code, Codex, Qwen CLI; open a new session)
 raw: <prompt>                  # Bypass sudd for a single message
 /sudd lang auto|th         # Set the source language
 /sudd status               # Settings: provider, lite models, status bar, hook
@@ -281,6 +281,54 @@ Each 0-token task is fixed Python in `CHORES`. sudd never builds a shell command
 - any command that is not in a table
 
 For those, type the request as normal text (the main model runs it, costs tokens, and asks your permission) or run it in the terminal with `!<command>`.
+
+### How to add or create a new word trigger
+
+**A. Add a trigger word (no code, 1 minute)**
+
+1. Pick a short phrase that is not a chore word (not `zip`, `unzip`, `mkdir`, `move`, `git status`). Example: `in project`
+2. Run `/sudd trigger add "in project"` (in Claude Code this runs at 0 tokens; `/sudd wordtrigger add ...` works too)
+3. Check it: `/sudd trigger list` shows every word, the git words and all chores
+4. Use it in a sentence: `list todo in project`
+5. Remove it any time: `/sudd trigger rm "in project"`
+
+It works on the very next prompt: no restart, no reinstall. The list is saved in `~/.sudd/config.json`, and `/sudd update` keeps it.
+
+A trigger word only switches a prompt to the local path. What it can do is decided by the chores. To teach sudd a new task, create a chore (B).
+
+**B. Create a new chore (code, for developers)**
+
+1. Open `skills/sudd/scripts/distill.py` and write a function `fn(m, text, cwd) -> str` (model it on `_mkdir` or `_mv`)
+2. Add one `(regex, fn)` row to `CHORES`. The first match wins, so put specific rules before general ones. Name the thing you look up `(?P<n>...)`
+3. Keep it safe: stay inside `cwd` (`_is_within`), never delete or overwrite, cap the output, return `None` when unsure
+4. Add the prompt and expected line to `test_web_dev_chores` in `tests/test_plugin_hook.py`, then run `python3 -m unittest discover -s tests`
+5. Copy the scripts to `~/.claude/skills/sudd/scripts/`. It works on the very next prompt, no restart: the hook starts a fresh process for every prompt
+
+```python
+def _hello(m, text, cwd):
+    return f"hello {m.group('n')}"
+
+# in CHORES, before the general rules:
+(r"(?:^|\s)hello\s+(?P<n>\w+)", _hello),
+```
+
+**When do I need to restart?** Only when you turn the hook on for the first time (`/sudd hook on`): Claude Code reads hook settings at session start, so open a new session once. Adding a word and editing a chore need no restart. **Warning:** `/sudd update` or a reinstall replaces the scripts, so a chore you wrote only in `~/.claude/skills/sudd/scripts/` is lost. Keep it in the repo (send a pull request) and install from there.
+
+Then `hello world in folder` answers `hello world` with no model call. Also working: `/sudd commit push เลย` and `/sudd wordtrigger list` (the `/sudd` prefix is accepted).
+
+## Experimental: send the main model short English (local proxy)
+
+A hook cannot replace your prompt, so a normal Thai prompt still reaches the main model as written. The proxy can: it sits between Claude Code and the API, turns your newest non-English message into short English with the small model, and forwards everything else untouched.
+
+```bash
+python3 ~/.claude/skills/sudd/scripts/sudd_proxy.py run claude     # starts the proxy, runs Claude Code through it, stops it on exit
+```
+
+- Tested with Claude Code only (subscription login works, streaming works). agy and Codex are not tested.
+- Binds `127.0.0.1` only, forwards to `api.anthropic.com` only, logs lengths and token counts, never text or headers (`~/.sudd/proxy.log`). On any error the original message is sent.
+- Earlier turns are replayed from `~/.sudd/proxy-cache.json`, so the conversation prefix stays identical and the API prompt cache keeps working.
+- Costs about 5 to 9 seconds of small-model time on each new prompt. Prompts shorter than 12 characters, starting with `/` or `raw:` are left alone.
+- Honest size of the saving: one Claude Code request on the author's machine was about 98,000 input tokens (260 KB), mostly skills, tools and context. A Thai prompt turned into English saves tens of tokens of that. Use it to test, not as a big saving.
 
 ## Terminal commands
 

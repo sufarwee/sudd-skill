@@ -284,7 +284,7 @@ svg.mark{display:inline-block;width:.95em;height:1.34em;vertical-align:-.28em;ma
 /sudd stats daily|weekly|monthly  # Savings by day / week / month
 /sudd reset               # Clear stats and history (backup kept)
 /sudd statusline on|off   # Show or hide the status bar (Claude Code, agy, Qwen CLI)
-/sudd hook on|off         # Auto-distill and count every non-English prompt (Claude Code only; open a new session)
+/sudd hook on|off         # Auto-distill and count every non-English prompt (Claude Code, Codex, Qwen CLI; open a new session)
 raw: &lt;prompt&gt;                  # Bypass sudd for a single message
 /sudd lang auto|th         # Set the source language
 /sudd status               # Settings: provider, lite models, status bar, hook
@@ -468,6 +468,32 @@ raw: &lt;prompt&gt;                  # Bypass sudd for a single message
 <p>Each 0-token task is fixed Python in <code class="k">CHORES</code>. sudd never builds a shell command from your sentence (that would allow command injection), so a task works only if it is in the tables above. These are not available:</p>
 <ul><li>delete files or folders (sudd only reports, for example <code class="k">files older than 30 days in folder</code>)</li><li>overwrite an existing file or folder, or move anything outside the current folder</li><li>commit with your own message through a word (use <code class="k">/sudd commit &lt;msg&gt;</code>)</li><li><code class="k">git worktree</code>, create or delete a branch, <code class="k">git stash</code>, <code class="k">git reset</code>, <code class="k">git rebase</code></li><li>any command that is not in a table</li></ul>
 <p>For those, type the request as normal text (the main model runs it, costs tokens, and asks your permission) or run it in the terminal with <code class="k">!&lt;command&gt;</code>.</p>
+<h3 id="add-trigger">How to add or create a new word trigger</h3>
+<p><strong>A. Add a trigger word (no code, 1 minute)</strong></p>
+<ol><li>Pick a short phrase that is not a chore word (not <code class="k">zip</code>, <code class="k">unzip</code>, <code class="k">mkdir</code>, <code class="k">move</code>, <code class="k">git status</code>). Example: <code class="k">in project</code></li><li>Run <code class="k">/sudd trigger add "in project"</code> (in Claude Code this runs at 0 tokens; <code class="k">/sudd wordtrigger add ...</code> works too)</li><li>Check it: <code class="k">/sudd trigger list</code> shows every word, the git words and all chores</li><li>Use it in a sentence: <code class="k">list todo in project</code></li><li>Remove it any time: <code class="k">/sudd trigger rm "in project"</code></li></ol>
+<p>It works on the very next prompt: no restart, no reinstall. The list is saved in <code>~/.sudd/config.json</code>, and <code class="k">/sudd update</code> keeps it.</p>
+<p>A trigger word only switches a prompt to the local path. What it can do is decided by the chores. To teach sudd a new task, create a chore (B).</p>
+<p><strong>B. Create a new chore (code, for developers)</strong></p>
+<ol><li>Open <code class="k">skills/sudd/scripts/distill.py</code> and write a function <code class="k">fn(m, text, cwd) -&gt; str</code> (model it on <code class="k">_mkdir</code> or <code class="k">_mv</code>)</li><li>Add one <code class="k">(regex, fn)</code> row to <code class="k">CHORES</code>. The first match wins, so put specific rules before general ones. Name the thing you look up <code class="k">(?P&lt;n&gt;...)</code></li><li>Keep it safe: stay inside <code class="k">cwd</code> (<code class="k">_is_within</code>), never delete or overwrite, cap the output, return <code class="k">None</code> when unsure</li><li>Add the prompt and expected line to <code class="k">test_web_dev_chores</code> in <code class="k">tests/test_plugin_hook.py</code>, then run <code>python3 -m unittest discover -s tests</code></li><li>Copy the scripts to <code class="k">~/.claude/skills/sudd/scripts/</code>. It works on the very next prompt, no restart: the hook starts a fresh process for every prompt</li></ol>
+<pre><code>def _hello(m, text, cwd):
+    return f"hello {m.group('n')}"
+
+# in CHORES, before the general rules:
+(r"(?:^|\s)hello\s+(?P&lt;n&gt;\w+)", _hello),</code></pre>
+<p><strong>When do I need to restart?</strong> Only when you turn the hook on for the first time (<code class="k">/sudd hook on</code>): Claude Code reads hook settings at session start, so open a new session once. Adding a word and editing a chore need no restart. <strong>Warning:</strong> <code class="k">/sudd update</code> or a reinstall replaces the scripts, so a chore you wrote only in <code>~/.claude/skills/sudd/scripts/</code> is lost. Keep it in the repo (send a pull request) and install from there.</p>
+<p>Then <code class="k">hello world in folder</code> answers <code class="k">hello world</code> with no model call. Also working: <code class="k">/sudd commit push เลย</code> and <code class="k">/sudd wordtrigger list</code> (the <code class="k">/sudd</code> prefix is accepted).</p>
+<div class="markdown-heading"><h2 id="proxy">Experimental: send the main model short English (local proxy)</h2></div>
+<p>A hook cannot replace your prompt, so a normal Thai prompt still reaches the main model as written. The proxy can: it sits between Claude Code and the API, turns your newest non-English message into short English with the small model, and forwards everything else untouched.</p>
+<pre><code>
+python3 ~/.claude/skills/sudd/scripts/sudd_proxy.py run claude     # starts the proxy, runs Claude Code through it, stops it on exit
+</code></pre>
+<ul>
+<li>Tested with Claude Code only (subscription login works, streaming works). agy and Codex are not tested.</li>
+<li>Binds <code>127.0.0.1</code> only, forwards to <code>api.anthropic.com</code> only, logs lengths and token counts, never text or headers (<code>~/.sudd/proxy.log</code>). On any error the original message is sent.</li>
+<li>Earlier turns are replayed from <code>~/.sudd/proxy-cache.json</code>, so the conversation prefix stays identical and the API prompt cache keeps working.</li>
+<li>Costs about 5 to 9 seconds of small-model time on each new prompt. Prompts shorter than 12 characters, starting with <code>/</code> or <code>raw:</code> are left alone.</li>
+<li>Honest size of the saving: one Claude Code request on the author's machine was about 98,000 input tokens (260 KB), mostly skills, tools and context. A Thai prompt turned into English saves tens of tokens of that. Use it to test, not as a big saving.</li>
+</ul>
 <div class="markdown-heading"><h2 id="terminal-commands">Terminal commands</h2><a id="user-content-terminal-commands" class="anchor" aria-label="Permalink: Terminal commands" href="#terminal-commands"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <div class="highlight highlight-source-shell"><pre>python3 <span class="pl-k">~</span>/.claude/skills/sudd/scripts/distill.py -h                      <span class="pl-c"><span class="pl-c">#</span> Help</span>
 python3 <span class="pl-k">~</span>/.claude/skills/sudd/scripts/distill.py -v                      <span class="pl-c"><span class="pl-c">#</span> Version</span>

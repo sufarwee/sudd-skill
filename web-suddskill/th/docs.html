@@ -668,6 +668,32 @@ python3 <span class="pl-k">~</span>/.claude/skills/sudd/scripts/distill.py --pro
 <p>งาน 0 token ทุกอย่างเป็นโค้ด Python ตายตัวใน <code class="k">CHORES</code> sudd ไม่สร้างคำสั่ง shell จากประโยคของคุณ (เสี่ยง command injection) ดังนั้นทำได้เฉพาะงานที่อยู่ในตารางด้านบน สิ่งเหล่านี้ไม่มี:</p>
 <ul><li>ลบไฟล์หรือโฟลเดอร์ (sudd รายงานอย่างเดียว เช่น <code class="k">files older than 30 days in folder</code>)</li><li>ทับไฟล์หรือโฟลเดอร์ที่มีอยู่ หรือย้ายออกนอกโฟลเดอร์ปัจจุบัน</li><li>commit พร้อมข้อความที่เขียนเอง ผ่านคำ trigger (ใช้ <code class="k">/sudd commit &lt;msg&gt;</code>)</li><li><code class="k">git worktree</code>, สร้างหรือลบ branch, <code class="k">git stash</code>, <code class="k">git reset</code>, <code class="k">git rebase</code></li><li>คำสั่งอื่นใดที่ไม่อยู่ในตาราง</li></ul>
 <p>ถ้าต้องการงานเหล่านี้ พิมพ์เป็นประโยคปกติ (โมเดลหลักทำให้ เสีย token และขออนุญาตคุณ) หรือรันใน terminal ด้วย <code class="k">!&lt;คำสั่ง&gt;</code></p>
+<h3 id="add-trigger">วิธีเพิ่มหรือสร้าง word trigger ใหม่</h3>
+<p><strong>ก. เพิ่มคำ trigger (ไม่ต้องเขียนโค้ด ใช้เวลา 1 นาที)</strong></p>
+<ol><li>เลือกวลีสั้นๆ ที่ไม่ซ้ำกับคำของงาน (ห้ามใช้ <code class="k">zip</code>, <code class="k">unzip</code>, <code class="k">mkdir</code>, <code class="k">move</code>, <code class="k">git status</code>) เช่น <code class="k">in project</code></li><li>พิมพ์ <code class="k">/sudd trigger add "in project"</code> (ใน Claude Code ทำงานแบบ 0 token ใช้ <code class="k">/sudd wordtrigger add ...</code> ก็ได้)</li><li>ตรวจด้วย <code class="k">/sudd trigger list</code> จะแสดงคำทั้งหมด คำ git และงานทั้งหมด</li><li>ใช้ในประโยค: <code class="k">list todo in project</code></li><li>ลบเมื่อไรก็ได้: <code class="k">/sudd trigger rm "in project"</code></li></ol>
+<p>ใช้ได้ตั้งแต่ prompt ถัดไปทันที ไม่ต้อง restart หรือติดตั้งใหม่ รายการถูกเก็บใน <code>~/.sudd/config.json</code> และ <code class="k">/sudd update</code> ไม่ลบทิ้ง</p>
+<p>คำ trigger แค่สลับ prompt ไปเส้นทางในเครื่อง ส่วนที่ทำได้จริงถูกกำหนดโดยงาน (chore) ถ้าอยากสอน sudd งานใหม่ ให้สร้าง chore (ข้อ ข)</p>
+<p><strong>ข. สร้าง chore ใหม่ (เขียนโค้ด สำหรับนักพัฒนา)</strong></p>
+<ol><li>เปิด <code class="k">skills/sudd/scripts/distill.py</code> เขียนฟังก์ชัน <code class="k">fn(m, text, cwd) -&gt; str</code> (ดูแบบอย่างจาก <code class="k">_mkdir</code> หรือ <code class="k">_mv</code>)</li><li>เพิ่มแถว <code class="k">(regex, fn)</code> ใน <code class="k">CHORES</code> ตัวแรกที่ตรงชนะ จึงวางกฎเฉพาะก่อนกฎทั่วไป ตั้งชื่อสิ่งที่ค้นหาเป็น <code class="k">(?P&lt;n&gt;...)</code></li><li>ทำให้ปลอดภัย: อยู่ในโฟลเดอร์ปัจจุบัน (<code class="k">_is_within</code>), ห้ามลบหรือทับ, จำกัดความยาวผลลัพธ์, ถ้าไม่แน่ใจให้ return <code class="k">None</code></li><li>เพิ่ม prompt และบรรทัดที่คาดหวังใน <code class="k">test_web_dev_chores</code> ที่ <code class="k">tests/test_plugin_hook.py</code> แล้วรัน <code>python3 -m unittest discover -s tests</code></li><li>copy สคริปต์ไปที่ <code class="k">~/.claude/skills/sudd/scripts/</code> ใช้ได้ตั้งแต่ prompt ถัดไปทันที ไม่ต้อง restart เพราะ hook เริ่มโปรเซสใหม่ทุกครั้งที่ส่ง prompt</li></ol>
+<pre><code>def _hello(m, text, cwd):
+    return f"hello {m.group('n')}"
+
+# ใน CHORES ก่อนกฎทั่วไป:
+(r"(?:^|\s)hello\s+(?P&lt;n&gt;\w+)", _hello),</code></pre>
+<p><strong>ต้อง restart เมื่อไร?</strong> เฉพาะตอนเปิด hook ครั้งแรก (<code class="k">/sudd hook on</code>) เพราะ Claude Code อ่านค่า hook ตอนเริ่ม session ให้เปิด session ใหม่ครั้งเดียว ส่วนการเพิ่มคำหรือแก้ chore ไม่ต้อง restart <strong>คำเตือน:</strong> <code class="k">/sudd update</code> หรือการติดตั้งใหม่จะเขียนสคริปต์ทับ chore ที่เขียนไว้เฉพาะใน <code>~/.claude/skills/sudd/scripts/</code> จะหาย ให้เก็บไว้ใน repo (ส่ง pull request) แล้วติดตั้งจาก repo</p>
+<p>จากนั้น <code class="k">hello world in folder</code> จะตอบ <code class="k">hello world</code> โดยไม่เรียกโมเดล ใช้ได้เช่นกัน: <code class="k">/sudd commit push เลย</code> และ <code class="k">/sudd wordtrigger list</code> (รับคำนำหน้า <code class="k">/sudd</code>)</p>
+<div class="markdown-heading"><h2 id="proxy">ทดลอง: ส่งอังกฤษสั้นให้โมเดลหลัก (proxy ในเครื่อง)</h2></div>
+<p>hook แทนที่พรอมต์ของคุณไม่ได้ พรอมต์ไทยปกติจึงยังถึงโมเดลหลักตามที่พิมพ์ proxy ทำได้: อยู่ระหว่าง Claude Code กับ API แปลข้อความที่ไม่ใช่อังกฤษล่าสุดเป็นอังกฤษสั้นด้วยโมเดลเล็ก ส่วนอื่นส่งต่อตามเดิม</p>
+<pre><code>
+python3 ~/.claude/skills/sudd/scripts/sudd_proxy.py run claude     # เปิด proxy รัน Claude Code ผ่านมัน แล้วปิดเมื่อออก
+</code></pre>
+<ul>
+<li>ทดสอบกับ Claude Code เท่านั้น (ล็อกอินแบบสมัครสมาชิกและ streaming ใช้ได้) agy และ Codex ยังไม่ได้ทดสอบ</li>
+<li>ผูกที่ <code>127.0.0.1</code> เท่านั้น ส่งต่อไป <code>api.anthropic.com</code> เท่านั้น บันทึกเฉพาะความยาวและจำนวน token ไม่บันทึกข้อความหรือ header (<code>~/.sudd/proxy.log</code>) ถ้าผิดพลาดจะส่งข้อความเดิม</li>
+<li>เทิร์นก่อนหน้าใช้ข้อความเดิมจาก <code>~/.sudd/proxy-cache.json</code> ส่วนหน้าของบทสนทนาจึงเหมือนเดิมและ cache ของ API ยังใช้ได้</li>
+<li>เสียเวลาโมเดลเล็กราว 5 ถึง 9 วินาทีต่อพรอมต์ใหม่ พรอมต์ที่สั้นกว่า 12 ตัวอักษร ขึ้นต้นด้วย <code>/</code> หรือ <code>raw:</code> จะไม่ถูกแตะ</li>
+<li>ขนาดการประหยัดจริง: คำขอหนึ่งครั้งของ Claude Code บนเครื่องผู้เขียนประมาณ 98,000 input token (260 KB) ส่วนใหญ่คือ skills, tools และบริบท พรอมต์ไทยที่แปลเป็นอังกฤษประหยัดได้หลักสิบ token ใช้เพื่อทดลอง ไม่ใช่ตัวประหยัดใหญ่</li>
+</ul>
 <div class="markdown-heading"><h2 id="s5-20811">วิธีใช้</h2><a id="user-content-วิธีใช้" class="anchor" aria-label="Permalink: วิธีใช้" href="#วิธีใช้"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <div class="markdown-heading"><h3 id="s6-21045">ระดับการย่อ (ค่าเริ่มต้น <code class="k">L1</code>)</h3><a id="user-content-ระดับการย่อ-ค่าเริ่มต้น-l1" class="anchor" aria-label="Permalink: ระดับการย่อ (ค่าเริ่มต้น L1)" href="#ระดับการย่อ-ค่าเริ่มต้น-l1"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <table>

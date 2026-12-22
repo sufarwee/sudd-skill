@@ -234,6 +234,10 @@ What it means:
 
 Limits: tiny sample, single runs, thinking tokens vary a lot, short chat questions only (not long agent sessions). Alibaba Cloud (Qwen) is not measured yet. Full tables, setup and raw data: [`bench/thai-output/RESULTS.md`](bench/thai-output/RESULTS.md).
 
+### Experimental: send the main model short English (local proxy, Claude Code only)
+
+`python3 ~/.claude/skills/sudd/scripts/sudd_proxy.py run claude` starts a local proxy on 127.0.0.1, rewrites only the newest prompt to short English before it reaches the API, and replays older turns byte-identical so the prompt cache stays valid. It fails open (any error sends the original). Tested with `claude -p` only; agy and Codex are not supported. Honest numbers: one Claude Code request is about 98k input tokens (skills, tools, context), so the prompt rewrite saves tens of tokens, which is negligible. Nothing is sent anywhere except the Anthropic API you already use.
+
 ### Other providers
 
 `distill.py` needs no Python packages. Pick a provider with `/sudd provider <name>`:
@@ -376,6 +380,40 @@ Each 0-token task is fixed Python in `CHORES`. sudd never builds a shell command
 
 For those, type the request as normal text (the main model runs it, costs tokens, and asks your permission) or run it in the terminal with `!<command>`.
 
+### How to add or create a new word trigger
+
+**A. Add a trigger word (no code, 1 minute)**
+
+1. Pick a short phrase that is not a chore word (not `zip`, `unzip`, `mkdir`, `move`, `git status`). Example: `in project`
+2. Run `/sudd trigger add "in project"` (in Claude Code this runs at 0 tokens; `/sudd wordtrigger add ...` works too)
+3. Check it: `/sudd trigger list` shows every word, the git words and all chores
+4. Use it in a sentence: `list todo in project`
+5. Remove it any time: `/sudd trigger rm "in project"`
+
+It works on the very next prompt: no restart, no reinstall. The list is saved in `~/.sudd/config.json`, and `/sudd update` keeps it.
+
+A trigger word only switches a prompt to the local path. What it can do is decided by the chores. To teach sudd a new task, create a chore (B).
+
+**B. Create a new chore (code, for developers)**
+
+1. Open `skills/sudd/scripts/distill.py` and write a function `fn(m, text, cwd) -> str` (model it on `_mkdir` or `_mv`)
+2. Add one `(regex, fn)` row to `CHORES`. The first match wins, so put specific rules before general ones. Name the thing you look up `(?P<n>...)`
+3. Keep it safe: stay inside `cwd` (`_is_within`), never delete or overwrite, cap the output, return `None` when unsure
+4. Add the prompt and expected line to `test_web_dev_chores` in `tests/test_plugin_hook.py`, then run `python3 -m unittest discover -s tests`
+5. Copy the scripts to `~/.claude/skills/sudd/scripts/`. It works on the very next prompt, no restart: the hook starts a fresh process for every prompt
+
+```python
+def _hello(m, text, cwd):
+    return f"hello {m.group('n')}"
+
+# in CHORES, before the general rules:
+(r"(?:^|\s)hello\s+(?P<n>\w+)", _hello),
+```
+
+**When do I need to restart?** Only when you turn the hook on for the first time (`/sudd hook on`): Claude Code reads hook settings at session start, so open a new session once. Adding a word and editing a chore need no restart. **Warning:** `/sudd update` or a reinstall replaces the scripts, so a chore you wrote only in `~/.claude/skills/sudd/scripts/` is lost. Keep it in the repo (send a pull request) and install from there.
+
+Then `hello world in folder` answers `hello world` with no model call. Also working: `/sudd commit push เลย` and `/sudd wordtrigger list` (the `/sudd` prefix is accepted).
+
 ## How to Use
 
 ### Compression Levels (`L1` Default)
@@ -412,7 +450,7 @@ For those, type the request as normal text (the main model runs it, costs tokens
 /sudd stats daily|weekly|monthly  # Savings by day / week / month
 /sudd reset               # Clear stats and history (backup kept)
 /sudd statusline on|off   # Show or hide the status bar (Claude Code, agy, Qwen CLI)
-/sudd hook on|off         # Auto-distill and count every non-English prompt (Claude Code only; open a new session)
+/sudd hook on|off         # Auto-distill and count every non-English prompt (Claude Code, Codex, Qwen CLI; open a new session)
 raw: <prompt>                  # Bypass sudd for a single message
 ```
 

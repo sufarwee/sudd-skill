@@ -1180,42 +1180,60 @@ def _toggle_statusline_one(label, path, keys, skill_dirs, turn_on):
     return True
 
 
-def toggle_hook(turn_on):
-    """Add or remove the sudd UserPromptSubmit hook in Claude Code's settings.json; other hooks stay untouched."""
-    path = os.path.expanduser("~/.claude/settings.json")
+HOOK_TARGETS = [  # (label, hooks file, skill dir holding prompt_hook.py); same JSON shape in both CLIs
+    ("Claude Code", "~/.claude/settings.json", "~/.claude/skills/sudd"),
+    ("Codex", "~/.codex/hooks.json", "~/.codex/skills/sudd"),
+    ("Qwen CLI", "~/.qwen/settings.json", "~/.qwen/skills/sudd"),
+]
+
+
+def _toggle_hook_file(label, path, skill_dir, turn_on):
+    """Add or remove the sudd UserPromptSubmit hook in one CLI's hooks file; other hooks stay untouched. Returns False on failure."""
+    path = os.path.expanduser(path)
+    script = os.path.join(os.path.expanduser(skill_dir), "scripts", "prompt_hook.py")
     try:
         with open(path, encoding="utf-8") as f:
             settings = json.load(f)
     except FileNotFoundError:
         settings = {}
     except (OSError, ValueError):
-        print(f"Cannot read {path}; fix it first. Nothing changed.", file=sys.stderr)
-        sys.exit(1)
+        print(f"{label}: cannot read {path}; fix it first. Nothing changed.", file=sys.stderr)
+        return False
     groups = settings.setdefault("hooks", {}).setdefault("UserPromptSubmit", [])
     has = lambda g: any("prompt_hook.py" in h.get("command", "") for h in g.get("hooks", []))
-    script = os.path.join(os.path.dirname(_statusline_cmd(STATUSLINE_TARGETS[0][3]).split()[1]), "prompt_hook.py")
     desired_cmd = f"python3 {script}"
     has_exact = lambda g: any(h.get("command") == desired_cmd for h in g.get("hooks", []))
     if turn_on and any(has_exact(g) for g in groups):
-        print("Hook is already on.")
-        return
+        print(f"{label}: hook is already on.")
+        return True
     if not turn_on and not any(has(g) for g in groups):
-        print("Hook is already off.")
-        return
+        print(f"{label}: hook is already off.")
+        return True
     if os.path.exists(path):
         shutil.copy2(path, path + ".bak-sudd")
+    groups[:] = [g for g in groups if not has(g)]
     if turn_on:
-        groups[:] = [g for g in groups if not has(g)]
         groups.append({"hooks": [{"type": "command", "command": desired_cmd, "timeout": 120}]})
-    else:
-        groups[:] = [g for g in groups if not has(g)]
-        if not groups:
-            del settings["hooks"]["UserPromptSubmit"]
+    elif not groups:
+        del settings["hooks"]["UserPromptSubmit"]
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8") as f:
         json.dump(settings, f, indent=2, ensure_ascii=False)
         f.write("\n")
-    print("Hook " + ("on" if turn_on else "off") + ". Open a new Claude Code session to apply. Backup: settings.json.bak-sudd")
+    note = "Open a new session to apply." + (" Codex asks you to trust the hook on first start." if label == "Codex" and turn_on else "")
+    print(f"{label}: hook " + ("on" if turn_on else "off") + f". {note} Backup: {os.path.basename(path)}.bak-sudd")
+    return True
+
+
+def toggle_hook(turn_on):
+    """Hook on/off for Claude Code always; for Codex and Qwen CLI only when their sudd skill is installed."""
+    ok = True
+    for label, path, skill_dir in HOOK_TARGETS:
+        if label != "Claude Code" and not os.path.isfile(os.path.join(os.path.expanduser(skill_dir), "scripts", "prompt_hook.py")):
+            continue
+        ok = _toggle_hook_file(label, path, skill_dir, turn_on) and ok
+    if not ok:
+        sys.exit(1)
 
 
 def toggle_statusline(turn_on):
@@ -1251,7 +1269,7 @@ def show_help():
         "  distill.py --commands                      List every /sudd command, most-used first\n"
         "  distill.py --status                        Status screen. In a real terminal: interactive tabs (Tab/Shift+Tab, arrows, q); piped: summary. --status config|usage|stats|--plain\n"
         "  distill.py -log | --log                    Show recent distill history\n"
-        "  distill.py --hook [on|off]                 Auto-distill non-English prompts and count stats on every prompt (Claude Code hook)\n"
+        "  distill.py --hook [on|off]                 Auto-distill non-English prompts and count stats on every prompt (Claude Code, Codex, Qwen CLI hook)\n"
         "  distill.py --trigger [list|add <word>|rm <word>]  Words that send a file chore to the lite model and skip the main model\n"
         "  distill.py --trigger [list|add <word>|rm <word>]  Words that send a file chore to the lite model and skip the main model\n"
         "  distill.py --commit [--dry-run]            1-line conventional commit message from staged diff or stdin\n"
@@ -1798,7 +1816,7 @@ def _git_thai_words(prompt, cwd):
     """Whole-prompt Thai git words: 'commit เลย' = commit staged | 'push เลย' / 'commit push เลย' = commit staged (if any), then push.
     Never stages files. Returns text, or None when the prompt is anything else."""
     prompt = re.sub(r"[\u200b\u200c\u200d\ufeff]", "", prompt)  # zero-width chars some keyboards insert
-    m = re.fullmatch(r"\s*(commit\s*push|commit|push)\s*เลย\s*", prompt, re.I)
+    m = re.fullmatch(r"\s*(?:/sudd\s+)?(commit\s*push|commit|push)\s*เลย\s*", prompt, re.I)
     if not m:
         return None
     word = re.sub(r"\s+", " ", m.group(1).lower())
@@ -1936,7 +1954,8 @@ def run_word_trigger(cfg, prompt):
 def manage_triggers(cfg, args):
     words = cfg.get("word_triggers")
     words = list(DEFAULT_WORD_TRIGGERS if not isinstance(words, list) else words)
-    action, word = (args[0] if args else "list"), " ".join(args[1:]).strip()
+    action, word = (args[0] if args else "list").lower(), " ".join(args[1:]).strip()
+    action = {"show": "list", "ls": "list", "remove": "rm", "del": "rm", "delete": "rm"}.get(action, action)
     if action in ("add", "rm") and not word:
         print("Usage: distill.py --trigger list|add <word>|rm <word>", file=sys.stderr)
         sys.exit(1)
@@ -1951,6 +1970,20 @@ def manage_triggers(cfg, args):
         cfg["word_triggers"] = words
         save_config(cfg)
     print("sudd word triggers: " + (", ".join(words) or "(none, off)"))
+    if action == "list":
+        print("""
+Git words (type as the whole prompt, spaces optional, never start with "/"):
+  commit เลย        commit the staged files
+  push เลย          commit staged files (if any), then push
+  commit push เลย   commit, then push
+Chores (put a trigger word such as "in folder" in the sentence):
+  git status | git diff | git log short | git branch | git push (exact)
+  new folder X | move A to B | zip X | unzip X.zip
+  find file/class/function/component/route/env/event/package/meta/css class/id | who imports X
+  list todo | list files | recent | largest | how many files | older than N days | all .css | img without alt
+Not available at 0 tokens: delete, overwrite, custom-message commit (use /sudd commit <msg>), worktree, branch create/delete, stash, reset, rebase.
+Manage: /sudd trigger add "<word>" | /sudd trigger rm "<word>"   (do not add a word equal to a chore word such as zip)
+Docs: web-suddskill/docs.html#default-triggers""")
 
 
 # agy 1.5 dropped these short names; existing configs still use them

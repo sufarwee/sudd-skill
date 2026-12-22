@@ -316,6 +316,36 @@ Nouveau : `move demo to demo2 in folder` / `ย้าย demo ไป demo2 ใ�
 Impossible à 0 token : supprimer, écraser, commit avec message perso (`/sudd commit <msg>`), `git worktree`, créer/supprimer une branche, `stash`, `reset`, `rebase` et tout ce qui n'est pas dans les tableaux. Écrivez-le normalement (coûte des tokens) ou lancez-le dans le terminal avec `!<commande>`.
 
 <!-- sudd-v1.17-sync -->
+### Comment ajouter ou créer un nouveau word trigger
+
+**A. Ajouter un mot trigger (sans code, 1 minute)**
+
+1. Choisissez une courte expression qui n'est pas un mot de chore (pas `zip`, `unzip`, `mkdir`, `move`, `git status`). Exemple : `in project`
+2. Lancez `/sudd trigger add "in project"` (dans Claude Code : 0 token ; `/sudd wordtrigger add ...` marche aussi)
+3. Vérifiez : `/sudd trigger list` affiche tous les mots, les mots git et tous les chores
+4. Utilisez-le dans une phrase : `list todo in project`
+5. Retirez-le quand vous voulez : `/sudd trigger rm "in project"`
+
+Effet dès le prochain prompt : ni redémarrage ni réinstallation. La liste est enregistrée dans `~/.sudd/config.json` et `/sudd update` la conserve.
+
+Un mot trigger bascule seulement le prompt vers la voie locale. Ce qu'il peut faire dépend des chores. Pour apprendre une nouvelle tâche, créez un chore (B).
+
+**B. Créer un nouveau chore (code, pour développeurs)**
+
+1. Ouvrez `skills/sudd/scripts/distill.py` et écrivez une fonction `fn(m, text, cwd) -> str` (modèle : `_mkdir` ou `_mv`)
+2. Ajoutez une ligne `(regex, fn)` à `CHORES`. La première correspondance gagne : règles spécifiques avant les générales. Nommez ce que vous cherchez `(?P<n>...)`
+3. Restez sûr : dans `cwd` (`_is_within`), ne supprimez ni n'écrasez jamais, limitez la sortie, renvoyez `None` dans le doute
+4. Ajoutez le prompt et la ligne attendue à `test_web_dev_chores` dans `tests/test_plugin_hook.py`, puis lancez `python3 -m unittest discover -s tests`
+5. Copiez les scripts vers `~/.claude/skills/sudd/scripts/`. Effet au prompt suivant sans redémarrage : le hook lance un nouveau processus à chaque prompt
+
+```python
+def _hello(m, text, cwd):
+    return f"hello {m.group('n')}"
+
+# in CHORES, before the general rules:
+(r"(?:^|\s)hello\s+(?P<n>\w+)", _hello),
+```
+
 ## Applications de bureau & Web (v1.17.0)
 
 - **Git 0-token (hook Claude Code 100% uniquement) :** `/sudd push` (ou `git push` exact) et `/sudd commit <msg>` (fichiers stagés uniquement, pas d'auto-add). Indisponible dans `agy` ou les apps bureau.

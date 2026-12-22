@@ -390,6 +390,36 @@ Remove-Item -Recurse -Force "$HOME\.sudd","$HOME\.claude\skills\sudd","$HOME\.ge
 غير ممكن بصفر رموز: الحذف، الكتابة فوق الملفات، commit برسالة خاصة (`/sudd commit <msg>`)، `git worktree`، إنشاء/حذف فرع، `stash` و`reset` و`rebase`، وكل ما ليس في الجداول. اكتب الطلب عاديًا (يستهلك رموزًا) أو نفّذه في الطرفية بـ `!<أمر>`.
 
 <!-- sudd-v1.17-sync -->
+### كيفية إضافة word trigger جديد أو إنشاؤه
+
+**أ. إضافة كلمة trigger (بلا كود، دقيقة واحدة)**
+
+1. اختر عبارة قصيرة ليست كلمة chore (ليست `zip` ولا `unzip` ولا `mkdir` ولا `move` ولا `git status`). مثال: `in project`
+2. نفّذ `/sudd trigger add "in project"` (في Claude Code يعمل بـ 0 توكن، و`/sudd wordtrigger add ...` يعمل أيضاً)
+3. تحقق: `/sudd trigger list` يعرض كل الكلمات وكلمات git وكل chore
+4. استخدمها في جملة: `list todo in project`
+5. احذفها متى شئت: `/sudd trigger rm "in project"`
+
+تعمل من الأمر التالي مباشرة: بلا إعادة تشغيل ولا إعادة تثبيت. تُحفظ القائمة في `~/.sudd/config.json` ويحتفظ بها `/sudd update`.
+
+كلمة trigger تحوّل الأمر إلى المسار المحلي فقط. ما يمكن تنفيذه تحدده الـ chores. لتعليم sudd مهمة جديدة أنشئ chore (ب).
+
+**ب. إنشاء chore جديد (كود، للمطورين)**
+
+1. افتح `skills/sudd/scripts/distill.py` واكتب دالة `fn(m, text, cwd) -> str` (على غرار `_mkdir` أو `_mv`)
+2. أضف سطراً `(regex, fn)` إلى `CHORES`. أول تطابق يفوز، فضع القواعد المحددة قبل العامة. سمِّ المطلوب `(?P<n>...)`
+3. حافظ على الأمان: داخل `cwd` فقط (`_is_within`)، لا حذف ولا استبدال، حدّد طول المخرجات، وأعد `None` عند الشك
+4. أضف الأمر والسطر المتوقع إلى `test_web_dev_chores` في `tests/test_plugin_hook.py` ثم شغّل `python3 -m unittest discover -s tests`
+5. انسخ السكربتات إلى `~/.claude/skills/sudd/scripts/`. يعمل من الأمر التالي بلا إعادة تشغيل: الـ hook يبدأ عملية جديدة لكل أمر
+
+```python
+def _hello(m, text, cwd):
+    return f"hello {m.group('n')}"
+
+# in CHORES, before the general rules:
+(r"(?:^|\s)hello\s+(?P<n>\w+)", _hello),
+```
+
 ## تطبيقات سطح المكتب والويب (v1.17.0)
 
 - **أوامر Git بلا توكن (خطاف Claude Code 100% فقط):** `/sudd push` (أو `git push` مطابق تماماً) و `/sudd commit <msg>` (للملفات المُضافة بـ `git add` فقط). لا تعمل في `agy` أو تطبيقات سطح المكتب.

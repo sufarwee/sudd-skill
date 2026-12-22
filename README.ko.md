@@ -316,6 +316,36 @@ Remove-Item -Recurse -Force "$HOME\.sudd","$HOME\.claude\skills\sudd","$HOME\.ge
 토큰 0으로 불가능한 것: 삭제, 덮어쓰기, 직접 쓴 메시지로 커밋(`/sudd commit <msg>`), `git worktree`, 브랜치 생성/삭제, `stash`, `reset`, `rebase`, 표에 없는 모든 것. 일반 문장으로 요청하거나(토큰 소모) 터미널에서 `!<명령>`으로 실행하세요.
 
 <!-- sudd-v1.17-sync -->
+### 새 word trigger 추가·생성 방법
+
+**A. 트리거 단어 추가 (코드 없이 1분)**
+
+1. chore 단어가 아닌 짧은 문구를 고릅니다(`zip`, `unzip`, `mkdir`, `move`, `git status` 제외). 예: `in project`
+2. `/sudd trigger add "in project"`를 실행합니다(Claude Code에서는 0 토큰, `/sudd wordtrigger add ...`도 가능)
+3. 확인: `/sudd trigger list`가 모든 단어, git 단어, 모든 chore를 보여 줍니다
+4. 문장에서 사용: `list todo in project`
+5. 언제든 삭제: `/sudd trigger rm "in project"`
+
+다음 프롬프트부터 바로 적용됩니다. 재시작이나 재설치가 필요 없습니다. 목록은 `~/.sudd/config.json`에 저장되며 `/sudd update`로도 유지됩니다.
+
+트리거 단어는 프롬프트를 로컬 경로로 전환할 뿐입니다. 할 수 있는 일은 chore가 정합니다. 새 작업을 가르치려면 chore를 만드세요(B).
+
+**B. 새 chore 만들기 (코드, 개발자용)**
+
+1. `skills/sudd/scripts/distill.py`를 열고 함수 `fn(m, text, cwd) -> str`를 작성합니다(`_mkdir` 또는 `_mv` 참고)
+2. `CHORES`에 `(regex, fn)` 한 줄을 추가합니다. 처음 일치하는 것이 우선이므로 구체적인 규칙을 일반 규칙보다 앞에 둡니다. 찾는 대상은 `(?P<n>...)`로 이름 붙입니다
+3. 안전하게: `cwd` 안에서만(`_is_within`), 삭제·덮어쓰기 금지, 출력 길이 제한, 불확실하면 `None` 반환
+4. `tests/test_plugin_hook.py`의 `test_web_dev_chores`에 프롬프트와 기대 출력을 추가하고 `python3 -m unittest discover -s tests`를 실행합니다
+5. 스크립트를 `~/.claude/skills/sudd/scripts/`에 복사합니다. 재시작 없이 다음 프롬프트부터 적용됩니다(hook은 프롬프트마다 새 프로세스를 시작합니다)
+
+```python
+def _hello(m, text, cwd):
+    return f"hello {m.group('n')}"
+
+# in CHORES, before the general rules:
+(r"(?:^|\s)hello\s+(?P<n>\w+)", _hello),
+```
+
 ## 데스크톱 앱 & 웹 (v1.17.0)
 
 - **0토큰 Git (Claude Code hook 100% 전용):** `/sudd push` (또는 정확한 `git push`) 및 `/sudd commit <msg>` (staged 파일만 커밋, auto-add 없음). `agy` 및 데스크톱 앱 미지원.

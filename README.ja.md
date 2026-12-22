@@ -316,6 +316,36 @@ Remove-Item -Recurse -Force "$HOME\.sudd","$HOME\.claude\skills\sudd","$HOME\.ge
 トークン0でできないこと: 削除、上書き、独自メッセージでのコミット（`/sudd commit <msg>`）、`git worktree`、ブランチの作成/削除、`stash`、`reset`、`rebase`、表にない全て。通常の文で頼む（トークン消費）か、ターミナルで `!<コマンド>` を実行してください。
 
 <!-- sudd-v1.17-sync -->
+### 新しいワードトリガーの追加・作成方法
+
+**A. トリガー語を追加する(コード不要・1分)**
+
+1. chore の語ではない短いフレーズを選びます(`zip`、`unzip`、`mkdir`、`move`、`git status` は不可)。例: `in project`
+2. `/sudd trigger add "in project"` を実行します(Claude Code では 0 トークン。`/sudd wordtrigger add ...` も可)
+3. 確認: `/sudd trigger list` で全ての語、git ワード、全 chore を表示します
+4. 文中で使います: `list todo in project`
+5. いつでも削除できます: `/sudd trigger rm "in project"`
+
+次のプロンプトからすぐ有効です。再起動も再インストールも不要です。リストは `~/.sudd/config.json` に保存され、`/sudd update` でも保持されます。
+
+トリガー語はプロンプトをローカル経路に切り替えるだけです。できることは chore が決めます。新しいタスクを教えるには chore を作ります(B)。
+
+**B. 新しい chore を作る(コード・開発者向け)**
+
+1. `skills/sudd/scripts/distill.py` を開き、関数 `fn(m, text, cwd) -> str` を書きます(`_mkdir` か `_mv` を手本に)
+2. `CHORES` に `(regex, fn)` を1行追加します。最初に一致したものが優先なので、具体的なルールを一般的なものより前に置きます。探す対象は `(?P<n>...)` と名付けます
+3. 安全に保ちます: `cwd` の中だけ(`_is_within`)、削除や上書きは禁止、出力を制限、迷ったら `None` を返す
+4. `tests/test_plugin_hook.py` の `test_web_dev_chores` にプロンプトと期待する行を追加し、`python3 -m unittest discover -s tests` を実行します
+5. スクリプトを `~/.claude/skills/sudd/scripts/` にコピーします。再起動なしで次のプロンプトから有効です(hook はプロンプトごとに新しいプロセスを起動します)
+
+```python
+def _hello(m, text, cwd):
+    return f"hello {m.group('n')}"
+
+# in CHORES, before the general rules:
+(r"(?:^|\s)hello\s+(?P<n>\w+)", _hello),
+```
+
 ## デスクトップアプリ & Web (v1.17.0)
 
 - **0トークン Git（Claude Code hook 100% のみ）:** `/sudd push`（または完全一致 `git push`）と `/sudd commit <msg>`（stage 済みのみ、auto-add なし）。`agy` やデスクトップアプリでは非対応。

@@ -316,6 +316,36 @@ Mới: `move demo to demo2 in folder` / `ย้าย demo ไป demo2 ใน�
 Không làm được với 0 token: xoá, ghi đè, commit với thông điệp riêng (`/sudd commit <msg>`), `git worktree`, tạo/xoá branch, `stash`, `reset`, `rebase` và mọi thứ không có trong bảng. Hãy gõ bình thường (tốn token) hoặc chạy trong terminal bằng `!<lệnh>`.
 
 <!-- sudd-v1.17-sync -->
+### Cách thêm hoặc tạo word trigger mới
+
+**A. Thêm từ trigger (không cần code, 1 phút)**
+
+1. Chọn một cụm ngắn không phải từ chore (không dùng `zip`, `unzip`, `mkdir`, `move`, `git status`). Ví dụ: `in project`
+2. Chạy `/sudd trigger add "in project"` (trong Claude Code chạy với 0 token; `/sudd wordtrigger add ...` cũng được)
+3. Kiểm tra: `/sudd trigger list` hiện mọi từ, các từ git và mọi chore
+4. Dùng trong câu: `list todo in project`
+5. Xóa bất cứ lúc nào: `/sudd trigger rm "in project"`
+
+Có hiệu lực ngay ở prompt kế tiếp: không cần khởi động lại hay cài lại. Danh sách lưu trong `~/.sudd/config.json` và `/sudd update` giữ nguyên.
+
+Từ trigger chỉ chuyển prompt sang đường chạy cục bộ. Việc làm được do các chore quyết định. Muốn dạy sudd việc mới, hãy tạo chore (B).
+
+**B. Tạo chore mới (code, dành cho lập trình viên)**
+
+1. Mở `skills/sudd/scripts/distill.py` và viết hàm `fn(m, text, cwd) -> str` (mẫu: `_mkdir` hoặc `_mv`)
+2. Thêm một dòng `(regex, fn)` vào `CHORES`. Khớp đầu tiên thắng, nên đặt quy tắc cụ thể trước quy tắc chung. Đặt tên thứ cần tìm là `(?P<n>...)`
+3. Giữ an toàn: chỉ trong `cwd` (`_is_within`), không xóa hay ghi đè, giới hạn đầu ra, trả về `None` khi không chắc
+4. Thêm prompt và dòng mong đợi vào `test_web_dev_chores` trong `tests/test_plugin_hook.py`, rồi chạy `python3 -m unittest discover -s tests`
+5. Chép script vào `~/.claude/skills/sudd/scripts/`. Hiệu lực ở prompt kế tiếp, không cần khởi động lại: hook chạy tiến trình mới cho mỗi prompt
+
+```python
+def _hello(m, text, cwd):
+    return f"hello {m.group('n')}"
+
+# in CHORES, before the general rules:
+(r"(?:^|\s)hello\s+(?P<n>\w+)", _hello),
+```
+
 ## Ứng dụng Desktop & Web (v1.17.0)
 
 - **Git 0-token (chỉ hook Claude Code 100%):** `/sudd push` (hoặc `git push` chính xác) và `/sudd commit <msg>` (chỉ file đã stage, không auto-add). Không hỗ trợ trên `agy` hoặc ứng dụng desktop.

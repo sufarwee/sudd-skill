@@ -316,6 +316,36 @@ Baharu: `move demo to demo2 in folder` / `ย้าย demo ไป demo2 ใน�
 Tidak boleh dengan 0 token: padam, timpa, commit dengan mesej sendiri (`/sudd commit <msg>`), `git worktree`, cipta/padam branch, `stash`, `reset`, `rebase` dan apa sahaja yang tiada dalam jadual. Taip biasa (guna token) atau jalankan di terminal dengan `!<arahan>`.
 
 <!-- sudd-v1.17-sync -->
+### Cara menambah atau mencipta word trigger baharu
+
+**A. Tambah perkataan trigger (tanpa kod, 1 minit)**
+
+1. Pilih frasa pendek yang bukan perkataan chore (bukan `zip`, `unzip`, `mkdir`, `move`, `git status`). Contoh: `in project`
+2. Jalankan `/sudd trigger add "in project"` (dalam Claude Code ia berjalan dengan 0 token; `/sudd wordtrigger add ...` juga boleh)
+3. Semak: `/sudd trigger list` memaparkan semua perkataan, perkataan git dan semua chore
+4. Guna dalam ayat: `list todo in project`
+5. Buang bila-bila masa: `/sudd trigger rm "in project"`
+
+Berkuat kuasa pada prompt seterusnya: tanpa mula semula, tanpa pasang semula. Senarai disimpan dalam `~/.sudd/config.json` dan `/sudd update` mengekalkannya.
+
+Perkataan trigger hanya menukar prompt ke laluan tempatan. Apa yang boleh dilakukan ditentukan oleh chore. Untuk mengajar tugas baharu, cipta chore (B).
+
+**B. Cipta chore baharu (kod, untuk pembangun)**
+
+1. Buka `skills/sudd/scripts/distill.py` dan tulis fungsi `fn(m, text, cwd) -> str` (contoh: `_mkdir` atau `_mv`)
+2. Tambah satu baris `(regex, fn)` ke `CHORES`. Padanan pertama menang, jadi letak peraturan khusus sebelum yang umum. Namakan apa yang dicari `(?P<n>...)`
+3. Kekalkan keselamatan: kekal dalam `cwd` (`_is_within`), jangan padam atau tulis ganti, hadkan output, pulangkan `None` jika ragu
+4. Tambah prompt dan baris dijangka ke `test_web_dev_chores` dalam `tests/test_plugin_hook.py`, kemudian jalankan `python3 -m unittest discover -s tests`
+5. Salin skrip ke `~/.claude/skills/sudd/scripts/`. Berkuat kuasa pada prompt seterusnya tanpa mula semula: hook memulakan proses baharu setiap prompt
+
+```python
+def _hello(m, text, cwd):
+    return f"hello {m.group('n')}"
+
+# in CHORES, before the general rules:
+(r"(?:^|\s)hello\s+(?P<n>\w+)", _hello),
+```
+
 ## Aplikasi Desktop & Web (v1.17.0)
 
 - **Git 0-token (hook Claude Code 100% sahaja):** `/sudd push` (atau `git push` tepat) dan `/sudd commit <msg>` (perubahan staged sahaja, tiada auto-add). Tidak disokong dalam `agy` atau aplikasi desktop.
