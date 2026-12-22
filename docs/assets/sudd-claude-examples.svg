@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 520" width="100%" style="max-width:760px;height:auto;" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <pattern id="isoGridE" width="60" height="34.64" patternUnits="userSpaceOnUse">
+      <path d="M 30 0 L 60 17.32 L 30 34.64 L 0 17.32 Z" fill="none" stroke="#2a2a2e" stroke-width="0.9"/>
+    </pattern>
+    <radialGradient id="isoFadeE" cx="50%" cy="50%" r="55%">
+      <stop offset="45%" stop-color="#0b0b0c" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#0b0b0c" stop-opacity="1"/>
+    </radialGradient>
+    <filter id="glowOE" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <style>
+      .lbl { font-size: 13px; font-weight: 700; fill: #f9fafb; paint-order: stroke; stroke: #0b0b0c; stroke-width: 4px; stroke-linejoin: round; }
+      .sub { font-size: 11px; font-weight: 500; fill: #9ca3af; paint-order: stroke; stroke: #0b0b0c; stroke-width: 3.5px; stroke-linejoin: round; }
+      .acc { font-size: 11.5px; font-weight: 700; fill: #ffd45c; paint-order: stroke; stroke: #0b0b0c; stroke-width: 3.5px; stroke-linejoin: round; }
+      .ext { font-size: 11.5px; font-weight: 700; fill: #f3f2ec; paint-order: stroke; stroke: #0b0b0c; stroke-width: 3.5px; stroke-linejoin: round; }
+    </style>
+  </defs>
+
+  <rect width="760" height="520" rx="16" fill="#0b0b0c" stroke="#2a2a2e" stroke-width="1.5"/>
+  <rect x="20" y="66" width="720" height="434" fill="url(#isoGridE)"/>
+  <rect x="20" y="66" width="720" height="434" fill="url(#isoFadeE)"/>
+
+  <text x="380" y="36" text-anchor="middle" font-size="18" font-weight="700" fill="#f9fafb">Claude Code Workflows — Anthropic vs. Alibaba Cloud Endpoint</text>
+  <text x="380" y="56" text-anchor="middle" font-size="11.5" fill="#ffd45c" font-weight="600">Same flow on either endpoint</text>
+
+  <!-- ==================== EXAMPLE 1: CLAUDE CODE (ANTHROPIC OFFICIAL) ==================== -->
+  <text x="48" y="96" class="acc">Example 1: Claude Code (Anthropic) — /model opusplan + Haiku or Gemini Flash-Lite</text>
+  <line x1="95" y1="172" x2="265" y2="172" stroke="#cfcdc4" stroke-width="1.8"/>
+  <line x1="265" y1="172" x2="475" y2="172" stroke="#ffc61a" stroke-width="2.2"/>
+  <line x1="475" y1="172" x2="672" y2="172" stroke="#9ca3af" stroke-width="1.8"/>
+  <circle r="4" fill="#ffc61a" filter="url(#glowOE)">
+    <animateMotion dur="2.8s" repeatCount="indefinite" path="M 95 172 L 672 172"/>
+  </circle>
+
+  <!-- Input savings label on line -->
+  <text x="370" y="156" text-anchor="middle" class="acc">compressed EN</text>
+  <text x="370" y="190" text-anchor="middle" class="sub">fewer input tokens</text>
+  <!-- Output savings label in Cyan matching Extra Output Saver -->
+  <text x="575" y="156" text-anchor="middle" class="ext">output (L0–L3)</text>
+  <text x="575" y="190" text-anchor="middle" class="sub">shorter reply</text>
+
+  <!-- E1 Cube 1: Input -->
+  <g transform="translate(95,172)">
+    <polygon points="0,-20 22,-9 0,2 -22,-9" fill="#8f8d85" stroke="#e4e2da" stroke-width="1.1"/>
+    <polygon points="-22,-9 0,2 0,22 -22,11" fill="#18181b" stroke="#6b6962" stroke-width="1.1"/>
+    <polygon points="0,2 22,-9 22,11 0,22" fill="#09090b" stroke="#6b6962" stroke-width="1.1"/>
+    <text x="0" y="-32" text-anchor="middle" class="acc">INPUT</text>
+    <text x="0" y="40" text-anchor="middle" class="lbl">your prompt</text>
+    <text x="0" y="55" text-anchor="middle" class="sub">TH / JP / RU / AR</text>
+  </g>
+
+  <!-- E1 Cube 2: sudd sub-process -->
+  <g transform="translate(265,172)">
+    <polygon points="0,-24 28,-10 0,4 -28,-10" fill="#27272a" stroke="#ffc61a" stroke-width="1.4"/>
+    <polygon points="-28,-10 0,4 0,26 -28,12" fill="#18181b" stroke="#a87f05" stroke-width="1.1"/>
+    <polygon points="0,4 28,-10 28,12 0,26" fill="#09090b" stroke="#a87f05" stroke-width="1.1"/>
+    <path d="M -5 -13 L 5 -13 L 0 -5 Z" fill="#ffd45c"/>
+    <text x="0" y="-46" text-anchor="middle" class="acc">sudd (compresses)</text>
+    <text x="0" y="-31" text-anchor="middle" class="sub">input L0–L3 → EN</text>
+    <text x="0" y="44" text-anchor="middle" class="sub">haiku (default)</text>
+    <text x="0" y="59" text-anchor="middle" class="sub">or Gemini Flash-Lite</text>
+  </g>
+
+  <!-- E1 Cube 3: Claude Code opusplan -->
+  <g transform="translate(475,172)">
+    <ellipse cx="0" cy="6" rx="50" ry="25" fill="none" stroke="#ffc61a" stroke-width="1.1" opacity="0.5"/>
+    <polygon points="0,-26 30,-11 0,4 -30,-11" fill="#a87f05" stroke="#ffc61a" stroke-width="1.2"/>
+    <polygon points="-30,-11 0,4 0,28 -30,13" fill="#18181b" stroke="#ffc61a" stroke-width="1.1"/>
+    <polygon points="0,4 30,-11 30,13 0,28" fill="#09090b" stroke="#ffc61a" stroke-width="1.1"/>
+    <rect x="-5" y="-15" width="10" height="8" rx="1.5" fill="none" stroke="#ffffff" stroke-width="1.4"/>
+    <text x="0" y="-34" text-anchor="middle" class="lbl">/model opusplan</text>
+    <text x="0" y="44" text-anchor="middle" class="sub">Opus plans • Sonnet works</text>
+    <text x="0" y="59" text-anchor="middle" class="acc">Prompt cache kept</text>
+  </g>
+
+  <!-- E1 Cube 4: Output -->
+  <g transform="translate(672,172)">
+    <polygon points="0,-20 22,-9 0,2 -22,-9" fill="#27272a" stroke="#e5e7eb" stroke-width="1.1"/>
+    <polygon points="-22,-9 0,2 0,22 -22,11" fill="#18181b" stroke="#52525b" stroke-width="1.1"/>
+    <polygon points="0,2 22,-9 22,11 0,22" fill="#09090b" stroke="#52525b" stroke-width="1.1"/>
+    <path d="M -4 -9 L -1 -6 L 5 -12" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round"/>
+    <text x="0" y="-32" text-anchor="middle" class="acc">OUTPUT</text>
+    <text x="0" y="40" text-anchor="middle" class="lbl">your prompt lang</text>
+    <text x="0" y="55" text-anchor="middle" class="sub">L0–L3 (default L1)</text>
+  </g>
+
+  <!-- Divider -->
+  <line x1="48" y1="268" x2="712" y2="268" stroke="#2a2a2e" stroke-width="1.2"/>
+
+  <!-- ==================== EXAMPLE 2: CLAUDE CODE VIA ALIBABA CLOUD ENDPOINT ==================== -->
+  <text x="48" y="300" class="lbl">Example 2: Claude Code via Alibaba Cloud (Anthropic-compatible Endpoint)</text>
+  <line x1="95" y1="376" x2="265" y2="376" stroke="#cfcdc4" stroke-width="1.8"/>
+  <line x1="265" y1="376" x2="475" y2="376" stroke="#ffc61a" stroke-width="2.2"/>
+  <line x1="475" y1="376" x2="672" y2="376" stroke="#9ca3af" stroke-width="1.8"/>
+  <circle r="4" fill="#ffc61a" filter="url(#glowOE)">
+    <animateMotion dur="2.8s" begin="1.4s" repeatCount="indefinite" path="M 95 376 L 672 376"/>
+  </circle>
+
+  <text x="370" y="360" text-anchor="middle" class="acc">compressed EN</text>
+  <text x="370" y="394" text-anchor="middle" class="sub">fewer input tokens</text>
+  <text x="575" y="360" text-anchor="middle" class="ext">output (L0–L3)</text>
+  <text x="575" y="394" text-anchor="middle" class="sub">shorter reply</text>
+
+  <!-- E2 Cube 1 -->
+  <g transform="translate(95,376)">
+    <polygon points="0,-20 22,-9 0,2 -22,-9" fill="#8f8d85" stroke="#e4e2da" stroke-width="1.1"/>
+    <polygon points="-22,-9 0,2 0,22 -22,11" fill="#18181b" stroke="#6b6962" stroke-width="1.1"/>
+    <polygon points="0,2 22,-9 22,11 0,22" fill="#09090b" stroke="#6b6962" stroke-width="1.1"/>
+    <text x="0" y="-32" text-anchor="middle" class="acc">INPUT</text>
+    <text x="0" y="40" text-anchor="middle" class="lbl">your prompt</text>
+    <text x="0" y="55" text-anchor="middle" class="sub">TH / ZH / Any</text>
+  </g>
+
+  <!-- E2 Cube 2: Alibaba Cloud sudd -->
+  <g transform="translate(265,376)">
+    <polygon points="0,-24 28,-10 0,4 -28,-10" fill="#27272a" stroke="#ffc61a" stroke-width="1.4"/>
+    <polygon points="-28,-10 0,4 0,26 -28,12" fill="#18181b" stroke="#a87f05" stroke-width="1.1"/>
+    <polygon points="0,4 28,-10 28,12 0,26" fill="#09090b" stroke="#a87f05" stroke-width="1.1"/>
+    <circle cx="0" cy="-10" r="5.5" fill="none" stroke="#ffd45c" stroke-width="1.4"/>
+    <text x="0" y="-46" text-anchor="middle" class="acc">sudd (compresses)</text>
+    <text x="0" y="-31" text-anchor="middle" class="sub">input L0–L3 → EN</text>
+    <text x="0" y="44" text-anchor="middle" class="sub">smallest model: Qwen Flash</text>
+    <text x="0" y="59" text-anchor="middle" class="sub">or DeepSeek Chat / GLM Flash</text>
+  </g>
+
+  <!-- E2 Cube 3: Alibaba Claude Code Endpoint -->
+  <g transform="translate(475,376)">
+    <ellipse cx="0" cy="6" rx="50" ry="25" fill="none" stroke="#ffc61a" stroke-width="1.1" opacity="0.45"/>
+    <polygon points="0,-26 30,-11 0,4 -30,-11" fill="#27272a" stroke="#e5e7eb" stroke-width="1.2"/>
+    <polygon points="-30,-11 0,4 0,28 -30,13" fill="#18181b" stroke="#52525b" stroke-width="1.1"/>
+    <polygon points="0,4 30,-11 30,13 0,28" fill="#09090b" stroke="#52525b" stroke-width="1.1"/>
+    <rect x="-5" y="-15" width="10" height="8" rx="1.5" fill="none" stroke="#ffd45c" stroke-width="1.4"/>
+    <text x="0" y="-34" text-anchor="middle" class="lbl">Alibaba Endpoint</text>
+    <text x="0" y="44" text-anchor="middle" class="sub">Qwen Max / Plus (main model)</text>
+    <text x="0" y="59" text-anchor="middle" class="acc">Anthropic-compatible API</text>
+  </g>
+
+  <!-- E2 Cube 4: Output -->
+  <g transform="translate(672,376)">
+    <polygon points="0,-20 22,-9 0,2 -22,-9" fill="#27272a" stroke="#e5e7eb" stroke-width="1.1"/>
+    <polygon points="-22,-9 0,2 0,22 -22,11" fill="#18181b" stroke="#52525b" stroke-width="1.1"/>
+    <polygon points="0,2 22,-9 22,11 0,22" fill="#09090b" stroke="#52525b" stroke-width="1.1"/>
+    <path d="M -4 -9 L -1 -6 L 5 -12" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round"/>
+    <text x="0" y="-32" text-anchor="middle" class="acc">OUTPUT</text>
+    <text x="0" y="40" text-anchor="middle" class="lbl">your prompt lang</text>
+    <text x="0" y="55" text-anchor="middle" class="sub">L0–L3 (default L1)</text>
+  </g>
+
+  <!-- Footnote -->
+  <text x="380" y="488" text-anchor="middle" font-size="10.5" fill="#9ca3af">Output translation is optional (output_translate). Input &amp; output L0–L3 are set independently.</text>
+  <text x="380" y="466" text-anchor="middle" class="sub">Uses each provider's smallest model (Haiku, Gemini Flash-Lite, Qwen Flash, DeepSeek Chat, GLM Flash).</text>
+</svg>
