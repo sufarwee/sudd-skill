@@ -54,7 +54,26 @@ Last updated: 2026-12-20
 - [x] Syntax-checked `extension/` (`manifest.json`, `background.js`, `content.js`) and `hotkey/build.sh` (`OK`).
 - [x] Pushed web & screenshot batch `de7e006` to `origin/main` (remaining local working tree files left uncommitted for owner review).
 
+## Completed (2026-12-20 Evening — Release v1.17.1, AGENTS.md, Downloads, Extension Diagrams & Stats Polish)
+- [x] Released **v1.17.1** (`package.json`, `pyproject.toml`, GitHub tag, npm published) with updated READMEs (14 languages + top logo/website badges) and edited `claude-code-preview` / `agy-cli-preview` images.
+- [x] Created workspace rule `AGENTS.md` (and published downloadable copy in `web-suddskill/assets/downloads/AGENTS.md` linked from `docs.md`, `docs.html`, `th/docs.html`).
+- [x] Added `extension/icons/icon-{16,48,128}.png`, wired into `extension/manifest.json`, and packaged `web-suddskill/assets/downloads/sudd-extension.zip` (12 KB) + `APP_PROMPT.md`.
+- [x] Added EN & TH 4-step extension usage SVG diagrams (`sudd-extension-usage*.svg`), troubleshooting in `web-guide.html` / `th/web-guide.html`, and macOS/Windows keyboard shortcuts table in docs.
+- [x] Polished `distill.py` status/stats/heatmap spacing (clean `────────` dividers, spaced `· ░ ▒ ▓ █` heatmap cells, sleek `▰`/`▱` slim bars that never collide vertically).
+- [x] Rebuilt `hotkey/build/SuddHotkey.app` with latest `distill.py` & `sudd_clip.py`.
+- [x] Updated `web-suddskill/sitemap.xml` with `web-guide.html` and `benchmark.html` (EN & TH) for GSC.
+
+## Completed (2026-12-27 — Subagents, orchestrators, feature table)
+- [x] `SubagentStart` hook for Claude Code, Codex and Qwen CLI (`HOOK_EVENTS` in `distill.py`, `hooks/hooks.json` for the plugin); agy hook ignores subagent conversations.
+- [x] Fixed: reports from background subagents were distilled as if typed, and one containing "in folder" could be blocked.
+- [x] Fixed: a non-English worker brief (`SUDD_SWARM_WORKER=1`) could still run as a file or git chore.
+- [x] `--swarm` prints only the brief on stdout.
+- [x] Docs: feature table and "Subagents and orchestrators" in README (14 languages, short version in 12), `docs.md`, both `docs.html`, manual, `readflows.md`, `reference.md`, `AGENTS.md`.
+
 ## Pending / Next
+- [x] Installed 1.19.0 on this Mac (2026-12-28).
+- [ ] Publish 1.19.0 to npm and PyPI (owner login needed); this also updates the README shown there.
+- [ ] Live test of subagents in Codex, Qwen CLI and agy.
 - [x] Sync updated `distill.py` and `SKILL.md` locally via `src/sudd_skill/install.py --yes` (`sudd doctor`: healthy, 0 issues).
 - [ ] Run `claude auth login` if official Anthropic Claude Code endpoint is needed (alternate `claude-qwen` / `claude-kimi` / `claude-deepseek` / `claude-glm` profiles already work).
 - [ ] Rotate the 3 API keys previously shared in chat.
@@ -67,3 +86,6 @@ Last updated: 2026-12-20
 - [ ] Rollout: rename GitHub repo `prompt-distill` → `sudd-skill`, update git remote & push `main`, verify GitHub Pages, `npm publish` (`sudd-skill`) + deprecate `prompt-distill-skill`, update PyPI Trusted Publisher + release tag.
 - [ ] Optional: move `docs/assets/shots` & `docs/assets/install-npx.*` into `web-suddskill/assets/` and update `.github/workflows/pages.yml` before removing `docs/`.
 - [ ] Future monetization idea (if pursued): Open-Core — keep `sudd-skill` free/open-source; consider hosted hotkey menu-bar app / Chrome extension + lightweight 1-tool remote MCP for chat apps (100 free calls / first 1,000 founding users, then 100 THB / $5).
+- [ ] Copy the updated `skills/sudd/scripts/*` over `~/.claude/skills/sudd/scripts/` (installed copy lacks the Thai git words and `move`), then test `push เลย` in Claude Code. Decide whether to add the git words to `prompt_hook.py` for true 0 tokens.
+- [ ] Commit the 2026-12-21 doc batch (move chore, zero-width fix, "Default trigger words" section in docs, READMEs in 14 languages, config.json defaults, CONTRIBUTING, HANDOFF). Ask a native speaker to review the new section in the 12 translated READMEs.
+- [ ] Decide on the Antigravity IDE row in the "What works where" table (currently "Not tested yet").

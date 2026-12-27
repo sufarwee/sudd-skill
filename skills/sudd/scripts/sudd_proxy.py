@@ -36,7 +36,6 @@ CACHE_PATH = os.path.join(HOME, "proxy-cache.json")
 LOG_PATH = os.path.join(HOME, "proxy.log")
 MIN_CHARS = 12  # shorter prompts: the saving is smaller than the 4 s the small model needs
 HOP = {"host", "content-length", "connection", "accept-encoding", "transfer-encoding", "keep-alive", "proxy-connection"}
-THAI = re.compile(r"[\u0E00-\u0E7F]")
 _lock = threading.Lock()
 
 
@@ -80,16 +79,11 @@ def needs_rewrite(text):
 
 
 def translate(text):
-    """Short English version of text, or None. Runs distill.py (small model); drops its footer so no tokens are added back."""
+    """Short English version of text, or None. Runs distill.py (small model)."""
     from sudd_bridge import distill  # same-folder helper: runs distill.py and returns (body, savings)
     os.environ.setdefault("SUDD_SOURCE", "Claude Code")
     body, _ = distill(text)
-    body = body.split("\nConstraints:")[0].split("Constraints:")[0].strip()
-    if not body or body == text.strip():
-        return None
-    if THAI.search(text):
-        body += " (Reply in Thai.)"
-    return body
+    return body if body and body != text.strip() else None  # already ends with "(Reply in <lang>, concisely.)"
 
 
 def _text_blocks(msg):

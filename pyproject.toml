@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "sudd-skill"
-version = "1.18.0"
+version = "1.19.0"
 description = "sudd (sudd-skill) — Auto-translate and compress Thai & non-English prompts into crisp technical English via lite sub-process models for Claude Code, Antigravity (agy CLI), Gemini CLI, OpenCode, Codex CLI, JCode, Qwen CLI, DeepSeek Harness App (Mac + Windows), GLM CLI, Kimi CLI, and Trae."
 readme = "README.md"
 requires-python = ">=3.8"
@@ -28,11 +28,15 @@ where = ["src"]
 [tool.setuptools.data-files]
 "share/sudd-skill/skills/sudd" = [
     "skills/sudd/SKILL.md",
+    "skills/sudd/reference.md",
     "skills/sudd/config.json",
     "skills/sudd/targets.json",
 ]
 "share/sudd-skill/skills/sudd/scripts" = [
     "skills/sudd/scripts/distill.py",
+    "skills/sudd/scripts/sudd_bridge.py",
+    "skills/sudd/scripts/sudd_clip.py",
+    "skills/sudd/scripts/sudd_proxy.py",
     "skills/sudd/scripts/prompt_hook.py",
     "skills/sudd/scripts/mcp_server.py",
 ]

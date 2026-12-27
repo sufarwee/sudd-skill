@@ -19,13 +19,11 @@ const START_MARKER = "<!-- SUDD_AUTO_RULE -->";
 const END_MARKER = "<!-- /SUDD_AUTO_RULE -->";
 
 const ruleBlock = `${START_MARKER}
-## sudd Auto-Distill Rule (Mandatory)
-- When \`SUDD_SUBPROCESS=1\` is set, or the prompt starts with \`raw:\`, skip sudd.
-- Unless already distilled by a \`UserPromptSubmit\` hook (Claude Code), invoke the \`sudd\` skill (\`distill.py\` via stdin heredoc) FIRST on **EVERY** prompt in **ANY** language (Thai, non-English, and English — questions, debugging, planning, and code edits alike) before answering or acting. On explicit \`/sudd ...\` commands, always run \`distill.py\`.
-- Do NOT read \`~/.sudd/config.json\` manually (\`distill.py\` reads config, levels \`L0\`-\`L3\`, \`output_level\`, \`output_translate\`, and provider settings itself).
-- Sub-process lite delegation only: NEVER switch the active session model (\`/model\`); keep Prompt Cache intact.
-- Follow \`distill.py\`'s \`Reply note\` (print \`Distilled (EN)\` only when instructed; if \`output_translate\` is enabled, draft in EN then translate literally via \`distill.py --translate-out\`).
-- Keep every image reference/path anchored to its step; split multi-clause instructions into numbered steps; do not run git commands or alter unrelated UI unless explicitly requested.
+## sudd Auto-Distill Rule
+- Ordinary prompts: answer directly. Do not load the \`sudd\` skill or run \`distill.py\` for them: the prompt hook already did the work, and doing it here costs more tokens than it saves.
+- Run sudd only when the user types \`/sudd ...\`; then follow the \`sudd\` skill.
+- Reply in the user's language, concise: no greeting, recap or sign-off. Keep security warnings, exact errors and paths.
+- Never switch the session model (\`/model\`) for sudd.
 ${END_MARKER}`;
 
 const BRACKETED_RULE_RE = /<!-- SUDD_AUTO_RULE -->[\s\S]*?<!-- \/SUDD_AUTO_RULE -->/m;

@@ -7,6 +7,7 @@
 <p align="center">
   <a href="https://sufarwee.github.io/sudd-skill/"><img src="https://img.shields.io/badge/Website-sufarwee.github.io%2Fsudd--skill-ffc61a?style=for-the-badge&labelColor=0b0b0c" height="30" alt="Website"></a>
   <a href="https://sufarwee.github.io/sudd-skill/th/"><img src="https://img.shields.io/badge/ภาษาไทย-Website%20TH-232328?style=for-the-badge&labelColor=0b0b0c" height="30" alt="Website Thai"></a>
+  <a href="https://scanqr.public-a-cloud1p.ascendmoney.io/?code=00020101021129390016A00000067701011103151400008280904485802TH530376463042D9E"><img src="https://img.shields.io/badge/%E2%98%95-Buy%20me%20a%20coffee-ff9d2e?style=for-the-badge&labelColor=0b0b0c" height="34" alt="Buy me a coffee"></a>
 </p>
 
 [![Packaging & Installer Check](https://github.com/sufarwee/sudd-skill/actions/workflows/check.yml/badge.svg)](https://github.com/sufarwee/sudd-skill/actions/workflows/check.yml)
@@ -89,7 +90,24 @@ npx sudd-skill --only=claude,agy,gemini,opencode,jcode,qwen,dsh,glm,kimi  # Spec
 
 ---
 
+## All features at a glance
+
+| Feature | How to use it | Where it works | What to expect |
+|---|---|---|---|
+| File and git jobs without the main model | `find file README in folder`, `/sudd commit <msg>`, `push เลย` | Claude Code, agy, Qwen CLI; Codex after you trust the hook in `/hooks` | 0 main-model tokens |
+| Shorter replies | `/sudd output level L0`-`L3` | Every CLI with the hook | Reply length in one small test: agy −47%, Qwen −54%, Claude Code no real change; Codex not measured with the hook active |
+| Short English version of your prompt | Automatic with the hook on | Claude Code, agy, Qwen CLI, Codex (after trust) | A clearer brief. The original is still sent, so input grows by about 0.6%; it is not an input saving |
+| Subagents and orchestrators | Automatic, plus `--swarm` and `SUDD_SWARM_WORKER=1` | See "Subagents and orchestrators" | Subagents do not run sudd again, reports come back untouched |
+| Pre-send tools | Browser extension, macOS hotkey `⌥⇧S` | `claude.ai`, `chatgpt.com`, `gemini.google.com`; the hotkey in any Mac app | The original never reaches the main model: prompt text 28-62% shorter on Claude, GPT and Gemini, before the reply-language line |
+| Answer in English, translate back | `/sudd output on` | Any CLI with the skill | Off by default; the small model does the translation |
+| Stats and status bar | `/sudd stats`, `/sudd tools`, `/sudd statusline on` | Stats everywhere; status bar in Claude Code, agy, Qwen CLI | No main-model tokens when the hook answers |
+| Developer helpers | `distill.py --commit`, `--review`, `--compress <file>` | Any terminal | Run on the small model |
+| Local MCP server | Added by the installer | Desktop apps | `/sudd` tools and stats; not an input saving |
+| Local proxy (experimental) | `sudd_proxy.py run claude` | Claude Code only | Tens of tokens per request |
+
 ## Tested status and help wanted
+
+Real token counts per CLI (2026-12-25): [`bench/live/RESULTS.md`](bench/live/RESULTS.md) · Illustrated manual (Thai): [`manual/MANUAL.th.md`](manual/MANUAL.th.md)
 
 I (the author) only have some of these tools. Please test the rest and send the results back so sudd can improve.
 
@@ -187,7 +205,7 @@ To save your Haiku quota, choose Gemini 4 Hydrogen through the `agy` CLI at firs
 Each run shows what it saved:
 
 ```text
-⚡ sudd [L1] ████████░░ 76% saved this prompt (~142→34 tokens) • haiku (cache intact)
+⚡ sudd [L1] ████████░░ 76% shorter prompt (est. ~142→34 tokens) • haiku
 ```
 
 Image references and file paths stay with their step, and compound requests are split into numbered tasks.
@@ -301,9 +319,9 @@ Put a trigger word (default `in folder` or `ในโฟลเดอร์`) in 
 | `all .css in folder` | every file with that extension |
 | `zip src in folder` / `unzip src.zip in folder` | new `.zip` / new folder, never overwrites; skips `.git`, `node_modules` |
 | `/sudd status`, `stats`, `help`, `commands`, `log` | the screen, from the hook |
-| `/sudd push` or exact `git push in folder` | 0-token `git push` (**Claude Code hook 100%**; exact match only, never matches prose) |
+| `/sudd push` or exact `git push in folder` | 0-token `git push` (**hook on: Claude Code, agy, Qwen, Codex**; exact match only, never matches prose) |
 | `commit เลย` / `push เลย` / `commit push เลย` (whole prompt) | 0-token commit of staged files, then push; auto message from file names, never stages (see [Git words](#git-words-commit-เลย-push-เลย-commit-push-เลย)) |
-| `/sudd commit <msg>` | 0-token `git commit` (**Claude Code hook 100%**; commits staged changes only, no auto-stage) |
+| `/sudd commit <msg>` | 0-token `git commit` (**hook on: Claude Code, agy, Qwen, Codex**; commits staged changes only, no auto-stage) |
 
 Anything else with a trigger word (for example "which image shows a red hat in folder") goes to the smallest model, read-only: Haiku on Claude Code, `gpt-5.6-luna` on Codex (the free-plan model; set `word_trigger_model` to change). `agy` is not working yet: headless mode refuses its shell commands. If the lite model fails, the prompt goes to your main model as normal, so nothing is lost.
 
@@ -414,6 +432,35 @@ def _hello(m, text, cwd):
 
 Then `hello world in folder` answers `hello world` with no model call. Also working: `/sudd commit push เลย` and `/sudd wordtrigger list` (the `/sudd` prefix is accepted).
 
+## Subagents and orchestrators
+
+With the hook on (`/sudd hook on`), sudd tells a prompt you typed from text that agents send each other.
+
+| CLI | Subagent started by the main agent | Tested |
+|---|---|---|
+| Claude Code | Gets one short rule at the start (`SubagentStart` hook): do not run sudd again, report back in concise English. Its report reaches the main agent untouched | Live, 2.1.358 |
+| Codex, Qwen CLI | Same rule, same hook. Codex asks you to trust the new hook in `/hooks` | Hook format only, not live |
+| agy | The hook stays out of subagent conversations | Hook format only, not live |
+| OpenCode, JCode and others | No sudd hook. The installed rule file tells the model not to run sudd on ordinary prompts | Not tested |
+
+**Workers started as separate processes.** An orchestrator that runs `claude -p`, `codex exec`, `qwen -p` or `agy -p` looks like a person typing, so mark its workers with `SUDD_SWARM_WORKER=1`:
+
+```bash
+D=~/.claude/skills/sudd/scripts/distill.py
+python3 $D --swarm < goal.txt > brief.txt          # one goal -> one English brief, split by worker
+export SUDD_SWARM_WORKER=1                         # every CLI started from here is a worker
+claude -p "$(cat brief.txt) You are worker A." < /dev/null
+codex exec "$(cat brief.txt) You are worker B." < /dev/null
+```
+
+- **English brief:** passes through untouched, with no small-model call. **Non-English brief:** gets a short English version, as usual.
+- **No brief is ever run as a file or git job.** Without the flag, a brief such as "Read note.txt in folder live" is answered by the word trigger and the worker never starts. The flag prevents that.
+- Any orchestrator works if it passes its environment on to the CLIs it starts. No specific product was tested.
+- Set the flag only where workers start. In a session with the flag, `push เลย` and `in folder` jobs do not run either.
+- Workers can share `~/.sudd/`: stats writes are locked.
+
+**Updating from an older version?** Run `/sudd hook on` once more and open a new session, because the subagent hook is a new entry.
+
 ## How to Use
 
 ### Compression Levels (`L1` Default)
@@ -450,7 +497,7 @@ Then `hello world in folder` answers `hello world` with no model call. Also work
 /sudd stats daily|weekly|monthly  # Savings by day / week / month
 /sudd reset               # Clear stats and history (backup kept)
 /sudd statusline on|off   # Show or hide the status bar (Claude Code, agy, Qwen CLI)
-/sudd hook on|off         # Auto-distill and count every non-English prompt (Claude Code, Codex, Qwen CLI; open a new session)
+/sudd hook on|off         # Auto-distill and count every non-English prompt (Claude Code, Codex, Qwen CLI, agy; open a new session)
 raw: <prompt>                  # Bypass sudd for a single message
 ```
 
@@ -546,6 +593,12 @@ pip install sudd-skill && sudd-install
 **แอปแชท + เว็บ (ประหยัด input จริง):** ในแอปแชท พรอมต์ดิบต้องเข้าโมเดลหลักก่อน คำสั่ง/instructions ในแอปไม่ลด input token (รอบนั้นแพงขึ้นเล็กน้อย) — วิธีลดจริงคือ**ดักก่อนส่ง**: ก๊อปข้อความไทย → กด **⌥⇧S** (hotkey macOS ใน `hotkey/`) → คลิปบอร์ดกลายเป็นอังกฤษ → แล้ว **⌘V** วางในแอปไหนก็ได้ หรือใช้ extension (`extension/`) rewrite ช่องพิมพ์บน claude.ai / chatgpt.com / gemini.google.com ก่อนส่ง ทั้งสองเรียก `distill.py` ตัวเดียวกับ CLI บันทึกสถิติแยกเป็น `hotkey` / `extension` ใน `/sudd tools` ใช้ได้กับแผนฟรี ไม่ต้องเปิดคอมทิ้ง
 
 อ่านฉบับเต็ม: [README.th.md](https://github.com/sufarwee/sudd-skill/blob/main/README.th.md)
+
+<p align="center">
+  <a href="https://scanqr.public-a-cloud1p.ascendmoney.io/?code=00020101021129390016A00000067701011103151400008280904485802TH530376463042D9E"><img src="https://img.shields.io/badge/%E2%98%95-Buy%20me%20a%20coffee-ff9d2e?style=for-the-badge&labelColor=0b0b0c" height="34" alt="Buy me a coffee"></a><br><br>
+  <img src="https://raw.githubusercontent.com/sufarwee/sudd-skill/main/web-suddskill/assets/promptpay-qr.png" width="260" alt="PromptPay QR · Sufarwee Dunyamat"><br>
+  <sub>Scan with PromptPay (Thai banking apps), or tap the button for TrueMoney · Sufarwee Dunyamat</sub>
+</p>
 
 ---
 

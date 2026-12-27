@@ -37,7 +37,7 @@ def split_output(stdout):
     distill.py prints the distilled text, then a 'Reply note: …' line (for the main
     model, not for a pasted prompt) and a '⚡ …' savings line. Both are dropped here so
     the clipboard carries only the clean English spec (which already ends with a
-    'Constraints: … Respond strictly in <lang>' directive the receiver will follow).
+    short '(Reply in <lang>, concisely.)' line).
     """
     body_lines = []
     savings = ""
@@ -55,6 +55,7 @@ def _distill(text, passthrough, source):
     env = os.environ.copy()
     env.setdefault("SUDD_SOURCE", source)  # recorded under this name in `/sudd tools`
     env["NO_COLOR"] = "1"
+    env["SUDD_PRESEND"] = "1"
     env.setdefault("PYTHONIOENCODING", "utf-8")
     return subprocess.run(
         [sys.executable, DISTILL_PY] + passthrough,
@@ -87,9 +88,9 @@ def notify(title, message):
 
 
 def _summary(savings):
-    m = re.search(r"(\d+)% saved .*?(\(~[\d,]+→[\d,]+ tokens\))", savings)
+    m = re.search(r"(\d+)% shorter .*?(\(est\. ~[\d,]+→[\d,]+ tokens\))", savings)
     if m:
-        return f"{m.group(1)}% saved {m.group(2)}"
+        return f"{m.group(1)}% shorter {m.group(2)}"
     return "distilled"
 
 

@@ -155,7 +155,7 @@ npx sudd-skill --only=claude,agy,gemini,opencode,jcode,qwen,dsh,glm,kimi  # Ко
 Каждый запуск показывает, сколько удалось сэкономить:
 
 ```text
-⚡ sudd [L1] ████████░░ 76% saved this prompt (~142→34 tokens) • haiku (cache intact)
+⚡ sudd [L1] ████████░░ 76% shorter prompt (est. ~142→34 tokens) • haiku
 ```
 
 Ссылки на изображения и пути к файлам остаются при своём шаге, а составные запросы разбиваются на пронумерованные задачи.
@@ -207,6 +207,21 @@ python3 ~/.claude/skills/sudd/scripts/distill.py --provider alibaba "ช่ว�
 
 ---
 
+## Субагенты и оркестраторы
+
+При включённом хуке каждый субагент в Claude Code, Codex и Qwen CLI получает короткое правило: не запускать sudd повторно и отчитываться кратко на английском. Отчёты агентов доходят до основного агента без изменений. Вживую проверено только в Claude Code.
+
+Если оркестратор запускает исполнителей отдельными процессами (`claude -p`, `codex exec` и т. п.), задайте `SUDD_SWARM_WORKER=1`. Иначе задание со словами `in folder` может быть обработано как файловая задача, и исполнитель не запустится:
+
+```bash
+D=~/.claude/skills/sudd/scripts/distill.py
+python3 $D --swarm < goal.txt > brief.txt
+export SUDD_SWARM_WORKER=1
+claude -p "$(cat brief.txt) You are worker A." < /dev/null
+```
+
+После обновления со старой версии ещё раз выполните `/sudd hook on` и откройте новую сессию. [Подробнее (на английском)](https://github.com/sufarwee/sudd-skill/blob/main/README.md#subagents-and-orchestrators)
+
 ## Как пользоваться
 
 ### Уровни сжатия (по умолчанию `L1`)
@@ -241,7 +256,7 @@ python3 ~/.claude/skills/sudd/scripts/distill.py --provider alibaba "ช่ว�
 /sudd help                 # Список всех команд
 /sudd reset               # Очистить статистику и историю (копия сохраняется)
 /sudd statusline on|off   # Показать или скрыть строку состояния в Claude Code, agy, Qwen CLI
-/sudd hook on|off         # Автоматически сжимать и считать каждый неанглийский запрос (только Claude Code; откройте новую сессию)
+/sudd hook on|off         # Автоматически сжимать и считать каждый неанглийский запрос (Claude Code, Codex, Qwen CLI, agy; откройте новую сессию)
 raw: <prompt>                  # Обойти sudd для одного сообщения
 ```
 
@@ -356,3 +371,9 @@ def _hello(m, text, cwd):
 - **Десктоп-приложения (Local MCP — частично):** Нет pre-submit hook — исходный текст сначала попадает в основную модель. MCP нужен только для UX/инструментов/статистики.
 - **Реальная экономия входных токенов (бесплатные планы):** **macOS Hotkey (`hotkey/`, `⌥⇧S`)** для любых приложений и сайтов или **расширение Chromium (`extension/`: Chrome, Brave, Edge, Arc, Vivaldi, Opera)** — включите Developer mode и нажмите *Load unpacked* для папки `extension/` — только для: `claude.ai`, `chatgpt.com`, `gemini.google.com`.
 - **Другие сайты/чаты (Qwen, DeepSeek и др.):** Только промпт `APP_PROMPT.md` (без локального скрипта и статистики `~/.sudd/`).
+
+<p align="center">
+  <a href="https://scanqr.public-a-cloud1p.ascendmoney.io/?code=00020101021129390016A00000067701011103151400008280904485802TH530376463042D9E"><img src="https://img.shields.io/badge/%E2%98%95-Buy%20me%20a%20coffee-ff9d2e?style=for-the-badge&labelColor=0b0b0c" height="34" alt="Buy me a coffee"></a><br><br>
+  <img src="https://raw.githubusercontent.com/sufarwee/sudd-skill/main/web-suddskill/assets/promptpay-qr.png" width="260" alt="PromptPay QR · Sufarwee Dunyamat"><br>
+  <sub>Scan with PromptPay (Thai banking apps), or tap the button for TrueMoney · Sufarwee Dunyamat</sub>
+</p>

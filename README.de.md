@@ -155,7 +155,7 @@ Um Ihr Haiku-Kontingent zu schonen, wählen Sie Gemini 4 Hydrogen über die `agy
 Jeder Lauf zeigt, was er eingespart hat:
 
 ```text
-⚡ sudd [L1] ████████░░ 76% saved this prompt (~142→34 tokens) • haiku (cache intact)
+⚡ sudd [L1] ████████░░ 76% shorter prompt (est. ~142→34 tokens) • haiku
 ```
 
 Bildverweise und Dateipfade bleiben bei ihrem Schritt, und zusammengesetzte Anfragen werden in nummerierte Aufgaben aufgeteilt.
@@ -207,6 +207,21 @@ python3 ~/.claude/skills/sudd/scripts/distill.py --provider alibaba "ช่ว�
 
 ---
 
+## Subagenten und Orchestratoren
+
+Mit aktivem Hook erhält jeder Subagent in Claude Code, Codex und Qwen CLI eine kurze Regel: sudd nicht erneut ausführen, knapp auf Englisch berichten. Berichte von Agenten erreichen den Hauptagenten unverändert. Live getestet nur in Claude Code.
+
+Startet ein Orchestrator Worker als eigene Prozesse (`claude -p`, `codex exec` ...), setzen Sie `SUDD_SWARM_WORKER=1`. Sonst kann ein Auftrag mit `in folder` als Dateiaufgabe beantwortet werden, und der Worker startet nicht:
+
+```bash
+D=~/.claude/skills/sudd/scripts/distill.py
+python3 $D --swarm < goal.txt > brief.txt
+export SUDD_SWARM_WORKER=1
+claude -p "$(cat brief.txt) You are worker A." < /dev/null
+```
+
+Beim Update von einer älteren Version `/sudd hook on` erneut ausführen und eine neue Sitzung öffnen. [Details (Englisch)](https://github.com/sufarwee/sudd-skill/blob/main/README.md#subagents-and-orchestrators)
+
 ## Verwendung
 
 ### Komprimierungsstufen (`L1` Standard)
@@ -241,7 +256,7 @@ python3 ~/.claude/skills/sudd/scripts/distill.py --provider alibaba "ช่ว�
 /sudd help                 # Liste aller Befehle
 /sudd reset               # Statistik und Verlauf löschen (Backup bleibt)
 /sudd statusline on|off   # Statusleiste in Claude Code, agy, Qwen CLI ein- oder ausblenden
-/sudd hook on|off         # Jeden nicht-englischen Prompt automatisch destillieren und zählen (nur Claude Code; neue Sitzung öffnen)
+/sudd hook on|off         # Jeden nicht-englischen Prompt automatisch destillieren und zählen (Claude Code, Codex, Qwen CLI, agy; neue Sitzung öffnen)
 raw: <prompt>                  # sudd für eine einzelne Nachricht umgehen
 ```
 
@@ -356,3 +371,9 @@ def _hello(m, text, cwd):
 - **Desktop-Apps (Local MCP — teilweise):** Kein Pre-Submit-Hook — der Rohtext erreicht das Hauptmodell zuerst. MCP dient nur UX/Tools/Statistiken.
 - **Echte Input-Token-Ersparnis (auch Free-Plans):** **macOS Hotkey (`hotkey/`, `⌥⇧S`)** für jede App/Website oder **Chromium-Erweiterung (`extension/`: Chrome, Brave, Edge, Arc, Vivaldi, Opera)** — Developer mode aktivieren, dann *Load unpacked* auf `extension/` — nur für: `claude.ai`, `chatgpt.com`, `gemini.google.com`.
 - **Andere Web/Chat-Apps (Qwen, DeepSeek usw.):** Prompt-only via `APP_PROMPT.md` (kein lokales Skript, keine `~/.sudd/`-Statistik).
+
+<p align="center">
+  <a href="https://scanqr.public-a-cloud1p.ascendmoney.io/?code=00020101021129390016A00000067701011103151400008280904485802TH530376463042D9E"><img src="https://img.shields.io/badge/%E2%98%95-Buy%20me%20a%20coffee-ff9d2e?style=for-the-badge&labelColor=0b0b0c" height="34" alt="Buy me a coffee"></a><br><br>
+  <img src="https://raw.githubusercontent.com/sufarwee/sudd-skill/main/web-suddskill/assets/promptpay-qr.png" width="260" alt="PromptPay QR · Sufarwee Dunyamat"><br>
+  <sub>Scan with PromptPay (Thai banking apps), or tap the button for TrueMoney · Sufarwee Dunyamat</sub>
+</p>

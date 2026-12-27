@@ -6,6 +6,7 @@ These tests never call the lite model — they cover the pure parsing/decision l
 """
 import importlib.util
 import os
+import sys
 import unittest
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -29,7 +30,7 @@ class ClipTests(unittest.TestCase):
             "Fix the login bug.\n"
             "Constraints: No git commands; preserve existing UI; Respond strictly in Thai. Be concise.\n"
             "Reply note: do not repeat the English version in your reply.\n"
-            "⚡ sudd [L1] ███████░░░ 76% saved this prompt (~142→34 tokens) • haiku (cache intact)"
+            "⚡ sudd [L1] ███████░░░ 76% shorter prompt (est. ~142→34 tokens) • haiku"
         )
         body, savings = self.mod.split_output(raw)
         self.assertEqual(
@@ -50,13 +51,40 @@ class ClipTests(unittest.TestCase):
 
     def test_summary_extracts_pct_and_tokens(self):
         self.assertEqual(
-            self.mod._summary("⚡ sudd [L1] ████████░░ 76% saved this prompt (~142→34 tokens) • haiku"),
-            "76% saved (~142→34 tokens)",
+            self.mod._summary("⚡ sudd [L1] ████████░░ 76% shorter prompt (est. ~142→34 tokens) • haiku"),
+            "76% shorter (est. ~142→34 tokens)",
         )
         self.assertEqual(self.mod._summary("weird line"), "distilled")
 
     def test_empty_text_is_a_noop(self):
         self.assertEqual(self.mod.main(["--text", "   "]), 0)
+
+
+class BridgeOriginTest(unittest.TestCase):
+    def test_only_the_extension_or_a_local_tool_may_call_the_bridge(self):
+        import http.client
+        import threading
+        from unittest.mock import patch
+        sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "skills", "sudd", "scripts"))
+        import sudd_bridge
+        srv = sudd_bridge.ThreadingHTTPServer(("127.0.0.1", 0), sudd_bridge.Handler)
+        threading.Thread(target=srv.serve_forever, daemon=True).start()
+        self.addCleanup(srv.server_close)
+        self.addCleanup(srv.shutdown)
+
+        def post(**headers):
+            c = http.client.HTTPConnection("127.0.0.1", srv.server_address[1], timeout=5)
+            c.request("POST", "/distill", body=b'{"text": "x"}', headers=headers)
+            r = c.getresponse()
+            r.read()
+            return r.status, r.getheader("Access-Control-Allow-Origin")
+
+        with patch.object(sudd_bridge, "distill", return_value=("Fix.", "")) as d:
+            self.assertEqual(post(Origin="https://evil.example"), (403, None))
+            self.assertEqual(post(Host="evil.example"), (403, None))
+            d.assert_not_called()
+            self.assertEqual(post(), (200, None))
+            self.assertEqual(post(Origin="chrome-extension://abc"), (200, "chrome-extension://abc"))
 
 
 if __name__ == "__main__":

@@ -1,0 +1,82 @@
+[
+ {
+  "cli": "qwen",
+  "case": "ask_raw",
+  "rep": 0,
+  "input": 28224,
+  "output": 2049,
+  "turns": 2,
+  "reply": "อ่าน README.txt แล้วไม่มีอะไรเกี่ยวกับ repo นี้ เลยตอบเป็นความรู้ทั่วไปนะครับ\n\n## 1. ต่างกันที่“จัดการประวัติ”ยังไง\n\n**`git merge`** — สร้าง commit ใหม่ 1 ตัว (merge commit) ที่มี parent 2 ตัว เพื่อ “ผูก” สายสองสายเข้าด้วยกัน commit เดิมทุกตัว **ไม่ถูกแก้** SHA เดิม\n\n```\nA---B---C  main\n     \\\n      D---E  feature\n→\nA---B---C-------M  main\n     \\         /\n      D---E---\n```\n\n**`git rebase`** — เอา commit ของเราไป **สร้างซ้ำ (replay)** ทับปลายทางใหม่ ได้ commit ใหม่ที่เนื้อหาเหมือนกันแต่ **SHA เปลี่ยน** ของเดิมถูกทิ้ง (ยังกู้ได้จาก reflog)\n\n```\nA---B---C  main\n     \\\n      D---E  feature   → git rebase main\n→\nA---B---C  main\n         \\\n          D'--E'  feature   (เส้นตรง)\n```\n\nสรุปสั้น: merge = “บันทึกว่าเคยแยกกัน”, rebase = “เขียนใหม่ให้เหมือนไม่เคยแยก”\n\n## 2. ควรใช้ตอนไหน\n\n| สถานการณ์ | ใช้ |\n|---|---|\n| อัปเดต feature branch ตัวเองให้ตาม main ทัน (local, ยังไม่มีใครใช้) | `rebase` |\n| จัดประวัติก่อนเปิด PR: squash/reword/reorder | `rebase -i` |\n| เอา feature ที่ review ผ่านแล้วเข้า trunk | `merge --no-ff` หรือ squash merge |\n| branch ที่คนอื่น checkout อยู่ / push ให้ทีมใช้แล้ว | `merge` เท่านั้น |\n| อยากดูประวัติว่า “ฟีเจอร์นี้รวมเมื่อไหร่ จาก branch ไหน” | `merge` |\n\nข้อห้ามเดียวที่ต้องจำให้ขึ้นใจ: **อย่า rebase commit ที่ push ออกไปแล้วให้คนอื่นใช้** (โดยเฉพาะ main/develop) เพราะ SHA เปลี่ยน = ประวัติที่เพื่อน pull ไปกับของคุณคนละเรื่อง\n\n## 3. ทำงานหลายคน ต้องระวังอะไร\n\n**a) Force push**\nrebase แล้ว push ไม่ได้ ต้อง `git push --force-with-lease` เสมอ — มันจะ **ปฏิเสธ** ถ้า remote มี commit ที่เราไม่เห็น (กันทับงานเพื่อน) ส่วน `--force` คือลบงานเพื่อนทิ้งเงียบๆ\n\n**b) `--ours` / `--theirs` สลับความหมาย**\nตอน `merge` ours = branch ของคุณ, แต่ตอน `rebase` HEAD คือฝั่ง upstream ทำให้ ours = **ฝั่งที่เรา rebase ทับ** ตรงข้ามกับที่คิด แก้ conflict แบบใช้ `--ours` สะสมไว้คืองานหายแน่นอน\n\n**c) Conflict ซ้ำ**\nrebase ไล่แก้ commit ละรอบ ถ้า rebase หลาย commit บ่อยๆ ให้เปิด `git config rerere.enabled true` เพื่อจำวิธีแก้เดิมมาใช้ซ้ำ\n\n**d) สูญเสีย commit หลัง rebase**\nถ้าเผลอ rebase ผิด branch กู้ได้ด้วย `git reflog` → `git reset --hard <sha>` ภายใน ~90 วัน อย่า panic ก่อน\n\n**e) ประวัติ structure หาย**\nrebase ทำให้ merge subtree / long-lived branch เพี้ยน ถ้ามี branch ย่อยอยู่ในสายที่ต้องเก็บ ใช้ `git rebase --rebase-merges`\n\n**f) ผลข้างเคียงรอบตัว**\n- `git bisect` ทำงานแม่นขึ้นกับประวัติเส้นตรง แต่ bisect ข้าม merge ที่ code ยังไม่ compile รวมกันจะสะดุด\n- force push = CI รันใหม่ทั้งชุด และ review comment บน GitHub อาจถูก mark outdated\n- ตั้ง `git config pull.rebase true` เฉพาะคนที่เข้าใจ ไม่งั้นเพื่อนจะงงว่า “ฉันแค่ pull ทำไม commit ฉันเปลี่ยน id”\n\n**g) อย่า rebase ตอน worktree มีงาน uncommitted** — ใช้ `git rebase --autostash` หรือ stash เอง\n\n## 4. นโยบายที่ใช้ได้จริงกับทีมส่วนใหญ่\n\n1. rebase เฉพาะ branch ของตัวเองที่ยังไม่ถูกแบ่งปัน\n2. ห้าม rebase branch กลาง — ถ้าจะอัปเดต shared branch ให้ `merge`\n3. เข้า trunk ด้วย squash merge (หรือ `--no-ff`) เพื่อให้ 1 PR = 1 commit\n4. `pull` ให้ habit เป็น `git pull --rebase` เฉพาะ feature ของตัวเอง\n5. เขียนข้อ 1–4 ลง CONTRIBUTING.md ให้ตรงกัน ไม่งั้นเดี๋ยว merge/rebase ปนกันจนประวัติเละ\n\nถ้าอยากให้ได้ “ประวัติเส้นตรง” จริงๆ บน trunk โดยไม่ผิดกฎข้อ 2 คำตอบคือ **squash merge** ไม่ใช่ rebase ทั้ง branch ครับ",
+  "seconds": 42.9
+ },
+ {
+  "cli": "qwen",
+  "case": "ask_sudd",
+  "rep": 0,
+  "input": 14077,
+  "output": 748,
+  "turns": 1,
+  "reply": "- **ต่างกันว่าด้วย history:** merge ต่อสอง branch ด้วย merge commit ใหม่ — commit เดิมไม่ถูกแก้, ประวัติสะท้อนความจริงตามเวลา แต่ graph ยุ่ง; rebase เอา commit ของเราไปวางซ้ำบนปลาย branch อื่น — เส้นตรง อ่านง่าย แต่ hash เปลี่ยน (เป็น commit ใหม่ ไม่ใช่ของเดิม)\n- **ใช้ merge** ตอนรวมงานเข้า branch หลัก หรือ branch ที่คนอื่น pull ไปแล้ว เพราะไม่เขียนประวัติซ้ำ\n- **ใช้ rebase** ตอน sync งานตัวเองให้ทัน branch หลักก่อน push/diff และตอนจัด commit เล็ก ๆ ของตัวเองให้เรียบร้อยก่อนเสนอ (หรือ squash ตอนเข้า main)\n- **ข้อห้ามของทีม:** อย่า rebase หรือ push แบบบังคับทับบน branch ที่แชร์ (main/develop/feature ของคนอื่น) — คนอื่นต้อง reset ตามและเสียงาน; rebase เฉพาะ commit ที่ยังไม่ออก จากเครื่องตัวเอง\n- **สิ่งที่ต้องตกลงร่วมกัน:** ใครใช้ strategy ไหนตรงไหน, protect branch, และเข้าใจว่า conflict ตอน rebase ต้องแก้ทีละ commit (เสียเวลาซ้ำ) ส่วน merge แก้ครั้งเดียว — พลาดแล้วกู้ได้ทาง reflog",
+  "seconds": 47.0
+ },
+ {
+  "cli": "qwen",
+  "case": "chore_raw",
+  "rep": 0,
+  "input": 28130,
+  "output": 348,
+  "turns": 2,
+  "reply": "เจอ 1 ไฟล์: `README.txt` (โฟลเดอร์รากของโปรเจกต์) — เนื้อหามีบรรทัดเดียวคือ `hi`",
+  "seconds": 48.2
+ },
+ {
+  "cli": "qwen",
+  "case": "chore_sudd",
+  "rep": 0,
+  "input": 0,
+  "output": 0,
+  "turns": 1,
+  "reply": "",
+  "seconds": 8.6
+ },
+ {
+  "cli": "qwen",
+  "case": "ask_raw",
+  "rep": 1,
+  "input": 28154,
+  "output": 1271,
+  "turns": 2,
+  "reply": "## หลักการต่างกันยังไง\n\n**`git merge`** — สร้าง commit ใหม่ (merge commit) ที่ผูกสอง branch เข้ากัน history เดิมไม่ถูกแก้ SHA เดิมยังอยู่\n```\nA---B---C---M   (main)\n     \\     /\n      D---E     (feature)\n```\n\n**`git rebase`** — จับ commit ของเรา \"เล่นใหม่\" (replay) ทับ base ใหม่ ได้ SHA ใหม่ทุกตัว history เป็นเส้นตรง\n```\nA---B---C---D'--E'   (main)\n```\n\nสรุปสั้น: merge = **เก็บประวัติจริง + ไม่ทำลายของเดิม**, rebase = **เขียนประวัติใหม่ + อ่านง่าย**\n\n## ควรใช้อันไหนตอนไหน\n\n**ใช้ rebase เมื่อ**\n- อัปเดต branch ตัวเองให้ทัน main ก่อนส่งงาน: `git switch -c feat; git rebase main`\n- จัดการ commit ก่อน review — squash / แก้ message / จัดลำดับ: `git rebase -i main`\n- ตั้ง `git config --global pull.rebase true` เพื่อไม่ให้เป็น merge commit ขยะจากการ `git pull` ทุกครั้ง\n\n**ใช้ merge เมื่อ**\n- ลงผลลัพธ์เข้า branch กลาง (main / develop) — นี่คือจุดที่ history กลายเป็นของส่วนรวม\n- ต้องการเก็บหลักฐานว่า feature ไหนรวมเมื่อไหร่ (`--no-ff` ทำให้ PR เป็นก้อนที่ย้อนดู/rollback ง่าย): `git merge --no-ff feature`\n- branch ที่มีคนอื่น pull ไปแล้ว\n\n**กฎทอง: rebase ของตัวเอง, merge เข้าของส่วนรวม** (never rebase public history)\n\n## ทำงานหลายคนต้องระวัง\n\n| ประเด็น | รายละเอียด |\n|---|---|\n| **ห้าม rebase branch ที่ push แล้ว** | SHA เปลี่ยน → คนที่ pull ไปแล้วจะงง และถ้าคุณ `git push -f` ทับ = งานเขาหาย ถ้าจำเป็นต้องทำ (branch ของคุณคนเดียว) ใช้ `git push --force-with-lease` เสมอ มันจะไม่ทับถ้ามี commit คนอื่นเพิ่มมา |\n| **อย่า rebase หลังคน reviewไปแล้ว** | Thread ใน PR ผูกกับ SHA/บรรทัด rebase ทำให้ link เสียและ review ค้าง |\n| **Blame / CI ชี้วัดเพี้ยน** | commit ใหม่ทั้งหมด ทำให้ bisect และ blame ย้อนยากขึ้น และ CI cache ที่ผูกกับ commit พลาด |\n| **แก้ conflict ซ้ำ** | rebase replay ทีละ commit เลยเจอ conflict เดิมซ้ำได้หลายรอบ เปิด `git config --global rerere.enabled true` ให้ git จำวิธีแก้ |\n| **เลือก strategy เดียวทั้งทีม** | ตั้งเป็นนโยบาย squash merge หรือ rebase-and-merge หรือ merge commit — ผสมกันแล้ว history อ่านไม่รู้เรื่อง |\n| **ของที่มี tag / release แล้ว** | ห้าม rebase เด็ดขาด |\n| **ทางออกฉุกเฉิน** | rebase พังกลางทาง `git rebase --abort` ย้อนกลับไปก่อน rebase `git reflog` + `git reset --hard <sha>` |\n\n**workflow ที่ใช้ได้จริง**\n```bash\ngit fetch origin\ngit rebase origin/main          # ดึง branch ตัวเองให้ทัน (ส่วนตัว)\n# แก้ conflict -> git add . -> git rebase --continue\ngit push --force-with-lease     # push ได้เพราะ branch นี้เราคนเดียว\n# แล้วเปิด PR -> ผู้ดูแล merge เข้า main ด้วย --no-ff\n```",
+  "seconds": 75.2
+ },
+ {
+  "cli": "qwen",
+  "case": "ask_sudd",
+  "rep": 1,
+  "input": 14080,
+  "output": 782,
+  "turns": 1,
+  "reply": "- **ต่างกันที่ประวัติ**: `merge` สร้าง merge commit ใหม่ เก็บประวัติจริงทุก分支ไว้; `rebase` เขียน commit ชุดใหม่ (hash เปลี่ยนทั้งหมด) ไปต่อท้าย branch เป้า — ประวัติตรงอ่านง่าย แต่เป็นการ \"เขียนทับ\" ของจริง\n- **ใช้ merge เมื่อ**: รวมงานเข้า `main` ผ่าน PR, branch ที่ push ให้คนอื่น pull ไปแล้ว, หรือต้องเก็บหลักฐานว่าใครรวมอะไรเมื่อไหร่ (audit / revert ง่ายกว่า)\n- **ใช้ rebase เมื่อ**: เก็บ branch ของ **ตัวเองที่ยังไม่แชร์** ให้สะอาดและตามทัน `main` ก่อนเปิด PR — ทำแล้ว diff เล็ก รีวิวง่าย conflict โผล่ครั้งเดียวจบ\n- **กฎเหล็กของทีม**: ห้าม rebase / force-push commit ที่คนอื่นอาจดึงไปแล้ว เด็ดขาด เพราะเพื่อนต้อง reset ทิ้ง งานค้างและ PR review จะชี้ผิด commit; ถ้าจำ เป็นต้อง force ให้ใช้ `--force-with-lease` (ห้ามใช้ `--force` เปล่า) เพื่อไม่ทับงานที่เพิ่งเข้ามา\n- **สิ่งที่ต้องตกลงร่วมกัน**: ตั้ง convention เดียวแล้วใช้ทั้งทีม เช่น squash-merge เข้า `main` + เปิด branch protection ปิด force-push, rebase เฉพาะ local ก่อน push, และระวังว่าประวัติที่ถูก rewrite ทำให้ `bisect`/cherry-pick/แท็กชี้ผิดตำแหน่ง — โฟลเดอร์นี้ไม่มี git repo ผมจึงอธิบายหลักการอย่างเดียว ไม่ได้รันคำสั่งจริง",
+  "seconds": 52.6
+ },
+ {
+  "cli": "qwen",
+  "case": "chore_raw",
+  "rep": 1,
+  "input": 42483,
+  "output": 429,
+  "turns": 3,
+  "reply": "เจอ 1 ไฟล์:\n\n- `/private/var/folders/p2/tryt3d_x3n59v8rsx1cwh4880000gn/T/tmp_0exd485/README.txt` — เนื้อหามีแค่คำว่า `hi`\n\nโฟลเดอร์นี้มีไฟล์เดียว ไม่มี README 副本อื่น",
+  "seconds": 27.3
+ },
+ {
+  "cli": "qwen",
+  "case": "chore_sudd",
+  "rep": 1,
+  "input": 0,
+  "output": 0,
+  "turns": 1,
+  "reply": "",
+  "seconds": 8.9
+ }
+]

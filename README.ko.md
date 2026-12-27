@@ -155,7 +155,7 @@ Haiku 할당량을 아끼려면 `agy` CLI를 통한 Gemini 4 Hydrogen를 선택�
 실행할 때마다 절감량이 표시됩니다.
 
 ```text
-⚡ sudd [L1] ████████░░ 76% saved this prompt (~142→34 tokens) • haiku (cache intact)
+⚡ sudd [L1] ████████░░ 76% shorter prompt (est. ~142→34 tokens) • haiku
 ```
 
 이미지 참조와 파일 경로는 해당 단계에 그대로 붙어 있고, 복합 요청은 번호가 매겨진 작업으로 나뉩니다.
@@ -207,6 +207,21 @@ python3 ~/.claude/skills/sudd/scripts/distill.py --provider alibaba "ช่ว�
 
 ---
 
+## 서브에이전트와 오케스트레이터
+
+훅이 켜져 있으면 Claude Code, Codex, Qwen CLI의 각 서브에이전트가 짧은 규칙을 받습니다: sudd를 다시 실행하지 말고 간결한 영어로 보고할 것. 에이전트의 보고는 그대로 메인 에이전트에 전달됩니다. 실제 실행 테스트는 Claude Code에서만 했습니다.
+
+오케스트레이터가 워커를 별도 프로세스(`claude -p`, `codex exec` 등)로 실행한다면 `SUDD_SWARM_WORKER=1`을 설정하세요. 설정하지 않으면 `in folder`가 들어 있는 지시가 파일 작업으로 처리되어 워커가 시작되지 않을 수 있습니다:
+
+```bash
+D=~/.claude/skills/sudd/scripts/distill.py
+python3 $D --swarm < goal.txt > brief.txt
+export SUDD_SWARM_WORKER=1
+claude -p "$(cat brief.txt) You are worker A." < /dev/null
+```
+
+이전 버전에서 업데이트했다면 `/sudd hook on`을 다시 실행하고 새 세션을 여세요. [자세한 내용 (영어)](https://github.com/sufarwee/sudd-skill/blob/main/README.md#subagents-and-orchestrators)
+
 ## 사용 방법
 
 ### 압축 레벨 (기본값 `L1`)
@@ -241,7 +256,7 @@ python3 ~/.claude/skills/sudd/scripts/distill.py --provider alibaba "ช่ว�
 /sudd help                 # 전체 명령 목록
 /sudd reset               # 통계와 기록 삭제(백업 보관)
 /sudd statusline on|off   # Claude Code, agy, Qwen CLI 상태 표시줄 표시/숨김
-/sudd hook on|off         # 영어가 아닌 모든 프롬프트를 자동으로 압축하고 집계 (Claude Code 전용, 새 세션 열기)
+/sudd hook on|off         # 영어가 아닌 모든 프롬프트를 자동으로 압축하고 집계 (Claude Code, Codex, Qwen CLI, agy, 새 세션 열기)
 raw: <prompt>                  # 메시지 하나만 sudd 건너뛰기
 ```
 
@@ -356,3 +371,9 @@ def _hello(m, text, cwd):
 - **데스크톱 앱 (Local MCP — 부분 지원):** 전송 전 훅이 없어 원문이 먼저 메인 모델에 도달합니다. MCP는 UX/도구/통계 전용입니다.
 - **실제 입력 토큰 절감 (무료 플랜 가능):** 모든 앱/웹용 **macOS Hotkey (`hotkey/`, `⌥⇧S`)**, 또는 **Chromium 확장 프로그램 (`extension/`: Chrome, Brave, Edge, Arc, Vivaldi, Opera)** — Developer mode 켜고 `extension/` 폴더를 *Load unpacked* — 지원 사이트: `claude.ai`, `chatgpt.com`, `gemini.google.com`.
 - **기타 웹/채팅 (Qwen, DeepSeek 등):** `APP_PROMPT.md` 전용 (로컬 스크립트 및 `~/.sudd/` 통계 없음).
+
+<p align="center">
+  <a href="https://scanqr.public-a-cloud1p.ascendmoney.io/?code=00020101021129390016A00000067701011103151400008280904485802TH530376463042D9E"><img src="https://img.shields.io/badge/%E2%98%95-Buy%20me%20a%20coffee-ff9d2e?style=for-the-badge&labelColor=0b0b0c" height="34" alt="Buy me a coffee"></a><br><br>
+  <img src="https://raw.githubusercontent.com/sufarwee/sudd-skill/main/web-suddskill/assets/promptpay-qr.png" width="260" alt="PromptPay QR · Sufarwee Dunyamat"><br>
+  <sub>Scan with PromptPay (Thai banking apps), or tap the button for TrueMoney · Sufarwee Dunyamat</sub>
+</p>

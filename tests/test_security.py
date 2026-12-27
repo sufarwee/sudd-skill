@@ -171,8 +171,10 @@ class SecurityAndSwarmTests(unittest.TestCase):
             hist_path = os.path.join(tmp, "history.jsonl")
             cache_path = os.path.join(tmp, "openrouter_tier.json")
             with patch.object(self.mod, "SUDD_DIR", tmp), \
+                 patch.object(self.mod, "LEGACY_PDISTILL_DIR", os.path.join(tmp, "no-legacy")), \
                  patch.object(self.mod, "LOCK_PATH", os.path.join(tmp, ".sudd.lock")), \
                  patch.object(self.mod, "STATS_PATH", stats_path), \
+                 patch.object(self.mod, "STATS_BAK_PATH", stats_path + ".bak"), \
                  patch.object(self.mod, "HISTORY_PATH", hist_path), \
                  patch.object(self.mod, "OPENROUTER_TIER_CACHE_PATH", cache_path):
                 def worker(i):

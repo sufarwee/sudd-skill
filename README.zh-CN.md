@@ -155,7 +155,7 @@ npx sudd-skill --only=claude,agy,gemini,opencode,jcode,qwen,dsh,glm,kimi  # 指�
 每次运行都会显示节省量：
 
 ```text
-⚡ sudd [L1] ████████░░ 76% saved this prompt (~142→34 tokens) • haiku (cache intact)
+⚡ sudd [L1] ████████░░ 76% shorter prompt (est. ~142→34 tokens) • haiku
 ```
 
 图片引用和文件路径与其所属步骤保持在一起，复合请求会拆分为带编号的任务。
@@ -207,6 +207,21 @@ python3 ~/.claude/skills/sudd/scripts/distill.py --provider alibaba "ช่ว�
 
 ---
 
+## 子代理与编排器
+
+启用 hook 后，Claude Code、Codex 和 Qwen CLI 的每个子代理都会收到一条简短规则：不要再次运行 sudd，并用简洁的英文汇报。代理的报告会原样送达主代理。目前仅在 Claude Code 中实际运行测试过。
+
+如果编排器以独立进程启动 worker（`claude -p`、`codex exec` 等），请设置 `SUDD_SWARM_WORKER=1`。否则，包含 `in folder` 的任务可能被当作文件操作处理，worker 不会启动：
+
+```bash
+D=~/.claude/skills/sudd/scripts/distill.py
+python3 $D --swarm < goal.txt > brief.txt
+export SUDD_SWARM_WORKER=1
+claude -p "$(cat brief.txt) You are worker A." < /dev/null
+```
+
+从旧版本更新后，请再次运行 `/sudd hook on` 并打开新会话。 [详细说明（英文）](https://github.com/sufarwee/sudd-skill/blob/main/README.md#subagents-and-orchestrators)
+
 ## 使用方法
 
 ### 压缩级别（默认 `L1`）
@@ -241,7 +256,7 @@ python3 ~/.claude/skills/sudd/scripts/distill.py --provider alibaba "ช่ว�
 /sudd help                 # 全部命令列表
 /sudd reset               # 清除统计和历史（保留备份）
 /sudd statusline on|off   # 在 Claude Code, agy, Qwen CLI 中显示或隐藏状态栏
-/sudd hook on|off         # 自动压缩并统计每条非英文提示 (仅 Claude Code；请新开会话)
+/sudd hook on|off         # 自动压缩并统计每条非英文提示 (Claude Code, Codex, Qwen CLI, agy；请新开会话)
 raw: <prompt>                  # 单条消息跳过 sudd
 ```
 
@@ -356,3 +371,9 @@ def _hello(m, text, cwd):
 - **桌面应用（Local MCP — 部分支持）：** 无发送前 hook，原文会先进入主模型；MCP 仅用于 UX/工具/统计。
 - **真正减少输入 token（免费版可用）：** 使用 **macOS Hotkey（`hotkey/`，`⌥⇧S`）**（通用任意应用/网页），或 **Chromium 扩展（`extension/`：Chrome、Brave、Edge、Arc、Vivaldi、Opera）**（开启 Developer mode 后 *Load unpacked* 加载 `extension/`）。仅支持：`claude.ai`、`chatgpt.com`、`gemini.google.com`。
 - **其他网页/聊天（Qwen、DeepSeek 等）：** 仅支持 `APP_PROMPT.md`（无本地脚本与 `~/.sudd/` 统计）。
+
+<p align="center">
+  <a href="https://scanqr.public-a-cloud1p.ascendmoney.io/?code=00020101021129390016A00000067701011103151400008280904485802TH530376463042D9E"><img src="https://img.shields.io/badge/%E2%98%95-Buy%20me%20a%20coffee-ff9d2e?style=for-the-badge&labelColor=0b0b0c" height="34" alt="Buy me a coffee"></a><br><br>
+  <img src="https://raw.githubusercontent.com/sufarwee/sudd-skill/main/web-suddskill/assets/promptpay-qr.png" width="260" alt="PromptPay QR · Sufarwee Dunyamat"><br>
+  <sub>Scan with PromptPay (Thai banking apps), or tap the button for TrueMoney · Sufarwee Dunyamat</sub>
+</p>

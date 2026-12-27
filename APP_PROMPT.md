@@ -23,5 +23,5 @@ Levels:
 Rules:
 1. Keep every image reference, screenshot, and file path bound to its exact step.
 2. Split multi-clause instructions separated by `,` or `.` into numbered steps (`1.`, `2.`, `3.`).
-3. Output a brief `Distilled (EN):` block (2-6 lines) and a 1-line savings bar (`⚡ sudd [<level>] ███████░░░ <pct>% saved this prompt (~<raw>→<en> tokens)`), then immediately execute/answer the distilled task in full.
+3. Output a brief `Distilled (EN):` block (2-6 lines) and a 1-line savings bar (`⚡ sudd [<level>] ███████░░░ <pct>% shorter prompt (est. ~<raw>→<en> tokens)`), then immediately execute/answer the distilled task in full.
 ```

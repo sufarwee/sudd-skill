@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 # Sufarwee Dunyamat (SufarweeDeDev) — Full Stack Developer, SEO Expert, SEM Specialist, DevOps — https://github.com/sufarwee — sufarwee@gmail.com
-"""UserPromptSubmit hook: distill a non-English prompt, log the stats, hand the English text to the model as context."""
-# shortcut: "non-English" = any non-ASCII character, upgrade to detect_input_lang if Latin-script languages are reported
+"""Prompt hook: answer file/git chores with no model call, or hand the model a short English version plus the reply rule.
+Same script for UserPromptSubmit and SubagentStart (Claude Code, Codex, Qwen CLI) and PreInvocation (agy); emit() writes each one's format."""
+# shortcut: "non-English" = any non-ASCII letter, upgrade to detect_input_lang if Latin-script languages are reported
+import atexit
 import json
 import os
 import re
@@ -11,32 +13,87 @@ import sys
 sys.dont_write_bytecode = True
 try:
     hook_in = json.load(sys.stdin)
-    prompt = (hook_in.get("prompt") or "").strip()
+    AGY = hook_in.get("hookEventName") == "PreInvocation"
+    prompt = (hook_in.get("lastUserInput" if AGY else "prompt") or "").strip()
 except (ValueError, AttributeError):
+    sys.exit(0)
+
+_sent = []
+SUBAGENT_RULE = ("sudd: this brief is ready to use. Do not run sudd or distill.py. Report back to the main agent in concise English "
+                 "unless the brief names a language. Keep security warnings, exact errors, paths.")
+
+
+def emit(out):
+    """Write one hook result. `out` is in the Claude/Codex/Qwen shape; agy gets its own strict schema."""
+    if AGY:
+        steps = []
+        if out.get("decision") == "block":  # the only step agy 1.6 shows on a stopped turn; the model never sees it
+            steps.append({"errorMessage": {"userMessage": out["reason"]}})
+            # agy keeps the typed prompt in history: without this note the next turn would do the job again (a second push)
+            steps.append({"systemMessage": {"systemMessage": "The user message above is already done and answered. Take no action on it."}})
+        else:
+            ctx = out.get("hookSpecificOutput", {}).get("additionalContext", "")
+            shown = {"metadata": {"user_markdown": out["systemMessage"]}} if out.get("systemMessage") else {}
+            steps.append({"systemMessage": {"systemMessage": ctx, **shown}})
+        out = {"injectSteps": steps, "terminationBehavior": "terminate" if out.get("decision") == "block" else ""}
+    _sent.append(1)
+    sys.stdout.buffer.write((json.dumps(out, ensure_ascii=False) + "\n").encode("utf-8"))
+    sys.stdout.buffer.flush()
+
+
+def agy_new_user_turn():
+    """agy runs this hook before every model call and on background wake-ups, always with the same lastUserInput.
+    Only a call right after a typed prompt may act, so `push เลย` can never run twice."""
+    if hook_in.get("invocationNum"):
+        return False
+    try:
+        with open(hook_in.get("transcriptPath") or "", encoding="utf-8") as f:
+            last = [ln for ln in f if ln.strip()][-1]
+        return json.loads(last).get("type") == "USER_INPUT"
+    except (OSError, ValueError, IndexError, AttributeError):
+        return False
+
+
+if AGY:
+    atexit.register(lambda: _sent or print("{}"))  # agy wants a JSON object even when there is nothing to do
+    if not agy_new_user_turn() or hook_in.get("rootConversationId", hook_in.get("conversationId")) != hook_in.get("conversationId"):
+        sys.exit(0)  # the second test is true inside a subagent: its prompt comes from the main agent
+if hook_in.get("hook_event_name") == "SubagentStart":  # Claude Code, Codex, Qwen CLI; fixed text, no model call
+    if os.environ.get("SUDD_SUBPROCESS") != "1":
+        emit({"hookSpecificOutput": {"hookEventName": "SubagentStart", "additionalContext": SUBAGENT_RULE}})
     sys.exit(0)
 # the lite sub-process runs its own hooks: SUDD_SUBPROCESS stops the recursion
 if os.environ.get("SUDD_SUBPROCESS") == "1" or not prompt or prompt.lower().startswith("raw:"):
     sys.exit(0)
-# swarm workers already receive a distilled English brief from the coordinator
-if os.environ.get("SUDD_SWARM_WORKER") == "1" and prompt.isascii():
+# text written by an agent, not typed by the user: a subagent's report or a message from another session.
+# Never distill it (a second copy of the report) and never read a trigger word in it (that would block the report).
+if re.match(r"<(?:agent-message|task-notification|teammate-message|cross-session-message)\b", prompt):
+    sys.exit(0)
+# a worker started by an orchestrator: an English brief passes untouched, a non-English one is distilled, and no brief is ever run as a chore
+WORKER = os.environ.get("SUDD_SWARM_WORKER") == "1"
+if WORKER and prompt.isascii():
     sys.exit(0)
 script = os.path.join(os.path.dirname(os.path.abspath(__file__)), "distill.py")
+# name the CLI by the folder this hook runs from: env hints such as CLAUDECODE leak into a CLI started inside another one
+for _dir, _name in (("/.gemini/", "agy"), ("/.codex/", "Codex"), ("/.qwen/", "Qwen CLI"), ("/.claude/", "Claude Code")):
+    if _dir in script:
+        os.environ.setdefault("SUDD_SOURCE", _name)
 
 
 # Thai git words (whole prompt, spaces optional): handled by distill.py with no model call, never stages files
 _gw = re.sub("[\u200b\u200c\u200d\ufeff]", "", prompt)
-if re.fullmatch(r"\s*(?:/sudd\s+)?(commit\s*push|commit|push)\s*เลย\s*", _gw, re.I):
+if not WORKER and re.fullmatch(r"\s*(?:/sudd\s+)?(commit\s*push|commit|push)\s*เลย\s*", _gw, re.I):
     try:
         t = subprocess.run([sys.executable, script, "--word-trigger"], input=re.sub(r"^\s*/sudd\s+", "", _gw, flags=re.I), capture_output=True, text=True,
                            timeout=110, cwd=hook_in.get("cwd") or None)
         if t.returncode == 0 and t.stdout.strip():
-            sys.stdout.buffer.write((json.dumps({"decision": "block", "reason": "sudd:\n" + t.stdout.strip()}) + "\n").encode("utf-8"))
+            emit({"decision": "block", "reason": "sudd:\n" + t.stdout.strip()})
             sys.exit(0)
     except (OSError, subprocess.SubprocessError):
         pass  # fail open
 
 # zero-token exact-match git push/commit in Claude Code hook (shell=False, no auto-stage, never matches prose)
-git_cmd = re.match(r"^/sudd\s+(push|commit)\b(?:\s+(.*))?$", prompt, re.I | re.S)
+git_cmd = not WORKER and re.match(r"^/sudd\s+(push|commit)\b(?:\s+(.*))?$", prompt, re.I | re.S)
 if git_cmd:
     action, msg = git_cmd.group(1).lower(), (git_cmd.group(2) or "").strip()
     cwd = hook_in.get("cwd") or None
@@ -58,7 +115,7 @@ if git_cmd:
                     r = subprocess.run(["git", "commit", "-m", msg], cwd=cwd, capture_output=True, text=True, timeout=15, stdin=subprocess.DEVNULL)
                     out = "\n".join(p.strip() for p in (r.stdout, r.stderr) if p and p.strip())
                     reason = out or ("git commit: done" if r.returncode == 0 else f"git commit failed (exit {r.returncode})")
-        sys.stdout.buffer.write((json.dumps({"decision": "block", "reason": "sudd:\n" + reason}) + "\n").encode("utf-8"))
+        emit({"decision": "block", "reason": "sudd:\n" + reason})
         sys.exit(0)
     except (OSError, subprocess.SubprocessError):
         pass  # fail open: the main model handles it
@@ -70,7 +127,7 @@ if trig:
         t = subprocess.run([sys.executable, script, "--trigger"] + (trig.group(1).split() or ["list"]), capture_output=True, text=True, timeout=20, stdin=subprocess.DEVNULL)
         out = (t.stdout or t.stderr).strip()
         if out:
-            sys.stdout.buffer.write((json.dumps({"decision": "block", "reason": out}) + "\n").encode("utf-8"))
+            emit({"decision": "block", "reason": out})
             sys.exit(0)
     except (OSError, subprocess.SubprocessError):
         pass  # fail open: the skill answers it
@@ -95,7 +152,7 @@ if screen:
     try:
         t = subprocess.run([sys.executable, script] + cmd, capture_output=True, text=True, timeout=20, stdin=subprocess.DEVNULL)
         if t.returncode == 0 and t.stdout.strip():
-            sys.stdout.buffer.write((json.dumps({"decision": "block", "reason": t.stdout.strip()}) + "\n").encode("utf-8"))
+            emit({"decision": "block", "reason": t.stdout.strip()})
             sys.exit(0)
     except (OSError, subprocess.SubprocessError):
         pass  # fail open: the skill answers it
@@ -118,33 +175,20 @@ def trigger_words():
 
 
 # word-trigger: the lite model does the file chore and the prompt is blocked, so the main model and its prompt cache are never touched
-if any(isinstance(w, str) and w and w.lower() in prompt.lower() for w in trigger_words()):
+if not WORKER and any(isinstance(w, str) and w and w.lower() in prompt.lower() for w in trigger_words()):
     try:
         t = subprocess.run([sys.executable, script, "--word-trigger"], input=prompt, capture_output=True, text=True,
                            timeout=110, cwd=hook_in.get("cwd") or None)
         if t.returncode == 0 and t.stdout.strip():
-            sys.stdout.buffer.write((json.dumps({"decision": "block", "reason": "sudd:\n" + t.stdout.strip()}) + "\n").encode("utf-8"))
+            emit({"decision": "block", "reason": "sudd:\n" + t.stdout.strip()})
             sys.exit(0)
     except (OSError, subprocess.SubprocessError):
         pass  # fail open: the main model gets the prompt
 
-EN_OUTPUT_DIRECTIVES = {
-    "L1": (
-        "sudd output rule (L1): Reply clearly, concisely, and practically. "
-        "No greeting, sign-off, hedging, or question recap. "
-        "Keep security warnings, breaking changes, and edge cases intact."
-    ),
-    "L2": (
-        "sudd output rule (L2): Strict terse bullets (max 5 lines): answer/cause, exact fix/command, key caveat. "
-        "Drop filler, greetings, sign-offs, hedging, and question recaps. "
-        "Keep security warnings, breaking changes, exact paths/errors, and edge cases intact."
-    ),
-    "L3": (
-        "sudd output rule (L3): Ultra-compact telegraphic mode: fragments ok, use arrows (->) for causality, "
-        "drop articles, filler, greetings, sign-offs, and recaps. "
-        "Output code, commands, paths, exact errors, and bare facts only. "
-        "Keep security warnings and breaking changes intact."
-    ),
+EN_OUTPUT_DIRECTIVES = {  # sent with every prompt, so every word here costs tokens on every turn
+    "L1": "sudd output rule (L1): Concise and practical. No greeting, recap, hedging or sign-off. Keep security warnings, breaking changes, edge cases.",
+    "L2": "sudd output rule (L2): Max 5 terse bullets: answer, exact fix/command, key caveat. No filler, greeting or recap. Keep security warnings, breaking changes, exact errors.",
+    "L3": "sudd output rule (L3): Telegraphic: code, commands, paths, facts only. No filler or greeting. Keep security warnings, breaking changes, exact errors.",
 }
 
 
@@ -157,7 +201,7 @@ def load_hook_config():
         return {}
 
 
-if prompt.isascii():
+if not any(ord(c) > 127 and c.isalpha() for c in prompt):  # an emoji or a curly quote does not make a prompt non-English
     cfg = load_hook_config()
     latin_on = str(cfg.get("latin_detect", False)).lower() in ("true", "on", "1")
     en_rule_on = str(cfg.get("en_output_directive", True)).lower() not in ("false", "off", "0")
@@ -179,7 +223,7 @@ if prompt.isascii():
                     "additionalContext": EN_OUTPUT_DIRECTIVES[out_lvl],
                 }
             }
-            sys.stdout.buffer.write((json.dumps(out, ensure_ascii=False) + "\n").encode("utf-8"))
+            emit(out)
         sys.exit(0)
 else:
     cfg = load_hook_config()
@@ -188,10 +232,13 @@ else:
         out_lvl = str(cfg.get("output_level", "L1")).strip().upper()
         if out_lvl in EN_OUTPUT_DIRECTIVES and not prompt.lower().startswith("/sudd"):
             out = {"hookSpecificOutput": {"hookEventName": "UserPromptSubmit", "additionalContext": EN_OUTPUT_DIRECTIVES[out_lvl]}}
-            sys.stdout.buffer.write((json.dumps(out, ensure_ascii=False) + "\n").encode("utf-8"))
+            emit(out)
         sys.exit(0)
     min_chars = int(cfg.get("min_chars", 0) or 0)
-    if min_chars > 0 and len(prompt) < min_chars:
+    if min_chars > 0 and len(prompt) < min_chars:  # no small-model call and no English copy; the reply rule still saves output tokens
+        out_lvl = str(cfg.get("output_level", "L1")).strip().upper()
+        if out_lvl in EN_OUTPUT_DIRECTIVES and not prompt.lower().startswith("/sudd"):
+            emit({"hookSpecificOutput": {"hookEventName": "UserPromptSubmit", "additionalContext": EN_OUTPUT_DIRECTIVES[out_lvl]}})
         sys.exit(0)
 try:
     r = subprocess.run([sys.executable, script], input=prompt, capture_output=True, text=True, timeout=45,
@@ -201,10 +248,14 @@ except (OSError, subprocess.SubprocessError):
 
 
 def status_bar_on():
+    """True when this CLI shows the sudd status line, so the hook need not show the numbers itself."""
+    here = os.path.abspath(__file__)
+    path = next((p for d, p in (("/.gemini/", "~/.gemini/antigravity-cli/settings.json"), ("/.qwen/", "~/.qwen/settings.json"), ("/.codex/", ""))
+                 if d in here), "~/.claude/settings.json")
     try:
-        with open(os.path.expanduser("~/.claude/settings.json"), encoding="utf-8") as f:
-            return "distill.py --statusline" in str((json.load(f).get("statusLine") or {}).get("command", ""))
-    except (OSError, ValueError, AttributeError):
+        with open(os.path.expanduser(path), encoding="utf-8") as f:
+            return "distill.py --statusline" in f.read()
+    except OSError:
         return False
 
 
@@ -217,23 +268,21 @@ if r.returncode != 0:
     if not err_line and any(k in err_text.lower() for k in ("429", "resource_exhausted", "quota", "rate_limit", "rate limit")):
         err_line = "[QUOTA] ใช้ API เต็มโควต้าแล้ว (HTTP 429) — รอสักครู่หรือสลับ provider/model (/sudd provider auto)"
     if err_line:
-        sys.stdout.buffer.write((json.dumps({"systemMessage": f"⚠️ sudd: {err_line}"}, ensure_ascii=False) + "\n").encode("utf-8"))
+        emit({"systemMessage": f"⚠️ sudd: {err_line}"})
     sys.exit(0)
 
-if r.returncode == 0 and r.stdout.strip():
-    lines = r.stdout.strip().splitlines()
-    msg = "sudd already distilled this prompt (stats logged). Do not run sudd again; follow the English version."
-    if status_bar_on():
-        lines = [x for x in lines if not x.startswith("⚡")]  # the status bar shows the numbers; skip the output tokens
-    else:
-        msg += " End your reply with the last line below."
-    out = {"hookSpecificOutput": {"hookEventName": "UserPromptSubmit", "additionalContext": msg + "\n" + "\n".join(lines)}}
-    try:
-        with open(_config_path(), encoding="utf-8") as f:
-            show = str(json.load(f).get("show_distilled", False)).lower() in ("true", "on")
-    except (OSError, ValueError, AttributeError):
-        show = False
-    if show:  # systemMessage goes to the user only: the small model's text is shown, the main model prints nothing extra
-        body = [x for x in r.stdout.strip().splitlines() if not x.startswith(("Constraints:", "Reply note:", "⚡"))]
-        out["systemMessage"] = "Distilled (EN): " + " ".join(body)
-    sys.stdout.buffer.write((json.dumps(out, ensure_ascii=False) + "\n").encode("utf-8"))
+lines = [x for x in r.stdout.strip().splitlines() if not x.startswith("Reply note:")]
+if lines:
+    bar = next((x for x in lines if x.startswith("⚡")), "")
+    body = "\n".join(x for x in lines if not x.startswith("⚡"))
+    out = {"hookSpecificOutput": {"hookEventName": "UserPromptSubmit",
+                                  "additionalContext": "sudd: English version of this prompt. Follow it, do not repeat it or run sudd again.\n" + body}}
+    # systemMessage goes to the user only, so neither line costs the main model a token
+    notes = []
+    if str(cfg.get("show_distilled", False)).lower() in ("true", "on"):
+        notes.append("Distilled (EN): " + " ".join(x for x in body.splitlines() if not x.startswith("Constraints:")))
+    if bar and not status_bar_on():
+        notes.append(bar)
+    if notes:
+        out["systemMessage"] = "\n".join(notes)
+    emit(out)

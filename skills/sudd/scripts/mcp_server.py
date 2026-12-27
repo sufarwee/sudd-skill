@@ -14,7 +14,7 @@ import sys
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 DISTILL_PY = os.path.join(SCRIPT_DIR, "distill.py")
 SERVER_NAME = "sudd-mcp"
-SERVER_VERSION = "1.16.0"
+SERVER_VERSION = "1.19.0"
 DEFAULT_PROTOCOL_VERSION = "2024-11-05"
 
 VALID_LEVELS = ("L0", "L1", "L2", "L3")

@@ -198,7 +198,7 @@ npx sudd-skill --only=claude,agy,gemini,opencode,jcode,qwen,dsh,glm,kimi  # أد
 </div>
 
 ```text
-⚡ sudd [L1] ████████░░ 76% saved this prompt (~142→34 tokens) • haiku (cache intact)
+⚡ sudd [L1] ████████░░ 76% shorter prompt (est. ~142→34 tokens) • haiku
 ```
 
 <div dir="rtl">
@@ -257,6 +257,21 @@ python3 ~/.claude/skills/sudd/scripts/distill.py --provider alibaba "ช่ว�
 
 ---
 
+## الوكلاء الفرعيون والمنسّقون
+
+عند تفعيل الـ hook في Claude Code وCodex وQwen CLI يتلقى كل وكيل فرعي قاعدة قصيرة: لا تشغّل sudd مرة أخرى، وقدّم التقرير بإنجليزية موجزة. تصل تقارير الوكلاء إلى الوكيل الرئيسي دون تغيير. جُرّب ذلك فعليًا في Claude Code فقط.
+
+إذا كان المنسّق يشغّل العمال كعمليات منفصلة (`claude -p` و`codex exec` وغيرها) فاضبط `SUDD_SWARM_WORKER=1`، وإلا فقد يُعامَل نص المهمة الذي يحتوي على `in folder` كمهمة ملفات ولا يبدأ العامل:
+
+```bash
+D=~/.claude/skills/sudd/scripts/distill.py
+python3 $D --swarm < goal.txt > brief.txt
+export SUDD_SWARM_WORKER=1
+claude -p "$(cat brief.txt) You are worker A." < /dev/null
+```
+
+عند التحديث من إصدار أقدم شغّل `/sudd hook on` مرة أخرى وافتح جلسة جديدة. [التفاصيل (بالإنجليزية)](https://github.com/sufarwee/sudd-skill/blob/main/README.md#subagents-and-orchestrators)
+
 ## طريقة الاستخدام
 
 ### مستويات الضغط (`L1` افتراضي)
@@ -295,7 +310,7 @@ python3 ~/.claude/skills/sudd/scripts/distill.py --provider alibaba "ช่ว�
 /sudd help                 # قائمة كل الأوامر
 /sudd reset               # مسح الإحصاءات والسجل (تُحفظ نسخة احتياطية)
 /sudd statusline on|off   # إظهار شريط الحالة في Claude Code, agy, Qwen CLI أو إخفاؤه
-/sudd hook on|off         # اختزال وإحصاء كل موجّه غير إنجليزي تلقائيًا (Claude Code فقط؛ افتح جلسة جديدة)
+/sudd hook on|off         # اختزال وإحصاء كل موجّه غير إنجليزي تلقائيًا (Claude Code, Codex, Qwen CLI, agy؛ افتح جلسة جديدة)
 raw: <prompt>                  # تجاوز sudd لرسالة واحدة
 ```
 
@@ -430,3 +445,9 @@ def _hello(m, text, cwd):
 - **تطبيقات سطح المكتب (Local MCP — جزئي):** لا يوجد pre-submit hook، لذلك يدخل النص الأصلي للنموذج الرئيسي أولاً. MCP مخصّص للأدوات والإحصاءات فقط.
 - **التوفير الحقيقي لتوكن الإدخال (خطط مجانية):** استخدم **macOS Hotkey (`hotkey/`, `⌥⇧S`)** لأي تطبيق أو موقع، أو **إضافة Chromium (`extension/`: Chrome، Brave، Edge، Arc، Vivaldi، Opera)** — تفعيل Developer mode ثم Load unpacked لمجلد `extension/` — للمواقع المدعومة فقط: `claude.ai`، `chatgpt.com`، `gemini.google.com`.
 - **المواقع/التطبيقات الأخرى (Qwen، DeepSeek، إلخ):** وضع التعليمات فقط عبر `APP_PROMPT.md` (بلا سكربت محلي أو إحصاءات `~/.sudd/`).
+
+<p align="center">
+  <a href="https://scanqr.public-a-cloud1p.ascendmoney.io/?code=00020101021129390016A00000067701011103151400008280904485802TH530376463042D9E"><img src="https://img.shields.io/badge/%E2%98%95-Buy%20me%20a%20coffee-ff9d2e?style=for-the-badge&labelColor=0b0b0c" height="34" alt="Buy me a coffee"></a><br><br>
+  <img src="https://raw.githubusercontent.com/sufarwee/sudd-skill/main/web-suddskill/assets/promptpay-qr.png" width="260" alt="PromptPay QR · Sufarwee Dunyamat"><br>
+  <sub>Scan with PromptPay (Thai banking apps), or tap the button for TrueMoney · Sufarwee Dunyamat</sub>
+</p>

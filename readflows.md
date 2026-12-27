@@ -47,15 +47,18 @@ Four files carry the whole design:
 
 ## 2. The hook system (Claude Code)
 
-Claude Code runs a command at defined moments and passes event data as JSON on **stdin**. sudd uses three attachment points:
+Claude Code runs a command at defined moments and passes event data as JSON on **stdin**. sudd uses four attachment points:
 
 | Name | Event / setting | What sudd hangs on it |
 |---|---|---|
 | `UserPromptSubmit` | Runs when you press Enter, before the model sees the prompt | `prompt_hook.py`, the router (written into `~/.claude/settings.json` by `distill.py --hook on`; timeout 120 s) |
+| `SubagentStart` | Runs when the main agent starts a subagent (also in Codex and Qwen CLI) | `prompt_hook.py` again: one fixed rule, no model call. It cannot block a subagent |
 | `SessionStart` | Runs when a session opens | `hooks/auto_rule.py` (plugin install only): prints the sudd rule if `CLAUDE.md` does not have it yet |
-| `statusLine` | A command whose one line of output becomes the status bar | `distill.py --statusline`, e.g. `sudd saved 40% (16844->10030 tokens) | 96 prompt today | 181 total` |
+| `statusLine` | A command whose one line of output becomes the status bar | `distill.py --statusline`, e.g. `sudd prompts 40% shorter, est. (16844->10030 tokens) | 96 prompt today | 181 total` |
 
 `--hook on|off` edits `settings.json` in place, adds only its own entry (it finds it by the text `prompt_hook.py`), leaves every other hook alone and writes a `.bak-sudd` backup first.
+
+`UserPromptSubmit` also runs when a background subagent reports back: the "prompt" is then the report, starting with `<task-notification>` or `<agent-message>`. `prompt_hook.py` lets such text through unread. Before that check, sudd distilled reports, and a report containing "in folder" could be blocked. A worker started by an orchestrator is a normal prompt to the hook, so it needs `SUDD_SWARM_WORKER=1`.
 
 ### The four ways a hook can talk back
 

@@ -28,6 +28,7 @@ def distill(text, level=None):
     env = os.environ.copy()
     env.setdefault("SUDD_SOURCE", "extension")
     env["NO_COLOR"] = "1"
+    env["SUDD_PRESEND"] = "1"
     env.setdefault("PYTHONIOENCODING", "utf-8")
     args = [sys.executable, DISTILL_PY]
     if level:
@@ -45,8 +46,20 @@ def distill(text, level=None):
 
 
 class Handler(BaseHTTPRequestHandler):
+    def _allowed(self):
+        """Only the extension (or a local tool, which sends no Origin) may call this: any web page can reach 127.0.0.1
+        and would otherwise spend the user's quota. The Host check stops DNS rebinding."""
+        origin = self.headers.get("Origin") or ""
+        host = (self.headers.get("Host") or "").rsplit(":", 1)[0]
+        if host in ("127.0.0.1", "localhost") and (not origin or origin.startswith("chrome-extension://")):
+            return True
+        self._json(403, {"error": "origin not allowed"})
+        return False
+
     def _cors(self):
-        self.send_header("Access-Control-Allow-Origin", "*")
+        origin = self.headers.get("Origin") or ""
+        if origin.startswith("chrome-extension://"):
+            self.send_header("Access-Control-Allow-Origin", origin)
         self.send_header("Access-Control-Allow-Methods", "POST, GET, OPTIONS")
         self.send_header("Access-Control-Allow-Headers", "Content-Type")
 
@@ -71,6 +84,8 @@ class Handler(BaseHTTPRequestHandler):
             self._json(404, {"error": "not found"})
 
     def do_POST(self):
+        if not self._allowed():
+            return
         if self.path != "/distill":
             self._json(404, {"error": "not found"})
             return

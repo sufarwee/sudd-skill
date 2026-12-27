@@ -70,6 +70,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 52px;font-size:14px;color
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
 </script>
+<script src="assets/support.js" defer></script>
 </head>
 <body>
 <nav class="wrap">
@@ -83,6 +84,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 52px;font-size:14px;color
     <p>Report a bug across CLIs, desktop apps, or the browser extension — or check and submit benchmark measurements below.</p>
     <div class="jumps">
       <a href="#report">Report an Issue</a>
+      <a href="#live">Measured per CLI</a>
       <a href="#results">Benchmark (Testing)</a>
       <a href="#submit">Submit Benchmark</a>
     </div>
@@ -102,8 +104,32 @@ footer{border-top:1px solid var(--line);padding:32px 0 52px;font-size:14px;color
     </div>
   </section>
 
+  <section id="live">
+    <h2>2. Measured per CLI <em>(25 December 2026)</em></h2>
+    <p>Input tokens per message, from the usage each CLI reports. Two runs each on one Mac, averaged.</p>
+    <div class="table"><table>
+      <thead><tr><th>CLI</th><th>Question, no sudd</th><th>sudd before the fix</th><th>sudd now</th><th>File job, no sudd</th><th>File job, sudd now</th><th>Reply length vs no sudd</th></tr></thead>
+      <tbody>
+        <tr><td><b>Claude Code</b></td><td>31,157</td><td>31,531</td><td>31,330</td><td>78,686</td><td>0</td><td>+2%</td></tr>
+        <tr><td><b>Codex</b></td><td>18,570</td><td>104,741</td><td>18,569</td><td>47,270</td><td>37,389*</td><td>+13%*</td></tr>
+        <tr><td><b>agy</b></td><td>21,384</td><td>116,476</td><td>21,540</td><td>42,928</td><td>0</td><td>−47%</td></tr>
+        <tr><td><b>Qwen CLI</b></td><td>28,189</td><td>not measured</td><td>14,078</td><td>35,306</td><td>0</td><td>−54%</td></tr>
+      </tbody>
+    </table></div>
+    <p style="margin-top:12px">*Codex skips the hook until you trust it, so its file job still used the model. Two runs are too few to trust small differences in reply length. The Qwen question took one model turn fewer with sudd, which explains its lower input.</p>
+    <p style="margin-top:12px">How much shorter the same request is in English. This saves input only with the extension or hotkey, because a CLI still sends the original.</p>
+    <div class="table"><table>
+      <thead><tr><th>Tokenizer</th><th>Thai</th><th>English</th><th>Shorter</th></tr></thead>
+      <tbody><tr><td>Claude</td><td>328</td><td>124</td><td><b>62%</b></td></tr><tr><td>Codex</td><td>128</td><td>76</td><td><b>40%</b></td></tr><tr><td>agy (Gemini)</td><td>111</td><td>80</td><td><b>28%</b></td></tr><tr><td>Qwen</td><td>93</td><td>78</td><td><b>16%</b></td></tr></tbody>
+    </table></div>
+    <div class="table" style="margin-top:14px"><table>
+      <thead><tr><th>Status on this Mac</th><th>What</th></tr></thead>
+      <tbody><tr><td><b>Works, tested live</b></td><td>Claude Code, agy 1.6+, Qwen CLI: 0-token file and git jobs, status bar, <code>/sudd</code> commands. All 30 trigger prompts passed.</td></tr><tr><td><b>Works after one step</b></td><td>Codex: open <code>/hooks</code> and trust the sudd hook. The hook was tested on its own, not yet inside Codex.</td></tr><tr><td><b>Works on mock pages</b></td><td>Browser extension for Claude, ChatGPT and Gemini. Not tested on the live sites yet.</td></tr><tr><td><b>Not tested</b></td><td>The ⌥⇧S key press, Antigravity app and IDE, ChatGPT app, DeepSeek Harness.</td></tr></tbody>
+    </table></div>
+  </section>
+
   <section id="results">
-    <h2>2. Benchmark Results <em>(Testing in Progress)</em></h2>
+    <h2>3. Reply language benchmark <em>(Testing in Progress)</em></h2>
     <div class="callout"><b>In progress:</b> We are still collecting more runs across models and CLIs. Treat the early table below as directional estimates only (raw notes: <code>bench/thai-output/RESULTS.md</code>).</div>
     <p style="margin-top:12px">Compares primary-model output tokens: <b>M1</b> (distilled EN prompt, Thai reply) vs <b>M2a</b> (distilled EN prompt, English reply) + <b>M2b</b> (lite model translates back to Thai). For <code>agy</code>, net cost is <b>estimated</b> assuming lite output costs ~10–20% of primary output (<code>q/p ≈ 0.10–0.20</code>).</p>
     <div class="table"><table>
@@ -121,7 +147,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 52px;font-size:14px;color
   </section>
 
   <section id="submit">
-    <h2>3. Submit Your Benchmark</h2>
+    <h2>4. Submit Your Benchmark</h2>
     <p>Tested another CLI, language, or provider (e.g. Qwen, DeepSeek, OpenRouter, Ollama)? Share your numbers so everyone gets honest data.</p>
     <ul>
       <li>Include: tool &amp; version, primary model, lite model, input/output levels (<code>L0–L3</code>), number of prompts, and raw vs distilled tokens.</li>

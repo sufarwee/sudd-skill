@@ -119,6 +119,21 @@ Windows PowerShell:
 Remove-Item -Recurse -Force "$HOME\.sudd","$HOME\.claude\skills\sudd","$HOME\.gemini\config\skills\sudd","$HOME\.agents\skills\sudd","$HOME\.config\opencode\skills\sudd","$HOME\.codex\skills\sudd","$HOME\.jcode\skills\sudd","$HOME\.qwen\skills\sudd","$HOME\.dsh\skills\sudd","$HOME\.glm\skills\sudd","$HOME\.kimi\skills\sudd","$HOME\.trae\skills\sudd","$env:APPDATA\DeepSeek Harness\skills\sudd" -ErrorAction SilentlyContinue
 ```
 
+## All features at a glance
+
+| Feature | How to use it | Where it works | What to expect |
+|---|---|---|---|
+| File and git jobs without the main model | `find file README in folder`, `/sudd commit <msg>`, `push เลย` | Claude Code, agy, Qwen CLI; Codex after you trust the hook in `/hooks` | 0 main-model tokens |
+| Shorter replies | `/sudd output level L0`-`L3` | Every CLI with the hook | Reply length in one small test: agy −47%, Qwen −54%, Claude Code no real change; Codex not measured with the hook active |
+| Short English version of your prompt | Automatic with the hook on | Claude Code, agy, Qwen CLI, Codex (after trust) | A clearer brief. The original is still sent, so input grows by about 0.6%; it is not an input saving |
+| Subagents and orchestrators | Automatic, plus `--swarm` and `SUDD_SWARM_WORKER=1` | See "Subagents and orchestrators" | Subagents do not run sudd again, reports come back untouched |
+| Pre-send tools | Browser extension, macOS hotkey `⌥⇧S` | `claude.ai`, `chatgpt.com`, `gemini.google.com`; the hotkey in any Mac app | The original never reaches the main model: prompt text 28-62% shorter on Claude, GPT and Gemini, before the reply-language line |
+| Answer in English, translate back | `/sudd output on` | Any CLI with the skill | Off by default; the small model does the translation |
+| Stats and status bar | `/sudd stats`, `/sudd tools`, `/sudd statusline on` | Stats everywhere; status bar in Claude Code, agy, Qwen CLI | No main-model tokens when the hook answers |
+| Developer helpers | `distill.py --commit`, `--review`, `--compress <file>` | Any terminal | Run on the small model |
+| Local MCP server | Added by the installer | Desktop apps | `/sudd` tools and stats; not an input saving |
+| Local proxy (experimental) | `sudd_proxy.py run claude` | Claude Code only | Tens of tokens per request |
+
 ## Start here: how to type a command
 
 sudd has no menu where you pick 1 or 2. Every screen and every chore is **a word you type**. Find the row that matches what you want:
@@ -162,7 +177,7 @@ Add your own trigger word with `/sudd trigger add "<word>"`, see them with `/sud
 /sudd stats daily|weekly|monthly  # Savings by day / week / month
 /sudd reset               # Clear stats and history (backup kept)
 /sudd statusline on|off   # Show or hide the status bar (Claude Code, agy, Qwen CLI)
-/sudd hook on|off         # Auto-distill and count every non-English prompt (Claude Code, Codex, Qwen CLI; open a new session)
+/sudd hook on|off         # Auto-distill and count every non-English prompt (Claude Code, Codex, Qwen CLI, agy; open a new session)
 raw: <prompt>                  # Bypass sudd for a single message
 /sudd lang auto|th         # Set the source language
 /sudd status               # Settings: provider, lite models, status bar, hook
@@ -315,6 +330,35 @@ def _hello(m, text, cwd):
 **When do I need to restart?** Only when you turn the hook on for the first time (`/sudd hook on`): Claude Code reads hook settings at session start, so open a new session once. Adding a word and editing a chore need no restart. **Warning:** `/sudd update` or a reinstall replaces the scripts, so a chore you wrote only in `~/.claude/skills/sudd/scripts/` is lost. Keep it in the repo (send a pull request) and install from there.
 
 Then `hello world in folder` answers `hello world` with no model call. Also working: `/sudd commit push เลย` and `/sudd wordtrigger list` (the `/sudd` prefix is accepted).
+
+## Subagents and orchestrators
+
+With the hook on (`/sudd hook on`), sudd tells a prompt you typed from text that agents send each other.
+
+| CLI | Subagent started by the main agent | Tested |
+|---|---|---|
+| Claude Code | Gets one short rule at the start (`SubagentStart` hook): do not run sudd again, report back in concise English. Its report reaches the main agent untouched | Live, 2.1.358 |
+| Codex, Qwen CLI | Same rule, same hook. Codex asks you to trust the new hook in `/hooks` | Hook format only, not live |
+| agy | The hook stays out of subagent conversations | Hook format only, not live |
+| OpenCode, JCode and others | No sudd hook. The installed rule file tells the model not to run sudd on ordinary prompts | Not tested |
+
+**Workers started as separate processes.** An orchestrator that runs `claude -p`, `codex exec`, `qwen -p` or `agy -p` looks like a person typing, so mark its workers with `SUDD_SWARM_WORKER=1`:
+
+```bash
+D=~/.claude/skills/sudd/scripts/distill.py
+python3 $D --swarm < goal.txt > brief.txt          # one goal -> one English brief, split by worker
+export SUDD_SWARM_WORKER=1                         # every CLI started from here is a worker
+claude -p "$(cat brief.txt) You are worker A." < /dev/null
+codex exec "$(cat brief.txt) You are worker B." < /dev/null
+```
+
+- **English brief:** passes through untouched, with no small-model call. **Non-English brief:** gets a short English version, as usual.
+- **No brief is ever run as a file or git job.** Without the flag, a brief such as "Read note.txt in folder live" is answered by the word trigger and the worker never starts. The flag prevents that.
+- Any orchestrator works if it passes its environment on to the CLIs it starts. No specific product was tested.
+- Set the flag only where workers start. In a session with the flag, `push เลย` and `in folder` jobs do not run either.
+- Workers can share `~/.sudd/`: stats writes are locked.
+
+**Updating from an older version?** Run `/sudd hook on` once more and open a new session, because the subagent hook is a new entry.
 
 ## Experimental: send the main model short English (local proxy)
 

@@ -110,6 +110,7 @@ svg.mark{display:inline-block;width:.95em;height:1.34em;vertical-align:-.28em;ma
 :lang(th) h1,:lang(th) h2{letter-spacing:0;line-height:1.3}
 /*nav-m*/table th,table td{line-height:1.7}@media(max-width:700px){nav.wrap{flex-wrap:wrap;align-items:center;row-gap:8px;column-gap:8px;--nav-y:18px}nav.wrap>div{display:contents}nav.wrap>b,nav.wrap>a:has(>b){margin-right:auto}nav.wrap>div a.lang,nav.wrap>div a.ghlink{order:1}nav.wrap>div a.ghlink{width:36px;height:36px;margin:0;padding:0;border-color:transparent}nav.wrap::after{content:"";order:1;flex-basis:100%;height:0}nav.wrap>div a:not(.lang):not(.ghlink){order:2;flex:1 1 auto;text-align:center;white-space:nowrap;font-size:14px;padding:11px 4px;border:0;border-radius:12px;text-decoration:none}nav.wrap>div a{-webkit-tap-highlight-color:transparent}nav.wrap>div a:active{background:var(--panel,#141416)}.tabs{overflow-x:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}.tabs button{flex:1 1 auto;padding:13px 6px;font-size:14.5px;white-space:nowrap}.table th,.table td{white-space:nowrap;padding-inline:14px}article table{font-size:14px}article th,article td{padding:9px 14px}article th,article td:first-child,article td code{white-space:nowrap}article pre{white-space:pre;overflow-wrap:normal;word-break:normal;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:14px 16px;font-size:13px}article pre code{font:500 13px/1.75 var(--mono);white-space:pre}.code pre{padding:48px 16px 14px}.code button{top:10px;right:10px}}@media(max-width:360px){nav.wrap>div a:not(.lang):not(.ghlink){font-size:12.5px;padding:11px 2px;border-radius:10px}nav.wrap{column-gap:4px}}
 /*th-m*/html[lang=th] h1,html[lang=th] h2,html[lang=th] h3,html[lang=th] h4{line-height:1.5}html[lang=th] aside a{line-height:1.9}aside a{line-height:1.8}article p,article li{text-wrap:pretty}article code.k{white-space:nowrap}html[lang=th] article{line-height:1.8}
+@media(max-width:700px){article code.k{white-space:normal}article :not(pre)>code{overflow-wrap:anywhere}}
 </style>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-P3DD2N64"></script>
 <script>
@@ -117,12 +118,13 @@ svg.mark{display:inline-block;width:.95em;height:1.34em;vertical-align:-.28em;ma
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
 </script>
+<script src="../assets/support.js" defer></script>
 </head>
 <body>
 <nav class="wrap"><a href="index.html" style="text-decoration:none"><b><svg class="mark" viewBox="14 0 68 96" aria-hidden="true"><path d="M52 4C56 22 78 34 78 60c0 18-13 31-30 31S18 78 18 61c0-13 7-22 14-29 1 8 4 13 9 15C38 30 42 15 52 4Z" fill="#ffc61a"/><path d="M48 4C60 25 79 41 79 61a31 30 0 0 1-62 0C17 41 36 25 48 4Z" fill="#0b0b0c" transform="translate(48 85) scale(.45) translate(-48 -91)"/></svg>sudd</b></a>
   <div><a href="why-sudd.html">ทำไมต้อง sudd</a><a href="docs.html">เอกสาร</a><a href="about.html">เกี่ยวกับ</a><a href="benchmark.html">แจ้งปัญหา</a><a class="lang" href="../docs.html" lang="en" aria-label="Switch to English" title="English"><img src="../assets/flags/gb.webp" width="22" height="15" alt="EN" style="display:block;border-radius:3px"></a><a class="ghlink" href="https://github.com/sufarwee/sudd-skill" aria-label="GitHub repository" title="GitHub"><svg class="gh" viewBox="0 0 16 16" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a></div>
 </nav>
-<div class="wrap docs"><aside aria-label="ในหน้านี้"><a href="#s0-30">ติดตั้งด่วน</a><a href="#s1-4057">สถานะการทดสอบและขอความช่วยเหลือ</a><a href="#s2-5647">สิ่งที่ถูกติดตั้ง</a><a href="#s3-7945">หลักการทำงาน</a><a href="#start-here">เริ่มที่นี่: พิมพ์คำสั่งอย่างไร</a><a href="#s4-15950">Word-trigger: งานไฟล์และงานเว็บที่ไม่เสียโทเค็น</a><a href="#s5-20811">วิธีใช้</a></aside>
+<div class="wrap docs"><aside aria-label="ในหน้านี้"><a href="#s0-30">ติดตั้งด่วน</a><a href="#s1-4057">สถานะการทดสอบและขอความช่วยเหลือ</a><a href="#s2-5647">สิ่งที่ถูกติดตั้ง</a><a href="#s3-7945">หลักการทำงาน</a><a href="#features">ฟีเจอร์ทั้งหมดในตารางเดียว</a><a href="#start-here">เริ่มที่นี่: พิมพ์คำสั่งอย่างไร</a><a href="#s4-15950">Word-trigger: งานไฟล์และงานเว็บที่ไม่เสียโทเค็น</a><a href="#subagents">Subagent และ orchestrator</a><a href="#s5-20811">วิธีใช้</a></aside>
 <article><h1>เอกสารการใช้งาน</h1>
 <div class="markdown-heading"><h2 id="s0-30">ติดตั้งด่วน</h2><a id="user-content-ติดตั้งด่วน" class="anchor" aria-label="Permalink: ติดตั้งด่วน" href="#ติดตั้งด่วน"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <div class="markdown-heading"><h3 id="s1-280">NPX (Node.js)</h3><a id="user-content-npx-nodejs" class="anchor" aria-label="Permalink: NPX (Node.js)" href="#npx-nodejs"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
@@ -274,7 +276,7 @@ npx sudd-skill --only=claude,agy,gemini,opencode,jcode,qwen,dsh,glm,kimi  <span 
 </table>
 <p>หากต้องการประหยัดโควตา Haiku ให้เลือก Gemini Flash-Lite ผ่าน <code class="k">agy</code> CLI ตอนติดตั้งครั้งแรก ด้วย <code class="k">--provider=agy</code> หรือด้วย <code class="k">/sudd provider agy</code></p>
 <p>ทุกครั้งที่รันจะแสดงยอดที่ประหยัดได้:</p>
-<pre lang="text"><code>⚡ sudd [L1] ████████░░ 76% saved this prompt (~142→34 tokens) • haiku (cache intact)
+<pre lang="text"><code>⚡ sudd [L1] ████████░░ 76% shorter prompt (est. ~142→34 tokens) • haiku
 </code></pre>
 <p>การอ้างอิงรูปภาพและพาธไฟล์จะอยู่กับขั้นตอนของมัน และคำขอที่มีหลายเรื่องจะถูกแยกเป็นงานที่มีหมายเลข</p>
 <div class="markdown-heading"><h3 id="s4-9662">การแปลคำตอบ (ตัวเลือกเสริม)</h3><a id="user-content-การแปลคำตอบ-ตัวเลือกเสริม" class="anchor" aria-label="Permalink: การแปลคำตอบ (ตัวเลือกเสริม)" href="#การแปลคำตอบ-ตัวเลือกเสริม"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
@@ -474,6 +476,79 @@ python3 <span class="pl-k">~</span>/.claude/skills/sudd/scripts/distill.py --pro
 <p><strong>API key:</strong> ส่งผ่าน environment variable <code class="k">sudd</code> ไม่เขียน key ลงในไฟล์ตั้งค่า และปิดบังข้อมูลลับในประวัติ หากไม่ต้องการใช้ key เลย ให้ใช้ <code class="k">--provider=agy</code> หรือ <code class="k">--provider=local</code></p>
 </blockquote>
 <hr>
+<div class="markdown-heading"><h2 id="features">ฟีเจอร์ทั้งหมดในตารางเดียว</h2></div>
+<table>
+<thead>
+<tr>
+<th>ฟีเจอร์</th>
+<th>วิธีใช้</th>
+<th>ใช้ได้ที่ไหน</th>
+<th>ผลที่ได้</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>งานไฟล์และ git โดยไม่เรียกโมเดลหลัก</td>
+<td><code class="k">หาไฟล์ README ในโฟลเดอร์</code>, <code class="k">/sudd commit &lt;ข้อความ&gt;</code>, <code class="k">push เลย</code></td>
+<td>Claude Code, agy, Qwen CLI และ Codex หลังกด trust hook ใน <code class="k">/hooks</code></td>
+<td>0 โทเค็นของโมเดลหลัก</td>
+</tr>
+<tr>
+<td>คำตอบสั้นลง</td>
+<td><code class="k">/sudd output level L0</code> ถึง <code class="k">L3</code></td>
+<td>ทุก CLI ที่เปิด hook</td>
+<td>ความยาวคำตอบในการทดสอบเล็กๆ: agy −47%, Qwen −54%, Claude Code ไม่ต่าง ส่วน Codex ยังไม่ได้วัดตอน hook ทำงาน</td>
+</tr>
+<tr>
+<td>แปลงข้อความเป็นอังกฤษสั้น</td>
+<td>อัตโนมัติเมื่อเปิด hook</td>
+<td>Claude Code, agy, Qwen CLI, Codex (หลังกด trust)</td>
+<td>โจทย์ชัดขึ้น แต่ต้นฉบับยังถูกส่งไปด้วย input จึงเพิ่มราว 0.6% ไม่ใช่การประหยัด input</td>
+</tr>
+<tr>
+<td>Subagent และ orchestrator</td>
+<td>อัตโนมัติ และใช้ <code class="k">--swarm</code> กับ <code class="k">SUDD_SWARM_WORKER=1</code></td>
+<td>ดูหัวข้อ "Subagent และ orchestrator"</td>
+<td>subagent ไม่รัน sudd ซ้ำ และรายงานกลับมาครบ</td>
+</tr>
+<tr>
+<td>เครื่องมือดักก่อนส่ง</td>
+<td>Browser extension, ปุ่มลัด macOS <code class="k">⌥⇧S</code></td>
+<td><code class="k">claude.ai</code>, <code class="k">chatgpt.com</code>, <code class="k">gemini.google.com</code> ส่วนปุ่มลัดใช้ได้ทุกแอปบน Mac</td>
+<td>ต้นฉบับไม่ถึงโมเดลหลัก ข้อความสั้นลง 28-62% บน Claude, GPT และ Gemini ยังไม่รวมบรรทัดกำกับภาษา</td>
+</tr>
+<tr>
+<td>ตอบอังกฤษแล้วแปลกลับ</td>
+<td><code class="k">/sudd output on</code></td>
+<td>ทุก CLI ที่มีสกิล</td>
+<td>ค่าเริ่มต้นปิด โมเดลเล็กเป็นตัวแปล</td>
+</tr>
+<tr>
+<td>สถิติและแถบสถานะ</td>
+<td><code class="k">/sudd stats</code>, <code class="k">/sudd tools</code>, <code class="k">/sudd statusline on</code></td>
+<td>สถิติดูได้ทุกที่ แถบสถานะมีใน Claude Code, agy, Qwen CLI</td>
+<td>ไม่ใช้โทเค็นโมเดลหลักเมื่อ hook เป็นตัวตอบ</td>
+</tr>
+<tr>
+<td>ตัวช่วยนักพัฒนา</td>
+<td><code class="k">distill.py --commit</code>, <code class="k">--review</code>, <code class="k">--compress &lt;ไฟล์&gt;</code></td>
+<td>ทุกเทอร์มินัล</td>
+<td>ใช้โมเดลเล็ก</td>
+</tr>
+<tr>
+<td>Local MCP server</td>
+<td>ตัวติดตั้งเพิ่มให้</td>
+<td>แอป Desktop</td>
+<td>มีเครื่องมือ <code class="k">/sudd</code> และสถิติ แต่ไม่ลด input</td>
+</tr>
+<tr>
+<td>Proxy ในเครื่อง (ทดลอง)</td>
+<td><code class="k">sudd_proxy.py run claude</code></td>
+<td>Claude Code เท่านั้น</td>
+<td>ลดหลักสิบโทเค็นต่อคำขอ</td>
+</tr>
+</tbody>
+</table>
 <div class="markdown-heading"><h2 id="start-here">เริ่มที่นี่: พิมพ์คำสั่งอย่างไร</h2></div>
 <p>sudd ไม่มีเมนูให้เลือกเลข 1 หรือ 2 ทุกหน้าจอและทุกงานคือ <strong>คำที่คุณพิมพ์เอง</strong> ดูแถวที่ตรงกับสิ่งที่อยากทำ:</p>
 <table>
@@ -682,6 +757,53 @@ python3 <span class="pl-k">~</span>/.claude/skills/sudd/scripts/distill.py --pro
 (r"(?:^|\s)hello\s+(?P&lt;n&gt;\w+)", _hello),</code></pre>
 <p><strong>ต้อง restart เมื่อไร?</strong> เฉพาะตอนเปิด hook ครั้งแรก (<code class="k">/sudd hook on</code>) เพราะ Claude Code อ่านค่า hook ตอนเริ่ม session ให้เปิด session ใหม่ครั้งเดียว ส่วนการเพิ่มคำหรือแก้ chore ไม่ต้อง restart <strong>คำเตือน:</strong> <code class="k">/sudd update</code> หรือการติดตั้งใหม่จะเขียนสคริปต์ทับ chore ที่เขียนไว้เฉพาะใน <code>~/.claude/skills/sudd/scripts/</code> จะหาย ให้เก็บไว้ใน repo (ส่ง pull request) แล้วติดตั้งจาก repo</p>
 <p>จากนั้น <code class="k">hello world in folder</code> จะตอบ <code class="k">hello world</code> โดยไม่เรียกโมเดล ใช้ได้เช่นกัน: <code class="k">/sudd commit push เลย</code> และ <code class="k">/sudd wordtrigger list</code> (รับคำนำหน้า <code class="k">/sudd</code>)</p>
+<div class="markdown-heading"><h2 id="subagents">Subagent และ orchestrator</h2></div>
+<p>เมื่อเปิด hook (<code class="k">/sudd hook on</code>) sudd จะแยกข้อความที่คุณพิมพ์ออกจากข้อความที่ agent ส่งหากัน</p>
+<table>
+<thead>
+<tr>
+<th>CLI</th>
+<th>Subagent ที่ agent หลักเรียก</th>
+<th>ทดสอบแล้วแค่ไหน</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Claude Code</td>
+<td>ได้กฎสั้นหนึ่งข้อตอนเริ่ม (hook <code class="k">SubagentStart</code>): ไม่ต้องรัน sudd ซ้ำ และรายงานกลับเป็นอังกฤษสั้นๆ รายงานถึง agent หลักครบโดยไม่ถูกแก้</td>
+<td>ทดสอบจริง รุ่น 2.1.358</td>
+</tr>
+<tr>
+<td>Codex, Qwen CLI</td>
+<td>กฎและ hook เดียวกัน Codex จะให้กด trust hook ใหม่ใน <code class="k">/hooks</code></td>
+<td>ทดสอบเฉพาะรูปแบบข้อมูลของ hook ยังไม่ได้รันจริง</td>
+</tr>
+<tr>
+<td>agy</td>
+<td>hook ไม่ยุ่งกับบทสนทนาของ subagent</td>
+<td>ทดสอบเฉพาะรูปแบบข้อมูลของ hook ยังไม่ได้รันจริง</td>
+</tr>
+<tr>
+<td>OpenCode, JCode และอื่นๆ</td>
+<td>ไม่มี hook ของ sudd ใช้ไฟล์กฎที่ติดตั้งไว้บอกโมเดลว่าไม่ต้องรัน sudd กับข้อความทั่วไป</td>
+<td>ยังไม่ได้ทดสอบ</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Worker ที่เปิดเป็นโปรเซสแยก</strong> orchestrator ที่รัน <code class="k">claude -p</code>, <code class="k">codex exec</code>, <code class="k">qwen -p</code> หรือ <code class="k">agy -p</code> จะดูเหมือนคนพิมพ์เอง จึงต้องบอก sudd ด้วย <code class="k">SUDD_SWARM_WORKER=1</code></p>
+<pre><code>D=~/.claude/skills/sudd/scripts/distill.py
+python3 $D --swarm &lt; goal.txt &gt; brief.txt          # เป้าหมายเดียว -&gt; โจทย์อังกฤษชุดเดียว แบ่งตาม worker
+export SUDD_SWARM_WORKER=1                         # ทุก CLI ที่เปิดต่อจากนี้คือ worker
+claude -p &quot;$(cat brief.txt) You are worker A.&quot; &lt; /dev/null
+codex exec &quot;$(cat brief.txt) You are worker B.&quot; &lt; /dev/null</code></pre>
+<ul>
+<li><strong>โจทย์ภาษาอังกฤษ:</strong> ผ่านไปเลย ไม่เรียกโมเดลเล็ก <strong>โจทย์ภาษาอื่น:</strong> ได้ฉบับอังกฤษสั้นตามปกติ</li>
+<li><strong>โจทย์ของ worker จะไม่ถูกทำเป็นงานไฟล์หรืองาน git</strong> ถ้าไม่ตั้งค่านี้ โจทย์อย่าง "Read note.txt in folder live" จะถูก word trigger ตอบแทน และ worker ไม่ได้เริ่มงาน</li>
+<li>ใช้ได้กับ orchestrator ที่ส่งต่อ environment ให้ CLI ที่มันเปิด ยังไม่ได้ทดสอบกับผลิตภัณฑ์ใดโดยเฉพาะ</li>
+<li>ตั้งค่านี้เฉพาะจุดที่เปิด worker เพราะในเซสชันที่ตั้งไว้ <code class="k">push เลย</code> และงาน <code class="k">ในโฟลเดอร์</code> จะไม่ทำงานเช่นกัน</li>
+<li>worker หลายตัวใช้ <code class="k">~/.sudd/</code> ร่วมกันได้ การเขียนสถิติมีการล็อกไฟล์</li>
+</ul>
+<p><strong>อัปเดตจากรุ่นเก่า?</strong> รัน <code class="k">/sudd hook on</code> อีกครั้งแล้วเปิดเซสชันใหม่ เพราะ hook ของ subagent เป็นรายการใหม่</p>
 <div class="markdown-heading"><h2 id="proxy">ทดลอง: ส่งอังกฤษสั้นให้โมเดลหลัก (proxy ในเครื่อง)</h2></div>
 <p>hook แทนที่พรอมต์ของคุณไม่ได้ พรอมต์ไทยปกติจึงยังถึงโมเดลหลักตามที่พิมพ์ proxy ทำได้: อยู่ระหว่าง Claude Code กับ API แปลข้อความที่ไม่ใช่อังกฤษล่าสุดเป็นอังกฤษสั้นด้วยโมเดลเล็ก ส่วนอื่นส่งต่อตามเดิม</p>
 <pre><code>
@@ -750,10 +872,10 @@ python3 ~/.claude/skills/sudd/scripts/sudd_proxy.py run claude     # เปิ�
 /sudd help                 # รายการคำสั่งทั้งหมด
 /sudd reset               # ล้างสถิติและประวัติ (สำรองไว้ให้)
 /sudd statusline on|off   # แสดงหรือซ่อนแถบสถานะใน Claude Code, agy, Qwen CLI
-/sudd hook on|off         # ย่อและนับทุกพรอมต์ที่ไม่ใช่ภาษาอังกฤษโดยอัตโนมัติ (เฉพาะ Claude Code; เปิดเซสชันใหม่)
+/sudd hook on|off         # ย่อและนับทุกพรอมต์ที่ไม่ใช่ภาษาอังกฤษโดยอัตโนมัติ (Claude Code, Codex, Qwen CLI, agy; เปิดเซสชันใหม่)
 raw: &lt;prompt&gt;                  # ข้าม sudd เฉพาะข้อความเดียว
 </code></pre>
-<p>โครงสร้างการทำงานสำหรับนักพัฒนา: <a href="readflows.md">readflows.md</a> (hook, ช่องทางส่งข้อความ, บทเรียนเรื่อง sandbox)</p>
+<p>โครงสร้างการทำงานสำหรับนักพัฒนา: <a href="https://github.com/sufarwee/sudd-skill/blob/main/readflows.md">readflows.md</a> (hook, ช่องทางส่งข้อความ, บทเรียนเรื่อง sandbox)</p>
 <p>สถิติ, add-on แปลคำตอบ และประวัติใน terminal (<code class="k">distill.py</code>):</p>
 <div class="highlight highlight-source-shell"><pre>python3 <span class="pl-k">~</span>/.claude/skills/sudd/scripts/distill.py -s                    <span class="pl-c"><span class="pl-c">#</span> ภาพรวม + แยกรายวัน / สัปดาห์ / เดือน</span>
 python3 <span class="pl-k">~</span>/.claude/skills/sudd/scripts/distill.py -s daily              <span class="pl-c"><span class="pl-c">#</span> เฉพาะรายวัน (หรือ: weekly, monthly, --json)</span>

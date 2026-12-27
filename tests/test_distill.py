@@ -55,12 +55,13 @@ class DistillTests(unittest.TestCase):
         self.mod.toggle_hook(True)  # idempotent
         for cli, hooks_file in ((".codex", "hooks.json"), (".qwen", "settings.json")):
             with open(os.path.join(home, cli, hooks_file), encoding="utf-8") as f:
-                groups = json.load(f)["hooks"]["UserPromptSubmit"]
-            self.assertEqual(len(groups), 1)
-            self.assertIn(cli, groups[0]["hooks"][0]["command"])
+                hooks = json.load(f)["hooks"]
+            for event in ("UserPromptSubmit", "SubagentStart"):
+                self.assertEqual(len(hooks[event]), 1)
+                self.assertIn(cli, hooks[event][0]["hooks"][0]["command"])
         self.mod.toggle_hook(False)
         with open(os.path.join(home, ".codex", "hooks.json"), encoding="utf-8") as f:
-            self.assertNotIn("UserPromptSubmit", json.load(f)["hooks"])
+            self.assertEqual(json.load(f)["hooks"], {})
 
     def test_status_screen_is_one_screen_and_needs_no_stats(self):
         r = self._run_cli(["--status"], cfg={"level": "L2", "provider": "agy"})
@@ -113,7 +114,7 @@ class DistillTests(unittest.TestCase):
         self.mod.record_stats("ช่วยแก้บั๊ก login ให้หน่อยครับ มันค้างมาก", "Fix login bug.", "L1", "haiku")
         with open(self.mod.HISTORY_PATH, encoding="utf-8") as f:
             self.assertIn("src", json.loads(f.readline()))
-        self.assertIn("Share", self._run_cli(["--status", "tools"]).stdout)
+        self.assertIn("0-token jobs", self._run_cli(["--status", "tools"]).stdout)
 
     def _run_cli(self, args, cfg=None, env_extra=None):
         pdir = os.path.join(self.tmp_home.name, ".sudd")
@@ -302,7 +303,7 @@ class DistillTests(unittest.TestCase):
         self.mod.toggle_hook(True)  # second call must not add a duplicate
         with open(path, encoding="utf-8") as f:
             groups = json.load(f)["hooks"]["UserPromptSubmit"]
-        self.assertEqual(len(groups), 2)
+        self.assertEqual(len(groups), 2)  # an install from before SubagentStart is upgraded, not doubled
         self.assertIn("skills/sudd/scripts/prompt_hook.py", groups[1]["hooks"][0]["command"])
         self.assertNotIn("pdistill", groups[1]["hooks"][0]["command"])
         self.mod.toggle_hook(False)
@@ -350,7 +351,7 @@ class DistillTests(unittest.TestCase):
         buf_empty = io.StringIO()
         with patch("sys.stdout", buf_empty):
             self.mod.show_statusline()
-        self.assertIn("saved 0% (0->0 tokens) | 0 prompt today | 0 total", buf_empty.getvalue())
+        self.assertIn("prompts 0% shorter, est. (0->0 tokens) | 0 prompt today | 0 total", buf_empty.getvalue())
 
         # Output-only stats should not print misleading 0->0 saved line
         self.mod.record_stats("short en reply", "คำตอบภาษาไทยที่ยาวกว่าข้อความภาษาอังกฤษพอสมควร", "OUT:th", "fake", entry_type="output")
@@ -375,6 +376,22 @@ class DistillTests(unittest.TestCase):
         with patch("sys.stdout", buf_mixed):
             self.mod.show_statusline()
         self.assertIn("1 prompt today | 1 total", buf_mixed.getvalue())
+
+    def test_stats_show_each_cli_apart(self):
+        for src, times in (("agy", 1), ("Codex", 2)):
+            with patch.dict(os.environ, {"SUDD_SOURCE": src}):
+                for _ in range(times):
+                    self.mod.record_stats("ช่วยแก้ไขบั๊กนี้ให้หน่อยนะครับ", "Fix this bug", "L1", "fake")
+        with patch.dict(os.environ, {"SUDD_SOURCE": "Qwen CLI"}):
+            self.mod.record_chore()  # no prompt distilled, still listed
+        for tab in ("stats", "tools"):
+            buf = io.StringIO()
+            with patch("sys.stdout", buf):
+                self.mod.show_status(tab)
+            rows = {ln.split("  ")[1]: ln.split() for ln in buf.getvalue().splitlines() if ln.startswith(("  agy", "  Codex", "  Qwen CLI"))}
+            self.assertEqual(rows["agy"][1], "1")
+            self.assertEqual(rows["Codex"][1], "2")
+            self.assertEqual(rows["Qwen CLI"][-1], "1")
 
     def test_malformed_config_falls_back_cleanly(self):
         for bad_cfg in ({"level": None, "provider": "local"}, [1, 2], "{bad json"):
@@ -794,6 +811,7 @@ class DistillTests(unittest.TestCase):
     def test_arabic_and_cyrillic_token_estimates(self):
         self.assertGreater(self.mod.estimate_tokens("مرحبا بالعالم هذا اختبار"), self.mod.estimate_tokens("a" * 23))
         self.assertGreater(self.mod.estimate_tokens("Привет мир это тест"), self.mod.estimate_tokens("a" * 19))
+        self.assertGreater(self.mod.estimate_tokens("ทดสอบ" * 10, "Claude Code"), 2 * self.mod.estimate_tokens("ทดสอบ" * 10, "agy"))
 
     def test_cloudflare_workers_ai_and_gateway_endpoints(self):
         calls = []

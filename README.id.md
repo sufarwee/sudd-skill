@@ -155,7 +155,7 @@ Untuk menghemat kuota Haiku, pilih Gemini 4 Hydrogen lewat `agy` CLI saat instal
 Setiap kali berjalan, ditampilkan apa yang dihemat:
 
 ```text
-⚡ sudd [L1] ████████░░ 76% saved this prompt (~142→34 tokens) • haiku (cache intact)
+⚡ sudd [L1] ████████░░ 76% shorter prompt (est. ~142→34 tokens) • haiku
 ```
 
 Referensi gambar dan path file tetap melekat pada langkahnya, dan permintaan majemuk dipecah menjadi tugas bernomor.
@@ -207,6 +207,21 @@ python3 ~/.claude/skills/sudd/scripts/distill.py --provider alibaba "ช่ว�
 
 ---
 
+## Subagen dan orkestrator
+
+Dengan hook aktif, setiap subagen di Claude Code, Codex, dan Qwen CLI menerima satu aturan singkat: jangan jalankan sudd lagi, dan laporkan dalam bahasa Inggris ringkas. Laporan agen sampai ke agen utama tanpa diubah. Diuji langsung hanya di Claude Code.
+
+Jika orkestrator menjalankan worker sebagai proses terpisah (`claude -p`, `codex exec`...), setel `SUDD_SWARM_WORKER=1`. Tanpa itu, tugas yang memuat `in folder` bisa dijawab sebagai tugas file dan worker tidak mulai:
+
+```bash
+D=~/.claude/skills/sudd/scripts/distill.py
+python3 $D --swarm < goal.txt > brief.txt
+export SUDD_SWARM_WORKER=1
+claude -p "$(cat brief.txt) You are worker A." < /dev/null
+```
+
+Saat memperbarui dari versi lama, jalankan `/sudd hook on` sekali lagi dan buka sesi baru. [Detail (bahasa Inggris)](https://github.com/sufarwee/sudd-skill/blob/main/README.md#subagents-and-orchestrators)
+
 ## Cara Menggunakan
 
 ### Level Kompresi (Default `L1`)
@@ -241,7 +256,7 @@ python3 ~/.claude/skills/sudd/scripts/distill.py --provider alibaba "ช่ว�
 /sudd help                 # Daftar semua perintah
 /sudd reset               # Hapus statistik dan riwayat (cadangan disimpan)
 /sudd statusline on|off   # Tampilkan atau sembunyikan bilah status di Claude Code, agy, Qwen CLI
-/sudd hook on|off         # Distilasi dan hitung otomatis setiap prompt non-Inggris (hanya Claude Code; buka sesi baru)
+/sudd hook on|off         # Distilasi dan hitung otomatis setiap prompt non-Inggris (Claude Code, Codex, Qwen CLI, agy; buka sesi baru)
 raw: <prompt>                  # Lewati sudd untuk satu pesan
 ```
 
@@ -356,3 +371,9 @@ def _hello(m, text, cwd):
 - **Aplikasi Desktop (Local MCP — parsial):** Tanpa pre-submit hook — teks asli masuk ke model utama lebih dulu. MCP hanya untuk UX/tools/statistik.
 - **Penghematan input token nyata (paket gratis):** **Hotkey macOS (`hotkey/`, `⌥⇧S`)** untuk semua app/web, atau **ekstensi Chromium (`extension/`: Chrome, Brave, Edge, Arc, Vivaldi, Opera)** — aktifkan Developer mode lalu *Load unpacked* folder `extension/` — khusus: `claude.ai`, `chatgpt.com`, `gemini.google.com`.
 - **Web/Chat lain (Qwen, DeepSeek, dll.):** Prompt-only via `APP_PROMPT.md` (tanpa skrip lokal atau statistik `~/.sudd/`).
+
+<p align="center">
+  <a href="https://scanqr.public-a-cloud1p.ascendmoney.io/?code=00020101021129390016A00000067701011103151400008280904485802TH530376463042D9E"><img src="https://img.shields.io/badge/%E2%98%95-Buy%20me%20a%20coffee-ff9d2e?style=for-the-badge&labelColor=0b0b0c" height="34" alt="Buy me a coffee"></a><br><br>
+  <img src="https://raw.githubusercontent.com/sufarwee/sudd-skill/main/web-suddskill/assets/promptpay-qr.png" width="260" alt="PromptPay QR · Sufarwee Dunyamat"><br>
+  <sub>Scan with PromptPay (Thai banking apps), or tap the button for TrueMoney · Sufarwee Dunyamat</sub>
+</p>

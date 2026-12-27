@@ -105,7 +105,7 @@
         /* clipboard may be denied */
       }
       setComposer(composer, distilled);
-      const pct = /(\d+% saved)/.exec(savings);
+      const pct = /(\d+% shorter)/.exec(savings);
       toast(`${pct ? pct[1] + " — " : ""}distilled into the composer (also copied to clipboard).`);
     } catch (e) {
       toast(

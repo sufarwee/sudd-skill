@@ -1,4 +1,5 @@
 # Sufarwee Dunyamat (SufarweeDeDev) — Full Stack Developer, SEO Expert, SEM Specialist, DevOps — https://github.com/sufarwee — sufarwee@gmail.com
+import json
 import os
 import subprocess
 import sys
@@ -34,9 +35,96 @@ class PromptHookTest(unittest.TestCase):
         ):
             r = subprocess.run([sys.executable, PROMPT_HOOK], input=payload.encode(), env=dict(os.environ, **env), capture_output=True)
             self.assertEqual((r.returncode, r.stdout), (0, b""), payload)
-        r_en = subprocess.run([sys.executable, PROMPT_HOOK], input=b'{"prompt": "fix the bug"}', env=dict(os.environ), capture_output=True)
-        self.assertEqual(r_en.returncode, 0)
-        self.assertIn(b"sudd output rule (L1)", r_en.stdout)
+        with tempfile.TemporaryDirectory() as home:  # not the developer's own ~/.sudd/config.json
+            env = dict(os.environ, HOME=home)
+            env.pop("SUDD_SUBPROCESS", None)
+            for text in ("fix the bug", "fix the \u201clogin\u201d bug \U0001f41b"):  # curly quotes and emoji are still English
+                r_en = subprocess.run([sys.executable, PROMPT_HOOK], input=json.dumps({"prompt": text}).encode(), env=env, capture_output=True)
+                self.assertEqual(r_en.returncode, 0)
+                self.assertIn(b"sudd output rule (L1)", r_en.stdout)
+
+
+class OrchestratorTest(unittest.TestCase):
+    """Subagents, reports coming back from them, and workers started by an orchestrator."""
+
+    def hook(self, payload, env=None, fake="echo Fix the login bug."):
+        with tempfile.TemporaryDirectory() as home:
+            os.makedirs(os.path.join(home, "bin"))
+            with open(os.path.join(home, "bin", "claude"), "w") as f:
+                f.write("#!/bin/sh\n" + fake + "\n")
+            os.chmod(os.path.join(home, "bin", "claude"), 0o755)
+            e = dict(os.environ, HOME=home, SUDD_PROVIDER="claude", PATH=os.path.join(home, "bin") + os.pathsep + os.environ["PATH"])
+            for k in ("SUDD_SUBPROCESS", "SUDD_SWARM_WORKER"):
+                e.pop(k, None)
+            e.update(env or {})
+            r = subprocess.run([sys.executable, PROMPT_HOOK], input=json.dumps(dict({"cwd": home}, **payload)).encode(), env=e, capture_output=True)
+            self.assertEqual(r.returncode, 0, r.stderr)
+            return json.loads(r.stdout) if r.stdout.strip() else None
+
+    def test_subagent_start_gets_the_short_rule_without_a_model_call(self):
+        start = {"hook_event_name": "SubagentStart", "agent_id": "a1", "agent_type": "Explore"}
+        out = self.hook(start, fake="exit 1")["hookSpecificOutput"]
+        self.assertEqual(out["hookEventName"], "SubagentStart")
+        self.assertIn("Do not run sudd", out["additionalContext"])
+        self.assertIsNone(self.hook(start, {"SUDD_SUBPROCESS": "1"}))
+
+    def test_reports_from_agents_are_never_distilled_or_blocked(self):
+        for tag in ("agent-message from=\"a1\"", "task-notification", "teammate-message teammate_id=\"x\"", "cross-session-message from=\"y\""):
+            self.assertIsNone(self.hook({"prompt": f"<{tag}>\nแก้แล้ว 3 ไฟล์ in folder src"}), tag)
+
+    def test_worker_brief_is_never_run_as_a_chore(self):
+        worker = {"SUDD_SWARM_WORKER": "1"}
+        self.assertIsNone(self.hook({"prompt": "Fix the bug in folder src"}, worker))
+        for text in ("แก้บั๊ก login ในโฟลเดอร์ src", "push เลย", "/sudd commit แก้บั๊ก"):
+            out = self.hook({"prompt": text}, worker)
+            self.assertNotIn("decision", out, text)
+            self.assertIn("Fix the login bug.", out["hookSpecificOutput"]["additionalContext"])
+
+
+class AgyHookTest(unittest.TestCase):
+    """agy PreInvocation: strict schema, and only the call right after a typed prompt may act."""
+
+    def run_agy(self, prompt, invocation=0, last="USER_INPUT", fake="exit 1", root="c1"):
+        with tempfile.TemporaryDirectory() as home:
+            os.makedirs(os.path.join(home, "bin"))
+            with open(os.path.join(home, "bin", "claude"), "w") as f:
+                f.write("#!/bin/sh\n" + fake + "\n")
+            os.chmod(os.path.join(home, "bin", "claude"), 0o755)
+            open(os.path.join(home, "README.txt"), "w").close()
+            log = os.path.join(home, "t.jsonl")
+            with open(log, "w") as f:
+                f.write(json.dumps({"type": last}) + "\n")
+            env = dict(os.environ, HOME=home, SUDD_PROVIDER="claude", PATH=os.path.join(home, "bin") + os.pathsep + os.environ["PATH"])
+            env.pop("SUDD_SUBPROCESS", None)
+            data = {"hookEventName": "PreInvocation", "invocationNum": invocation, "lastUserInput": prompt, "cwd": home, "transcriptPath": log,
+                    "conversationId": "c1", "rootConversationId": root}
+            r = subprocess.run([sys.executable, PROMPT_HOOK], input=json.dumps(data).encode(), env=env, capture_output=True)
+            self.assertEqual(r.returncode, 0, r.stderr)
+            return json.loads(r.stdout)
+
+    def test_chore_stops_before_the_model_and_is_hidden_from_it(self):
+        out = self.run_agy("หาไฟล์ README ในโฟลเดอร์")
+        self.assertEqual(out["terminationBehavior"], "terminate")
+        self.assertEqual(list(out["injectSteps"][0]), ["errorMessage"])  # shown to the user, never sent to the model
+        self.assertIn("README.txt", out["injectSteps"][0]["errorMessage"]["userMessage"])
+        self.assertIn("already done", out["injectSteps"][1]["systemMessage"]["systemMessage"])  # or the next turn repeats it
+
+    def test_subagent_brief_is_left_alone(self):
+        self.assertEqual(self.run_agy("หาไฟล์ README ในโฟลเดอร์", root="parent"), {})
+
+    def test_follow_up_calls_and_wakeups_do_nothing(self):
+        self.assertEqual(self.run_agy("หาไฟล์ README ในโฟลเดอร์", invocation=1), {})
+        self.assertEqual(self.run_agy("หาไฟล์ README ในโฟลเดอร์", last="PLANNER_RESPONSE"), {})
+        self.assertEqual(self.run_agy("raw: สวัสดี"), {})
+
+    def test_normal_prompt_injects_context_with_only_known_keys(self):
+        out = self.run_agy("ช่วยแก้บั๊กหน้า login ให้หน่อยครับ", fake="echo Fix the login bug.")
+        self.assertEqual(set(out), {"injectSteps", "terminationBehavior"})
+        self.assertEqual(out["terminationBehavior"], "")
+        text = out["injectSteps"][0]["systemMessage"]["systemMessage"]
+        self.assertIn("Fix the login bug.", text)
+        self.assertEqual(text.count("Constraints:"), 1)
+        self.assertNotIn("⚡", text)  # numbers go to the user, not to the model
 
 
 class WordTriggerTest(unittest.TestCase):
@@ -92,9 +180,10 @@ class ShowDistilledTest(unittest.TestCase):
             out = self.hook(show)
             ctx = out["hookSpecificOutput"]["additionalContext"]
             self.assertIn("Fix the login bug.", ctx)
-            self.assertIn("do not repeat the English version", ctx)  # the hook shows it, never the main model
-            self.assertEqual("systemMessage" in out, show)
-        self.assertEqual(self.hook(True)["systemMessage"], "Distilled (EN): Fix the login bug.")
+            self.assertIn("do not repeat it", ctx)  # the hook shows it, never the main model
+            self.assertEqual("Distilled (EN): Fix the login bug." in out["systemMessage"], show)
+            self.assertIn("⚡ sudd", out["systemMessage"])  # no status line in this HOME: the user sees the numbers here
+            self.assertNotIn("⚡", ctx)
 
 
 class LocalChoreTest(unittest.TestCase):

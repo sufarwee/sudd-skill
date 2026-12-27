@@ -1,0 +1,242 @@
+[
+ {
+  "cli": "claude",
+  "case": "ask_raw",
+  "rep": 0,
+  "input": 31157,
+  "output": 2019,
+  "turns": 1,
+  "reply": "**สรุปสั้น ๆ:** ทั้งสองคำสั่งใช้รวมงานจากสองสาขาเข้าด้วยกัน ต่างกันที่ **ประวัติ commit** จะออกมาหน้าตาไม่เหมือนกัน\n\n## ความต่าง\n\n- **merge** สร้าง merge commit ใหม่หนึ่งอันที่มีสองพ่อแม่ (สาขาปลายทางกับสาขาที่รวมเข้ามา) commit เดิมทุกอันคงเดิม ประวัติจึงเป็นแบบแตกกิ่งตามความจริง ไม่มีการเขียนประวัติใหม่ ปลอดภัยที่สุดเมื่อมีคนอื่นใช้สาขานั้นอยู่แล้ว\n- **rebase** ยกคอมมิตของคุณไปวางต่อท้ายฐานใหม่ทีละอัน แล้วสร้าง commit ใหม่ (hash ใหม่) ผลคือประวัติเป็นเส้นตรงสวย แต่ commit เดิมของคุณถูกแทนที่ด้วยตัวใหม่\n\n## ควรใช้เมื่อไร\n\n- **rebase:** อัปเดตฟีเจอร์ของคุณให้ทันสาขา main ก่อนเปิด PR, จัดระเบียบคอมมิตในเครื่องตัวเอง (squash, แก้ข้อความ) และสาขาที่ยังไม่มีใครดึงไปใช้\n- **merge:** รวมฟีเจอร์เข้า main, สาขาที่คนอื่นทำงานอยู่ด้วย หรือเมื่อต้องการเก็บประวัติจริงทั้งหมดไว้\n\n## ระวังเมื่อทำงานเป็นทีม\n\n1. **อย่า rebase คอมมิตที่ push ขึ้นไปแล้วและมีคนอื่นใช้ร่วมอยู่** นี่คือกฎข้อสำคัญที่สุด เพราะ hash เปลี่ยน คนอื่นจะเกิดประวัติซ้ำซ้อนและ conflict ยุ่ง\n2. **ถ้าต้อง force push หลัง rebase ให้ใช้ `--force-with-lease` ไม่ใช่ `--force`** เพราะตัวแรกจะปฏิเสธถ้ามีคนอื่น push เข้ามาก่อนแล้ว\n3. **ห้าม rebase สาขา main หรือ develop ที่ใช้ร่วมกัน**\n4. **ประกาศให้ทีมรู้** ถ้าต้อง force push ฟีเจอร์ที่คนอื่นกำลังต่อยอดอยู่\n5. **ตั้ง convention ของทีม** เช่น ใช้ squash merge, merge commit หรือ rebase-and-merge ให้เหมือนกันทั้งทีม จะได้ไม่สับสน\n6. **conflict ระหว่าง rebase อาจต้องแก้ซ้ำทุกคอมมิต** ถ้าสาขามีหลายคอมมิต ลองพิจารณา squash ก่อน rebase\n7. **กู้คืนได้ด้วย reflog** ถ้า rebase พลาด ประวัติเดิมยังอยู่ในระบบประมาณเกือบ 90 วัน (ค่าเริ่มต้นของ git)\n\n**สิ่งที่ผมยังไม่ได้ตรวจ:** ตอนนี้ไม่ได้อยู่ในโปรเจกต์ git จึงตอบเป็นหลักทั่วไป ไม่ได้ดูนโยบายหรือการตั้งค่าของทีมคุณ ถ้าบอกว่าทีมใช้ flow แบบไหน (เช่น GitFlow หรือ trunk-based) จะแนะนำให้เจาะจงกว่านี้ได้",
+  "seconds": 19.3
+ },
+ {
+  "cli": "claude",
+  "case": "ask_sudd",
+  "rep": 0,
+  "input": 31406,
+  "output": 1610,
+  "turns": 1,
+  "reply": "- **Merge** รวมสองสายงานด้วย merge commit ใหม่ 1 ตัว เก็บประวัติเดิมครบทุก commit และไม่เขียน hash เดิมใหม่ จึงปลอดภัยกับ branch ที่หลายคนใช้ร่วมกัน\n- **Rebase** ย้าย commit ของเราไปต่อท้าย branch ปลายทางทีละตัว ได้ประวัติเป็นเส้นตรงสะอาด แต่ commit จะได้ hash ใหม่ เพราะถูกเขียนใหม่\n- **ควรใช้เมื่อ:** rebase ตอนอัปเดต branch งานส่วนตัวจาก main ก่อนเปิด PR และ merge ตอนรวมงานเข้า main หรือ branch ที่แชร์ (ตามนโยบายทีม)\n- **ข้อควรระวัง:** อย่า rebase branch ที่คนอื่น push หรือดึงไปแล้ว เพราะจะเกิดประวัติชนกันและต้อง force push ถ้าจำเป็นให้ใช้ `--force-with-lease` แทน `--force` และแจ้งทีมก่อนเสมอ\n- **ทีมและข้อจำกัด:** ตกลงนโยบายร่วมกันก่อน (ใช้ rebase หรือ merge ตอนไหน) และเตรียมแก้ conflict ซ้ำได้หลายรอบเมื่อ rebase หลาย commit ฉันยังไม่ได้ดู repo หรือนโยบายทีมของคุณ",
+  "seconds": 24.5
+ },
+ {
+  "cli": "claude",
+  "case": "chore_raw",
+  "rep": 0,
+  "input": 63222,
+  "output": 790,
+  "turns": 2,
+  "reply": "พบไฟล์ README 1 ไฟล์ในโฟลเดอร์ทำงาน:\n\n`/private/var/folders/p2/tryt3d_x3n59v8rsx1cwh4880000gn/T/tmpocvwdpjg/README.txt`\n\nไม่ได้เปิดอ่านเนื้อหา เพราะคุณขอแค่หาไฟล์\n\nที่ไม่ได้ตรวจ: ค้นลึกสูงสุด 3 ระดับจากโฟลเดอร์นี้ และค้นเฉพาะชื่อที่ขึ้นต้นด้วย \"readme\" (ไม่สนตัวพิมพ์) ไม่มีความเสี่ยงที่ต้องระวัง",
+  "seconds": 14.4
+ },
+ {
+  "cli": "claude",
+  "case": "chore_sudd",
+  "rep": 0,
+  "input": 0,
+  "output": 0,
+  "turns": 0,
+  "reply": "UserPromptSubmit operation blocked by hook:\nsudd:\nREADME.txt\n\nOriginal prompt: หาไฟล์ README ในโฟลเดอร์",
+  "seconds": 8.9
+ },
+ {
+  "cli": "codex",
+  "case": "ask_raw",
+  "rep": 0,
+  "input": 18989,
+  "output": 577,
+  "turns": 1,
+  "reply": "`git merge` และ `git rebase` ใช้รวมประวัติการเปลี่ยนแปลงจาก branch อื่นเหมือนกัน แต่จัดประวัติ Git ต่างกัน\n\n### `git merge`\n\nสร้าง commit ใหม่ที่เรียกว่า merge commit เพื่อเชื่อมสองสายประวัติ\n\n```bash\ngit switch feature\ngit merge main\n```\n\nประวัติจะคงโครงสร้างการแตก branch ไว้ เหมาะเมื่อ:\n\n- ต้องการรักษาประวัติจริงของการทำงาน\n- branch ถูกแชร์ให้คนอื่นใช้งานแล้ว\n- ทำงานร่วมกันในทีมและไม่อยากเปลี่ยน commit เดิม\n\n### `git rebase`\n\nย้าย commit ของ branch ปัจจุบันไปต่อท้ายฐานใหม่ ทำให้ประวัติดูเป็นเส้นตรง\n\n```bash\ngit switch feature\ngit rebase main\n```\n\nเหมาะเมื่อ:\n\n- กำลังจัดประวัติของ feature branch ส่วนตัวให้เรียบร้อย\n- ต้องการลด merge commit ที่ไม่จำเป็น\n- ยังไม่มีใครนำ branch นี้ไปใช้งานต่อ\n\nหลัง rebase อาจต้อง push แบบ force:\n\n```bash\ngit push --force-with-lease\n```\n\nควรใช้ `--force-with-lease` แทน `--force` เพราะช่วยป้องกันการเขียนทับงานใหม่ของคนอื่น\n\n### เปรียบเทียบง่าย ๆ\n\n- `merge`: ประวัติไม่ถูกเขียนใหม่ แต่มีเส้นทางแตกแขนงและอาจมี merge commit\n- `rebase`: ประวัติเรียบและอ่านง่าย แต่ commit เดิมจะถูกสร้างใหม่ ทำให้ hash เปลี่ยน\n\n### เมื่อต้องทำงานหลายคน\n\nควรระวังเรื่องเหล่านี้:\n\n- อย่า rebase branch ที่คนอื่น checkout หรือทำงานต่ออยู่แล้ว\n- หลีกเลี่ยง force-push ไปยัง `main`, `develop` หรือ branch ที่แชร์กัน\n- ก่อน rebase ให้ดึงข้อมูลล่าสุดก่อน เช่น\n\n  ```bash\n  git fetch origin\n  git rebase origin/main\n  ```\n\n- หากเกิด conflict ให้แก้ไฟล์ แล้วใช้:\n\n  ```bash\n  git add <ไฟล์>\n  git rebase --continue\n  ```\n\n- หากต้องการยกเลิก:\n\n  ```bash\n  git rebase --abort\n  ```\n\nแนวทางทั่วไปคือ ใช้ `rebase` กับ feature branch ส่วนตัวก่อนเปิด Pull Request และใช้ `merge` เมื่อรวม branch ที่แชร์กันหรือรวมเข้า branch หลัก ทั้งนี้ควรยึดตามกติกาของทีมเป็นหลัก.",
+  "seconds": 35.1
+ },
+ {
+  "cli": "codex",
+  "case": "ask_sudd",
+  "rep": 0,
+  "input": 106458,
+  "output": 1638,
+  "turns": 4,
+  "reply": "`git merge` กับ `git rebase` ต่างกันที่วิธีรวมประวัติของ branch\n\n### `git merge`\n\nนำ branch หนึ่งมารวมกับอีก branch และมักสร้าง **merge commit**\n\n```bash\ngit switch feature\ngit merge main\n```\n\nประวัติจะประมาณนี้:\n\n```text\nA---B---C  main\n     \\   \\\n      D---E  feature\n           \\\n            M  merge commit\n```\n\nข้อดี:\n\n- ไม่แก้ไข commit เดิม\n- ปลอดภัยกับ branch ที่แชร์กันหลายคน\n- เห็นชัดว่า branch ถูกนำมารวมกันเมื่อไร\n\nข้อเสีย:\n\n- ประวัติอาจมี merge commit เยอะและดูรก\n\n### `git rebase`\n\nย้าย commit ของ branch เราไปต่อท้ายปลายทางใหม่ ทำให้ประวัติดูเป็นเส้นตรง\n\n```bash\ngit switch feature\ngit rebase main\n```\n\nจากเดิม:\n\n```text\nA---B---C  main\n     \\\n      D---E  feature\n```\n\nจะกลายเป็น:\n\n```text\nA---B---C---D'---E'  feature\n```\n\n`D'` และ `E'` เป็น commit ใหม่ แม้เนื้อหาอาจเหมือนเดิม เพราะ Git เปลี่ยนฐานของ commit\n\nข้อดี:\n\n- ประวัติอ่านง่าย เป็นเส้นตรง\n- เหมาะสำหรับอัปเดต feature branch ให้ทัน `main`\n- ลดจำนวน merge commit\n\nข้อเสีย:\n\n- เป็นการเขียนประวัติใหม่\n- อาจเกิด conflict หลายจุด\n- ไม่ควรทำกับ branch ที่คนอื่น checkout หรือใช้งานต่ออยู่\n\n### ควรใช้ตอนไหน\n\nใช้ `merge` เมื่อ:\n\n- รวม feature เข้า `main`\n- branch ถูกแชร์หรือมีหลายคนทำงานร่วมกัน\n- ต้องการรักษาประวัติจริงของการพัฒนา\n- ทีมใช้ merge commit หรือประวัติแบบไม่แก้ย้อนหลัง\n\nใช้ `rebase` เมื่อ:\n\n- กำลังทำงานบน private feature branch ของตัวเอง\n- ต้องการอัปเดต branch ให้ทัน `main` ก่อนเปิด Pull Request\n- ต้องการจัดประวัติให้สะอาดก่อนส่ง review\n\nตัวอย่าง workflow ที่นิยม:\n\n```bash\ngit switch feature\ngit fetch origin\ngit rebase origin/main\n# แก้ conflict ถ้ามี\ngit push --force-with-lease\n```\n\n### สิ่งที่ทีมหลายคนต้องระวัง\n\n1. อย่า rebase branch ที่ push ให้คนอื่นใช้งานแล้ว เพราะ commit hash จะเปลี่ยนและทำให้ประวัติของคนอื่นสับสน\n\n2. ถ้าจำเป็นต้อง push หลัง rebase ให้ใช้:\n\n```bash\ngit push --force-with-lease\n```\n\nดีกว่า `--force` เพราะช่วยป้องกันการเขียนทับงานใหม่ของคนอื่น\n\n3. อย่า rebase บน `main` ที่ทีมใช้ร่วมกัน ควร rebase เฉพาะ branch ส่วนตัว หรือกำหนดกติกาทีมให้ชัดเจน\n\n4. ก่อน rebase ควรตรวจสอบสถานะและอัปเดตข้อมูล remote:\n\n```bash\ngit status\ngit fetch origin\n```\n\n5. ถ้าเกิด conflict ให้แก้ไฟล์ แล้วทำต่อด้วย:\n\n```bash\ngit add <file>\ngit rebase --continue\n```\n\nหากต้องการยกเลิก:\n\n```bash\ngit rebase --abort\n```\n\nสรุปสั้น ๆ: `merge` ปลอดภัยและรักษาประวัติเดิม ส่วน `rebase` ทำให้ประวัติสะอาดกว่าแต่ต้องระวัง เพราะมันเปลี่ยนประวัติของ commit เดิมครับ",
+  "seconds": 70.4
+ },
+ {
+  "cli": "codex",
+  "case": "chore_raw",
+  "rep": 0,
+  "input": 38065,
+  "output": 179,
+  "turns": 2,
+  "reply": "พบไฟล์ README:\n\n[README.txt](/private/var/folders/p2/tryt3d_x3n59v8rsx1cwh4880000gn/T/tmpq38e7_yv/README.txt)",
+  "seconds": 33.8
+ },
+ {
+  "cli": "codex",
+  "case": "chore_sudd",
+  "rep": 0,
+  "input": 85975,
+  "output": 618,
+  "turns": 3,
+  "reply": "พบไฟล์ README แล้ว:\n\n[README.txt](/private/var/folders/p2/tryt3d_x3n59v8rsx1cwh4880000gn/T/tmpvowwlihr/README.txt)",
+  "seconds": 50.2
+ },
+ {
+  "cli": "agy",
+  "case": "ask_raw",
+  "rep": 0,
+  "input": 21549,
+  "output": 1266,
+  "turns": 1,
+  "reply": "ความแตกต่างหลักระหว่าง **`git merge`** และ **`git rebase`** คือ **วิธีที่มันรวมประวัติ (commit history) ของสอง branch เข้าด้วยกัน**\n\nสมมติว่าเรากำลังทำงานอยู่บน branch `feature` ที่แตกออกมาจาก `main` และระหว่างนั้นมีเพื่อนร่วมทีม push commit ใหม่เข้าไปใน `main` แล้ว:\n\n```text\nก่อนรวม:\nA --- B --- C          (main)\n       \\\n        D --- E        (feature)\n```\n\n---\n\n### 1. `git merge` (รวมแบบเก็บประวัติจริง)\nเมื่อคุณอยู่บน `feature` แล้วรัน `git merge main` Git จะสร้าง **merge commit** ตัวใหม่ (`M`) ขึ้นมาเพื่อเชื่อมปลายของทั้งสอง branch เข้าด้วยกัน\n\n```text\nA --- B --- C          (main)\n       \\     \\\n        D --- E --- M  (feature)\n```\n* **ไม่แก้ไขอดีต:** commit เดิม (`D`, `E`) และ hash ของมันยังคงอยู่เหมือนเดิมทุกอย่าง\n* **เห็นประวัติตามเวลาจริง:** รู้ว่า branch ไหนแตกออกเมื่อไหร่ และรวมกลับเมื่อไหร่\n* **ข้อเสีย:** ถ้าทีมใหญ่และ merge บ่อย ประวัติใน `git log --graph` จะพันกันและอ่านยาก\n\n---\n\n### 2. `git rebase` (ย้ายฐาน commit ไปต่อท้าย)\nเมื่อคุณอยู่บน `feature` แล้วรัน `git rebase main` Git จะถอด commit ของ `feature` ออกมา แล้วนำไป **สร้างใหม่ต่อท้าย** commit ล่าสุดของ `main`\n\n```text\nA --- B --- C               (main)\n             \\\n              D' --- E'     (feature)\n```\n* **ประวัติเป็นเส้นตรง:** ไม่มี merge commit เกินความจำเป็น อ่าน `git log` และไล่หา bug ด้วย `git bisect` ง่าย\n* **เขียนประวัติใหม่ (rewrite history):** แม้เนื้อหาโค้ดจะเหมือนเดิม แต่ `D'` และ `E'` จะมี **commit hash ใหม่** เพราะ parent commit เปลี่ยนไป\n\n---\n\n### ตารางเปรียบเทียบ\n\n| หัวข้อ | `git merge` | `git rebase` |\n| :--- | :--- | :--- |\n| **commit history** | เก็บโครงสร้างการแตก/รวม branch ตามจริง | เรียงเป็นเส้นตรง สะอาด |\n| **commit hash** | ไม่เปลี่ยน | เปลี่ยนใหม่ทั้งหมดที่ถูก rebase |\n| **ความเสี่ยงในทีม** | ต่ำ ปลอดภัย | สูงถ้าใช้กับ shared branch |\n| **การแก้ conflict** | แก้ครั้งเดียวตอน merge | อาจต้องแก้ทีละ commit ที่ชน |\n\n---\n\n### ควรใช้ตอนไหน?\n\n* **ใช้ `git rebase` เมื่อ:**\n  * ต้องการอัปเดต **branch ส่วนตัว** ที่ยังไม่เคยแชร์กับใคร ให้ตามทัน `main` ก่อนเปิด Pull Request\n  * ต้องการจัดระเบียบ commit ในเครื่องตัวเอง (เช่น `git rebase -i` เพื่อรวม commit เล็ก ๆ หรือแก้ข้อความ) ก่อนส่งให้ทีมรีวิว\n* **ใช้ `git merge` เมื่อ:**\n  * ต้องการรวม branch เข้า **`main` / `develop`** หรือ branch หลักที่ทุกคนใช้งานร่วมกัน\n  * ต้องการเก็บประวัติที่ชัดเจนว่าฟีเจอร์นี้ถูกพัฒนาและรวมเข้ามาเมื่อไหร่ (เช่น ใช้คู่กับ `--no-ff`)\n  * ทำงานบน branch ที่มีคนอื่นดึงไปทำต่อด้วย\n\n---\n\n### ข้อควรระวังเมื่อทำงานกันหลายคนในทีม\n\n1. **กฎเหล็ก: อย่า rebase branch สาธารณะ (shared branch)**\n   ห้าม rebase `main`, `develop` หรือ feature branch ที่มีเพื่อนร่วมทีม checkout ไปทำงานต่อ เพราะการเปลี่ยน commit hash จะทำให้ประวัติของเพื่อนไม่ตรงกับ remote และต้องมานั่งแก้ conflict ซ้ำซ้อน\n2. **ใช้ `--force-with-lease` แทน `--force`**\n   หลัง rebase branch ของตัวเองที่เคย push ขึ้นไปก่อนหน้านี้แล้ว คุณจะต้อง force push ให้ใช้:\n   ```bash\n   git push --force-with-lease\n   ```\n   มันจะปฏิเสธการ push ถ้ามีคนอื่นเพิ่ง push commit ใหม่เข้ามาบน remote ช่วยป้องกันการเขียนทับงานของเพื่อนโดยไม่รู้ตัว\n3. **เตรียมใจเรื่องการแก้ conflict ทีละ commit**\n   ถ้า branch ของคุณมีหลาย commit และชนกับ `main` หลายจุด `git rebase` จะหยุดให้แก้ conflict ทีละ commit (แก้เสร็จแล้ว `git add` -> `git rebase --continue`) หากรู้สึกว่ามันยุ่งเกินไปให้ยกเลิกด้วย `git rebase --abort` แล้วเปลี่ยนไปใช้ `git merge` แทนก็ได้ครับ\n4. **ตกลงกติกาของทีมให้ชัดเจน**\n   ในบางทีมเลือกใช้ squash merge ตอนกดรวม PR บน GitHub/GitLab เพื่อได้ประวัติของ `main` ที่เป็นเส้นตรงเหมือนกันโดยไม่ต้องบังคับให้ทุกคน rebase เองครับ\n",
+  "seconds": 17.4
+ },
+ {
+  "cli": "agy",
+  "case": "ask_sudd",
+  "rep": 0,
+  "input": 14948,
+  "output": 1428,
+  "turns": 1,
+  "reply": "กำลังเตรียมคำตอบให้สักครู่นะครับ...\n- **ความต่าง:** `git merge` รวมประวัติโดยสร้าง merge commit ใหม่ (เก็บโครงสร้างแตกแขนงตามจริง) ส่วน `git rebase` ย้าย commit ไปต่อท้ายฐานใหม่และสร้าง commit hash ใหม่ (history เป็นเส้นตรง)\n- **ควรใช้ `merge` เมื่อ:** รวมเข้า branch หลัก (`main`/`develop`), ทำงานบน branch ที่ใช้ร่วมกัน, หรือต้องการเก็บบันทึกการรวมโค้ดไว้ตรวจสอบ\n- **ควรใช้ `rebase` เมื่อ:** อัปเดต feature branch ส่วนตัวให้ทัน `main` ก่อนเปิด PR หรือใช้ `git rebase -i` จัดระเบียบ commit ที่ยังไม่ push\n- **ข้อควรระวังในทีม:** ห้าม rebase branch สาธารณะ/shared branch ที่คนอื่นดึงไปทำต่อแล้ว เพราะการเปลี่ยน commit hash จะทำให้ history แยกทางและเกิด conflict ซ้ำซ้อน\n- **การ push หลัง rebase:** หากจำเป็นต้อง force push บน branch ส่วนตัว ให้ใช้ `git push --force-with-lease` แทน `--force` เพื่อป้องกันการเขียนทับงานที่เพื่อนร่วมทีมอาจ push เข้ามาก่อน\n",
+  "seconds": 87.3
+ },
+ {
+  "cli": "agy",
+  "case": "chore_raw",
+  "rep": 0,
+  "input": 4616,
+  "output": 242,
+  "turns": 1,
+  "reply": "พบไฟล์ README ในโฟลเดอร์แล้วครับ:\n\n- [README.txt](file:///private/var/folders/p2/tryt3d_x3n59v8rsx1cwh4880000gn/T/tmphadv1fgt/README.txt)\n",
+  "seconds": 23.5
+ },
+ {
+  "cli": "agy",
+  "case": "chore_sudd",
+  "rep": 0,
+  "input": 14694,
+  "output": 1312,
+  "turns": 1,
+  "reply": "พบไฟล์ [README.txt](file:///private/var/folders/p2/tryt3d_x3n59v8rsx1cwh4880000gn/T/tmp83o9u_fe/README.txt) แล้ว กำลังรอผล `distill.py` เสร็จเพื่อเช็ก `Reply note` ก่อนสรุปคำตอบครับ\n- พบไฟล์ 1 ไฟล์: [README.txt](file:///private/var/folders/p2/tryt3d_x3n59v8rsx1cwh4880000gn/T/tmp83o9u_fe/README.txt) (`./README.txt`)\n- คำสั่งค้นหา: `find . -maxdepth 5 -iname \"readme*\"`\n",
+  "seconds": 86.3
+ },
+ {
+  "cli": "claude",
+  "case": "ask_raw",
+  "rep": 1,
+  "input": 31155,
+  "output": 1989,
+  "turns": 1,
+  "reply": "**Merge** และ **rebase** เป็นสองวิธีในการรวมงานจากสองสาย (branch) เข้าด้วยกัน ต่างกันที่ประวัติ commit ที่ได้\n\n**Merge**\n- สร้าง merge commit ใหม่หนึ่งอันที่มี parent สองตัว คือ branch ปลายทางและ branch ที่ถูกรวมเข้ามา\n- commit เดิมทุกอันยังอยู่ตามลำดับเวลาจริงและไม่ถูกเขียนใหม่\n- ประวัติจึงเป็นแบบ \"จริงตามที่เกิดขึ้น\" แต่กราฟจะมีกิ่งแตกและรวมกันเยอะ อ่านยากขึ้นเมื่อทีมใหญ่\n\n**Rebase**\n- ยก commit ของเรา ไปวางต่อท้าย commit ล่าสุดของ branch ปลายทาง แล้วสร้าง commit ใหม่ (hash ใหม่ทั้งหมด)\n- ได้ประวัติเป็นเส้นตรง อ่านง่าย แต่ประวัติจริงถูกเขียนใหม่ ว่าเราแก้งานบน base เก่าอย่างไร\n\n**ควรใช้เมื่อไร**\n- **rebase** เหมาะกับ branch ส่วนตัวหรือ feature branch ที่ยังไม่มีคนอื่นดึงไปใช้ ก่อนเปิด PR เพื่อ sync กับ main ให้ประวัติสะอาด และ rebase ซ้ำได้เรื่อยๆ\n- **merge** เหมาะกับการรวมเข้า branch ที่ใช้ร่วมกัน เช่น main หรือ develop เพราะปลอดภัยกว่า ไม่ต้องเขียนประวัติที่คนอื่นอาจถืออยู่แล้ว\n- เคล็ดลับทั่วไป: rebase feature branch ของตัวเองให้ทันสมัย แล้วค่อย merge เข้า main (หรือ squash merge ผ่าน PR)\n\n**สิ่งที่ต้องระวังเมื่อทำงานเป็นทีม**\n1. **ห้าม rebase branch ที่ push ขึ้น remote แล้วและมีคนอื่นใช้อยู่** เพราะ hash จะเปลี่ยน คนอื่นจะเจอ conflict หรือ commit ซ้ำ ถ้าจำเป็นต้องทำ ให้ประสานกับทีมก่อน\n2. **ถ้าต้อง push หลัง rebase ใช้ `--force-with-lease` ไม่ใช่ `--force`** เพราะจะไม่เขียนทับงานของคนอื่นที่ push เข้ามาระหว่างนั้นโดยไม่รู้ตัว\n3. **อย่า rebase main หรือ branch ร่วมโดยตรง** ให้ตั้ง branch protection บน remote ไว้\n4. **แก้ conflict ทีละ commit** ตอน rebase ถ้า conflict เยอะ ให้พิจารณา merge แทน หรือ squash ก่อน rebase\n5. **ก่อน rebase หรือ force push ให้สร้าง backup branch ไว้** เผื่อพลาด (reflog เก็บประวัติให้ได้ แต่ backup ชัดกว่า)\n6. **ตกลงกันในทีมว่าใช้แบบไหน** เช่น \"feature rebase บน main, merge ผ่าน PR แบบ squash\" และเขียนไว้ใน CONTRIBUTING หรือ README จะลดความขัดแย้งได้มาก\n7. **อย่าเพิ่ง rebase งานที่ merge ไปแล้ว** เพราะจะทำให้ commit ซ้ำและ conflict แปลกๆ ได้\n\nสรุปสั้นๆ: rebase ทำให้ประวัติสวย แต่แลกกับการเขียนประวัติใหม่ ส่วน merge ปลอดภัยกว่าแต่ประวัติรก ให้ rebase เฉพาะงานของตัวเองที่ยังไม่มีคนอื่นใช้ และ merge เมื่อรวมเข้า branch ร่วม\n\nไม่ได้ตรวจ repo ของคุณ (ตอนนี้ directory นี้ไม่ใช่ git repo) จึงอธิบายจากหลักทั่วไป หากต้องการให้ช่วยดูกรณี conflict หรือวางขั้นตอนของทีมจริง บอกได้เลย\nยังไม่ได้ตรวจว่า remote หรือ branch protection ของทีมตั้งไว้อย่างไร ความเสี่ยงหลักคือถ้ามีใครทำ force push ใส่ branch ร่วมโดยไม่ได้ประสานกัน",
+  "seconds": 16.5
+ },
+ {
+  "cli": "claude",
+  "case": "ask_sudd",
+  "rep": 1,
+  "input": 31656,
+  "output": 2203,
+  "turns": 1,
+  "reply": "- **merge** สร้าง merge commit ใหม่ที่มี parent 2 ตัว ประวัติเดิมไม่ถูกแก้ จึงปลอดภัยกับ branch ที่ push และมีคนอื่นใช้แล้ว แต่ graph จะมีเส้นแยกและรวมเยอะ\n- **rebase** เขียน commit ของเราใหม่ให้ต่อจาก base ล่าสุด ได้ประวัติเป็นเส้นตรง แต่ hash ของ commit เปลี่ยน จึงไม่ควรทำกับ commit ที่คนอื่นดึงไปแล้ว\n- **ใช้เมื่อไหร่:** rebase กับ branch ของตัวเองก่อนขอ merge เพื่อดึง main มาอัปเดต ส่วน merge เมื่อรวมเข้า main หรือ shared branch ที่หลายคนทำงานอยู่\n- **ระวังในทีม:** อย่า rebase หรือ force push branch ที่แชร์ ถ้าจำเป็นให้ใช้ `--force-with-lease` (ไม่ใช่ `--force`) แล้วแจ้งทีมให้ pull ใหม่ และควรตกลงนโยบายร่วมกันว่าใช้ merge commit, squash หรือ rebase\n- ยังไม่ได้ตรวจ repo นี้ (ตอบจากความรู้ทั่วไป ไม่ได้รัน git) และ conflict ตอน rebase ต้องแก้ทีละ commit จึงอาจยุ่งกว่า merge ถ้า branch ยาว",
+  "seconds": 31.2
+ },
+ {
+  "cli": "claude",
+  "case": "chore_raw",
+  "rep": 1,
+  "input": 63185,
+  "output": 696,
+  "turns": 2,
+  "reply": "พบไฟล์ README 1 ไฟล์:\n\n`/private/var/folders/p2/tryt3d_x3n59v8rsx1cwh4880000gn/T/tmpy9azz8f6/README.txt`\n\nค้นหาเฉพาะโฟลเดอร์นี้ที่ความลึก 4 ระดับ ไม่ได้เปิดอ่านเนื้อหาไฟล์ (ขนาด 3 bytes)\n\nSkipped: การค้นหาในโฟลเดอร์ย่อยลึกกว่า 4 ระดับ และไฟล์ README ที่ตั้งชื่อต่างออกไป เช่น `readme.md` ที่อยู่นอก pattern นี้ จะไม่ถูกพบ",
+  "seconds": 11.1
+ },
+ {
+  "cli": "claude",
+  "case": "chore_sudd",
+  "rep": 1,
+  "input": 0,
+  "output": 0,
+  "turns": 0,
+  "reply": "UserPromptSubmit operation blocked by hook:\nsudd:\nREADME.txt\n\nOriginal prompt: หาไฟล์ README ในโฟลเดอร์",
+  "seconds": 6.1
+ },
+ {
+  "cli": "codex",
+  "case": "ask_raw",
+  "rep": 1,
+  "input": 18985,
+  "output": 722,
+  "turns": 1,
+  "reply": "`git merge` และ `git rebase` ใช้รวมการเปลี่ยนแปลงจาก branch หนึ่งเข้ากับอีก branch แต่จัดการประวัติ Git ต่างกัน\n\n### `git merge`\n\nสร้าง commit ใหม่เพื่อเชื่อมประวัติของสอง branch\n\n```bash\ngit switch main\ngit merge feature\n```\n\nประวัติจะเห็นทางแยกและ merge commit ชัดเจน:\n\n```text\nA---B---C---M  main\n     \\     /\n      D---E    feature\n```\n\nข้อดี:\n\n- ปลอดภัยกับ branch ที่แชร์กัน\n- ไม่เปลี่ยนประวัติเดิม\n- เหมาะกับการรวมงานเข้า `main` หรือ `develop`\n\nข้อเสีย:\n\n- ประวัติอาจมี merge commit เยอะและดูยุ่ง\n\n### `git rebase`\n\nย้าย commit ของ branch ปัจจุบันไปต่อท้ายฐานใหม่ ทำให้ประวัติดูเป็นเส้นตรง\n\n```bash\ngit switch feature\ngit rebase main\n```\n\nผลลัพธ์โดยประมาณ:\n\n```text\nA---B---C---D'---E'  feature\n```\n\nข้อดี:\n\n- ประวัติอ่านง่าย เป็นเส้นตรง\n- เหมาะสำหรับอัปเดต feature branch ให้ตาม `main` ล่าสุดก่อนเปิด PR\n\nข้อเสีย:\n\n- commit จะถูกสร้างใหม่ ทำให้ hash เปลี่ยน\n- อาจเกิด conflict หลายจุด\n- อันตรายถ้า rebase branch ที่คนอื่นนำไปใช้งานแล้ว\n\n### ควรใช้ตอนไหน\n\nใช้ `rebase` เมื่อ:\n\n- branch เป็นของคุณคนเดียว\n- ต้องการอัปเดต branch ให้ตาม `main`\n- ต้องการจัดประวัติให้สะอาดก่อนเปิด Pull Request\n\n```bash\ngit switch feature\ngit fetch origin\ngit rebase origin/main\n```\n\nใช้ `merge` เมื่อ:\n\n- รวม branch ที่หลายคนใช้งานร่วมกัน\n- รวม feature เข้า `main`/`develop`\n- branch ถูก push และมีคนอื่นดึงไปแล้ว\n- ต้องการรักษาประวัติจริงตามลำดับเหตุการณ์\n\n### สิ่งที่ทีมต้องระวัง\n\nกฎสำคัญคือ:\n\n> อย่า rebase branch ที่คนอื่นใช้งานร่วมกันแล้ว\n\nเพราะ rebase เปลี่ยน commit เดิมเป็น commit ใหม่ อาจทำให้เพื่อนร่วมทีมต้องแก้ประวัติด้วย force push หรือเกิด commit ซ้ำ\n\nถ้าจำเป็นต้อง push หลัง rebase ให้ใช้:\n\n```bash\ngit push --force-with-lease\n```\n\nแทน `--force` เพราะช่วยป้องกันการเขียนทับงานใหม่ของคนอื่น\n\nแนวทางที่ใช้กันบ่อย:\n\n1. ทำงานใน feature branch ส่วนตัว\n2. rebase กับ `origin/main` เป็นระยะ\n3. เปิด PR\n4. ให้ระบบหรือผู้ดูแล merge เข้า `main`\n5. หลีกเลี่ยงการ rebase `main`, `develop` หรือ branch ที่แชร์ร่วมกัน\n\nสรุปสั้น ๆ: `merge` ปลอดภัยและรักษาประวัติเดิม ส่วน `rebase` ทำให้ประวัติสะอาดแต่ต้องใช้กับ branch ส่วนตัวอย่างระมัดระวัง.",
+  "seconds": 49.0
+ },
+ {
+  "cli": "codex",
+  "case": "ask_sudd",
+  "rep": 1,
+  "input": 103024,
+  "output": 1351,
+  "turns": 3,
+  "reply": "`git merge` และ `git rebase` ต่างกันที่ “วิธีรวมประวัติ commit”\n\nสมมติว่า `main` เดินหน้าไปแล้ว และ branch งานของเรามี commit ของตัวเอง:\n\n```text\nA---B---C  main\n     \\\n      D---E  feature\n```\n\n`git merge`\n\n```bash\ngit switch feature\ngit merge main\n```\n\nจะสร้าง merge commit:\n\n```text\nA---B---C------M  feature\n     \\        /\n      D---E---\n```\n\nข้อดีคือรักษาประวัติจริงไว้ครบ เหมาะกับ branch ที่หลายคนใช้งานร่วมกัน หรือ branch ที่เผยแพร่ไปแล้ว\n\n`git rebase`\n\n```bash\ngit switch feature\ngit rebase main\n```\n\nจะย้าย commit ของเราไปต่อท้าย `main` ใหม่:\n\n```text\nA---B---C---D'---E'  feature\n```\n\nประวัติจะเป็นเส้นตรง อ่านง่าย เหมาะกับการจัด branch ส่วนตัวให้ทันสมัยก่อนเปิด Pull Request\n\nสิ่งสำคัญคือ `rebase` จะสร้าง commit ใหม่ (`D'`, `E'`) แม้เนื้อหาเหมือนเดิม ดังนั้น hash ของ commit เปลี่ยน และเป็นการ “เขียนประวัติใหม่”\n\nแนวทางใช้งานทั่วไป\n\n- ใช้ `rebase` กับ branch ส่วนตัวที่ยังไม่มีคนอื่นนำไปทำงานต่อ\n- ใช้ `merge` กับ `main`, `develop` หรือ branch ที่แชร์กันหลายคน\n- ก่อนเปิด PR อาจ rebase branch ตัวเองกับ `main` เพื่อแก้ conflict และทำให้ประวัติสะอาด\n- หลัง PR ถูก merge แล้ว ไม่จำเป็นต้อง rebase ประวัติบน `main`\n\nข้อควรระวังในทีม\n\n1. อย่า rebase branch ที่ push แล้วและมีคนอื่นใช้ร่วมกัน เพราะจะทำให้ประวัติบน remote ไม่ตรงกับเครื่องคนอื่น\n\n2. อย่าใช้ `git push --force` แบบทั่วไปหลัง rebase หากจำเป็น ให้ใช้:\n\n```bash\ngit push --force-with-lease\n```\n\nคำสั่งนี้ปลอดภัยกว่า เพราะจะป้องกันการเขียนทับงานใหม่ของคนอื่นโดยไม่ตั้งใจ\n\n3. ตกลง workflow ของทีมให้ชัด เช่น\n\n```bash\ngit switch feature\ngit fetch origin\ngit rebase origin/main\n# แก้ conflict และทดสอบ\ngit push --force-with-lease\n```\n\n4. หากเกิด conflict ระหว่าง rebase:\n\n```bash\n# แก้ไฟล์ก่อน\ngit add <file>\ngit rebase --continue\n```\n\nถ้าต้องการยกเลิก:\n\n```bash\ngit rebase --abort\n```\n\nสรุปสั้น ๆ: ใช้ `rebase` เพื่อจัดประวัติของงานส่วนตัวให้เป็นเส้นตรง และใช้ `merge` เมื่อ branch นั้นถูกแชร์หรือไม่ควรเปลี่ยนประวัติเดิมครับ",
+  "seconds": 62.2
+ },
+ {
+  "cli": "codex",
+  "case": "chore_raw",
+  "rep": 1,
+  "input": 38064,
+  "output": 162,
+  "turns": 2,
+  "reply": "พบไฟล์ README:\n\n[README.txt](/private/var/folders/p2/tryt3d_x3n59v8rsx1cwh4880000gn/T/tmpkvwg4eur/README.txt)",
+  "seconds": 38.5
+ },
+ {
+  "cli": "codex",
+  "case": "chore_sudd",
+  "rep": 1,
+  "input": 86238,
+  "output": 730,
+  "turns": 3,
+  "reply": "พบไฟล์ README แล้ว:\n\n[README.txt](/private/var/folders/p2/tryt3d_x3n59v8rsx1cwh4880000gn/T/tmpkz6zh5yj/README.txt)",
+  "seconds": 49.3
+ },
+ {
+  "cli": "agy",
+  "case": "ask_raw",
+  "rep": 1,
+  "input": 2225,
+  "output": 1150,
+  "turns": 1,
+  "reply": "ทั้ง `git merge` และ `git rebase` มีเป้าหมายเดียวกันคือ **รวมการเปลี่ยนแปลงจาก branch หนึ่งไปอีก branch หนึ่ง** แต่ต่างกันที่ **วิธีจัดการประวัติ (commit history)**\n\n---\n\n### 1. ต่างกันอย่างไร?\n\nสมมติว่าคุณแตก branch `feature` ออกมาจาก `main` แล้วทั้งสอง branch มี commit ใหม่เกิดขึ้นพร้อมกัน\n\n#### **`git merge`** (รวมแบบสร้างจุดบรรจบ)\n* นำปลายของทั้งสอง branch มารวมกัน แล้วสร้าง **merge commit** ใหม่ขึ้นมา 1 อัน\n* **ไม่เปลี่ยนแปลง** commit history เดิม (non-destructive)\n* กราฟประวัติจะเห็นเป็นเส้นแตกออกแล้วกลับมาบรรจบกัน (non-linear)\n\n```text\nmain:    A --- B --- C ----------- M\n                \\                 /\nfeature:         D --- E --------\n```\n\n#### **`git rebase`** (ย้ายฐานของ commit)\n* ยก commit ของ `feature` (`D`, `E`) ไป \"แปะต่อ\" ที่ปลายล่าสุดของ `main` (`C`)\n* **สร้าง commit ใหม่ (`D'`, `E'`)** ที่มี hash ใหม่ทั้งหมด (rewrite history)\n* กราฟประวัติจะเป็นเส้นตรง อ่านง่าย (linear)\n\n```text\nmain:    A --- B --- C\n                      \\\nfeature:               D' --- E'\n```\n\n| หัวข้อ | `git merge` | `git rebase` |\n| :--- | :--- | :--- |\n| **Commit History** | เก็บประวัติจริงทั้งหมด (มี merge commit) | เส้นตรง สะอาด ไม่มี merge commit |\n| **Commit Hash เดิม** | ไม่เปลี่ยน | เปลี่ยนใหม่ทั้งหมด |\n| **การแก้ Conflict** | แก้ครั้งเดียวตอน merge | อาจต้องแก้ทีละ commit ตามจำนวน commit ที่ย้าย |\n| **ความปลอดภัย** | สูง (ไม่ลบ/เขียนทับประวัติ) | ต้องระวังถ้า branch นั้นถูกแชร์ให้คนอื่นแล้ว |\n\n---\n\n### 2. ควรใช้ตอนไหน?\n\n#### ใช้ **`git merge`** เมื่อ:\n* **รวมงานเข้า branch หลัก** (`main`, `develop`, `release`) เพื่อเก็บหลักฐานชัดเจนว่าฟีเจอร์ไหนถูกรวมเข้ามาเมื่อไหร่ และสามารถ revert ทั้งฟีเจอร์ได้ง่ายในคำสั่งเดียว\n* ทำงานบน **branch ที่แชร์กันหลายคน** (shared branch)\n* ต้องการความปลอดภัยและไม่อยากแตะต้อง commit history เดิม\n\n#### ใช้ **`git rebase`** เมื่อ:\n* **อัปเดต feature branch ส่วนตัว** ให้ตามทัน `main` ก่อนเปิด Pull Request (PR) เพื่อลด conflict ตอนรวมงานจริง\n* **จัดระเบียบ commit ส่วนตัวก่อน push** ด้วย `git rebase -i` (interactive rebase) เช่น รวม commit ย่อยๆ (`squash`) แก้ข้อความ commit หรือตัด commit ทดลองออก\n* ทีมตกลงกันชัดเจนว่าต้องการ linear history ใน repository\n\n---\n\n### 3. ทำงานหลายคนในทีม ต้องระวังอะไรบ้าง?\n\n1. **กฎเหล็ก: อย่า rebase branch ที่คนอื่นใช้งานร่วมด้วย (Never rebase shared/public branches)**\n   * เช่น `main`, `develop`, `release` หรือ feature branch ที่มีหลายคนดึงไปทำต่อ\n   * เพราะ rebase เปลี่ยน commit hash ใหม่ ทำให้ประวัติของเพื่อนในทีมไม่ตรงกับของบน remote เกิด commit ซ้ำซ้อนและ conflict วุ่นวายตอน pull/push\n\n2. **ใช้ `--force-with-lease` แทน `--force`**\n   * หลัง rebase branch ที่เคย push ไปแล้ว จะต้อง force push เสมอ\n   * ใช้ `git push --force-with-lease` แทน `git push --force` เพราะจะช่วยเช็กก่อนว่าไม่มีใคร push งานใหม่เข้ามาทับบน remote ระหว่างที่คุณกำลัง rebase ถ้ามีคำสั่งจะหยุดเพื่อป้องกันการลบงานของเพื่อน\n\n3. **ระวัง Conflict ซ้ำซ้อน**\n   * ถ้ามีหลาย commit ที่แก้ไฟล์เดียวกันตอน rebase อาจต้องแก้ conflict ซ้ำหลายรอบ (แก้เสร็จแล้วรัน `git rebase --continue`)\n   * ถ้าแก้ผิดพลาดหรืออยากยกเลิก ใช้ `git rebase --abort` เพื่อย้อนกลับสู่สภาพเดิมก่อนเริ่ม rebase ได้ทันที\n\n4. **ตกลง Workflow ของทีมให้ตรงกัน**\n   * ควรกำหนดมาตรฐานในทีมให้ชัด เช่น อัปเดต feature branch ส่วนตัวด้วย `rebase` ได้ แต่เวลารวม PR เข้า `main` ให้ใช้ `merge commit` หรือ `squash and merge` ตามนโยบายของทีม และเปิด Branch Protection เพื่อกันการ force push ขึ้น `main` โดยไม่ได้ตั้งใจ\n",
+  "seconds": 22.9
+ },
+ {
+  "cli": "agy",
+  "case": "ask_sudd",
+  "rep": 1,
+  "input": 31645,
+  "output": 1134,
+  "turns": 1,
+  "reply": "- **ความต่าง:** `git merge` สร้าง merge commit เพื่อรวม 2 สาย (เก็บ history จริงครบ), ส่วน `git rebase` ย้าย commit ไปต่อท้ายฐานใหม่โดยสร้าง commit hash ใหม่ทั้งหมด (history เป็นเส้นตรง อ่านง่าย)\n- **ใช้ `merge` ตอนไหน:** รวมงานเข้า branch หลัก/ที่ใช้ร่วมกัน (`main`, `develop`) หรือเมื่อต้องการเก็บประวัติการแตก/รวม branch ตามจริง\n- **ใช้ `rebase` ตอนไหน:** ดึงงานล่าสุดจาก `main` มาอัปเดต feature branch ส่วนตัวก่อนเปิด PR (`git rebase main`) หรือเก็บกวาด/รวม commit ในเครื่อง (`git rebase -i`)\n- **ข้อควรระวังในทีม:** **ห้าม rebase branch ที่ push และมีคนอื่นดึงไปใช้แล้ว** เพราะจะ rewrite history จน commit hash เปลี่ยน ทำให้เกิด conflict ซ้ำซ้อนและ history เพี้ยนทั้งทีม\n- **การรับมือ/push:** หากต้อง force push หลัง rebase branch ส่วนตัวให้ใช้ `git push --force-with-lease` (กันทับ commit ใหม่ของคนอื่น) แทน `--force`; ถ้าติด conflict ระหว่างทางใช้ `git rebase --continue` หรือยกเลิกด้วย `git rebase --abort`\n",
+  "seconds": 55.1
+ },
+ {
+  "cli": "agy",
+  "case": "chore_raw",
+  "rep": 1,
+  "input": 4350,
+  "output": 345,
+  "turns": 1,
+  "reply": "พบไฟล์ README 1 ไฟล์ในโฟลเดอร์:\n\n- [README.txt](file:///private/var/folders/p2/tryt3d_x3n59v8rsx1cwh4880000gn/T/tmp_3qwrl62/README.txt)\n",
+  "seconds": 12.5
+ },
+ {
+  "cli": "agy",
+  "case": "chore_sudd",
+  "rep": 1,
+  "input": 14860,
+  "output": 1315,
+  "turns": 1,
+  "reply": "- พบไฟล์ README 1 ไฟล์: [README.txt](file:///private/var/folders/p2/tryt3d_x3n59v8rsx1cwh4880000gn/T/tmpt9757x44/README.txt) (`./README.txt`)\n- งาน `sudd distill` เสร็จแล้ว (ไม่พบข้อมูลเพิ่มเติมจาก [README.txt](file:///private/var/folders/p2/tryt3d_x3n59v8rsx1cwh4880000gn/T/tmpt9757x44/README.txt))\n",
+  "seconds": 67.1
+ }
+]

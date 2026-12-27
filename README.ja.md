@@ -155,7 +155,7 @@ Haiku のクォータを節約するには、初回インストール時、`--pr
 実行のたびに削減量が表示されます。
 
 ```text
-⚡ sudd [L1] ████████░░ 76% saved this prompt (~142→34 tokens) • haiku (cache intact)
+⚡ sudd [L1] ████████░░ 76% shorter prompt (est. ~142→34 tokens) • haiku
 ```
 
 画像参照とファイルパスは対応するステップに紐づいたまま保たれ、複合的な依頼は番号付きのタスクに分割されます。
@@ -207,6 +207,21 @@ python3 ~/.claude/skills/sudd/scripts/distill.py --provider alibaba "ช่ว�
 
 ---
 
+## サブエージェントとオーケストレーター
+
+フックが有効なとき、Claude Code・Codex・Qwen CLI の各サブエージェントは「sudd を再実行しない、簡潔な英語で報告する」という短いルールを受け取ります。エージェントの報告はそのままメインエージェントに届きます。実機で確認したのは Claude Code のみです。
+
+オーケストレーターがワーカーを別プロセス（`claude -p`、`codex exec` など）で起動する場合は `SUDD_SWARM_WORKER=1` を設定してください。設定しないと、`in folder` を含む指示がファイル作業として処理され、ワーカーが始まらないことがあります:
+
+```bash
+D=~/.claude/skills/sudd/scripts/distill.py
+python3 $D --swarm < goal.txt > brief.txt
+export SUDD_SWARM_WORKER=1
+claude -p "$(cat brief.txt) You are worker A." < /dev/null
+```
+
+旧バージョンから更新した場合は `/sudd hook on` をもう一度実行し、新しいセッションを開いてください。 [詳細（英語）](https://github.com/sufarwee/sudd-skill/blob/main/README.md#subagents-and-orchestrators)
+
 ## 使い方
 
 ### 圧縮レベル（デフォルト `L1`）
@@ -241,7 +256,7 @@ python3 ~/.claude/skills/sudd/scripts/distill.py --provider alibaba "ช่ว�
 /sudd help                 # 全コマンド一覧
 /sudd reset               # 統計と履歴を消去（バックアップを保存）
 /sudd statusline on|off   # Claude Code, agy, Qwen CLI のステータスバーを表示/非表示
-/sudd hook on|off         # 英語以外のプロンプトを自動で圧縮・集計 (Claude Code のみ。新しいセッションを開く)
+/sudd hook on|off         # 英語以外のプロンプトを自動で圧縮・集計 (Claude Code, Codex, Qwen CLI, agy。新しいセッションを開く)
 raw: <prompt>                  # 1 件のメッセージだけ sudd を回避
 ```
 
@@ -356,3 +371,9 @@ def _hello(m, text, cwd):
 - **デスクトップアプリ（Local MCP — 一部対応）:** 送信前フックがないため原文が先にメインモデルへ送られます。MCP は UX・ツール・統計用です。
 - **実際の入力トークン削減（無料プラン可）:** どのアプリ/Webでも使える **macOS Hotkey（`hotkey/`、`⌥⇧S`）**、または **Chromium 拡張機能（`extension/`: Chrome・Brave・Edge・Arc・Vivaldi・Opera）**（Developer mode を有効にして `extension/` を *Load unpacked*）を使用。対応サイト: `claude.ai` / `chatgpt.com` / `gemini.google.com`。
 - **その他の Web/チャット（Qwen・DeepSeek など）:** `APP_PROMPT.md` のみ（ローカルスクリプト・`~/.sudd/` 統計なし）。
+
+<p align="center">
+  <a href="https://scanqr.public-a-cloud1p.ascendmoney.io/?code=00020101021129390016A00000067701011103151400008280904485802TH530376463042D9E"><img src="https://img.shields.io/badge/%E2%98%95-Buy%20me%20a%20coffee-ff9d2e?style=for-the-badge&labelColor=0b0b0c" height="34" alt="Buy me a coffee"></a><br><br>
+  <img src="https://raw.githubusercontent.com/sufarwee/sudd-skill/main/web-suddskill/assets/promptpay-qr.png" width="260" alt="PromptPay QR · Sufarwee Dunyamat"><br>
+  <sub>Scan with PromptPay (Thai banking apps), or tap the button for TrueMoney · Sufarwee Dunyamat</sub>
+</p>

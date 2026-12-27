@@ -7,6 +7,7 @@
 <p align="center">
   <a href="https://sufarwee.github.io/sudd-skill/th/"><img src="https://img.shields.io/badge/Website-ภาษาไทย-ffc61a?style=for-the-badge&labelColor=0b0b0c" height="30" alt="เว็บไซต์ภาษาไทย"></a>
   <a href="https://sufarwee.github.io/sudd-skill/"><img src="https://img.shields.io/badge/Website-English-232328?style=for-the-badge&labelColor=0b0b0c" height="30" alt="Website English"></a>
+  <a href="https://scanqr.public-a-cloud1p.ascendmoney.io/?code=00020101021129390016A00000067701011103151400008280904485802TH530376463042D9E"><img src="https://img.shields.io/badge/%E2%98%95-%E0%B9%80%E0%B8%A5%E0%B8%B5%E0%B9%89%E0%B8%A2%E0%B8%87%E0%B8%81%E0%B8%B2%E0%B9%81%E0%B8%9F-ff9d2e?style=for-the-badge&labelColor=0b0b0c" height="30" alt="เลี้ยงกาแฟ"></a>
 </p>
 
 [![Packaging & Installer Check](https://github.com/sufarwee/sudd-skill/actions/workflows/check.yml/badge.svg)](https://github.com/sufarwee/sudd-skill/actions/workflows/check.yml)
@@ -88,7 +89,24 @@ npx sudd-skill --only=claude,agy,gemini,opencode,jcode,qwen,dsh,glm,kimi  # เ�
 
 ---
 
+## ฟีเจอร์ทั้งหมดในตารางเดียว
+
+| ฟีเจอร์ | วิธีใช้ | ใช้ได้ที่ไหน | ผลที่ได้ |
+|---|---|---|---|
+| งานไฟล์และ git โดยไม่เรียกโมเดลหลัก | `หาไฟล์ README ในโฟลเดอร์`, `/sudd commit <ข้อความ>`, `push เลย` | Claude Code, agy, Qwen CLI และ Codex หลังกด trust hook ใน `/hooks` | 0 โทเค็นของโมเดลหลัก |
+| คำตอบสั้นลง | `/sudd output level L0` ถึง `L3` | ทุก CLI ที่เปิด hook | ความยาวคำตอบในการทดสอบเล็กๆ: agy −47%, Qwen −54%, Claude Code ไม่ต่าง ส่วน Codex ยังไม่ได้วัดตอน hook ทำงาน |
+| แปลงข้อความเป็นอังกฤษสั้น | อัตโนมัติเมื่อเปิด hook | Claude Code, agy, Qwen CLI, Codex (หลังกด trust) | โจทย์ชัดขึ้น แต่ต้นฉบับยังถูกส่งไปด้วย input จึงเพิ่มราว 0.6% ไม่ใช่การประหยัด input |
+| Subagent และ orchestrator | อัตโนมัติ และใช้ `--swarm` กับ `SUDD_SWARM_WORKER=1` | ดูหัวข้อ "Subagent และ orchestrator" | subagent ไม่รัน sudd ซ้ำ และรายงานกลับมาครบ |
+| เครื่องมือดักก่อนส่ง | Browser extension, ปุ่มลัด macOS `⌥⇧S` | `claude.ai`, `chatgpt.com`, `gemini.google.com` ส่วนปุ่มลัดใช้ได้ทุกแอปบน Mac | ต้นฉบับไม่ถึงโมเดลหลัก ข้อความสั้นลง 28-62% บน Claude, GPT และ Gemini ยังไม่รวมบรรทัดกำกับภาษา |
+| ตอบอังกฤษแล้วแปลกลับ | `/sudd output on` | ทุก CLI ที่มีสกิล | ค่าเริ่มต้นปิด โมเดลเล็กเป็นตัวแปล |
+| สถิติและแถบสถานะ | `/sudd stats`, `/sudd tools`, `/sudd statusline on` | สถิติดูได้ทุกที่ แถบสถานะมีใน Claude Code, agy, Qwen CLI | ไม่ใช้โทเค็นโมเดลหลักเมื่อ hook เป็นตัวตอบ |
+| ตัวช่วยนักพัฒนา | `distill.py --commit`, `--review`, `--compress <ไฟล์>` | ทุกเทอร์มินัล | ใช้โมเดลเล็ก |
+| Local MCP server | ตัวติดตั้งเพิ่มให้ | แอป Desktop | มีเครื่องมือ `/sudd` และสถิติ แต่ไม่ลด input |
+| Proxy ในเครื่อง (ทดลอง) | `sudd_proxy.py run claude` | Claude Code เท่านั้น | ลดหลักสิบโทเค็นต่อคำขอ |
+
 ## สถานะการทดสอบและขอความช่วยเหลือ
+
+ผลวัดโทเคนจริงแยกราย CLI (25 ธ.ค. 2026): [`bench/live/RESULTS.md`](bench/live/RESULTS.md) · คู่มือพร้อมภาพ: [`manual/MANUAL.th.md`](manual/MANUAL.th.md)
 
 ผู้เขียนมีเครื่องมือเหล่านี้ไม่ครบ ขอให้เพื่อนๆ ช่วยทดสอบตัวที่เหลือ แล้วส่งผลกลับมาเพื่อพัฒนา sudd ต่อ
 
@@ -177,7 +195,7 @@ npx sudd-skill --only=claude,agy,gemini,opencode,jcode,qwen,dsh,glm,kimi  # เ�
 ทุกครั้งที่รันจะแสดงยอดที่ประหยัดได้:
 
 ```text
-⚡ sudd [L1] ████████░░ 76% saved this prompt (~142→34 tokens) • haiku (cache intact)
+⚡ sudd [L1] ████████░░ 76% shorter prompt (est. ~142→34 tokens) • haiku
 ```
 
 การอ้างอิงรูปภาพและพาธไฟล์จะอยู่กับขั้นตอนของมัน และคำขอที่มีหลายเรื่องจะถูกแยกเป็นงานที่มีหมายเลข
@@ -297,9 +315,9 @@ sudd ไม่มีเมนูให้เลือกเลข 1 หรือ
 | `all .css in folder` | ทุกไฟล์ที่มีนามสกุลนั้น |
 | `zip src in folder` / `unzip src.zip in folder` | สร้าง `.zip` ใหม่ / โฟลเดอร์ใหม่ ไม่ทับของเดิม ข้าม `.git`, `node_modules` |
 | `/sudd status`, `stats`, `help`, `commands`, `log` | แสดงหน้าจอจาก hook |
-| `/sudd push` หรือ `git push ในโฟลเดอร์` (เป๊ะๆ) | `git push` แบบ 0 token (**เฉพาะ Claude Code hook 100%**; ไม่เผลอรันจากประโยคทั่วไป) |
+| `/sudd push` หรือ `git push ในโฟลเดอร์` (เป๊ะๆ) | `git push` แบบ 0 token (**เปิด hook: Claude Code, agy, Qwen, Codex**; ไม่เผลอรันจากประโยคทั่วไป) |
 | `commit เลย` / `push เลย` / `commit push เลย` (ทั้งบรรทัด) | commit ไฟล์ที่ stage แล้ว แล้ว push แบบ 0 token ข้อความ commit สร้างจากชื่อไฟล์ ไม่ stage ให้เอง (ดู [Git words](#git-words-commit-เลย-push-เลย-commit-push-เลย)) |
-| `/sudd commit <msg>` | `git commit` แบบ 0 token (**เฉพาะ Claude Code hook 100%**; commit เฉพาะไฟล์ที่ stage แล้ว) |
+| `/sudd commit <msg>` | `git commit` แบบ 0 token (**เปิด hook: Claude Code, agy, Qwen, Codex**; commit เฉพาะไฟล์ที่ stage แล้ว) |
 
 งานอื่นที่มีคำ trigger (เช่น "รูปไหนใส่หมวกแดง ในโฟลเดอร์") จะส่งให้โมเดลเล็กสุดแบบอ่านอย่างเดียว: Haiku บน Claude Code, `gpt-5.6-luna` บน Codex (โมเดลของบัญชีฟรี เปลี่ยนได้ที่ `word_trigger_model`) ส่วน `agy` ยังใช้ไม่ได้ เพราะโหมดไม่โต้ตอบปฏิเสธคำสั่ง shell ถ้าโมเดลเล็กล้มเหลว พรอมต์จะไปถึงโมเดลหลักตามปกติ จึงไม่มีอะไรหาย
 
@@ -410,6 +428,35 @@ def _hello(m, text, cwd):
 
 จากนั้น `hello world in folder` จะตอบ `hello world` โดยไม่เรียกโมเดล ใช้ได้เช่นกัน: `/sudd commit push เลย` และ `/sudd wordtrigger list` (รับคำนำหน้า `/sudd`)
 
+## Subagent และ orchestrator
+
+เมื่อเปิด hook (`/sudd hook on`) sudd จะแยกข้อความที่คุณพิมพ์ออกจากข้อความที่ agent ส่งหากัน
+
+| CLI | Subagent ที่ agent หลักเรียก | ทดสอบแล้วแค่ไหน |
+|---|---|---|
+| Claude Code | ได้กฎสั้นหนึ่งข้อตอนเริ่ม (hook `SubagentStart`): ไม่ต้องรัน sudd ซ้ำ และรายงานกลับเป็นอังกฤษสั้นๆ รายงานถึง agent หลักครบโดยไม่ถูกแก้ | ทดสอบจริง รุ่น 2.1.358 |
+| Codex, Qwen CLI | กฎและ hook เดียวกัน Codex จะให้กด trust hook ใหม่ใน `/hooks` | ทดสอบเฉพาะรูปแบบข้อมูลของ hook ยังไม่ได้รันจริง |
+| agy | hook ไม่ยุ่งกับบทสนทนาของ subagent | ทดสอบเฉพาะรูปแบบข้อมูลของ hook ยังไม่ได้รันจริง |
+| OpenCode, JCode และอื่นๆ | ไม่มี hook ของ sudd ใช้ไฟล์กฎที่ติดตั้งไว้บอกโมเดลว่าไม่ต้องรัน sudd กับข้อความทั่วไป | ยังไม่ได้ทดสอบ |
+
+**Worker ที่เปิดเป็นโปรเซสแยก** orchestrator ที่รัน `claude -p`, `codex exec`, `qwen -p` หรือ `agy -p` จะดูเหมือนคนพิมพ์เอง จึงต้องบอก sudd ด้วย `SUDD_SWARM_WORKER=1`
+
+```bash
+D=~/.claude/skills/sudd/scripts/distill.py
+python3 $D --swarm < goal.txt > brief.txt          # เป้าหมายเดียว -> โจทย์อังกฤษชุดเดียว แบ่งตาม worker
+export SUDD_SWARM_WORKER=1                         # ทุก CLI ที่เปิดต่อจากนี้คือ worker
+claude -p "$(cat brief.txt) You are worker A." < /dev/null
+codex exec "$(cat brief.txt) You are worker B." < /dev/null
+```
+
+- **โจทย์ภาษาอังกฤษ:** ผ่านไปเลย ไม่เรียกโมเดลเล็ก **โจทย์ภาษาอื่น:** ได้ฉบับอังกฤษสั้นตามปกติ
+- **โจทย์ของ worker จะไม่ถูกทำเป็นงานไฟล์หรืองาน git** ถ้าไม่ตั้งค่านี้ โจทย์อย่าง "Read note.txt in folder live" จะถูก word trigger ตอบแทน และ worker ไม่ได้เริ่มงาน
+- ใช้ได้กับ orchestrator ที่ส่งต่อ environment ให้ CLI ที่มันเปิด ยังไม่ได้ทดสอบกับผลิตภัณฑ์ใดโดยเฉพาะ
+- ตั้งค่านี้เฉพาะจุดที่เปิด worker เพราะในเซสชันที่ตั้งไว้ `push เลย` และงาน `ในโฟลเดอร์` จะไม่ทำงานเช่นกัน
+- worker หลายตัวใช้ `~/.sudd/` ร่วมกันได้ การเขียนสถิติมีการล็อกไฟล์
+
+**อัปเดตจากรุ่นเก่า?** รัน `/sudd hook on` อีกครั้งแล้วเปิดเซสชันใหม่ เพราะ hook ของ subagent เป็นรายการใหม่
+
 ## วิธีใช้
 
 ### ระดับการย่อ (ค่าเริ่มต้น `L1`)
@@ -444,7 +491,7 @@ def _hello(m, text, cwd):
 /sudd help                 # รายการคำสั่งทั้งหมด
 /sudd reset               # ล้างสถิติและประวัติ (สำรองไว้ให้)
 /sudd statusline on|off   # แสดงหรือซ่อนแถบสถานะใน Claude Code, agy, Qwen CLI
-/sudd hook on|off         # ย่อและนับทุกพรอมต์ที่ไม่ใช่ภาษาอังกฤษโดยอัตโนมัติ (เฉพาะ Claude Code; เปิดเซสชันใหม่)
+/sudd hook on|off         # ย่อและนับทุกพรอมต์ที่ไม่ใช่ภาษาอังกฤษโดยอัตโนมัติ (Claude Code, Codex, Qwen CLI, agy; เปิดเซสชันใหม่)
 raw: <prompt>                  # ข้าม sudd เฉพาะข้อความเดียว
 ```
 
@@ -517,3 +564,9 @@ Remove-Item -Recurse -Force "$HOME\.sudd","$HOME\.claude\skills\sudd","$HOME\.ge
 ---
 
 **ผู้พัฒนาและผู้ดูแล:** Sufarwee Dunyamat (SufarweeDeDev) — Full Stack Developer, SEO Expert, SEM Specialist, DevOps — https://github.com/sufarwee — sufarwee@gmail.com
+
+<p align="center">
+  <a href="https://scanqr.public-a-cloud1p.ascendmoney.io/?code=00020101021129390016A00000067701011103151400008280904485802TH530376463042D9E"><img src="https://img.shields.io/badge/%E2%98%95-%E0%B9%80%E0%B8%A5%E0%B8%B5%E0%B9%89%E0%B8%A2%E0%B8%87%E0%B8%81%E0%B8%B2%E0%B9%81%E0%B8%9F-ff9d2e?style=for-the-badge&labelColor=0b0b0c" height="34" alt="เลี้ยงกาแฟ"></a><br><br>
+  <img src="https://raw.githubusercontent.com/sufarwee/sudd-skill/main/web-suddskill/assets/promptpay-qr.png" width="260" alt="PromptPay QR · Sufarwee Dunyamat"><br>
+  <sub>สแกน QR พร้อมเพย์ หรือกดปุ่มเพื่อโอนผ่าน TrueMoney · Sufarwee Dunyamat</sub>
+</p>

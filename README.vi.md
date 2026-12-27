@@ -155,7 +155,7 @@ Văn bản tiếng Thái và CJK có thể tốn token gấp 2–3× so với ti
 Mỗi lần chạy đều hiển thị lượng đã tiết kiệm:
 
 ```text
-⚡ sudd [L1] ████████░░ 76% saved this prompt (~142→34 tokens) • haiku (cache intact)
+⚡ sudd [L1] ████████░░ 76% shorter prompt (est. ~142→34 tokens) • haiku
 ```
 
 Tham chiếu hình ảnh và đường dẫn file được giữ đúng bước của chúng, và yêu cầu gộp nhiều việc được tách thành các tác vụ đánh số.
@@ -207,6 +207,21 @@ python3 ~/.claude/skills/sudd/scripts/distill.py --provider alibaba "ช่ว�
 
 ---
 
+## Subagent và trình điều phối
+
+Khi bật hook, mỗi subagent trong Claude Code, Codex và Qwen CLI nhận một quy tắc ngắn: không chạy lại sudd và báo cáo bằng tiếng Anh ngắn gọn. Báo cáo của agent đến agent chính nguyên vẹn. Mới chỉ chạy thử thực tế trên Claude Code.
+
+Nếu trình điều phối khởi chạy worker thành tiến trình riêng (`claude -p`, `codex exec`...), hãy đặt `SUDD_SWARM_WORKER=1`. Nếu không, yêu cầu có chứa `in folder` có thể bị xử lý như việc với tệp và worker không bắt đầu:
+
+```bash
+D=~/.claude/skills/sudd/scripts/distill.py
+python3 $D --swarm < goal.txt > brief.txt
+export SUDD_SWARM_WORKER=1
+claude -p "$(cat brief.txt) You are worker A." < /dev/null
+```
+
+Khi cập nhật từ phiên bản cũ, chạy lại `/sudd hook on` và mở phiên mới. [Chi tiết (tiếng Anh)](https://github.com/sufarwee/sudd-skill/blob/main/README.md#subagents-and-orchestrators)
+
 ## Cách Sử Dụng
 
 ### Mức Độ Nén (Mặc định `L1`)
@@ -241,7 +256,7 @@ python3 ~/.claude/skills/sudd/scripts/distill.py --provider alibaba "ช่ว�
 /sudd help                 # Danh sách tất cả lệnh
 /sudd reset               # Xóa thống kê và lịch sử (có bản sao lưu)
 /sudd statusline on|off   # Hiện hoặc ẩn thanh trạng thái trong Claude Code, agy, Qwen CLI
-/sudd hook on|off         # Tự động rút gọn và đếm mọi prompt không phải tiếng Anh (chỉ Claude Code; mở phiên mới)
+/sudd hook on|off         # Tự động rút gọn và đếm mọi prompt không phải tiếng Anh (Claude Code, Codex, Qwen CLI, agy; mở phiên mới)
 raw: <prompt>                  # Bỏ qua sudd cho một tin nhắn
 ```
 
@@ -356,3 +371,9 @@ def _hello(m, text, cwd):
 - **Ứng dụng Desktop (Local MCP — một phần):** Không có pre-submit hook — văn bản gốc đi thẳng vào model chính trước. MCP chỉ phục vụ UX/công cụ/thống kê.
 - **Giảm token đầu vào thật sự (gói miễn phí):** **Hotkey macOS (`hotkey/`, `⌥⇧S`)** cho mọi app/web, hoặc **tiện ích Chromium (`extension/`: Chrome, Brave, Edge, Arc, Vivaldi, Opera)** — bật Developer mode rồi *Load unpacked* thư mục `extension/` — chỉ hỗ trợ: `claude.ai`, `chatgpt.com`, `gemini.google.com`.
 - **Web/Chat khác (Qwen, DeepSeek, v.v.):** Chỉ prompt qua `APP_PROMPT.md` (không script cục bộ, không thống kê `~/.sudd/`).
+
+<p align="center">
+  <a href="https://scanqr.public-a-cloud1p.ascendmoney.io/?code=00020101021129390016A00000067701011103151400008280904485802TH530376463042D9E"><img src="https://img.shields.io/badge/%E2%98%95-Buy%20me%20a%20coffee-ff9d2e?style=for-the-badge&labelColor=0b0b0c" height="34" alt="Buy me a coffee"></a><br><br>
+  <img src="https://raw.githubusercontent.com/sufarwee/sudd-skill/main/web-suddskill/assets/promptpay-qr.png" width="260" alt="PromptPay QR · Sufarwee Dunyamat"><br>
+  <sub>Scan with PromptPay (Thai banking apps), or tap the button for TrueMoney · Sufarwee Dunyamat</sub>
+</p>

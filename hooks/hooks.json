@@ -20,6 +20,17 @@
           }
         ]
       }
+    ],
+    "SubagentStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/skills/sudd/scripts/prompt_hook.py\"",
+            "timeout": 10
+          }
+        ]
+      }
     ]
   }
 }

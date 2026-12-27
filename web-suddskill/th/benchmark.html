@@ -70,6 +70,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 52px;font-size:14px;color
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
 </script>
+<script src="../assets/support.js" defer></script>
 </head>
 <body>
 <nav class="wrap">
@@ -83,6 +84,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 52px;font-size:14px;color
     <p>แจ้งบั๊กสำหรับ CLI, Desktop App และ Extension ได้ด้านบน ส่วนผล Benchmark และแบบส่งผลเทสอยู่ด้านล่าง</p>
     <div class="jumps">
       <a href="#report">แจ้งปัญหา / บั๊ก</a>
+      <a href="#live">ผลวัดแยกราย CLI</a>
       <a href="#results">Benchmark (อยู่ระหว่างทดสอบ)</a>
       <a href="#submit">ส่งผลทดสอบ</a>
     </div>
@@ -102,8 +104,32 @@ footer{border-top:1px solid var(--line);padding:32px 0 52px;font-size:14px;color
     </div>
   </section>
 
+  <section id="live">
+    <h2>2. ผลวัดแยกราย CLI <em>(25 ธันวาคม 2026)</em></h2>
+    <p>input token ต่อข้อความ จากตัวเลข usage ที่แต่ละ CLI รายงานเอง เฉลี่ย 2 รอบบน Mac เครื่องเดียว</p>
+    <div class="table"><table>
+      <thead><tr><th>CLI</th><th>ถามคำถาม ไม่ใช้ sudd</th><th>sudd ก่อนแก้</th><th>sudd ตอนนี้</th><th>หาไฟล์ ไม่ใช้ sudd</th><th>หาไฟล์ sudd ตอนนี้</th><th>ความยาวคำตอบเทียบกับไม่ใช้</th></tr></thead>
+      <tbody>
+        <tr><td><b>Claude Code</b></td><td>31,157</td><td>31,531</td><td>31,330</td><td>78,686</td><td>0</td><td>+2%</td></tr>
+        <tr><td><b>Codex</b></td><td>18,570</td><td>104,741</td><td>18,569</td><td>47,270</td><td>37,389*</td><td>+13%*</td></tr>
+        <tr><td><b>agy</b></td><td>21,384</td><td>116,476</td><td>21,540</td><td>42,928</td><td>0</td><td>−47%</td></tr>
+        <tr><td><b>Qwen CLI</b></td><td>28,189</td><td>ไม่ได้วัด</td><td>14,078</td><td>35,306</td><td>0</td><td>−54%</td></tr>
+      </tbody>
+    </table></div>
+    <p style="margin-top:12px">*Codex ข้าม hook จนกว่าจะกด trust งานหาไฟล์จึงยังเรียกโมเดล การวัด 2 รอบน้อยเกินกว่าจะเชื่อความต่างเล็กๆ ของความยาวคำตอบ ส่วน Qwen ใช้รอบโมเดลน้อยลงหนึ่งรอบเมื่อเปิด sudd input จึงต่ำกว่า</p>
+    <p style="margin-top:12px">คำขอเดียวกันสั้นลงเท่าไรเมื่อเป็นอังกฤษ ลด input จริงเฉพาะเมื่อใช้ extension หรือ hotkey เพราะ CLI ยังส่งต้นฉบับไปด้วย</p>
+    <div class="table"><table>
+      <thead><tr><th>ตัวนับโทเคน</th><th>ไทย</th><th>อังกฤษ</th><th>สั้นลง</th></tr></thead>
+      <tbody><tr><td>Claude</td><td>328</td><td>124</td><td><b>62%</b></td></tr><tr><td>Codex</td><td>128</td><td>76</td><td><b>40%</b></td></tr><tr><td>agy (Gemini)</td><td>111</td><td>80</td><td><b>28%</b></td></tr><tr><td>Qwen</td><td>93</td><td>78</td><td><b>16%</b></td></tr></tbody>
+    </table></div>
+    <div class="table" style="margin-top:14px"><table>
+      <thead><tr><th>สถานะบน Mac เครื่องนี้</th><th>รายการ</th></tr></thead>
+      <tbody><tr><td><b>ใช้ได้ ทดสอบจริง</b></td><td>Claude Code, agy 1.6+, Qwen CLI: งานไฟล์และ git แบบ 0 token, แถบสถานะ, คำสั่ง <code>/sudd</code> คำ trigger ผ่านครบ 30 ข้อความ</td></tr><tr><td><b>ใช้ได้หลังตั้งค่าหนึ่งขั้น</b></td><td>Codex: เปิด <code>/hooks</code> แล้วกด trust hook ของ sudd ทดสอบ hook แยกแล้ว แต่ยังไม่ได้ทดสอบใน Codex จริง</td></tr><tr><td><b>ใช้ได้บนหน้าจำลอง</b></td><td>Extension สำหรับ Claude, ChatGPT และ Gemini ยังไม่ได้ทดสอบบนเว็บจริง</td></tr><tr><td><b>ยังไม่ได้ทดสอบ</b></td><td>การกดปุ่ม ⌥⇧S, แอปและ IDE ของ Antigravity, แอป ChatGPT, DeepSeek Harness</td></tr></tbody>
+    </table></div>
+  </section>
+
   <section id="results">
-    <h2>2. ผล Benchmark <em>(อยู่ระหว่างทดสอบ)</em></h2>
+    <h2>3. ผล Benchmark ภาษาของคำตอบ <em>(อยู่ระหว่างทดสอบ)</em></h2>
     <div class="callout"><b>อยู่ระหว่างทดสอบ:</b> กำลังทยอยเก็บผลเพิ่มบนหลายโมเดลและหลาย CLI ตัวเลขด้านล่างเป็นผลเบื้องต้น/ค่าประมาณการเท่านั้น (บันทึกดิบ: <code>bench/thai-output/RESULTS.md</code>)</div>
     <p style="margin-top:12px">เทียบ output tokens ของโมเดลหลัก: <b>M1</b> (กลั่นเป็นอังกฤษ แต่ตอบไทย) เทียบกับ <b>M2a</b> (ตอบเป็นอังกฤษ) + <b>M2b</b> (ให้โมเดลเล็กแปลกลับเป็นไทย) ส่วน <code>agy</code> เป็น<b>ตัวเลขประมาณการ</b> โดยคิดอัตราโมเดลเล็ก ~10–20% ของโมเดลหลัก (<code>q/p ≈ 0.10–0.20</code>)</p>
     <div class="table"><table>
@@ -121,7 +147,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 52px;font-size:14px;color
   </section>
 
   <section id="submit">
-    <h2>3. ส่งผล Benchmark ของคุณ</h2>
+    <h2>4. ส่งผล Benchmark ของคุณ</h2>
     <p>ถ้าทดสอบบน CLI, ภาษา หรือ provider อื่น (เช่น Qwen, DeepSeek, OpenRouter, Ollama) สามารถส่งผลมาร่วมเก็บข้อมูลจริงได้ครับ</p>
     <ul>
       <li>ระบุ: เครื่องมือ/เวอร์ชัน, โมเดลหลัก, โมเดลเล็ก, ระดับ <code>L0–L3</code>, จำนวน prompt และตัวเลข token ก่อน–หลัง</li>

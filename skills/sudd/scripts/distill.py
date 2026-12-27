@@ -25,7 +25,7 @@ try:
 except ImportError:
     fcntl = None
 
-SUDD_VERSION = "1.16.0"
+SUDD_VERSION = "1.19.0"
 SUDD_DIR = os.path.expanduser("~/.sudd")
 LEGACY_PDISTILL_DIR = os.path.expanduser("~/.pdistill")
 CONFIG_PATH = os.path.join(SUDD_DIR, "config.json")
@@ -50,24 +50,11 @@ LEVEL_PROMPTS_SAME = {
     "L3": "Keep the exact original language (DO NOT translate to English). Distill into 1-3 ultra-compact lines while ALWAYS preserving the core intent and main action.",
 }
 
-OUTPUT_LEVEL_DIRECTIVES = {
+OUTPUT_LEVEL_DIRECTIVES = {  # sent with every prompt: keep them short
     "L0": "Reply thoroughly with full explanations and details.",
-    "L1": (
-        "Reply clearly, concisely, and practically. "
-        "No greeting, sign-off, hedging, or question recap. "
-        "Keep security warnings, breaking changes, and edge cases intact."
-    ),
-    "L2": (
-        "Strict terse bullets (max 5 lines): answer/cause, exact fix/command, key caveat. "
-        "Drop filler, greetings, sign-offs, hedging, and question recaps. "
-        "Keep security warnings, breaking changes, exact paths/errors, and edge cases intact."
-    ),
-    "L3": (
-        "Ultra-compact telegraphic mode: fragments ok, use arrows (->) for causality, "
-        "drop articles, filler, greetings, sign-offs, and recaps. "
-        "Output code, commands, paths, exact errors, and bare facts only. "
-        "Keep security warnings and breaking changes intact."
-    ),
+    "L1": "Concise and practical. No greeting, recap, hedging or sign-off. Keep security warnings, breaking changes, edge cases.",
+    "L2": "Max 5 terse bullets: answer, exact fix/command, key caveat. No filler, greeting or recap. Keep security warnings, breaking changes, exact errors.",
+    "L3": "Telegraphic: code, commands, paths, facts only. No filler or greeting. Keep security warnings, breaking changes, exact errors.",
 }
 
 # Opt-in conservative stopword sets for Latin-script non-English detection (only when config latin_detect=true)
@@ -303,19 +290,27 @@ def detect_input_lang(text):
     return "the user's original input language"
 
 
-def estimate_tokens(text):
-    """Estimate token count (Thai/CJK ~0.6, Arabic/Cyrillic ~0.45, Latin/ASCII ~0.25 tok/char)."""
+# (Thai, Latin) tokens per character billed by each CLI, measured 2026-12-25 with bench/live/tokenizers.py; other scripts were not measured
+MEASURED_RATIOS = {"Claude Code": (0.99, 0.35), "Codex": (0.37, 0.22), "agy": (0.32, 0.23), "Qwen CLI": (0.26, 0.22)}
+
+
+def estimate_tokens(text, src=None):
+    """Estimate token count (Thai/CJK ~0.6, Arabic/Cyrillic ~0.45, Latin/ASCII ~0.25 tok/char; Thai and Latin per CLI when measured)."""
     if not text:
         return 0
+    thai_ratio, latin_ratio = MEASURED_RATIOS.get(src, (0.6, 0.25))
     dense_chars = 0
     med_chars = 0
+    thai_chars = 0
     for c in text:
-        if is_high_density_char(c):
+        if "\u0E00" <= c <= "\u0E7F":
+            thai_chars += 1
+        elif is_high_density_char(c):
             dense_chars += 1
         elif is_medium_density_char(c):
             med_chars += 1
-    other_chars = len(text) - dense_chars - med_chars
-    return max(1, round(dense_chars * 0.6 + med_chars * 0.45 + other_chars * 0.25))
+    other_chars = len(text) - dense_chars - med_chars - thai_chars
+    return max(1, round(thai_chars * thai_ratio + dense_chars * 0.6 + med_chars * 0.45 + other_chars * latin_ratio))
 
 
 def make_bar(pct):
@@ -325,7 +320,7 @@ def make_bar(pct):
 
 def format_savings(raw_tok, out_tok, level, model):
     saved_pct = max(0, round((1 - out_tok / raw_tok) * 100)) if raw_tok > 0 else 0
-    return f"⚡ sudd [{level}] {make_bar(saved_pct)} {saved_pct}% saved this prompt (~{raw_tok}→{out_tok} tokens) • {model} (cache intact)"
+    return f"⚡ sudd [{level}] {make_bar(saved_pct)} {saved_pct}% shorter prompt (est. ~{raw_tok}→{out_tok} tokens) • {model}"
 
 
 DEFAULT_STATS = {
@@ -336,6 +331,7 @@ DEFAULT_STATS = {
     "saved_pct": 0,
     "output_count": 0,
     "output_saved_tokens": 0,
+    "chore_count": 0,  # prompts answered with no model call at all
 }
 
 HISTORY_MAX_BYTES = 5 * 1024 * 1024
@@ -421,6 +417,9 @@ def _normalize_stats(raw):
         for k, default_val in DEFAULT_STATS.items():
             val = raw.get(k, default_val)
             stats[k] = val if isinstance(val, (int, float)) and not isinstance(val, bool) else default_val
+        by = raw.get("chores_by_src")
+        if isinstance(by, dict):
+            stats["chores_by_src"] = {str(k): v for k, v in by.items() if isinstance(v, int)}
     return stats
 
 
@@ -529,12 +528,13 @@ def detect_source():
 
 
 def record_stats(raw_text, distilled_text, level, model, entry_type="input"):
-    raw_tok = estimate_tokens(raw_text)
+    src = detect_source()
+    raw_tok = estimate_tokens(raw_text, src)
     footer_tok = 0
     if entry_type != "output":
         # The fixed "Constraints:" rules line is added by the skill, not produced by distilling.
         # Count only the distilled prompt itself; the fixed part is logged apart as footer_tokens.
-        idx = distilled_text.find("Constraints:")
+        idx = distilled_text.rfind("Constraints:")  # the footer is last; an L2 bullet may hold its own "Constraints:"
         if idx != -1:
             # Handle both newline-separated and inline "prompt. Constraints: ..." output
             line_start = distilled_text.rfind("\n", 0, idx)
@@ -548,9 +548,9 @@ def record_stats(raw_text, distilled_text, level, model, entry_type="input"):
                 if rest:
                     body = (body + "\n" + rest).strip() if body else rest
             if body:
-                footer_tok = max(0, estimate_tokens(distilled_text) - estimate_tokens(body))
+                footer_tok = max(0, estimate_tokens(distilled_text, src) - estimate_tokens(body, src))
                 distilled_text = body
-    out_tok = estimate_tokens(distilled_text)
+    out_tok = estimate_tokens(distilled_text, src)
 
     if entry_type == "output":
         # Phase 2: primary model wrote concise EN (raw_tok) instead of verbose native (out_tok)
@@ -565,7 +565,7 @@ def record_stats(raw_text, distilled_text, level, model, entry_type="input"):
         "type": entry_type,
         "level": level,
         "model": model,
-        "src": detect_source(),
+        "src": src,
         "raw_tokens": raw_tok,
         "distilled_tokens": out_tok,
         "footer_tokens": max(0, footer_tok),
@@ -606,6 +606,20 @@ def record_stats(raw_text, distilled_text, level, model, entry_type="input"):
         _trim_history()
         _chmod_600(HISTORY_PATH)
     return raw_tok, out_tok, saved_tok, saved_pct
+
+
+def record_chore():
+    """Count a prompt the hook answered with no model call. Never fails the chore."""
+    try:
+        with _sudd_lock():
+            stats = load_stats()
+            stats["chore_count"] += 1
+            by = stats.setdefault("chores_by_src", {})
+            src = detect_source()
+            by[src] = by.get(src, 0) + 1
+            _atomic_write_json(STATS_PATH, stats)
+    except Exception as err:
+        print(f"[WARN] Stats not saved: {err}", file=sys.stderr)
 
 
 def record_stats_safe(raw_text, distilled_text, level, model, entry_type="input"):
@@ -760,7 +774,7 @@ Frequently used
   raw: <prompt>                 Skip sudd for one message
 
 More screens
-  tools                         Tokens saved per CLI (Claude Code, agy, Qwen)
+  tools                         Per CLI: Claude Code, Codex, agy, Qwen (also in stats)
   config                        Levels, language, output translate (alias: setting)
   stats today|yesterday         Only that day
   log                           Recent distilled prompts
@@ -776,7 +790,7 @@ Setup
   target en|same                Translate to English, or compress in place
   lang auto|th  ·  output lang <code>
   statusline on|off             Status bar (Claude Code, agy, Qwen)
-  hook on|off                   Auto-distill every prompt (Claude Code)
+  hook on|off                   Prompt hook (Claude Code, Codex, Qwen, agy) and subagent rule (first three)
   line                          One-line savings (CLIs without a status bar)
 
 Maintenance
@@ -942,7 +956,8 @@ def show_status(tab="all", period="all"):
         ("Levels", f"in={cfg.get('level', 'L1')} · out={cfg.get('output_level', 'L1')} · translate={'on' if cfg.get('output_translate') else 'off'}"),
         ("Trigger", f"{cfg.get('trigger_mode', 'auto')} (non-English prompts)" if cfg.get("trigger_mode", "auto") == "auto" else "manual (/sudd only)"),
         ("Status bar", f"Claude Code {_onoff('~/.claude/settings.json', 'distill.py --statusline')} · agy {_onoff('~/.gemini/antigravity-cli/settings.json', 'distill.py --statusline')} · Qwen {_onoff('~/.qwen/settings.json', 'distill.py --statusline')}"),
-        ("Auto hook", f"Claude Code {_onoff('~/.claude/settings.json', 'prompt_hook.py')}"),
+        ("Auto hook", " · ".join(f"{n} {_onoff(p, 'prompt_hook.py')}" for n, p in (("Claude Code", "~/.claude/settings.json"), ("Codex", "~/.codex/hooks.json"), ("Qwen", "~/.qwen/settings.json"), ("agy", AGY_HOOKS_PATH)))),
+        ("Zero-token jobs", s.get("chore_count", 0)),
         ("Files", "~/.sudd/config.json · stats.json · history.jsonl"),
     ])
     sections["config"] = _kv([
@@ -996,15 +1011,20 @@ def show_status(tab="all", period="all"):
         m = by[e.get("model") or "?"]
         m[0] += 1
         m[1] += (e.get("raw_tokens", 0) - e.get("distilled_tokens", 0)) if e.get("type", "input") == "input" else 0
-    bt = defaultdict(lambda: [0, 0])
+    chores = s.get("chores_by_src", {})
+    bt = defaultdict(lambda: [0, 0, 0])
+    for name in chores:
+        bt[name]  # a CLI that only ran zero-token jobs still gets a row
     for e in entries:
-        t = bt[e.get("src") or "before tracking (unknown)"]
-        t[0] += 1
-        t[1] += (e.get("raw_tokens", 0) - e.get("distilled_tokens", 0)) if e.get("type", "input") == "input" else 0
-    tot_saved = sum(v[1] for v in bt.values()) or 1  # shares are of the net total
-    sections["tools"] = "  Tool                          Prompts   Tokens saved   Share\n" + sep + "\n" + "\n".join(
-        f"  {k:<30}{n:>7}   {'~{:,}'.format(t):<13}{round(t * 100 / tot_saved):>4}%" for k, (n, t) in sorted(bt.items(), key=lambda kv: -kv[1][1])
-    ) + "\n\n  Source = the CLI that ran sudd (best effort; older entries were not tagged)."
+        t = bt[e.get("src") or "before tracking"]
+        if e.get("type", "input") == "input":
+            t[0] += 1
+            t[1] += e.get("raw_tokens", 0)
+            t[2] += e.get("distilled_tokens", 0)
+    sections["tools"] = f"  {'By CLI':<27}{'Prompts':>8}{'Before':>9}{'After':>8}{'Shorter':>9}{'0-token jobs':>14}\n" + "  " + "─" * 75 + "\n" + "\n".join(
+        f"  {k:<27}{n:>8}{'~{:,}'.format(r):>9}{'~{:,}'.format(d):>8}{(f'{round((1 - d / r) * 100)}%' if r else '-'):>9}{chores.get(k, 0):>14}"
+        for k, (n, r, d) in sorted(bt.items(), key=lambda kv: -kv[1][0])
+    ) + "\n\n  Estimated size of your prompt text, not the bill. In a CLI the original prompt is still sent;\n  only the 0-token jobs skip the main model completely."
     sections["models"] = "  By lite model: " + " · ".join(f"{k} {n} prompts, ~{t:,} tokens" for k, (n, t) in sorted(by.items(), key=lambda kv: -kv[1][0])) if by else ""
     best, cur = _streaks(daily)
     top_day = max(daily.items(), key=lambda kv: kv[1]["saved"])[0] if daily else "-"
@@ -1028,6 +1048,8 @@ def show_status(tab="all", period="all"):
             stats_parts.append("  Weekly (last 4 weeks)\n" + sep + "\n" + "\n".join(row(k, b) for k, b in sorted(weekly.items())[-4:]))
         if monthly:
             stats_parts.append("  Monthly (last 6 months)\n" + sep + "\n" + "\n".join(row(k, b) for k, b in sorted(monthly.items())[-6:]))
+    if bt:
+        stats_parts.append(sections["tools"])
     if daily:
         stats_parts.append(_heatmap(daily))
     stats_parts.append(_kv([
@@ -1100,11 +1122,14 @@ def show_statusline():
     )
     raw, out = s.get("total_raw_tokens", 0), s.get("total_distilled_tokens", 0)
     runs = f"{today_runs} prompt today | {s.get('count', 0)} total"
+    if s.get("chore_count"):
+        runs = f"{s['chore_count']} zero-token | " + runs
     if out > raw > 0:
         # the saved counter clamps at 0, so show the real net growth instead of a misleading "0 saved"
         print(f"{tag} +{round((out / raw - 1) * 100)}% ({raw}->{out} tokens) | {runs}")
         return
-    print(f"{tag} saved {s.get('saved_pct', 0)}% ({raw}->{out} tokens) | {runs}")
+    # "shorter", not "saved": in a hook the CLI still sends the original prompt too
+    print(f"{tag} prompts {s.get('saved_pct', 0)}% shorter, est. ({raw}->{out} tokens) | {runs}")
 
 
 def reset_stats():
@@ -1186,9 +1211,11 @@ HOOK_TARGETS = [  # (label, hooks file, skill dir holding prompt_hook.py); same 
     ("Qwen CLI", "~/.qwen/settings.json", "~/.qwen/skills/sudd"),
 ]
 
+HOOK_EVENTS = ("UserPromptSubmit", "SubagentStart")  # typed prompts; subagents started by the main agent
+
 
 def _toggle_hook_file(label, path, skill_dir, turn_on):
-    """Add or remove the sudd UserPromptSubmit hook in one CLI's hooks file; other hooks stay untouched. Returns False on failure."""
+    """Add or remove the sudd hooks (HOOK_EVENTS) in one CLI's hooks file; other hooks stay untouched. Returns False on failure."""
     path = os.path.expanduser(path)
     script = os.path.join(os.path.expanduser(skill_dir), "scripts", "prompt_hook.py")
     try:
@@ -1199,23 +1226,27 @@ def _toggle_hook_file(label, path, skill_dir, turn_on):
     except (OSError, ValueError):
         print(f"{label}: cannot read {path}; fix it first. Nothing changed.", file=sys.stderr)
         return False
-    groups = settings.setdefault("hooks", {}).setdefault("UserPromptSubmit", [])
     has = lambda g: any("prompt_hook.py" in h.get("command", "") for h in g.get("hooks", []))
     desired_cmd = f"python3 {script}"
     has_exact = lambda g: any(h.get("command") == desired_cmd for h in g.get("hooks", []))
-    if turn_on and any(has_exact(g) for g in groups):
+    hooks = settings.setdefault("hooks", {})
+    found = [hooks.get(event, []) for event in HOOK_EVENTS]
+    if turn_on and all(any(has_exact(g) for g in groups) for groups in found):
         print(f"{label}: hook is already on.")
         return True
-    if not turn_on and not any(has(g) for g in groups):
+    if not turn_on and not any(has(g) for groups in found for g in groups):
         print(f"{label}: hook is already off.")
         return True
     if os.path.exists(path):
         shutil.copy2(path, path + ".bak-sudd")
-    groups[:] = [g for g in groups if not has(g)]
-    if turn_on:
-        groups.append({"hooks": [{"type": "command", "command": desired_cmd, "timeout": 120}]})
-    elif not groups:
-        del settings["hooks"]["UserPromptSubmit"]
+    for event in HOOK_EVENTS:
+        groups = [g for g in hooks.get(event, []) if not has(g)]
+        if turn_on:
+            groups.append({"hooks": [{"type": "command", "command": desired_cmd, "timeout": 120}]})
+        if groups:
+            hooks[event] = groups
+        else:
+            hooks.pop(event, None)
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8") as f:
         json.dump(settings, f, indent=2, ensure_ascii=False)
@@ -1225,9 +1256,45 @@ def _toggle_hook_file(label, path, skill_dir, turn_on):
     return True
 
 
+AGY_HOOKS_PATH = "~/.gemini/config/hooks.json"
+AGY_SKILL_DIR = "~/.gemini/config/skills/sudd"
+
+
+def _toggle_agy_hook(turn_on):
+    """agy keeps hooks in its own shape: {"<name>": {"PreInvocation": [handler]}}. Only the "sudd" entry is touched."""
+    path = os.path.expanduser(AGY_HOOKS_PATH)
+    script = os.path.join(os.path.expanduser(AGY_SKILL_DIR), "scripts", "prompt_hook.py")
+    try:
+        with open(path, encoding="utf-8") as f:
+            hooks = json.load(f)
+        if not isinstance(hooks, dict):
+            raise ValueError
+    except FileNotFoundError:
+        hooks = {}
+    except (OSError, ValueError):
+        print(f"agy: cannot read {path}; fix it first. Nothing changed.", file=sys.stderr)
+        return False
+    desired = {"PreInvocation": [{"type": "command", "command": f"python3 '{script}'", "timeout": 120}]} if turn_on else None
+    if hooks.get("sudd") == desired:
+        print(f"agy: hook is already {'on' if turn_on else 'off'}.")
+        return True
+    if os.path.exists(path):
+        shutil.copy2(path, path + ".bak-sudd")
+    if turn_on:
+        hooks["sudd"] = desired
+    else:
+        del hooks["sudd"]
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    _atomic_write_json(path, hooks)
+    print(f"agy: hook {'on' if turn_on else 'off'}. Open a new session to apply. Backup: hooks.json.bak-sudd")
+    return True
+
+
 def toggle_hook(turn_on):
-    """Hook on/off for Claude Code always; for Codex and Qwen CLI only when their sudd skill is installed."""
+    """Hook on/off for Claude Code always; for Codex, Qwen CLI and agy only when their sudd skill is installed."""
     ok = True
+    if os.path.isfile(os.path.join(os.path.expanduser(AGY_SKILL_DIR), "scripts", "prompt_hook.py")):
+        ok = _toggle_agy_hook(turn_on)
     for label, path, skill_dir in HOOK_TARGETS:
         if label != "Claude Code" and not os.path.isfile(os.path.join(os.path.expanduser(skill_dir), "scripts", "prompt_hook.py")):
             continue
@@ -1271,7 +1338,7 @@ def show_help():
         "  distill.py -log | --log                    Show recent distill history\n"
         "  distill.py --hook [on|off]                 Auto-distill non-English prompts and count stats on every prompt (Claude Code, Codex, Qwen CLI hook)\n"
         "  distill.py --trigger [list|add <word>|rm <word>]  Words that send a file chore to the lite model and skip the main model\n"
-        "  distill.py --trigger [list|add <word>|rm <word>]  Words that send a file chore to the lite model and skip the main model\n"
+        "  distill.py --swarm                         Turn one goal into a short English brief for several workers (set SUDD_SWARM_WORKER=1 on them)\n"
         "  distill.py --commit [--dry-run]            1-line conventional commit message from staged diff or stdin\n"
         "  distill.py --review [--dry-run]            1-line-per-finding code review from git diff or stdin\n"
         "  distill.py --compress <file> [--apply] [--dry-run]\n"
@@ -1927,6 +1994,7 @@ def run_word_trigger(cfg, prompt):
     except (OSError, zipfile.BadZipFile) as err:
         done = f"Failed: {err}"
     if done:
+        record_chore()
         return done
     provider = resolve_backend(cfg)
     if provider == "agy":
@@ -2851,7 +2919,7 @@ English Response:
         reply_constraint = "Respond in the user's original input language."
     else:
         in_lang = detect_input_lang(raw_text)
-        reply_constraint = f"Respond strictly in {in_lang} (the user's input language)."
+        reply_constraint = f"Respond strictly in {in_lang}."
 
     reply_constraint += " " + OUTPUT_LEVEL_DIRECTIVES[output_level]
 
@@ -2876,7 +2944,6 @@ Strict Rules:
 - Remove greetings, politeness, honorifics, hedging and repetition. Never add steps, causes, checks, tests or requirements the input does not state.
 - Never make the output longer than needed: one short request stays one short line.
 - Only when the input itself holds several separate tasks (split by ',' or '.'), list them as numbered steps.
-- Append: 'Constraints: No git commands; preserve existing UI/colors/styles (unless the input explicitly asks). {reply_constraint}'
 
 Input:
 {raw_text}"""
@@ -2887,8 +2954,16 @@ Input:
 
     try:
         distilled, model = invoke_lite_model(cfg, meta, provider_override)
+        if os.environ.get("SUDD_PRESEND") == "1":  # pasted into a chat box: only the reply language matters, and it counts in the size shown
+            if target_lang != "same":
+                distilled += f"\n(Reply in {detect_input_lang(raw_text)}{'' if output_level == 'L0' else ', concisely'}.)"
+        elif not swarm_mode:  # fixed text is added here: the small model neither spends output tokens on it nor rewords it
+            distilled += f"\nConstraints: No git commands or unrelated UI changes unless asked. {reply_constraint}"
         raw_tok, out_tok, _, _ = record_stats_safe(raw_text, distilled, level, model, entry_type="input")
         print(distilled)
+        if swarm_mode:  # stdout holds the brief alone, so a script can hand it to the workers as it is
+            print(format_savings(raw_tok, out_tok, level, model), file=sys.stderr)
+            return
         # the reply note costs ~12 input tokens; echoing the English version costs more output tokens on the (expensive) main model
         # in the Claude Code hook the hook itself shows the English version (systemMessage), so the main model never has to
         shown = str(cfg.get("show_distilled", False)).lower() in ("true", "on") and os.environ.get("SUDD_HOOK") != "1"
