@@ -2,6 +2,7 @@
 """Unit and concurrency tests for skills/sudd/scripts/distill.py."""
 from concurrent.futures import ProcessPoolExecutor
 import importlib.util
+import datetime
 import io
 import json
 import os
@@ -247,7 +248,28 @@ class DistillTests(unittest.TestCase):
         self.assertNotIn("stats.json", left)
         self.assertNotIn("history.jsonl", left)
         self.assertIn("config.json", left)
-        self.assertTrue(any(n.startswith("backup-") for n in left))
+        self.assertEqual(len(os.listdir(os.path.join(self.mod.SUDD_DIR, "backup"))), 1)
+
+    def test_reset_keeps_the_last_n_days_and_moves_the_rest(self):
+        from datetime import datetime, timedelta
+        day = lambda n: (datetime.now() - timedelta(days=n)).strftime("%Y-%m-%d")
+        self.mod.ensure_sudd_dir()
+        row = lambda d, raw: json.dumps({"ts": d + " 10:00", "type": "input", "src": "agy", "raw_tokens": raw, "distilled_tokens": 10, "saved_tokens": raw - 10}) + "\n"
+        with open(self.mod.HISTORY_PATH, "w", encoding="utf-8") as f:
+            f.write(row(day(7), 100) + row(day(6), 50) + row(day(0), 30) + "not json\n")
+        with open(self.mod.STATS_PATH, "w", encoding="utf-8") as f:
+            json.dump({"count": 3, "total_raw_tokens": 180, "total_distilled_tokens": 30, "chore_count": 9, "chores_by_src": {"agy": 5},
+                       "chores_by_day": {day(7): {"agy": 2}, day(0): {"agy": 1}}}, f)
+        self.mod.reset_stats(30)  # nothing that old: no change, no backup
+        self.assertFalse(os.path.exists(os.path.join(self.mod.SUDD_DIR, "backup")))
+        self.mod.reset_stats(7)
+        with open(self.mod.HISTORY_PATH, encoding="utf-8") as f:
+            self.assertEqual(f.read(), row(day(6), 50) + row(day(0), 30) + "not json\n")
+        s = self.mod.load_stats()
+        self.assertEqual((s["count"], s["total_raw_tokens"], s["chore_count"], s["chores_by_src"]), (2, 80, 7, {"agy": 3}))
+        root = os.path.join(self.mod.SUDD_DIR, "backup")
+        with open(os.path.join(root, os.listdir(root)[0], "history.jsonl"), encoding="utf-8") as f:
+            self.assertEqual(f.read(), row(day(7), 100))
 
     def test_statusline_off_removes_only_our_entry(self):
         path = os.path.expanduser("~/.claude/settings.json")
@@ -376,6 +398,26 @@ class DistillTests(unittest.TestCase):
         with patch("sys.stdout", buf_mixed):
             self.mod.show_statusline()
         self.assertIn("1 prompt today | 1 total", buf_mixed.getvalue())
+
+    def test_stats_last_n_days_per_cli(self):
+        self.mod.ensure_sudd_dir()
+        today = datetime.date.today()
+        rows = [(0, "Claude Code", 100, 40), (6, "agy", 100, 70), (7, "Codex", 200, 100), (13, "Codex", 200, 100), (29, "Qwen CLI", 50, 40), (30, "Qwen CLI", 999, 1)]
+        with open(self.mod.HISTORY_PATH, "w", encoding="utf-8") as f:
+            for ago, src, raw, out in rows:
+                f.write(json.dumps({"ts": f"{today - datetime.timedelta(days=ago)} 10:00", "type": "input", "src": src, "raw_tokens": raw, "distilled_tokens": out}) + "\n")
+        with patch.dict(os.environ, {"SUDD_SOURCE": "agy"}):
+            self.mod.record_chore()
+        entries, stats = self.mod.load_history_entries(), self.mod.load_stats()
+        week, two, month = (self.mod._by_cli(entries, stats, d) for d in (7, 14, 30))
+        self.assertEqual(week, {"Claude Code": [1, 100, 40, 0], "Codex": [0, 0, 0, 0], "Qwen CLI": [0, 0, 0, 0], "agy": [1, 100, 70, 1]})
+        self.assertEqual(two["Codex"], [2, 400, 200, 0])
+        self.assertEqual(month["Qwen CLI"], [1, 50, 40, 0])
+        for args in (["--status", "stats", "14"], ["--stats", "14"]):
+            out = self._run_cli(args).stdout
+            self.assertIn("Last 14 days", out)
+            self.assertRegex(out, r"Codex +2 +~400 +~200 +~200 +50%")
+        self.assertIn("30 days", self._run_cli(["--status", "tools"]).stdout)
 
     def test_stats_show_each_cli_apart(self):
         for src, times in (("agy", 1), ("Codex", 2)):

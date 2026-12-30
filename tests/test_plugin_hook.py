@@ -244,13 +244,18 @@ class SuddScreenTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as home:
             env = dict(os.environ, HOME=home)
             env.pop("SUDD_SUBPROCESS", None)
-            for prompt in ("/sudd help", "/sudd command", "/sudd commands", "/sudd stats", "/sudd stats week", "/sudd stats month", "/sudd status", "/sudd usage", "/sudd stat", "/sudd status usage", "/sudd tools", "/sudd config"):
+            for prompt in ("/sudd help", "/sudd command", "/sudd commands", "/sudd stats", "/sudd stats week", "/sudd stats month", "/sudd stats 7", "/sudd stats 14 days", "/sudd tools 30วัน", "/sudd status", "/sudd usage", "/sudd stat", "/sudd status usage", "/sudd tools", "/sudd config"):
                 r = subprocess.run([sys.executable, PROMPT_HOOK], input=json.dumps({"prompt": prompt}).encode(), env=env, capture_output=True)
                 self.assertEqual(json.loads(r.stdout)["decision"], "block", prompt)
             help_r = subprocess.run([sys.executable, PROMPT_HOOK], input=json.dumps({"prompt": "/sudd help"}).encode(), env=env, capture_output=True)
             cmd_r = subprocess.run([sys.executable, PROMPT_HOOK], input=json.dumps({"prompt": "/sudd command"}).encode(), env=env, capture_output=True)
             self.assertIn("Frequently used", json.loads(help_r.stdout)["reason"])
             self.assertEqual(json.loads(help_r.stdout)["reason"], json.loads(cmd_r.stdout)["reason"])
+            for prompt, shown in (("/sudd reset", "/sudd reset all"), ("/sudd reset 14", "Nothing older than 14 days"), ("/sudd reset 7วัน", "Nothing older than 7 days")):
+                r = subprocess.run([sys.executable, PROMPT_HOOK], input=json.dumps({"prompt": prompt}).encode(), env=env, capture_output=True)
+                out = json.loads(r.stdout)
+                self.assertEqual(out["decision"], "block")
+                self.assertIn(shown, out["reason"])
             week_r = subprocess.run([sys.executable, PROMPT_HOOK], input=json.dumps({"prompt": "/sudd stats week"}).encode(), env=env, capture_output=True)
             month_r = subprocess.run([sys.executable, PROMPT_HOOK], input=json.dumps({"prompt": "/sudd stats month"}).encode(), env=env, capture_output=True)
             self.assertIn("Period: Weekly", json.loads(week_r.stdout)["reason"])

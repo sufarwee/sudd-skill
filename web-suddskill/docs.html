@@ -357,7 +357,8 @@ svg.mark{display:inline-block;width:.95em;height:1.34em;vertical-align:-.28em;ma
 /sudd auto | manual        # Switch between auto background mode and /sudd-only
 /sudd log                  # Recent distill history
 /sudd stats daily|weekly|monthly  # Savings by day / week / month
-/sudd reset               # Clear stats and history (backup kept)
+/sudd reset 7|14|30       # Keep only the last N days (old data goes to ~/.sudd/backup/)
+/sudd reset all           # Clear all (old data goes to ~/.sudd/backup/)
 /sudd statusline on|off   # Show or hide the status bar (Claude Code, agy, Qwen CLI)
 /sudd hook on|off         # Auto-distill and count every non-English prompt (Claude Code, Codex, Qwen CLI, agy; open a new session)
 raw: &lt;prompt&gt;                  # Bypass sudd for a single message
@@ -368,6 +369,7 @@ raw: &lt;prompt&gt;                  # Bypass sudd for a single message
 /sudd config               # Levels, language, output translation
 /sudd tools                # Tokens saved per tool (Claude Code, agy ...)
 /sudd stats today|yesterday  # Tokens saved today / yesterday
+/sudd stats 7|14|30         # Last N days, one row per CLI (Claude Code, Codex, Qwen CLI, agy)
 /sudd help                 # List every command
 /sudd update               # Update the skill
 </code></pre>
@@ -631,7 +633,7 @@ python3 <span class="pl-k">~</span>/.claude/skills/sudd/scripts/distill.py --out
 python3 <span class="pl-k">~</span>/.claude/skills/sudd/scripts/distill.py --translate-out --lang th <span class="pl-s"><span class="pl-pds">"</span>Done.<span class="pl-pds">"</span></span>
 python3 <span class="pl-k">~</span>/.claude/skills/sudd/scripts/distill.py --hook on               <span class="pl-c"><span class="pl-c">#</span> Count and distill every non-English prompt in Claude Code (off to remove)</span>
 python3 <span class="pl-k">~</span>/.claude/skills/sudd/scripts/distill.py --statusline off        <span class="pl-c"><span class="pl-c">#</span> Hide the status bar in Claude Code, agy and Qwen CLI (on to show it again)</span>
-python3 <span class="pl-k">~</span>/.claude/skills/sudd/scripts/distill.py --reset                 <span class="pl-c"><span class="pl-c">#</span> Clear stats and history (backup kept)</span>
+python3 <span class="pl-k">~</span>/.claude/skills/sudd/scripts/distill.py --reset 14              <span class="pl-c"><span class="pl-c">#</span> Keep the last 14 days, move older data to ~/.sudd/backup/ (or: --reset all)</span>
 python3 <span class="pl-k">~</span>/.claude/skills/sudd/scripts/distill.py --update                <span class="pl-c"><span class="pl-c">#</span> Update</span></pre></div>
 <div class="markdown-heading"><h2 id="where-you-see-the-stats">Where you see the stats</h2><a id="user-content-where-you-see-the-stats" class="anchor" aria-label="Permalink: Where you see the stats" href="#where-you-see-the-stats"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <table>
@@ -989,22 +991,22 @@ python3 <span class="pl-k">~</span>/.claude/skills/sudd/scripts/distill.py --upd
 <li><strong>DeepSeek Harness:</strong> <code>~/Library/Application Support/DeepSeek Harness/mcp_config.json</code> (macOS) · <code>%APPDATA%\DeepSeek Harness\mcp_config.json</code> (Windows)</li>
 </ul>
 <p>To remove Local MCP entries cleanly: <code class="k">npx sudd-skill --uninstall-mcp</code>. To print the raw JSON snippet instead: <code class="k">npx sudd-skill --mcp-config</code>.</p>
-<h3 id="pre-send">Pre-send tools (Chrome Extension &amp; macOS Hotkey)</h3>
+<h3 id="pre-send">Pre-send tools (Browser Extension &amp; macOS Hotkey)</h3>
 <p>Because desktop and web chat apps have no pre-submit hook, the only way to genuinely cut <b>input</b> tokens (including free plans) is to distill <i>before</i> sending:</p>
-<p><b>Chrome / Chromium Extension (Chrome, Brave, Edge, Arc, Vivaldi, Opera)</b> — supported sites: <code class="k">claude.ai</code>, <code class="k">chatgpt.com</code>, <code class="k">gemini.google.com</code></p>
+<p><b>Browser extension (Chrome, Edge, Brave, Arc, Vivaldi, Opera, Firefox)</b> — supported sites: <code class="k">claude.ai</code>, <code class="k">chatgpt.com</code>, <code class="k">gemini.google.com</code>. Downloads and steps for each browser: <a href="web-guide.html#extension">Extension guide</a></p>
 <ol>
 <li>Start the local bridge (keep it running): <code>python3 ~/.claude/skills/sudd/scripts/sudd_bridge.py</code></li>
 <li>Open <code class="k">chrome://extensions</code> (or <code class="k">brave://extensions</code>, <code class="k">edge://extensions</code>) in your browser.</li>
 <li>Turn on <b>Developer mode</b> (top-right toggle).</li>
 <li>Click <b>Load unpacked</b> and select the repo's <code class="k">extension/</code> folder.</li>
-<li>Pin the <code class="k">sudd</code> icon, then click it (or press <b>Alt+Shift+S</b>) when the composer has non-English text.</li>
+<li>Pin the <code class="k">sudd</code> icon. Type your message, click the icon and press <b>Make it short English</b> (or press <b>Alt+Shift+S</b>).</li>
 </ol>
 <p><b>macOS Menu-Bar Hotkey</b> — works in any desktop app or web page: <code>cd hotkey &amp;&amp; ./build.sh &amp;&amp; open build/SuddHotkey.app</code>. Copy text (<code class="k">⌘C</code>) → press <b>⌥⇧S</b> → paste the distilled English spec (<code class="k">⌘V</code>).</p>
 <h3 id="shortcuts">Keyboard Shortcuts (macOS &amp; Windows)</h3>
 <table>
 <thead><tr><th>Action</th><th>macOS</th><th>Windows / Linux</th><th>Notes</th></tr></thead>
 <tbody>
-<tr><td><b>Chromium Extension</b> (distill composer)</td><td><code class="k">Option + Shift + S</code> (<code class="k">⌥⇧S</code>)</td><td><code class="k">Alt + Shift + S</code></td><td>Change keyboard shortcut at <code class="k">chrome://extensions/shortcuts</code> (or <code class="k">brave://extensions/shortcuts</code>)</td></tr>
+<tr><td><b>Browser extension</b> (distill composer)</td><td><code class="k">Option + Shift + S</code> (<code class="k">⌥⇧S</code>)</td><td><code class="k">Alt + Shift + S</code></td><td>Change keyboard shortcut at <code class="k">chrome://extensions/shortcuts</code> (or <code class="k">brave://extensions/shortcuts</code>)</td></tr>
 <tr><td><b>Menu-Bar Hotkey</b> (<code class="k">SuddHotkey.app</code>)</td><td><code class="k">Option + Shift + S</code> (<code class="k">⌥⇧S</code>)</td><td>Not built yet</td><td>macOS only; works in any desktop app or website</td></tr>
 <tr><td><b>Copy text</b> (before hotkey)</td><td><code class="k">⌘C</code></td><td><code class="k">Ctrl + C</code></td><td>—</td></tr>
 <tr><td><b>Paste distilled English</b> (or backup)</td><td><code class="k">⌘V</code></td><td><code class="k">Ctrl + V</code></td><td>Extension always copies distilled text to clipboard as fallback</td></tr>
@@ -1012,7 +1014,7 @@ python3 <span class="pl-k">~</span>/.claude/skills/sudd/scripts/distill.py --upd
 </table>
 <h3 id="agents-md">Project Rules (AGENTS.md)</h3>
 <p>Want your AI coding agent (Claude Code, <code class="k">agy</code>, Codex, OpenCode, Cursor) to keep the same honest platform limits and layout conventions when working on <code class="k">sudd-skill</code>? Place <code class="k">AGENTS.md</code> in the repository root:</p>
-<p style="margin-top:12px"><a href="assets/downloads/AGENTS.md" download style="display:inline-block;padding:9px 18px;border-radius:999px;background:var(--y);color:#000;font:700 14px var(--disp);text-decoration:none">Download AGENTS.md</a> &nbsp;·&nbsp; <a href="assets/downloads/sudd-extension.zip" download>Download sudd-extension.zip</a> &nbsp;·&nbsp; <a href="assets/downloads/APP_PROMPT.md" download>Download APP_PROMPT.md</a></p>
+<p style="margin-top:12px"><a href="assets/downloads/AGENTS.md" download style="display:inline-block;padding:9px 18px;border-radius:999px;background:var(--y);color:#000;font:700 14px var(--disp);text-decoration:none">Download AGENTS.md</a> &nbsp;·&nbsp; <a href="assets/downloads/sudd-extension-chrome.zip" download>Download sudd-extension-chrome.zip</a> <a href="assets/downloads/sudd-extension-edge.zip" download>Download sudd-extension-edge.zip</a> <a href="assets/downloads/sudd-extension-firefox.zip" download>Download sudd-extension-firefox.zip</a> &nbsp;·&nbsp; <a href="assets/downloads/APP_PROMPT.md" download>Download APP_PROMPT.md</a></p>
 <div class="markdown-heading"><h2 id="troubleshooting">Troubleshooting</h2><a id="user-content-troubleshooting" class="anchor" aria-label="Permalink: Troubleshooting" href="#troubleshooting"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
 <table>
 <thead>

@@ -1,37 +1,30 @@
 <!-- Sufarwee Dunyamat (SufarweeDeDev) — Full Stack Developer, SEO Expert, SEM Specialist, DevOps — https://github.com/sufarwee — sufarwee@gmail.com -->
-# sudd browser extension (extension/)
+# sudd browser extension
 
-The pre-send distiller for web chat apps: it rewrites the composer text into crisp English
-**before** it is sent, so the main model never sees the original Thai/non-English prompt and
-input tokens are genuinely reduced.
+Turns the message you typed into short English **before** you send it, so the chat model never sees the longer original. Works on `claude.ai`, `chatgpt.com` and `gemini.google.com`. The popup is in English and Thai.
 
-Supported: `claude.ai`, `chatgpt.com`, `gemini.google.com`.
+**User guide:** [English](https://sufarwee.github.io/sudd-skill/web-guide.html#extension) · [ภาษาไทย](https://sufarwee.github.io/sudd-skill/th/web-guide.html#extension)
 
-## How it works
+## Install from this folder
+1. Start the local bridge and leave it running: `python3 ~/.claude/skills/sudd/scripts/sudd_bridge.py`
+2. **Chrome, Edge, Brave, Arc, Vivaldi, Opera:** open `chrome://extensions`, turn on Developer mode, click Load unpacked, choose this folder.
+3. **Firefox 142+:** run `sh build.sh`, open `about:debugging#/runtime/this-firefox`, click Load Temporary Add-on, choose `web-suddskill/assets/downloads/sudd-extension-firefox.zip`. Firefox drops it on exit until Mozilla signs it.
 
-1. A local bridge (`skills/sudd/scripts/sudd_bridge.py`) listens on `127.0.0.1:8765`.
-2. The extension's content script reads the composer, POSTs it to the bridge, and writes the
-   distilled English back (plus copies it to the clipboard as a fallback).
-3. The bridge calls `distill.py` with `SUDD_SOURCE=extension`, so saves show under
-   "extension" in `/sudd tools`.
+The icon opens the popup; `Alt+Shift+S` works without it.
 
-## Install (load unpacked)
-
-1. Start the bridge (it must stay running):
-   ```bash
-   python3 ~/.claude/skills/sudd/scripts/sudd_bridge.py
-   ```
-2. In any Chromium browser — **Chrome, Brave, Edge, Arc, Vivaldi, Opera** — open `chrome://extensions` (or `brave://extensions`, `edge://extensions`).
-3. Enable **Developer mode** → **Load unpacked** → select this `extension/` folder.
-4. Pin the icon. Click it (or press **Alt+Shift+S**) while the composer has Thai text.
-
-Rebindable: `chrome://extensions/shortcuts`.
+## Files
+| File | Job |
+|---|---|
+| `popup.*` | The window: shorten, results, settings, coffee |
+| `content.js` | Reads and writes the message box |
+| `background.js` | Calls the bridge on `127.0.0.1:8765`, keyboard shortcut |
+| `i18n.js` | All words, EN and TH, plus default settings |
+| `build.sh` | Packs Chrome, Edge and Firefox zips (only the Firefox manifest differs) |
 
 ## Limits
+- The message box is found by general selectors. If a site changes, the English text is still copied: paste it.
+- Text with no non-English letters is left alone, so Indonesian or Malay without accents is skipped.
+- Results are saved as `extension` in `~/.sudd/`, the same place as the CLIs (`/sudd tools`). Every browser shares that row.
+- Tested in Chromium with a mock chat page. Not tested on the live sites, in Edge or in Firefox.
 
-- The composer is detected by generic selectors (ProseMirror / `contenteditable` /
-  `textarea`). Site markup changes may break detection; if the text is not replaced, the
-  distilled version is still copied to the clipboard — paste it.
-- English-only text is left untouched (same rule as the CLI).
-- The bridge binds to `127.0.0.1` only, so it is never reachable from outside your machine.
-  Run it only while you are using the extension.
+Fonts: Sarabun and Lexend, SIL Open Font License (`fonts/OFL-*.txt`).

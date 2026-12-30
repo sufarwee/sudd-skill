@@ -132,6 +132,18 @@ if trig:
     except (OSError, subprocess.SubprocessError):
         pass  # fail open: the skill answers it
 
+# /sudd reset 7|14|30|all: moves old stats to ~/.sudd/backup/; without a choice it only lists the choices
+reset = not WORKER and re.match(r"^/sudd\s+reset(?:\s+(all|\d{1,4})\s*(?:d|days?|วัน)?)?\s*$", prompt, re.I)
+if reset:
+    try:
+        t = subprocess.run([sys.executable, script, "--reset"] + ([reset.group(1)] if reset.group(1) else []), capture_output=True, text=True, timeout=20, stdin=subprocess.DEVNULL)
+        out = (t.stdout or t.stderr).strip()
+        if out:
+            emit({"decision": "block", "reason": out})
+            sys.exit(0)
+    except (OSError, subprocess.SubprocessError):
+        pass  # fail open: the skill answers it
+
 # read-only sudd screens need no model: run them here and show the output
 TABS = {"status": "--plain", "usage": "usage", "stat": "stats", "stats": "stats", "tools": "tools", "sources": "tools", "config": "config", "setting": "config", "settings": "config"}
 screen = re.match(r"^/sudd\s+(status|usage|stats?|tools|sources|config|settings?|help|commands?|log)\b\s*(.*)$", prompt, re.I | re.S)
@@ -139,7 +151,10 @@ if screen:
     name, rest = screen.group(1).lower(), screen.group(2).split()
     norm_map = {"week": "weekly", "month": "monthly", "day": "daily"}
     period = [norm_map.get(a.lower(), a.lower()) for a in rest if a.lower() in ("today", "yesterday", "day", "daily", "week", "weekly", "month", "monthly", "all")]
-    if name in ("stats", "stat") and period and period[0] in ("today", "yesterday"):
+    days = re.match(r"(\d{1,4})\s*(?:d|days?|วัน)?(?:\s|$)", screen.group(2).strip(), re.I)  # "7", "7d", "7 days", "7วัน"
+    if days and name in ("stats", "stat", "usage", "tools", "sources"):
+        cmd = ["--status", "stats", days.group(1)]
+    elif name in ("stats", "stat") and period and period[0] in ("today", "yesterday"):
         cmd = ["--stats", period[0]]
     elif name in ("stats", "stat") and period:
         cmd = ["--status", "stats", period[0]]

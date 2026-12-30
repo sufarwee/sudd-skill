@@ -869,8 +869,10 @@ python3 ~/.claude/skills/sudd/scripts/sudd_proxy.py run claude     # เปิ�
 /sudd config               # ระดับ, ภาษา, การแปลผลลัพธ์
 /sudd tools                # token ที่ประหยัดแยกตามเครื่องมือ (Claude Code, agy ...)
 /sudd stats today|yesterday  # token ที่ประหยัดวันนี้ / เมื่อวาน
+/sudd stats 7|14|30         # ย้อนหลัง N วัน แยกราย CLI (Claude Code, Codex, Qwen CLI, agy)
 /sudd help                 # รายการคำสั่งทั้งหมด
-/sudd reset               # ล้างสถิติและประวัติ (สำรองไว้ให้)
+/sudd reset 7|14|30       # เก็บแค่ N วันล่าสุด (ข้อมูลเก่าย้ายไป ~/.sudd/backup/)
+/sudd reset all           # ล้างทั้งหมด (ข้อมูลเก่าย้ายไป ~/.sudd/backup/)
 /sudd statusline on|off   # แสดงหรือซ่อนแถบสถานะใน Claude Code, agy, Qwen CLI
 /sudd hook on|off         # ย่อและนับทุกพรอมต์ที่ไม่ใช่ภาษาอังกฤษโดยอัตโนมัติ (Claude Code, Codex, Qwen CLI, agy; เปิดเซสชันใหม่)
 raw: &lt;prompt&gt;                  # ข้าม sudd เฉพาะข้อความเดียว
@@ -1000,22 +1002,22 @@ python3 <span class="pl-k">~</span>/.claude/skills/sudd/scripts/distill.py -h   
 <li><strong>DeepSeek Harness:</strong> <code>~/Library/Application Support/DeepSeek Harness/mcp_config.json</code> (macOS) · <code>%APPDATA%\DeepSeek Harness\mcp_config.json</code> (Windows)</li>
 </ul>
 <p>ถอนเฉพาะ Local MCP: <code class="k">npx sudd-skill --uninstall-mcp</code> · ดู JSON สำหรับ copy เอง: <code class="k">npx sudd-skill --mcp-config</code></p>
-<h3 id="pre-send">เครื่องมือดักก่อนส่ง (Chrome Extension &amp; macOS Hotkey)</h3>
+<h3 id="pre-send">เครื่องมือดักก่อนส่ง (ส่วนขยายเบราว์เซอร์ &amp; macOS Hotkey)</h3>
 <p>เพราะแอปเดสก์ท็อปและเว็บแชทไม่มี pre-submit hook วิธีเดียวที่จะลด <b>input token</b> ได้จริง (รวมแผนฟรี) คือกลั่นข้อความ<i>ก่อน</i>กดส่ง:</p>
-<p><b>Chrome / Chromium Extension (Chrome, Brave, Edge, Arc, Vivaldi, Opera)</b> — รองรับเฉพาะ <code class="k">claude.ai</code>, <code class="k">chatgpt.com</code>, <code class="k">gemini.google.com</code></p>
+<p><b>ส่วนขยายเบราว์เซอร์ (Chrome, Edge, Brave, Arc, Vivaldi, Opera, Firefox)</b> — รองรับเฉพาะ <code class="k">claude.ai</code>, <code class="k">chatgpt.com</code>, <code class="k">gemini.google.com</code> ดาวน์โหลดและวิธีติดตั้งแยกตามเบราว์เซอร์: <a href="web-guide.html#extension">คู่มือส่วนขยาย</a></p>
 <ol>
 <li>รัน local bridge ค้างไว้: <code>python3 ~/.claude/skills/sudd/scripts/sudd_bridge.py</code></li>
 <li>เปิดหน้า <code class="k">chrome://extensions</code> (หรือ <code class="k">brave://extensions</code>, <code class="k">edge://extensions</code>) ในเบราว์เซอร์</li>
 <li>เปิดสวิตช์ <b>Developer mode</b> (มุมขวาบน)</li>
 <li>กด <b>Load unpacked</b> แล้วเลือกโฟลเดอร์ <code class="k">extension/</code> ใน repo</li>
-<li>ปักหมุดไอคอน <code class="k">sudd</code> แล้วคลิก (หรือกด <b>Alt+Shift+S</b>) เมื่อมีข้อความไทย/ภาษาอื่นในช่องพิมพ์</li>
+<li>ปักหมุดไอคอน <code class="k">sudd</code> พิมพ์ข้อความ คลิกไอคอน แล้วกด <b>ย่อเป็นอังกฤษ</b> (หรือกด <b>Alt+Shift+S</b>)</li>
 </ol>
 <p><b>macOS Menu-Bar Hotkey</b> — ใช้ได้ทุกแอปและทุกเว็บ: <code>cd hotkey &amp;&amp; ./build.sh &amp;&amp; open build/SuddHotkey.app</code> ก๊อปข้อความ (<code class="k">⌘C</code>) → กด <b>⌥⇧S</b> → วางสเปกอังกฤษ (<code class="k">⌘V</code>)</p>
 <h3 id="shortcuts">ปุ่มลัดคีย์บอร์ด (macOS &amp; Windows)</h3>
 <table>
 <thead><tr><th>การทำงาน</th><th>macOS</th><th>Windows / Linux</th><th>หมายเหตุ</th></tr></thead>
 <tbody>
-<tr><td><b>Chromium Extension</b> (กลั่นช่องพิมพ์)</td><td><code class="k">Option + Shift + S</code> (<code class="k">⌥⇧S</code>)</td><td><code class="k">Alt + Shift + S</code></td><td>เปลี่ยนปุ่มลัดได้ที่ <code class="k">chrome://extensions/shortcuts</code> (หรือ <code class="k">brave://extensions/shortcuts</code>)</td></tr>
+<tr><td><b>ส่วนขยายเบราว์เซอร์</b> (กลั่นช่องพิมพ์)</td><td><code class="k">Option + Shift + S</code> (<code class="k">⌥⇧S</code>)</td><td><code class="k">Alt + Shift + S</code></td><td>เปลี่ยนปุ่มลัดได้ที่ <code class="k">chrome://extensions/shortcuts</code> (หรือ <code class="k">brave://extensions/shortcuts</code>)</td></tr>
 <tr><td><b>Menu-Bar Hotkey</b> (<code class="k">SuddHotkey.app</code>)</td><td><code class="k">Option + Shift + S</code> (<code class="k">⌥⇧S</code>)</td><td>ยังไม่มีตัวแอป</td><td>เฉพาะ macOS; ใช้ได้กับทุกแอปและทุกเว็บ</td></tr>
 <tr><td><b>คัดลอกข้อความ</b> (ก่อนกด hotkey)</td><td><code class="k">⌘C</code></td><td><code class="k">Ctrl + C</code></td><td>—</td></tr>
 <tr><td><b>วางภาษาอังกฤษ</b> (หรือค่าสำรอง)</td><td><code class="k">⌘V</code></td><td><code class="k">Ctrl + V</code></td><td>Extension ก๊อปลง clipboard สำรองไว้เสมอ</td></tr>
@@ -1023,7 +1025,7 @@ python3 <span class="pl-k">~</span>/.claude/skills/sudd/scripts/distill.py -h   
 </table>
 <h3 id="agents-md">กฎโปรเจกต์สำหรับ AI Agent (AGENTS.md)</h3>
 <p>หากต้องการให้ AI coding agent (Claude Code, <code class="k">agy</code>, Codex, OpenCode, Cursor) ยึดข้อเท็จจริงเรื่องแพลตฟอร์มและมาตรฐานเลย์เอาต์เดียวกับ <code class="k">sudd-skill</code> สามารถดาวน์โหลด <code class="k">AGENTS.md</code> ไปวางไว้ที่ root ของโปรเจกต์ได้:</p>
-<p style="margin-top:12px"><a href="../assets/downloads/AGENTS.md" download style="display:inline-block;padding:9px 18px;border-radius:999px;background:var(--y);color:#000;font:700 14px var(--disp);text-decoration:none">ดาวน์โหลด AGENTS.md</a> &nbsp;·&nbsp; <a href="../assets/downloads/sudd-extension.zip" download>ดาวน์โหลด sudd-extension.zip</a> &nbsp;·&nbsp; <a href="../assets/downloads/APP_PROMPT.md" download>ดาวน์โหลด APP_PROMPT.md</a></p>
+<p style="margin-top:12px"><a href="../assets/downloads/AGENTS.md" download style="display:inline-block;padding:9px 18px;border-radius:999px;background:var(--y);color:#000;font:700 14px var(--disp);text-decoration:none">ดาวน์โหลด AGENTS.md</a> &nbsp;·&nbsp; <a href="../assets/downloads/sudd-extension-chrome.zip" download>ดาวน์โหลด sudd-extension-chrome.zip</a> <a href="../assets/downloads/sudd-extension-edge.zip" download>ดาวน์โหลด sudd-extension-edge.zip</a> <a href="../assets/downloads/sudd-extension-firefox.zip" download>ดาวน์โหลด sudd-extension-firefox.zip</a> &nbsp;·&nbsp; <a href="../assets/downloads/APP_PROMPT.md" download>ดาวน์โหลด APP_PROMPT.md</a></p>
 <hr>
 <p><strong>ผู้พัฒนาและผู้ดูแล:</strong> Sufarwee Dunyamat (SufarweeDeDev) — Full Stack Developer, SEO Expert, SEM Specialist, DevOps — <a href="https://github.com/sufarwee">https://github.com/sufarwee</a> — <a href="mailto:sufarwee@gmail.com">sufarwee@gmail.com</a></p>
 </article></div>

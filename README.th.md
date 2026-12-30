@@ -488,8 +488,10 @@ codex exec "$(cat brief.txt) You are worker B." < /dev/null
 /sudd config               # ระดับ, ภาษา, การแปลผลลัพธ์
 /sudd tools                # token ที่ประหยัดแยกตามเครื่องมือ (Claude Code, agy ...)
 /sudd stats today|yesterday  # token ที่ประหยัดวันนี้ / เมื่อวาน
+/sudd stats 7|14|30         # ย้อนหลัง N วัน แยกราย CLI (Claude Code, Codex, Qwen CLI, agy)
 /sudd help                 # รายการคำสั่งทั้งหมด
-/sudd reset               # ล้างสถิติและประวัติ (สำรองไว้ให้)
+/sudd reset 7|14|30       # เก็บแค่ N วันล่าสุด (ข้อมูลเก่าย้ายไป ~/.sudd/backup/)
+/sudd reset all           # ล้างทั้งหมด (ข้อมูลเก่าย้ายไป ~/.sudd/backup/)
 /sudd statusline on|off   # แสดงหรือซ่อนแถบสถานะใน Claude Code, agy, Qwen CLI
 /sudd hook on|off         # ย่อและนับทุกพรอมต์ที่ไม่ใช่ภาษาอังกฤษโดยอัตโนมัติ (Claude Code, Codex, Qwen CLI, agy; เปิดเซสชันใหม่)
 raw: <prompt>                  # ข้าม sudd เฉพาะข้อความเดียว
@@ -533,7 +535,7 @@ python3 ~/.claude/skills/sudd/scripts/distill.py -h                    # วิ�
 | เครื่องมือ | ใช้ที่ไหน | วิธีใช้ |
 |---|---|---|
 | **Menu-bar hotkey** ([`hotkey/`](hotkey/README.md)) | Claude, Gemini, ChatGPT, DeepSeek Harness, Antigravity (ทุกแอป desktop) | ก๊อปข้อความ → กด **⌥⇧S** → คลิปบอร์ดเป็นอังกฤษ → **⌘V** |
-| **Browser extension** ([`extension/`](extension/README.md)) | เบราว์เซอร์ตระกูล Chromium (Chrome, Brave, Edge, Arc, Vivaldi, Opera) บน `claude.ai`, `chatgpt.com`, `gemini.google.com` | คลิกไอคอน (หรือ Alt+Shift+S) เพื่อ rewrite ช่องพิมพ์ก่อนส่ง |
+| **Browser extension** ([`extension/`](extension/README.md)) | Chrome, Edge, Brave, Arc, Vivaldi, Opera และ Firefox บน `claude.ai`, `chatgpt.com`, `gemini.google.com` | เปิดไอคอน sudd แล้วกดปุ่ม หรือกด **Alt+Shift+S** เพื่อเปลี่ยนข้อความในช่องพิมพ์ก่อนส่ง |
 
 ทั้งสองเรียก `distill.py` เดียวกับ CLI บันทึกสถิติแยกเป็น `hotkey` / `extension` ใน `/sudd tools` และใช้ provider ราคาถูก/ฟรีที่คุณตั้งไว้ เริ่ม bridge ของ extension ด้วย `python3 ~/.claude/skills/sudd/scripts/sudd_bridge.py` สร้าง hotkey ด้วย `hotkey/build.sh` ทุกอย่างอยู่บนเครื่องคุณ
 

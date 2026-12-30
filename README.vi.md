@@ -253,8 +253,10 @@ Khi cập nhật từ phiên bản cũ, chạy lại `/sudd hook on` và mở ph
 /sudd config               # Mức, ngôn ngữ, dịch đầu ra
 /sudd tools                # Token tiết kiệm theo công cụ (Claude Code, agy ...)
 /sudd stats today|yesterday  # Token tiết kiệm hôm nay / hôm qua
+/sudd stats 7|14|30         # N ngày gần nhất, mỗi CLI một dòng
 /sudd help                 # Danh sách tất cả lệnh
-/sudd reset               # Xóa thống kê và lịch sử (có bản sao lưu)
+/sudd reset 7|14|30       # Chỉ giữ N ngày gần nhất (→ ~/.sudd/backup/)
+/sudd reset all           # Xóa tất cả (→ ~/.sudd/backup/)
 /sudd statusline on|off   # Hiện hoặc ẩn thanh trạng thái trong Claude Code, agy, Qwen CLI
 /sudd hook on|off         # Tự động rút gọn và đếm mọi prompt không phải tiếng Anh (Claude Code, Codex, Qwen CLI, agy; mở phiên mới)
 raw: <prompt>                  # Bỏ qua sudd cho một tin nhắn

@@ -1,8 +1,8 @@
 ---
 name: sudd
-description: "Cut tokens: turns Thai and other non-English prompts into short English. /sudd status · stats [today|yesterday|all] · set L0-L3 · output on|off · auto|manual · help"
+description: "Cut tokens: turns Thai and other non-English prompts into short English. /sudd status · stats [today|7|14|30|all] · set L0-L3 · output on|off · auto|manual · help"
 user-invocable: true
-argument-hint: "[status · stats today|yesterday|all · set L0-L3 · output on|off · tools · setting · auto|manual · help]"
+argument-hint: "[status · stats today|yesterday|7|14|30|all · set L0-L3 · output on|off · tools · setting · auto|manual · help]"
 ---
 
 # sudd (`/sudd`)
@@ -14,9 +14,10 @@ Author: Sufarwee Dunyamat (SufarweeDeDev)
 |---|---|
 | `/sudd`, `help`, `command` | `D --commands` |
 | `status` | `D --status --plain` |
-| `stats [today\|yesterday]` | `D --stats today` (or `yesterday`) |
+| `stats [today\|yesterday\|7\|14\|30]` | `D --stats today` (or `yesterday`, `7`, `14`, `30`) |
 | `stats [week\|month\|all]`, `usage`, `tools`, `config` | `D --status stats week`, `D --status usage`, `D --status tools`, `D --status config` (always name the screen) |
-| `line`, `log`, `update`, `reset` | `D --statusline`, `D --log`, `D --update`, `D --reset` |
+| `line`, `log`, `update` | `D --statusline`, `D --log`, `D --update` |
+| `reset 7\|14\|30`, `reset all` | `D --reset 14` (keeps the last N days), `D --reset all`; bare `reset` = `D --reset`, never pick for the user |
 | `hook on\|off`, `statusline on\|off`, `show on\|off` | `D --hook on`, `D --statusline on`, `D --show on` |
 | `trigger list\|add <word>\|rm <word>` | `D --trigger list` ... |
 | `output on\|off`, `output level L0-L3`, `output lang <code>` | `D --output on`, `D --output-level L2`, `D --output-lang th` |

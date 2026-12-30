@@ -420,6 +420,9 @@ def _normalize_stats(raw):
         by = raw.get("chores_by_src")
         if isinstance(by, dict):
             stats["chores_by_src"] = {str(k): v for k, v in by.items() if isinstance(v, int)}
+        days = raw.get("chores_by_day")
+        if isinstance(days, dict):
+            stats["chores_by_day"] = {str(d): {str(k): v for k, v in m.items() if isinstance(v, int)} for d, m in days.items() if isinstance(m, dict)}
     return stats
 
 
@@ -617,6 +620,8 @@ def record_chore():
             by = stats.setdefault("chores_by_src", {})
             src = detect_source()
             by[src] = by.get(src, 0) + 1
+            day = stats.setdefault("chores_by_day", {}).setdefault(datetime.now().strftime("%Y-%m-%d"), {})
+            day[src] = day.get(src, 0) + 1
             _atomic_write_json(STATS_PATH, stats)
     except Exception as err:
         print(f"[WARN] Stats not saved: {err}", file=sys.stderr)
@@ -689,6 +694,45 @@ def aggregate_periods(entries):
                 bucket[key]["saved"] += raw_tok - dist_tok  # net, like the status bar: a prompt that grew counts against the total
 
     return daily, weekly, monthly
+
+
+MAIN_CLIS = ("Claude Code", "Codex", "Qwen CLI", "agy")  # always listed, so a CLI with no data shows 0 instead of going missing
+
+
+def _by_cli(entries, stats, days=None):
+    """{cli: [prompts, tokens before, tokens after, 0-token jobs]} for the last `days` days (today included), or all time."""
+    today = datetime.now().date()
+    first, last = (today - timedelta(days=days - 1)).isoformat() if days else "", today.isoformat()
+    out = {name: [0, 0, 0, 0] for name in MAIN_CLIS}
+    for e in entries:
+        if e.get("type", "input") == "input" and (not days or first <= e.get("ts", "")[:10] <= last):
+            t = out.setdefault(e.get("src") or "before tracking", [0, 0, 0, 0])
+            t[0] += 1
+            t[1] += e.get("raw_tokens", 0)
+            t[2] += e.get("distilled_tokens", 0)
+    jobs = [stats.get("chores_by_src", {})] if not days else [m for d, m in stats.get("chores_by_day", {}).items() if first <= d <= last]
+    for m in jobs:
+        for name, n in m.items():
+            out.setdefault(name, [0, 0, 0, 0])[3] += n
+    return out
+
+
+def _cli_table(data):
+    line = lambda k, n, r, d, j: f"  {k:<27}{n:>8}{'~{:,}'.format(r):>10}{'~{:,}'.format(d):>10}{'~{:,}'.format(r - d):>10}{(f'{round((1 - d / r) * 100)}%' if r else '-'):>9}{j:>14}"
+    sep = "  " + "─" * 88
+    rows = sorted(data.items(), key=lambda kv: -kv[1][0])
+    return "\n".join([f"  {'By CLI':<27}{'Prompts':>8}{'Before':>10}{'After':>10}{'Fewer':>10}{'Shorter':>9}{'0-token jobs':>14}", sep]
+                     + [line(k, *v) for k, v in rows] + [sep, line("Total", *(sum(c) for c in zip(*data.values())))])
+
+
+def _cli_periods(entries, stats):
+    """Fewer prompt tokens per CLI over the last 7, 14 and 30 days, side by side."""
+    win = [_by_cli(entries, stats, d) for d in (7, 14, 30)]
+    cell = lambda v: f"~{v[1] - v[2]:,} ({round((1 - v[2] / v[1]) * 100)}%)" if v[1] else "-"
+    sep = "  " + "─" * 75
+    rows = [f"  {k:<27}" + "".join(f"{cell(w.get(k, [0, 0, 0, 0])):>16}" for w in win) for k in sorted(win[2], key=lambda k: -win[2][k][0])]
+    total = "  " + f"{'Total':<27}" + "".join(f"{cell([sum(c) for c in zip(*w.values())]):>16}" for w in win)
+    return "\n".join([f"  {'Fewer tokens by CLI':<27}{'7 days':>16}{'14 days':>16}{'30 days':>16}", sep] + rows + [sep, total])
 
 
 def _format_bucket_row(label, b):
@@ -777,6 +821,7 @@ More screens
   tools                         Per CLI: Claude Code, Codex, agy, Qwen (also in stats)
   config                        Levels, language, output translate (alias: setting)
   stats today|yesterday         Only that day
+  stats 7 | 14 | 30             Last N days, each CLI on its own row (also: tools 7)
   log                           Recent distilled prompts
   show on|off                   Show the English version of your prompt (to check it or learn English). Default off.
                                 Claude Code: shown by the hook from the small model, no extra cost. Other CLIs: the main
@@ -794,7 +839,8 @@ Setup
   line                          One-line savings (CLIs without a status bar)
 
 Maintenance
-  reset                         Clear stats (backup kept)
+  reset 7 | 14 | 30             Keep only the last N days, move older data to ~/.sudd/backup/
+  reset all                     Clear all stats (moved to ~/.sudd/backup/)
   update                        Update skills, keep config and stats
   help  (alias: command)        This list
 """
@@ -938,6 +984,7 @@ def show_status(tab="all", period="all"):
         return _status_tui()  # real terminal: tabs; chat tools and pipes get the static text below
     tab = "all" if plain else tab
     period = {"week": "weekly", "month": "monthly", "day": "daily"}.get((period or "all").lower(), (period or "all").lower())
+    days = min(int(period), 3650) if period.isdecimal() and int(period) else None
     if period not in ("all", "daily", "weekly", "monthly"):
         period = "all"
     cfg, s = load_config(), load_stats()
@@ -1011,20 +1058,14 @@ def show_status(tab="all", period="all"):
         m = by[e.get("model") or "?"]
         m[0] += 1
         m[1] += (e.get("raw_tokens", 0) - e.get("distilled_tokens", 0)) if e.get("type", "input") == "input" else 0
-    chores = s.get("chores_by_src", {})
-    bt = defaultdict(lambda: [0, 0, 0])
-    for name in chores:
-        bt[name]  # a CLI that only ran zero-token jobs still gets a row
-    for e in entries:
-        t = bt[e.get("src") or "before tracking"]
-        if e.get("type", "input") == "input":
-            t[0] += 1
-            t[1] += e.get("raw_tokens", 0)
-            t[2] += e.get("distilled_tokens", 0)
-    sections["tools"] = f"  {'By CLI':<27}{'Prompts':>8}{'Before':>9}{'After':>8}{'Shorter':>9}{'0-token jobs':>14}\n" + "  " + "─" * 75 + "\n" + "\n".join(
-        f"  {k:<27}{n:>8}{'~{:,}'.format(r):>9}{'~{:,}'.format(d):>8}{(f'{round((1 - d / r) * 100)}%' if r else '-'):>9}{chores.get(k, 0):>14}"
-        for k, (n, r, d) in sorted(bt.items(), key=lambda kv: -kv[1][0])
-    ) + "\n\n  Estimated size of your prompt text, not the bill. In a CLI the original prompt is still sent;\n  only the 0-token jobs skip the main model completely."
+    note = ("\n\n  Estimated size of your prompt text, not the bill. In a CLI the original prompt is still sent;\n"
+            "  only the 0-token jobs skip the main model completely.")
+    first_day = min((e["ts"][:10] for e in entries if e.get("ts")), default="-")
+    if days:
+        start = now.date() - timedelta(days=days - 1)
+        sections["tools"] = f"  Last {days} days ({start} to {now.date()}) · data starts {first_day}\n\n" + _cli_table(_by_cli(entries, s, days)) + note
+    else:
+        sections["tools"] = _cli_periods(entries, s) + f"\n\n  All time (data starts {first_day})\n" + _cli_table(_by_cli(entries, s)) + note
     sections["models"] = "  By lite model: " + " · ".join(f"{k} {n} prompts, ~{t:,} tokens" for k, (n, t) in sorted(by.items(), key=lambda kv: -kv[1][0])) if by else ""
     best, cur = _streaks(daily)
     top_day = max(daily.items(), key=lambda kv: kv[1]["saved"])[0] if daily else "-"
@@ -1048,8 +1089,7 @@ def show_status(tab="all", period="all"):
             stats_parts.append("  Weekly (last 4 weeks)\n" + sep + "\n" + "\n".join(row(k, b) for k, b in sorted(weekly.items())[-4:]))
         if monthly:
             stats_parts.append("  Monthly (last 6 months)\n" + sep + "\n" + "\n".join(row(k, b) for k, b in sorted(monthly.items())[-6:]))
-    if bt:
-        stats_parts.append(sections["tools"])
+    stats_parts.append(sections["tools"])
     if daily:
         stats_parts.append(_heatmap(daily))
     stats_parts.append(_kv([
@@ -1059,7 +1099,7 @@ def show_status(tab="all", period="all"):
         ("Current streak", f"{cur} days"),
         ("Favorite level", fav),
     ]))
-    sections["stats"] = "\n\n".join(stats_parts)
+    sections["stats"] = sections["tools"] if days else "\n\n".join(stats_parts)
     names = ("status", "config", "usage", "tools", "stats")
     tab = {"stat": "stats", "setting": "config", "settings": "config", "sources": "tools", "source": "tools"}.get(tab, tab)
     tab = tab if tab in names else "all"
@@ -1132,19 +1172,72 @@ def show_statusline():
     print(f"{tag} prompts {s.get('saved_pct', 0)}% shorter, est. ({raw}->{out} tokens) | {runs}")
 
 
-def reset_stats():
-    """Clear stats and history. A timestamped copy is kept in ~/.sudd/backup-*; config.json is untouched."""
-    names = ("stats.json", "stats.json.bak", "history.jsonl")
-    found = [n for n in names if os.path.exists(os.path.join(SUDD_DIR, n))]
-    if not found:
-        print("Nothing to reset.")
-        return
-    backup = os.path.join(SUDD_DIR, "backup-" + datetime.now().strftime("%Y%m%d-%H%M%S"))
-    os.makedirs(backup)
-    for n in found:
-        shutil.copy2(os.path.join(SUDD_DIR, n), backup)
-        os.remove(os.path.join(SUDD_DIR, n))
-    print(f"Stats and history cleared (config kept). Backup: {backup}")
+RESET_HELP = """Choose what to clear. Everything cleared is moved to ~/.sudd/backup/ first; settings stay.
+  /sudd reset 7      keep the last 7 days, move older data (also 14, 30 or any number of days)
+  /sudd reset all    clear all stats and history"""
+
+
+def reset_stats(keep_days=None):
+    """Move stats and history to ~/.sudd/backup/<time>/: all of it, or only what is older than `keep_days` (today counts as day 1)."""
+    with _sudd_lock():
+        lines, old, kept = [], [], []
+        if os.path.exists(HISTORY_PATH):
+            with open(HISTORY_PATH, "r", encoding="utf-8", errors="replace") as f:
+                lines = [ln if ln.endswith("\n") else ln + "\n" for ln in f if ln.strip()]
+        stats = load_stats()
+        first = (datetime.now().date() - timedelta(days=keep_days - 1)).isoformat() if keep_days else ""
+        old_days = {}
+        if keep_days:
+            for ln in lines:
+                try:
+                    ts = str(json.loads(ln).get("ts", ""))[:10]
+                except (ValueError, AttributeError):
+                    ts = ""
+                # a line with no readable date stays: never move what we cannot date
+                (old if re.fullmatch(r"\d{4}-\d\d-\d\d", ts) and ts < first else kept).append(ln)
+            old_days = {d: m for d, m in stats.get("chores_by_day", {}).items() if d < first}
+            if not old and not old_days:
+                print(f"Nothing older than {keep_days} days (before {first}). {len(kept)} prompts kept.")
+                return
+        elif not any(os.path.exists(p) for p in (STATS_PATH, STATS_BAK_PATH, HISTORY_PATH)):
+            print("Nothing to reset.")
+            return
+
+        root = os.path.join(SUDD_DIR, "backup")
+        os.makedirs(root, mode=0o700, exist_ok=True)
+        backup = tempfile.mkdtemp(prefix=datetime.now().strftime("%Y%m%d-%H%M%S-") + (f"keep-{keep_days}-days-" if keep_days else "all-"), dir=root)
+        for p in (STATS_PATH, STATS_BAK_PATH):
+            if os.path.exists(p):
+                shutil.copy2(p, backup)
+        with open(os.path.join(backup, "history.jsonl"), "w", encoding="utf-8") as f:
+            f.writelines(old if keep_days else lines)
+        _chmod_600(os.path.join(backup, "history.jsonl"))
+
+        if not keep_days:
+            for p in (STATS_PATH, STATS_BAK_PATH, HISTORY_PATH):
+                if os.path.exists(p):
+                    os.remove(p)
+            print(f"All stats and history cleared ({len(lines)} prompts). Settings kept. Backup: {backup}")
+            return
+
+        fd, tmp_path = tempfile.mkstemp(prefix=".tmp-", suffix=".jsonl", dir=SUDD_DIR)
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            f.writelines(kept)
+        _chmod_600(tmp_path)
+        os.replace(tmp_path, HISTORY_PATH)
+        new = _rebuild_stats_from_history()
+        # 0-token jobs from before 2026-12-30 have no date, so only the dated old ones are taken off
+        by = dict(stats.get("chores_by_src", {}))
+        for m in old_days.values():
+            for src, n in m.items():
+                by[src] = max(0, by.get(src, 0) - n)
+        new["chore_count"] = max(0, stats["chore_count"] - sum(n for m in old_days.values() for n in m.values()))
+        new["chores_by_src"] = {k: v for k, v in by.items() if v}
+        new["chores_by_day"] = {d: m for d, m in stats.get("chores_by_day", {}).items() if d >= first}
+        _atomic_write_json(STATS_PATH, new)
+        shutil.copy2(STATS_PATH, STATS_BAK_PATH)
+        _chmod_600(STATS_BAK_PATH)
+        print(f"Kept the last {keep_days} days (from {first}): {len(kept)} prompts. Moved {len(old)} older prompts to {backup}")
 
 
 # (label, settings file, key path, skill dirs). Claude Code is always handled; the others only when their config folder exists.
@@ -1326,12 +1419,12 @@ def show_help():
         "  distill.py --output-lang <code>            Set output translation target language (auto|th|zh|ja|ko|...)\n"
         "  distill.py --provider <name>               Override backend provider\n"
         "  distill.py --statusline [on|off]           Print the status bar line, or add/remove it in Claude Code, agy and Qwen CLI settings\n"
-        "  distill.py --reset                         Clear stats and history (backup kept, config untouched)\n"
+        "  distill.py --reset 7|14|30|all             Keep the last N days, or clear all (old data goes to ~/.sudd/backup/)\n"
         "  distill.py --dry-run                       Print meta prompt without calling any LLM or logging stats\n"
         "  distill.py --force                         Do not skip short English-only prompts\n"
         "  distill.py --update [--check]              Update sudd skills (keeps config & stats)\n"
         "  distill.py -v | --version                  Show sudd version\n"
-        "  distill.py -s | --stats [daily|weekly|monthly] [--json]\n"
+        "  distill.py -s | --stats [daily|weekly|monthly|7|14|30] [--json]\n"
         "                                             Show cumulative + daily/weekly/monthly savings\n"
         "  distill.py --commands                      List every /sudd command, most-used first\n"
         "  distill.py --status                        Status screen. In a real terminal: interactive tabs (Tab/Shift+Tab, arrows, q); piped: summary. --status config|usage|stats|--plain\n"
@@ -2634,6 +2727,13 @@ def main():
         if len(args) > 1 and args[1] in ("today", "yesterday"):
             show_day(args[1])
             return
+        if as_json and "--by-cli" in args[1:]:
+            entries, stats = load_history_entries(), load_stats()
+            print(json.dumps({"level": load_config().get("level", "L1"), "days": {d: _by_cli(entries, stats, int(d)) for d in ("1", "7", "14", "30")}}, ensure_ascii=False))
+            return
+        if len(args) > 1 and args[1].isdecimal():
+            show_status("stats", period=args[1])
+            return
         for a in args[1:]:
             norm = {"week": "weekly", "month": "monthly", "day": "daily"}.get(a, a)
             if norm in ("daily", "weekly", "monthly"):
@@ -2650,7 +2750,13 @@ def main():
         show_log()
         return
     if args and args[0] == "--reset":
-        reset_stats()
+        what = args[1].lower() if len(args) == 2 else ""
+        if what == "all":
+            reset_stats()
+        elif re.fullmatch(r"[1-9][0-9]{0,3}", what):
+            reset_stats(int(what))
+        else:  # clearing is never the default: a bare or mistyped command only shows the choices
+            print(RESET_HELP)
         return
     if args and args[0] == "--hook" and len(args) > 1 and args[1] in ("on", "off"):
         toggle_hook(args[1] == "on")

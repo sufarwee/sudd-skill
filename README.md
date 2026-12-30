@@ -490,12 +490,14 @@ codex exec "$(cat brief.txt) You are worker B." < /dev/null
 /sudd config               # Levels, language, output translation
 /sudd tools                # Tokens saved per tool (Claude Code, agy ...)
 /sudd stats today|yesterday  # Tokens saved today / yesterday
+/sudd stats 7|14|30         # Last N days, one row per CLI (Claude Code, Codex, Qwen CLI, agy)
 /sudd help                 # List every command, most-used first
 /sudd line                 # One-line savings for CLIs without a status bar
 /sudd update               # Update skills, keep config and stats
 /sudd log                  # Recent distill history
 /sudd stats daily|weekly|monthly  # Savings by day / week / month
-/sudd reset               # Clear stats and history (backup kept)
+/sudd reset 7|14|30       # Keep only the last N days (old data goes to ~/.sudd/backup/)
+/sudd reset all           # Clear all (old data goes to ~/.sudd/backup/)
 /sudd statusline on|off   # Show or hide the status bar (Claude Code, agy, Qwen CLI)
 /sudd hook on|off         # Auto-distill and count every non-English prompt (Claude Code, Codex, Qwen CLI, agy; open a new session)
 raw: <prompt>                  # Bypass sudd for a single message
@@ -542,7 +544,7 @@ These run instructions only, not `distill.py`. Gemini and ChatGPT chat have no `
 | Tool | Where it works | How it is used |
 |---|---|---|
 | **Menu-bar hotkey** ([`hotkey/`](hotkey/README.md)) | Any desktop app: Claude, Gemini, ChatGPT, DeepSeek Harness, Antigravity… | copy text → press **⌥⇧S** → clipboard becomes the English spec → **⌘V** |
-| **Browser extension** ([`extension/`](extension/README.md)) | Chromium browsers (Chrome, Brave, Edge, Arc, Vivaldi, Opera) on `claude.ai`, `chatgpt.com`, `gemini.google.com` | click the toolbar icon or **Alt+Shift+S** to rewrite the composer before send |
+| **Browser extension** ([`extension/`](extension/README.md)) | Chrome, Edge, Brave, Arc, Vivaldi, Opera and Firefox on `claude.ai`, `chatgpt.com`, `gemini.google.com` | open the sudd icon and press the button, or **Alt+Shift+S**, to rewrite the composer before send |
 
 Both call the same `distill.py` with a source tag — `hotkey` / `extension` — that shows in `/sudd tools`, and reuse your configured lite provider, so the small model is cheap or free (OpenRouter `openrouter/free`, Google AI Studio, Ollama…). Start the extension's local bridge with `python3 ~/.claude/skills/sudd/scripts/sudd_bridge.py`; build the hotkey with `hotkey/build.sh`. Everything stays on your machine.
 

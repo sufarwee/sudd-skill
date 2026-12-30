@@ -175,7 +175,8 @@ Add your own trigger word with `/sudd trigger add "<word>"`, see them with `/sud
 /sudd auto | manual        # Switch between auto background mode and /sudd-only
 /sudd log                  # Recent distill history
 /sudd stats daily|weekly|monthly  # Savings by day / week / month
-/sudd reset               # Clear stats and history (backup kept)
+/sudd reset 7|14|30       # Keep only the last N days (old data goes to ~/.sudd/backup/)
+/sudd reset all           # Clear all (old data goes to ~/.sudd/backup/)
 /sudd statusline on|off   # Show or hide the status bar (Claude Code, agy, Qwen CLI)
 /sudd hook on|off         # Auto-distill and count every non-English prompt (Claude Code, Codex, Qwen CLI, agy; open a new session)
 raw: <prompt>                  # Bypass sudd for a single message
@@ -186,6 +187,7 @@ raw: <prompt>                  # Bypass sudd for a single message
 /sudd config               # Levels, language, output translation
 /sudd tools                # Tokens saved per tool (Claude Code, agy ...)
 /sudd stats today|yesterday  # Tokens saved today / yesterday
+/sudd stats 7|14|30         # Last N days, one row per CLI (Claude Code, Codex, Qwen CLI, agy)
 /sudd help                 # List every command
 /sudd update               # Update the skill
 ```
@@ -391,7 +393,7 @@ python3 ~/.claude/skills/sudd/scripts/distill.py --output-lang th        # Reply
 python3 ~/.claude/skills/sudd/scripts/distill.py --translate-out --lang th "Done."
 python3 ~/.claude/skills/sudd/scripts/distill.py --hook on               # Count and distill every non-English prompt in Claude Code (off to remove)
 python3 ~/.claude/skills/sudd/scripts/distill.py --statusline off        # Hide the status bar in Claude Code, agy and Qwen CLI (on to show it again)
-python3 ~/.claude/skills/sudd/scripts/distill.py --reset                 # Clear stats and history (backup kept)
+python3 ~/.claude/skills/sudd/scripts/distill.py --reset 14              # Keep the last 14 days, move older data to ~/.sudd/backup/ (or: --reset all)
 python3 ~/.claude/skills/sudd/scripts/distill.py --update                # Update
 ```
 
@@ -485,11 +487,11 @@ Set with `/sudd provider <name>`. API keys are read from environment variables. 
 
 To remove Local MCP entries cleanly: `npx sudd-skill --uninstall-mcp`. To print the raw JSON snippet instead: `npx sudd-skill --mcp-config`.
 
-### Pre-send tools (Chrome Extension & macOS Hotkey)
+### Pre-send tools (Browser Extension & macOS Hotkey)
 
 Because desktop and web chat apps have no pre-submit hook, the only way to genuinely cut **input** tokens (including free plans) is to distill *before* sending:
 
-**Chrome / Chromium Extension (Chrome, Brave, Edge, Arc, Vivaldi, Opera)** — supported sites: `claude.ai`, `chatgpt.com`, `gemini.google.com`
+**Browser extension (Chrome, Edge, Brave, Arc, Vivaldi, Opera, Firefox)** — supported sites: `claude.ai`, `chatgpt.com`, `gemini.google.com`. Downloads and steps for each browser: [Extension guide](web-guide.html#extension)
 1. Start the local bridge (keep it running):
    ```bash
    python3 ~/.claude/skills/sudd/scripts/sudd_bridge.py
@@ -497,7 +499,7 @@ Because desktop and web chat apps have no pre-submit hook, the only way to genui
 2. Open `chrome://extensions` (or `brave://extensions`, `edge://extensions`) in your browser.
 3. Turn on **Developer mode** (top-right toggle).
 4. Click **Load unpacked** and select the repo's `extension/` folder.
-5. Pin the `sudd` icon, then click it (or press **Alt+Shift+S**) when the composer has non-English text.
+5. Pin the `sudd` icon. Type your message, click the icon and press **Make it short English** (or press **Alt+Shift+S**).
 
 **macOS Menu-Bar Hotkey** — works in any desktop app or web page
 ```bash
@@ -509,7 +511,7 @@ Copy text (`⌘C`) → press **`⌥⇧S`** → paste the distilled English spec 
 
 | Action | macOS | Windows / Linux | Notes |
 |---|---|---|---|
-| **Chromium Extension** (distill composer) | `Option + Shift + S` (`⌥⇧S`) | `Alt + Shift + S` | Change shortcut at `chrome://extensions/shortcuts` (or `brave://extensions/shortcuts`) |
+| **Browser extension** (distill composer) | `Option + Shift + S` (`⌥⇧S`) | `Alt + Shift + S` | Change shortcut at `chrome://extensions/shortcuts` (or `brave://extensions/shortcuts`) |
 | **Menu-Bar Hotkey** (`SuddHotkey.app`) | `Option + Shift + S` (`⌥⇧S`) | Not built yet | macOS only; works in any desktop app or website |
 | **Copy text** (before hotkey) | `⌘C` | `Ctrl + C` | — |
 | **Paste distilled English** (or clipboard backup) | `⌘V` | `Ctrl + V` | Backup copy is always written by extension |

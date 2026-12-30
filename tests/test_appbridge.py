@@ -72,9 +72,9 @@ class BridgeOriginTest(unittest.TestCase):
         self.addCleanup(srv.server_close)
         self.addCleanup(srv.shutdown)
 
-        def post(**headers):
+        def post(path="/distill", **headers):
             c = http.client.HTTPConnection("127.0.0.1", srv.server_address[1], timeout=5)
-            c.request("POST", "/distill", body=b'{"text": "x"}', headers=headers)
+            c.request("POST", path, body=b'{"text": "x"}', headers=headers)
             r = c.getresponse()
             r.read()
             return r.status, r.getheader("Access-Control-Allow-Origin")
@@ -85,6 +85,11 @@ class BridgeOriginTest(unittest.TestCase):
             d.assert_not_called()
             self.assertEqual(post(), (200, None))
             self.assertEqual(post(Origin="chrome-extension://abc"), (200, "chrome-extension://abc"))
+            self.assertEqual(post(Origin="moz-extension://abc"), (200, "moz-extension://abc"))
+        with patch.object(sudd_bridge, "stats", return_value={"level": "L1", "days": {}}) as st:
+            self.assertEqual(post("/stats", Origin="https://evil.example"), (403, None))
+            st.assert_not_called()
+            self.assertEqual(post("/stats", Origin="moz-extension://abc")[0], 200)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<!-- Sufarwee Dunyamat (SufarweeDeDev) — Full Stack Developer, SEO Expert, SEM Specialist, DevOps — https://github.com/sufarwee — sufarwee@gmail.com -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>sudd</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<header>
+  <img class="mark" src="icons/mark.svg" alt="" width="20" height="28">
+  <h1>sudd</h1>
+  <p id="status" role="status"></p>
+  <div class="lang" role="group" aria-label="Language / ภาษา">
+    <button data-lang="en" lang="en" aria-label="English">EN</button><button data-lang="th" lang="th" aria-label="ภาษาไทย">TH</button>
+  </div>
+</header>
+
+<nav role="tablist">
+  <button role="tab" id="tab-home" aria-controls="home" data-t="tabHome"></button>
+  <button role="tab" id="tab-stats" aria-controls="stats" data-t="tabStats"></button>
+  <button role="tab" id="tab-settings" aria-controls="settings" data-t="tabSettings"></button>
+</nav>
+
+<main>
+  <section id="home" role="tabpanel" aria-labelledby="tab-home">
+    <div id="offline" hidden>
+      <h2 data-t="offTitle"></h2>
+      <p data-t="offText"></p>
+      <code id="cmd"></code>
+      <div class="row">
+        <button id="copyCmd" class="solid" data-t="copy"></button>
+        <button id="again" data-t="again"></button>
+      </div>
+      <p><a data-guide data-t="offHelp" target="_blank" rel="noopener"></a></p>
+    </div>
+    <div id="online">
+      <button id="make" class="make"><span data-t="make"></span><kbd>Alt+Shift+S</kbd></button>
+      <p id="msg" role="status" aria-live="polite"></p>
+      <button id="undo" data-t="undo" hidden></button>
+      <fieldset id="levels">
+        <legend data-t="level"></legend>
+        <label><input type="radio" name="level" value="L0"><b data-t="L0"></b><span data-t="L0d"></span></label>
+        <label><input type="radio" name="level" value="L1"><b data-t="L1"></b><span data-t="L1d"></span></label>
+        <label><input type="radio" name="level" value="L2"><b data-t="L2"></b><span data-t="L2d"></span></label>
+        <label><input type="radio" name="level" value="L3"><b data-t="L3"></b><span data-t="L3d"></span></label>
+      </fieldset>
+    </div>
+  </section>
+
+  <section id="stats" role="tabpanel" aria-labelledby="tab-stats" hidden>
+    <div class="periods" role="group">
+      <button data-days="1" data-t="today"></button><button data-days="7"></button><button data-days="14"></button><button data-days="30"></button>
+    </div>
+    <table>
+      <thead><tr><th data-t="tool"></th><th data-t="messages"></th><th data-t="shorter"></th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p id="statsNote"></p>
+  </section>
+
+  <section id="settings" role="tabpanel" aria-labelledby="tab-settings" hidden>
+    <h2 data-t="sites"></h2>
+    <div id="sites"></div>
+    <label class="switch line"><span data-t="copyToo"></span><input type="checkbox" role="switch" id="copy"></label>
+    <div class="line"><span data-t="shortcut"></span><span><kbd>Alt+Shift+S</kbd> <button id="shortcut" class="link" data-t="change"></button></span></div>
+  </section>
+</main>
+
+<footer>
+  <button id="coffee"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 11h1a3 3 0 0 1 0 6h-1.5M8 3v3M13 3v3"/></svg><span data-t="coffee"></span></button>
+  <a data-guide data-t="guide" target="_blank" rel="noopener"></a>
+  <p><span data-t="by"></span> <a href="https://github.com/sufarwee" target="_blank" rel="noopener">Sufarwee Dunyamat (SufarweeDeDev)</a></p>
+</footer>
+
+<dialog id="pay" aria-labelledby="payTitle">
+  <h2 id="payTitle" data-t="coffeeTitle"></h2>
+  <p data-t="coffeeText"></p>
+  <img id="qr" src="icons/promptpay-qr.svg" width="190" height="190" alt="">
+  <p data-t="scan"></p>
+  <a class="solid" href="https://scanqr.public-a-cloud1p.ascendmoney.io/?code=00020101021129390016A00000067701011103151400008280904485802TH530376463042D9E" target="_blank" rel="noopener" data-t="pay"></a>
+  <form method="dialog"><button data-t="close"></button></form>
+</dialog>
+
+<script src="i18n.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>

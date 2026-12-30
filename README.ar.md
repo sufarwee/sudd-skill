@@ -307,8 +307,10 @@ claude -p "$(cat brief.txt) You are worker A." < /dev/null
 /sudd config               # المستويات، اللغة، ترجمة المخرجات
 /sudd tools                # الرموز الموفَّرة حسب الأداة (Claude Code, agy ...)
 /sudd stats today|yesterday  # الرموز الموفَّرة اليوم / أمس
+/sudd stats 7|14|30         # آخر N يومًا، صف لكل CLI
 /sudd help                 # قائمة كل الأوامر
-/sudd reset               # مسح الإحصاءات والسجل (تُحفظ نسخة احتياطية)
+/sudd reset 7|14|30       # الاحتفاظ بآخر N يومًا فقط (→ ~/.sudd/backup/)
+/sudd reset all           # مسح الكل (→ ~/.sudd/backup/)
 /sudd statusline on|off   # إظهار شريط الحالة في Claude Code, agy, Qwen CLI أو إخفاؤه
 /sudd hook on|off         # اختزال وإحصاء كل موجّه غير إنجليزي تلقائيًا (Claude Code, Codex, Qwen CLI, agy؛ افتح جلسة جديدة)
 raw: <prompt>                  # تجاوز sudd لرسالة واحدة

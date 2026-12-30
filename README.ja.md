@@ -253,8 +253,10 @@ claude -p "$(cat brief.txt) You are worker A." < /dev/null
 /sudd config               # レベル、言語、出力翻訳
 /sudd tools                # ツール別の削減トークン (Claude Code, agy ...)
 /sudd stats today|yesterday  # 今日 / 昨日の削減トークン
+/sudd stats 7|14|30         # 直近 N 日間、CLI ごとに 1 行
 /sudd help                 # 全コマンド一覧
-/sudd reset               # 統計と履歴を消去（バックアップを保存）
+/sudd reset 7|14|30       # 直近 N 日分だけ残す (→ ~/.sudd/backup/)
+/sudd reset all           # すべて消去 (→ ~/.sudd/backup/)
 /sudd statusline on|off   # Claude Code, agy, Qwen CLI のステータスバーを表示/非表示
 /sudd hook on|off         # 英語以外のプロンプトを自動で圧縮・集計 (Claude Code, Codex, Qwen CLI, agy。新しいセッションを開く)
 raw: <prompt>                  # 1 件のメッセージだけ sudd を回避

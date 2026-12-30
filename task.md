@@ -70,7 +70,23 @@ Last updated: 2026-12-20
 - [x] `--swarm` prints only the brief on stdout.
 - [x] Docs: feature table and "Subagents and orchestrators" in README (14 languages, short version in 12), `docs.md`, both `docs.html`, manual, `readflows.md`, `reference.md`, `AGENTS.md`.
 
+## Completed (2026-12-30 — Stats for 7/14/30 days, per CLI)
+- [x] `/sudd stats 7|14|30` (any number of days; also `/sudd tools 7`, `7d`, `7 days`, `7วัน`): prompts, before, after, fewer tokens and 0-token jobs of the period, one row per CLI. No model call where the hook is on.
+- [x] `/sudd tools` and `/sudd stats` compare 7, 14 and 30 days side by side. Claude Code, Codex, Qwen CLI and agy are always listed.
+- [x] 0-token jobs are counted per day from 2026-12-30 (`chores_by_day` in `stats.json`); earlier ones have no date.
+- [x] This Mac: stats before 2026-12-21 moved to `~/.sudd/backup/old-data-before-20261221/` (110 prompts, plus a full copy); 678 kept.
+- [x] Installed copies updated for Claude Code, Codex, Qwen CLI, agy and `~/.agents`. README EN/TH, docs EN/TH and the manual updated. 103/103 tests pass.
+
 ## Pending / Next
+- [x] Committed the 2026-12-30 changes. Kept local, not committed: `web-suddskill/_preview-table.html`, `design/`, `start.sh`.
+- [ ] Release a version after 1.19.0: the new stats command is not in 1.19.0 as committed.
+- [ ] Codex: trust the sudd hook in `/hooks`, change `gpt-5.6-sol` (refused on 2026-12-25), then check that Codex rows appear in `/sudd tools`.
+- [ ] Qwen CLI: choose a working model with `/model`, use it once, then check that its row appears.
+- [ ] Replace the Gemini API key in the environment (HTTP 401 on 2026-12-25).
+- [x] Added `/sudd stats 7|14|30` to the 12 translated READMEs (not reviewed by native speakers).
+- [x] Rebuilt `hotkey/build/SuddHotkey.app` with the current `distill.py`.
+- [ ] Test by hand: extension on the live claude.ai, chatgpt.com and gemini.google.com; the ⌥⇧S key press; Antigravity, ChatGPT and DeepSeek Harness apps.
+- [ ] OpenCode and JCode copies of the skill were not updated on 2026-12-30.
 - [x] Installed 1.19.0 on this Mac (2026-12-28).
 - [ ] Publish 1.19.0 to npm and PyPI (owner login needed); this also updates the README shown there.
 - [ ] Live test of subagents in Codex, Qwen CLI and agy.
@@ -89,3 +105,7 @@ Last updated: 2026-12-20
 - [ ] Copy the updated `skills/sudd/scripts/*` over `~/.claude/skills/sudd/scripts/` (installed copy lacks the Thai git words and `move`), then test `push เลย` in Claude Code. Decide whether to add the git words to `prompt_hook.py` for true 0 tokens.
 - [ ] Commit the 2026-12-21 doc batch (move chore, zero-width fix, "Default trigger words" section in docs, READMEs in 14 languages, config.json defaults, CONTRIBUTING, HANDOFF). Ask a native speaker to review the new section in the 12 translated READMEs.
 - [ ] Decide on the Antigravity IDE row in the "What works where" table (currently "Not tested yet").
+- [x] Partial reset with backup folder, browser extension popup, Chrome/Edge/Firefox zips, EN/TH guide (2026-12-30).
+- [x] Owner picked extension design 1, black and yellow (2026-12-30).
+- [ ] Try the extension by hand in Edge and Firefox on the live sites; sign the Firefox version at Mozilla for a permanent install.
+- [ ] Release a new version: npm 1.19.0 does not have the new bridge (`/stats`, Firefox).

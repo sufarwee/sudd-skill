@@ -1,7 +1,7 @@
 // Sufarwee Dunyamat (SufarweeDeDev) — Full Stack Developer, SEO Expert, SEM Specialist, DevOps — https://github.com/sufarwee — sufarwee@gmail.com
 // Content script for claude.ai / chatgpt.com / gemini.google.com.
-// On toolbar click or the keyboard command, it reads the composer, distills it through the
-// local bridge, writes the English spec back, and (as a fallback) copies it to the clipboard.
+// On the popup button or the keyboard shortcut it reads the message box, gets the short English
+// version through background.js, writes it back and copies it as a backup.
 
 (function () {
   if (window.__suddInjected) return;
@@ -73,52 +73,73 @@
     if (!el) {
       el = document.createElement("div");
       el.id = "__sudd_toast";
+      el.setAttribute("role", "status");
       el.style.cssText =
-        "position:fixed;bottom:24px;right:24px;z-index:2147483647;background:#111;color:#fff;" +
-        "padding:10px 14px;border-radius:10px;font:13px/1.4 system-ui;max-width:70vw;" +
-        "box-shadow:0 8px 30px rgba(0,0,0,.35);white-space:pre-wrap;";
+        "position:fixed;bottom:24px;right:24px;z-index:2147483647;background:#0b0b0c;color:#fff;border:1px solid #ffc61a;" +
+        "padding:12px 16px;border-radius:10px;font:15px/1.5 system-ui,sans-serif;max-width:min(360px,80vw);";
       document.body.appendChild(el);
     }
     el.textContent = msg;
     clearTimeout(window.__suddToastTimer);
-    window.__suddToastTimer = setTimeout(() => el.remove(), 4000);
+    window.__suddToastTimer = setTimeout(() => el.remove(), 6000);
   }
 
-  async function distillFlow() {
+  let last = null; // { el, original } of the newest change, for "Bring back my text"
+  let busy = false;
+
+  async function distillFlow(settings) {
+    const host = location.hostname.replace("chat.openai.com", "chatgpt.com");
+    if (settings.sitesOff.includes(host)) return { ok: false, code: "siteOff" };
     const composer = getComposer();
     const text = readComposer(composer).trim();
-    if (!text) return toast("sudd: no text in the composer.");
-    if (!/[^\x00-\x7F]/.test(text)) return toast("sudd: already English — nothing to distill.");
+    if (!text) return { ok: false, code: "noText" };
+    if (!/[^\x00-\x7F]/.test(text.replace(/[^\p{L}]/gu, ""))) return { ok: false, code: "english" };
 
-    toast("sudd: distilling…");
-    try {
-      const reply = await chrome.runtime.sendMessage({ type: "sudd-fetch", text });
-      if (!reply || !reply.ok) throw new Error(reply ? reply.error : "no reply");
-      const distilled = reply.data.distilled || "";
-      const savings = reply.data.savings || "";
-      if (!distilled) throw new Error("empty result");
+    toast(suddSay(settings.lang, "busy"));
+    const reply = await chrome.runtime.sendMessage({ type: "sudd-fetch", text, level: settings.level });
+    if (!reply.ok) return reply;
+    const distilled = reply.data.distilled || "";
+    if (!distilled) return { ok: false, code: "failed", error: "empty result" };
 
-      // Always copy to the clipboard as a fallback, then try to write the composer in place.
+    let copied = false;
+    if (settings.copy) {
       try {
         await navigator.clipboard.writeText(distilled);
+        copied = true;
       } catch (e) {
-        /* clipboard may be denied */
+        /* the popup has the focus: it copies the text itself */
       }
-      setComposer(composer, distilled);
-      const pct = /(\d+% shorter)/.exec(savings);
-      toast(`${pct ? pct[1] + " — " : ""}distilled into the composer (also copied to clipboard).`);
-    } catch (e) {
-      toast(
-        "sudd: " + e.message +
-          ". Is the bridge running? Start it with: python3 sudd_bridge.py",
-      );
     }
+    // the user kept typing or already sent the message: never overwrite that
+    if (!composer.isConnected || readComposer(composer).trim() !== text) return { ok: false, code: "changed", text: distilled, copied };
+    setComposer(composer, distilled);
+    last = { el: composer, original: text };
+    const pct = /(\d+)% shorter/.exec(reply.data.savings || "");
+    return { ok: true, pct: pct ? Number(pct[1]) : 0, text: distilled, copied };
   }
 
   chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
-    if (msg && msg.type === "sudd-distill") {
-      distillFlow();
-      sendResponse({ ok: true });
+    if (msg.type === "sudd-distill") {
+      if (busy) return;
+      busy = true;
+      chrome.storage.local.get(SUDD_DEFAULTS).then(async (settings) => {
+        let r;
+        try {
+          r = await distillFlow(settings);
+        } catch (e) {
+          r = { ok: false, code: "failed", error: e.message };
+        }
+        busy = false;
+        toast(suddMessage(settings.lang, r));
+        sendResponse(r);
+      });
+      return true;
     }
+    if (msg.type === "sudd-undo") {
+      const ok = Boolean(last && last.el.isConnected && setComposer(last.el, last.original));
+      if (ok) last = null;
+      sendResponse({ ok });
+    }
+    if (msg.type === "sudd-state") sendResponse({ canUndo: Boolean(last && last.el.isConnected) });
   });
 })();

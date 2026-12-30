@@ -1,7 +1,7 @@
 ---
 title: คู่มือ sudd สำหรับผู้ใช้ทั่วไปและผู้ดูแลระบบ
 author: Sufarwee Dunyamat (SufarweeDeDev) — Full Stack Developer, SEO Expert, SEM Specialist, DevOps — https://github.com/sufarwee — sufarwee@gmail.com
-date: 27 ธันวาคม 2026 (sudd 1.18.0 และการแก้ไขที่ยังไม่ออกรุ่น)
+date: 30 ธันวาคม 2026 (sudd 1.19.0 และการแก้ไขที่ยังไม่ออกรุ่น)
 ---
 
 # 1. sudd ทำอะไรได้บ้าง
@@ -37,6 +37,7 @@ sudd ช่วยให้ AI ในเทอร์มินัลใช้โ�
 
 ![หน้าจอ /sudd tools แยกราย CLI](img/tools.png)
 
+- **Fewer**: ข้อความฉบับอังกฤษน้อยกว่าต้นฉบับกี่โทเคน (ประมาณ) ใน CLI ต้นฉบับยังถูกส่งไปด้วย จึงไม่ใช่ยอดที่ลดจริง
 - **Shorter**: ข้อความฉบับอังกฤษสั้นกว่าต้นฉบับกี่ % เป็นค่าประมาณ ไม่ใช่ยอดเงินที่ลด
 - **0-token jobs**: จำนวนงานที่ไม่ได้เรียก AI เลย เริ่มนับแยกราย CLI ตั้งแต่ 25 ธ.ค. 2026
 - แถว `bench` คือการทดสอบ ไม่ใช่การใช้งานจริง
@@ -93,7 +94,10 @@ sudd ช่วยให้ AI ในเทอร์มินัลใช้โ�
 | คำสั่ง | ใช้ทำอะไร |
 |---|---|
 | `/sudd stats` | สถิติทั้งหมด รวมตารางแยกราย CLI |
-| `/sudd tools` | เฉพาะตารางแยกราย CLI |
+| `/sudd tools` | เฉพาะตารางแยกราย CLI พร้อมเทียบ 7, 14 และ 30 วัน |
+| `/sudd stats 7` (หรือ `14`, `30`) | เฉพาะช่วงย้อนหลัง N วัน แยกราย CLI |
+| `/sudd reset 14` (หรือ `7`, `30`) | เก็บแค่ N วันล่าสุด ข้อมูลเก่ากว่านั้นย้ายไป `~/.sudd/backup/` |
+| `/sudd reset all` | ล้างสถิติทั้งหมด (ย้ายไป `~/.sudd/backup/`) |
 | `/sudd status` | ดูการตั้งค่า แถบสถานะ และ hook |
 | `/sudd output level L0` ถึง `L3` | ความยาวคำตอบ (L0 ละเอียด, L3 สั้นที่สุด) |
 | `raw: ข้อความ` | ไม่ใช้ sudd กับข้อความนี้ |
@@ -101,13 +105,13 @@ sudd ช่วยให้ AI ในเทอร์มินัลใช้โ�
 
 ## 3.4 ใช้กับเว็บแชต
 
-ใช้กับ `claude.ai`, `chatgpt.com` และ `gemini.google.com` ผ่าน Chrome, Brave หรือ Edge
+ใช้กับ `claude.ai`, `chatgpt.com` และ `gemini.google.com` ผ่าน Chrome, Edge, Brave หรือ Firefox
 
 ![ขั้นตอนการใช้ extension](../web-suddskill/assets/sudd-extension-usage.th.svg)
 
 1. เปิดเทอร์มินัล รัน `python3 ~/.claude/skills/sudd/scripts/sudd_bridge.py` แล้วเปิดค้างไว้
-2. ติดตั้ง extension ครั้งแรก: เปิด `chrome://extensions` เปิด Developer mode กด Load unpacked แล้วเลือกโฟลเดอร์ `extension`
-3. พิมพ์ภาษาไทยในช่องแชต แล้วกด `Alt+Shift+S`
+2. ติดตั้ง extension ครั้งแรก: เปิด `chrome://extensions` เปิด Developer mode กด Load unpacked แล้วเลือกโฟลเดอร์ `extension` (Firefox ดูที่ [คู่มือบนเว็บ](https://sufarwee.github.io/sudd-skill/th/web-guide.html#extension))
+3. พิมพ์ภาษาไทยในช่องแชต คลิกไอคอน sudd แล้วกด **ย่อเป็นอังกฤษ** หรือกด `Alt+Shift+S`
 4. ตรวจข้อความอังกฤษ แล้วกดส่ง
 
 | เว็บ | ข้อความไทยเป็นอังกฤษสั้นลง (วัดจาก CLI ของค่ายเดียวกัน) |

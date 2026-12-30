@@ -253,8 +253,10 @@ Aggiornando da una versione precedente, esegui di nuovo `/sudd hook on` e apri u
 /sudd config               # Livelli, lingua, traduzione dell'output
 /sudd tools                # Token risparmiati per strumento (Claude Code, agy ...)
 /sudd stats today|yesterday  # Token risparmiati oggi / ieri
+/sudd stats 7|14|30         # Ultimi N giorni, una riga per CLI
 /sudd help                 # Elenco di tutti i comandi
-/sudd reset               # Cancella statistiche e cronologia (backup conservato)
+/sudd reset 7|14|30       # Tieni solo gli ultimi N giorni (→ ~/.sudd/backup/)
+/sudd reset all           # Cancella tutto (→ ~/.sudd/backup/)
 /sudd statusline on|off   # Mostra o nascondi la barra di stato in Claude Code, agy, Qwen CLI
 /sudd hook on|off         # Distilla e conta automaticamente ogni prompt non inglese (Claude Code, Codex, Qwen CLI, agy; apri una nuova sessione)
 raw: <prompt>                  # Salta sudd per un singolo messaggio

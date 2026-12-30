@@ -22,6 +22,7 @@ from sudd_clip import split_output  # noqa: E402  (same-folder helper, stdlib on
 
 DISTILL_PY = os.path.join(SCRIPT_DIR, "distill.py")
 DEFAULT_PORT = 8765
+EXTENSIONS = ("chrome-extension://", "moz-extension://")  # Chrome, Edge, Brave... and Firefox
 
 
 def distill(text, level=None):
@@ -45,20 +46,28 @@ def distill(text, level=None):
     return body, savings
 
 
+def stats():
+    """Numbers only (no prompt text): {"level": "L1", "days": {"7": {"Claude Code": [prompts, before, after, 0-token jobs]}}}."""
+    proc = subprocess.run([sys.executable, DISTILL_PY, "-s", "--json", "--by-cli"], capture_output=True, text=True, encoding="utf-8", timeout=20)
+    if proc.returncode != 0:
+        raise RuntimeError((proc.stderr or "stats failed").strip())
+    return json.loads(proc.stdout)
+
+
 class Handler(BaseHTTPRequestHandler):
     def _allowed(self):
         """Only the extension (or a local tool, which sends no Origin) may call this: any web page can reach 127.0.0.1
         and would otherwise spend the user's quota. The Host check stops DNS rebinding."""
         origin = self.headers.get("Origin") or ""
         host = (self.headers.get("Host") or "").rsplit(":", 1)[0]
-        if host in ("127.0.0.1", "localhost") and (not origin or origin.startswith("chrome-extension://")):
+        if host in ("127.0.0.1", "localhost") and (not origin or origin.startswith(EXTENSIONS)):
             return True
         self._json(403, {"error": "origin not allowed"})
         return False
 
     def _cors(self):
         origin = self.headers.get("Origin") or ""
-        if origin.startswith("chrome-extension://"):
+        if origin.startswith(EXTENSIONS):
             self.send_header("Access-Control-Allow-Origin", origin)
         self.send_header("Access-Control-Allow-Methods", "POST, GET, OPTIONS")
         self.send_header("Access-Control-Allow-Headers", "Content-Type")
@@ -85,6 +94,12 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         if not self._allowed():
+            return
+        if self.path == "/stats":  # POST, not GET: only POST always carries the Origin that _allowed() checks
+            try:
+                self._json(200, stats())
+            except Exception as exc:  # noqa: BLE001
+                self._json(500, {"error": str(exc)})
             return
         if self.path != "/distill":
             self._json(404, {"error": "not found"})
