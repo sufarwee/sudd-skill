@@ -371,7 +371,7 @@ def _hello(m, text, cwd):
 
 - **0토큰 Git (Claude Code hook 100% 전용):** `/sudd push` (또는 정확한 `git push`) 및 `/sudd commit <msg>` (staged 파일만 커밋, auto-add 없음). `agy` 및 데스크톱 앱 미지원.
 - **데스크톱 앱 (Local MCP — 부분 지원):** 전송 전 훅이 없어 원문이 먼저 메인 모델에 도달합니다. MCP는 UX/도구/통계 전용입니다.
-- **실제 입력 토큰 절감 (무료 플랜 가능):** 모든 앱/웹용 **macOS Hotkey (`hotkey/`, `⌥⇧S`)**, 또는 **Chromium 확장 프로그램 (`extension/`: Chrome, Brave, Edge, Arc, Vivaldi, Opera)** — Developer mode 켜고 `extension/` 폴더를 *Load unpacked* — 지원 사이트: `claude.ai`, `chatgpt.com`, `gemini.google.com`.
+- **실제 입력 토큰 절감 (무료 플랜 가능):** 모든 앱/웹용 **macOS Hotkey (`hotkey/`, `⌥⇧S`)**, 또는 **브라우저 확장 프로그램 (`extension/`: Chrome, Brave, Edge, Arc, Vivaldi, Opera, Firefox)** — Developer mode 켜고 `extension/` 폴더를 *Load unpacked* — 지원 사이트: `claude.ai`, `chatgpt.com`, `gemini.google.com`. Firefox 및 다운로드: [가이드 (EN)](https://sufarwee.github.io/sudd-skill/web-guide.html#extension).
 - **기타 웹/채팅 (Qwen, DeepSeek 등):** `APP_PROMPT.md` 전용 (로컬 스크립트 및 `~/.sudd/` 통계 없음).
 
 <p align="center">

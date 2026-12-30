@@ -1,6 +1,6 @@
 # task.md — sudd Roadmap & Backlog
 
-Last updated: 2026-12-20
+Last updated: 2026-12-30
 
 ## Completed (2026-12-19 — 5 Efficiency Upgrades)
 - [x] **1. Anti-drift `OUTPUT_LEVEL_DIRECTIVES` (`L2`/`L3`)** in `skills/sudd/scripts/distill.py` — forbids greetings, sign-offs, hedging, and question recaps while keeping `L1` friendly and preserving security warnings, breaking changes, and edge cases.

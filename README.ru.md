@@ -371,7 +371,7 @@ def _hello(m, text, cwd):
 
 - **Git за 0 токенов (только hook Claude Code 100%):** `/sudd push` (или точный `git push`) и `/sudd commit <msg>` (только staged-изменения, без auto-add). Не работает в `agy` и десктоп-приложениях.
 - **Десктоп-приложения (Local MCP — частично):** Нет pre-submit hook — исходный текст сначала попадает в основную модель. MCP нужен только для UX/инструментов/статистики.
-- **Реальная экономия входных токенов (бесплатные планы):** **macOS Hotkey (`hotkey/`, `⌥⇧S`)** для любых приложений и сайтов или **расширение Chromium (`extension/`: Chrome, Brave, Edge, Arc, Vivaldi, Opera)** — включите Developer mode и нажмите *Load unpacked* для папки `extension/` — только для: `claude.ai`, `chatgpt.com`, `gemini.google.com`.
+- **Реальная экономия входных токенов (бесплатные планы):** **macOS Hotkey (`hotkey/`, `⌥⇧S`)** для любых приложений и сайтов или **расширение для браузера (`extension/`: Chrome, Brave, Edge, Arc, Vivaldi, Opera, Firefox)** — включите Developer mode и нажмите *Load unpacked* для папки `extension/` — только для: `claude.ai`, `chatgpt.com`, `gemini.google.com`. Firefox и загрузки: [руководство (EN)](https://sufarwee.github.io/sudd-skill/web-guide.html#extension).
 - **Другие сайты/чаты (Qwen, DeepSeek и др.):** Только промпт `APP_PROMPT.md` (без локального скрипта и статистики `~/.sudd/`).
 
 <p align="center">

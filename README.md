@@ -544,7 +544,7 @@ These run instructions only, not `distill.py`. Gemini and ChatGPT chat have no `
 | Tool | Where it works | How it is used |
 |---|---|---|
 | **Menu-bar hotkey** ([`hotkey/`](hotkey/README.md)) | Any desktop app: Claude, Gemini, ChatGPT, DeepSeek Harness, Antigravity… | copy text → press **⌥⇧S** → clipboard becomes the English spec → **⌘V** |
-| **Browser extension** ([`extension/`](extension/README.md)) | Chrome, Edge, Brave, Arc, Vivaldi, Opera and Firefox on `claude.ai`, `chatgpt.com`, `gemini.google.com` | open the sudd icon and press the button, or **Alt+Shift+S**, to rewrite the composer before send |
+| **Browser extension** ([`extension/`](extension/README.md)) | Chrome, Edge, Brave, Arc, Vivaldi, Opera and Firefox on `claude.ai`, `chatgpt.com`, `gemini.google.com` | open the sudd icon and press the button, or **Alt+Shift+S**, to rewrite the composer before send. [Downloads and guide](https://sufarwee.github.io/sudd-skill/web-guide.html#extension); Firefox needs a sudd version newer than 1.19.0 |
 
 Both call the same `distill.py` with a source tag — `hotkey` / `extension` — that shows in `/sudd tools`, and reuse your configured lite provider, so the small model is cheap or free (OpenRouter `openrouter/free`, Google AI Studio, Ollama…). Start the extension's local bridge with `python3 ~/.claude/skills/sudd/scripts/sudd_bridge.py`; build the hotkey with `hotkey/build.sh`. Everything stays on your machine.
 

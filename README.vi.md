@@ -371,7 +371,7 @@ def _hello(m, text, cwd):
 
 - **Git 0-token (chỉ hook Claude Code 100%):** `/sudd push` (hoặc `git push` chính xác) và `/sudd commit <msg>` (chỉ file đã stage, không auto-add). Không hỗ trợ trên `agy` hoặc ứng dụng desktop.
 - **Ứng dụng Desktop (Local MCP — một phần):** Không có pre-submit hook — văn bản gốc đi thẳng vào model chính trước. MCP chỉ phục vụ UX/công cụ/thống kê.
-- **Giảm token đầu vào thật sự (gói miễn phí):** **Hotkey macOS (`hotkey/`, `⌥⇧S`)** cho mọi app/web, hoặc **tiện ích Chromium (`extension/`: Chrome, Brave, Edge, Arc, Vivaldi, Opera)** — bật Developer mode rồi *Load unpacked* thư mục `extension/` — chỉ hỗ trợ: `claude.ai`, `chatgpt.com`, `gemini.google.com`.
+- **Giảm token đầu vào thật sự (gói miễn phí):** **Hotkey macOS (`hotkey/`, `⌥⇧S`)** cho mọi app/web, hoặc **tiện ích trình duyệt (`extension/`: Chrome, Brave, Edge, Arc, Vivaldi, Opera, Firefox)** — bật Developer mode rồi *Load unpacked* thư mục `extension/` — chỉ hỗ trợ: `claude.ai`, `chatgpt.com`, `gemini.google.com`. Firefox và tải xuống: [hướng dẫn (EN)](https://sufarwee.github.io/sudd-skill/web-guide.html#extension).
 - **Web/Chat khác (Qwen, DeepSeek, v.v.):** Chỉ prompt qua `APP_PROMPT.md` (không script cục bộ, không thống kê `~/.sudd/`).
 
 <p align="center">

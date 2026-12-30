@@ -1,7 +1,7 @@
 <!-- Sufarwee Dunyamat (SufarweeDeDev) — Full Stack Developer, SEO Expert, SEM Specialist, DevOps — https://github.com/sufarwee — sufarwee@gmail.com -->
 # How sudd works: the flows behind a prompt that costs fewer tokens
 
-*A developer's tour of the hooks, the message channels and the sandbox surprises. Version 1.16.0.*
+*A developer's tour of the hooks, the message channels and the sandbox surprises. Updated 2026-12-30, after version 1.19.0.*
 
 sudd (`/sudd`) cuts the tokens you spend on an AI coding CLI in two ways:
 
@@ -43,7 +43,7 @@ Four files carry the whole design:
 | `skills/sudd/scripts/prompt_hook.py` | The router. Decides which of the five paths a prompt takes. |
 | `skills/sudd/scripts/distill.py` | The engine: distill, chores, stats, status screens, provider calls, `--hook on|off`. |
 | `skills/sudd/SKILL.md` | The same features for CLIs that have **no** hook: the model runs `distill.py` as a tool. |
-| `~/.sudd/{config.json,stats.json,history.jsonl}` | Shared state for every CLI on the machine. |
+| `~/.sudd/{config.json,stats.json,history.jsonl}` | Shared state for every CLI, the browser extension and the hotkey. `/sudd reset 7\|14\|30\|all` moves old data to `~/.sudd/backup/`. |
 
 ## 2. The hook system (Claude Code)
 
@@ -89,13 +89,14 @@ The router runs top to bottom and stops at the first path that matches.
 
 **Path 0: step aside.** Exit silently (so Claude Code continues as if no hook existed) when `SUDD_SUBPROCESS=1` (we are inside our own lite call), the prompt is empty, or it starts with `raw:` (the user's escape hatch).
 
-**Path 1: read-only screens.** `/sudd status | usage | stats | tools | config | help | commands | log`. The hook runs `distill.py` with the matching flag and returns `decision: block`. The numbers cost zero model tokens. Each screen has one job and repeats nothing from the others:
+**Path 1: screens and reset.** `/sudd status | usage | stats | tools | config | help | commands | log`. The hook runs `distill.py` with the matching flag and returns `decision: block`. The numbers cost zero model tokens. Each screen has one job and repeats nothing from the others:
 
 ```
 /sudd status    settings: provider, lite models, status bar, hook
 /sudd usage     tokens saved: today, yesterday, week, month, last 7 days
-/sudd stats     activity: streaks, busiest day
-/sudd tools     tokens saved per CLI
+/sudd stats     activity: streaks, busiest day; 7, 14 or 30 = that period, one row per CLI
+/sudd tools     prompt size per CLI, 7, 14 and 30 days side by side
+/sudd reset     7, 14, 30 or all: moves old data to ~/.sudd/backup/; no choice = only lists the choices
 /sudd config    levels, language, output translation
 ```
 

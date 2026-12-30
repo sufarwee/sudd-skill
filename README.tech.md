@@ -13,8 +13,11 @@
 | `skills/sudd/scripts/distill.py` | Core engine (stdlib only): distill, lite-model providers, stats/history, status screens, local chores, `--commit`, `--review`, `--compress`, `--hook`, `--statusline` |
 | `skills/sudd/scripts/prompt_hook.py` | Router สำหรับ `UserPromptSubmit` hook (Claude Code): ตัดสินใจว่าจะ `block` (0 token), ส่ง `additionalContext`, หรือเรียก `distill.py` |
 | `skills/sudd/SKILL.md` | คำสั่ง/กฎสำหรับ CLI ที่ไม่มี hook (พยายามทำให้สั้นเพื่อลด context token) |
+| `skills/sudd/scripts/sudd_bridge.py` | ตัวเชื่อมของ browser extension ที่ `127.0.0.1:8765`: `POST /distill`, `POST /stats` (ตัวเลขเท่านั้น), `GET /health` รับเฉพาะ `chrome-extension://`, `moz-extension://` และโปรแกรมในเครื่อง เว็บเรียกไม่ได้ |
+| `extension/` | Browser extension (EN/TH) แพ็กเป็น Chrome, Edge, Firefox ด้วย `extension/build.sh` |
 | `skills/sudd/config.json` | ค่าเริ่มต้นของ config (ถูกคัดลอกไป `~/.sudd/config.json` ตอนติดตั้ง) |
-| `~/.sudd/{config.json,stats.json,history.jsonl}` | State กลางที่ทุก CLI บนเครื่องแชร์ร่วมกัน |
+| `~/.sudd/{config.json,stats.json,history.jsonl}` | State กลางที่ทุก CLI, extension และ hotkey ใช้ร่วมกัน แยกแถวตามแหล่งที่มา |
+| `~/.sudd/backup/` | ข้อมูลที่ย้ายออกโดย `--reset 7\|14\|30\|all` (`--reset` เฉยๆ ไม่ล้าง แค่แสดงตัวเลือก) |
 
 ---
 
@@ -22,11 +25,11 @@
 
 ลำดับการตัดสินใจเมื่อผู้ใช้กด Enter:
 1. ถ้า `SUDD_SUBPROCESS=1`, prompt ว่าง, หรือขึ้นต้นด้วย `raw:` → `exit 0` (ไม่แตะต้อง)
-2. ถ้าตรง `/sudd status|usage|stats|tools|config|help|log` → เรียก `distill.py` แล้วตอบ `{"decision": "block", "reason": ...}` (**0 main-model token**)
+2. ถ้าตรง `/sudd status|usage|stats|tools|config|help|log|reset` (`stats 7|14|30`, `reset 7|14|30|all`) → เรียก `distill.py` แล้วตอบ `{"decision": "block", "reason": ...}` (**0 main-model token**)
 3. ถ้าพบ `word_triggers` → เรียก `distill.py --word-trigger` (ลอง `local_chore()` ก่อน ถ้าไม่ตรงค่อยตกไป lite model) → `decision: block`
    - `local_chore()` ตรวจคำ git ทั้งบรรทัดก่อน (`commit เลย`, `push เลย`, `commit push เลย`: วรรคไม่มีผล ตัด zero-width ทิ้ง ไม่ stage ให้) แล้วจึงลบคำ trigger ออกและจับคู่ `CHORES` (ตัวแรกที่ตรงชนะ รวมงาน `move A to B` ที่ล็อกในโฟลเดอร์ปัจจุบัน ไม่ทับของเดิม)
    - ข้อควรระวัง: ห้ามตั้งคำ trigger ซ้ำกับคำของงาน (เช่น `zip`) เพราะถูกลบก่อนจับคู่ และห้ามขึ้นต้น prompt ด้วย `/`
-   - หมายเหตุ: คำ git ภาษาไทยอยู่ใน `distill.py` ไม่ใช่ใน hook จึงยังไม่ใช่ 0 token บน Claude Code จนกว่าจะเพิ่มใน `prompt_hook.py`
+   - หมายเหตุ: คำ git ภาษาไทยทั้งบรรทัด (`commit เลย`, `push เลย`, `commit push เลย`) ถูกจับใน `prompt_hook.py` แล้ว จึงเป็น 0 token บน CLI ที่มี hook
 4. ถ้า `prompt.isascii()`:
    - ถ้า `latin_detect: true` และเข้าข่ายภาษาสคริปต์ละติน → ส่งต่อไป `distill.py`
    - นอกนั้น ถ้า `en_output_directive: true` และ `output_level` เป็น `L2` หรือ `L3` → ส่ง `hookSpecificOutput.additionalContext` **ข้อความคงที่** (ไม่ทำให้ Prompt Cache หลุด)

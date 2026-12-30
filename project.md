@@ -1,4 +1,4 @@
-# project.md — sudd (`sudd-skill`, formerly sudd-skill)
+# project.md — sudd (`sudd-skill`, formerly `prompt-distill`)
 
 Owner: Sufarwee Dunyamat (SufarweeDeDev) — https://github.com/sufarwee/sudd-skill
 
@@ -19,6 +19,8 @@ Open-source CLI skill (`stdlib` Python, zero server/daemon) that reduces input a
 | `readflows.md` | Developers (EN) | Walkthrough of Claude Code hook flows & channels |
 | `claudealibaba-profile.md` | Owner / Claude Code users | 6 editable Alibaba Cloud Intl Claude Code profiles (`/model opusplan`) |
 | `project.md` | Owner / agents | High-level project vision & doc map |
+| `extension/README.md`, `web-suddskill/web-guide.html` (+ `th/`) | Users | Browser extension: install and use |
+| `manual/MANUAL.th.md` (+ html, docx) | Thai users and admins | Full manual |
 | `task.md` | Owner / agents | Active roadmap & completed work |
 | `HANDOFF.md` | Owner / agents | Local session state & pending release notes (do not commit if keeping local-only) |
 
@@ -28,10 +30,11 @@ Open-source CLI skill (`stdlib` Python, zero server/daemon) that reduces input a
 
 | Tier | Platforms | How it works | Limitation |
 |---|---|---|---|
-| **Coding CLIs** | Claude Code, agy, OpenCode, Codex, Qwen, DeepSeek Harness (`dsh`), Kimi CLI, GLM, Trae | Skills + `distill.py` | Only Claude Code currently has a pre-submit hook that distills *before* the main model |
+| **Coding CLIs** | Claude Code, agy, OpenCode, Codex, Qwen, DeepSeek Harness (`dsh`), Kimi CLI, GLM, Trae | Skills + `distill.py` | Claude Code, agy, Qwen CLI and Codex (after the user trusts it in `/hooks`) have a pre-submit hook. It adds the English version; the original is still sent. The others have no hook |
 | **Local MCP (`stdio`) Desktop Apps** | Claude Desktop, Cursor, Windsurf, DeepSeek Harness, Freebuff | Auto-registered in app MCP JSON | No pre-submit hook: prompt hits the main model first before invoking `sudd_distill` |
 | **Remote MCP (`HTTPS`) Apps/Web** | ChatGPT App/Web, Kimi App | Needs HTTPS MCP / tunnel, or `APP_PROMPT.md` | Cannot connect to local `stdio` `mcp_server.py`; `APP_PROMPT.md` does not log `~/.sudd/` stats |
-| **Closed Consumer Apps/Web** | Meta AI App, Dola/Cici App, Gemini Web/App | `APP_PROMPT.md` Custom Instructions only | No user MCP support; no pre-submit token reduction or `~/.sudd/` stats |
+| **Browser extension** | `claude.ai`, `chatgpt.com`, `gemini.google.com` in Chrome, Edge, Brave, Arc, Vivaldi, Opera, Firefox 142+ | `extension/` + local bridge `sudd_bridge.py` replace the text before it is sent; popup in EN/TH | 3 sites only; bridge must be running; Firefox unloads it on exit until Mozilla signs it; not tested live |
+| **Closed Consumer Apps/Web** | Meta AI App, Dola/Cici App, Gemini App | `APP_PROMPT.md` Custom Instructions only | No user MCP support; no pre-submit token reduction or `~/.sudd/` stats |
 
 ## Website Rules
 - Keep the auto-scrolling language-flag marquee on `web-suddskill/index.html` and `web-suddskill/th/index.html` (user-confirmed intentional design; suppressed via `.impeccable/config.json`).

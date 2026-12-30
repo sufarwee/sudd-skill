@@ -371,7 +371,7 @@ def _hello(m, text, cwd):
 
 - **0-token Git（仅 Claude Code hook 100%）：** `/sudd push`（或精确匹配 `git push`）和 `/sudd commit <msg>`（仅提交已 stage 的改动，不自动 add）。`agy` 与桌面应用不支持。
 - **桌面应用（Local MCP — 部分支持）：** 无发送前 hook，原文会先进入主模型；MCP 仅用于 UX/工具/统计。
-- **真正减少输入 token（免费版可用）：** 使用 **macOS Hotkey（`hotkey/`，`⌥⇧S`）**（通用任意应用/网页），或 **Chromium 扩展（`extension/`：Chrome、Brave、Edge、Arc、Vivaldi、Opera）**（开启 Developer mode 后 *Load unpacked* 加载 `extension/`）。仅支持：`claude.ai`、`chatgpt.com`、`gemini.google.com`。
+- **真正减少输入 token（免费版可用）：** 使用 **macOS Hotkey（`hotkey/`，`⌥⇧S`）**（通用任意应用/网页），或 **浏览器扩展（`extension/`：Chrome、Brave、Edge、Arc、Vivaldi、Opera、Firefox）**（开启 Developer mode 后 *Load unpacked* 加载 `extension/`）。仅支持：`claude.ai`、`chatgpt.com`、`gemini.google.com`。 Firefox 与下载：[指南 (EN)](https://sufarwee.github.io/sudd-skill/web-guide.html#extension).
 - **其他网页/聊天（Qwen、DeepSeek 等）：** 仅支持 `APP_PROMPT.md`（无本地脚本与 `~/.sudd/` 统计）。
 
 <p align="center">
