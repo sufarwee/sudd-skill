@@ -128,6 +128,7 @@ tabs.forEach((t, i) => {
 
 (async () => {
   settings = await chrome.storage.local.get(SUDD_DEFAULTS);
+  if (/Mac/.test(navigator.platform)) document.querySelectorAll("kbd").forEach((k) => (k.textContent = "⌥⇧S"));
   $("cmd").textContent = /Win/.test(navigator.platform)
     ? 'python "$HOME\\.claude\\skills\\sudd\\scripts\\sudd_bridge.py"'
     : "python3 ~/.claude/skills/sudd/scripts/sudd_bridge.py";

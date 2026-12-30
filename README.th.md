@@ -535,7 +535,7 @@ python3 ~/.claude/skills/sudd/scripts/distill.py -h                    # วิ�
 | เครื่องมือ | ใช้ที่ไหน | วิธีใช้ |
 |---|---|---|
 | **Menu-bar hotkey** ([`hotkey/`](hotkey/README.md)) | Claude, Gemini, ChatGPT, DeepSeek Harness, Antigravity (ทุกแอป desktop) | ก๊อปข้อความ → กด **⌥⇧S** → คลิปบอร์ดเป็นอังกฤษ → **⌘V** |
-| **Browser extension** ([`extension/`](extension/README.md)) | Chrome, Edge, Brave, Arc, Vivaldi, Opera และ Firefox บน `claude.ai`, `chatgpt.com`, `gemini.google.com` | เปิดไอคอน sudd แล้วกดปุ่ม หรือกด **Alt+Shift+S** เพื่อเปลี่ยนข้อความในช่องพิมพ์ก่อนส่ง [ดาวน์โหลดและวิธีใช้](https://sufarwee.github.io/sudd-skill/th/web-guide.html#extension) Firefox ต้องใช้ sudd รุ่นใหม่กว่า 1.19.0 |
+| **Browser extension** ([`extension/`](extension/README.md)) | Chrome, Edge, Brave, Arc, Vivaldi, Opera และ Firefox บน `claude.ai`, `chatgpt.com`, `gemini.google.com` | เปิดไอคอน sudd แล้วกดปุ่ม หรือกด **Alt+Shift+S** (Mac: **⌥⇧S**) เพื่อเปลี่ยนข้อความในช่องพิมพ์ก่อนส่ง [ดาวน์โหลดและวิธีใช้](https://sufarwee.github.io/sudd-skill/th/web-guide.html#extension) Firefox ต้องใช้ sudd รุ่นใหม่กว่า 1.19.0 |
 
 ทั้งสองเรียก `distill.py` เดียวกับ CLI บันทึกสถิติแยกเป็น `hotkey` / `extension` ใน `/sudd tools` และใช้ provider ราคาถูก/ฟรีที่คุณตั้งไว้ เริ่ม bridge ของ extension ด้วย `python3 ~/.claude/skills/sudd/scripts/sudd_bridge.py` สร้าง hotkey ด้วย `hotkey/build.sh` ทุกอย่างอยู่บนเครื่องคุณ
 

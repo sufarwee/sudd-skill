@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 250" width="960" height="250" font-family="Lexend, Sarabun, ui-sans-serif, sans-serif" role="img" aria-labelledby="t d">
   <title id="t">วิธีใช้งาน sudd Chromium Extension</title>
-  <desc id="d">ขั้นตอน 4 ข้อ: 1 รัน bridge ในเครื่อง, 2 พิมพ์ภาษาไทยบน claude.ai, chatgpt.com หรือ gemini.google.com, 3 กดไอคอน sudd หรือ Alt+Shift+S, 4 กดส่งภาษาอังกฤษเพื่อลด input token จริง</desc>
+  <desc id="d">ขั้นตอน 4 ข้อ: 1 รัน bridge ในเครื่อง, 2 พิมพ์ภาษาไทยบน claude.ai, chatgpt.com หรือ gemini.google.com, 3 กดไอคอน sudd หรือ Alt+Shift+S (Windows) หรือ Option+Shift+S (Mac), 4 กดส่งภาษาอังกฤษเพื่อลด input token จริง</desc>
   <defs>
     <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
       <path d="M 0 1 L 10 5 L 0 9 z" fill="#ffc61a"/>
@@ -37,8 +37,9 @@
   <rect x="516" y="50" width="76" height="24" rx="12" fill="#ffc61a"/>
   <text x="554" y="66" text-anchor="middle" fill="#0b0b0c" font-size="11.5" font-weight="700">ขั้นที่ 3</text>
   <text x="603" y="102" text-anchor="middle" fill="#ffc61a" font-size="15" font-weight="700">กลั่นก่อนส่ง</text>
-  <rect x="530" y="118" width="146" height="30" rx="8" fill="#0b0b0c" stroke="#ffc61a66"/>
-  <text x="603" y="137" text-anchor="middle" fill="#f3f2ec" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600">Alt + Shift + S</text>
+  <rect x="514" y="112" width="178" height="42" rx="8" fill="#0b0b0c" stroke="#ffc61a66"/>
+  <text x="603" y="129" text-anchor="middle" fill="#f3f2ec" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600">Win Alt+Shift+S</text>
+  <text x="603" y="146" text-anchor="middle" fill="#f3f2ec" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600">Mac Option+Shift+S</text>
   <text x="603" y="170" text-anchor="middle" fill="#f3f2ec" font-size="11.5">หรือคลิกไอคอน sudd</text>
   <text x="603" y="188" text-anchor="middle" fill="#a4a29a" font-size="10.8">+ ก๊อป clipboard สำรอง</text>
 

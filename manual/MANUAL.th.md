@@ -111,7 +111,7 @@ sudd ช่วยให้ AI ในเทอร์มินัลใช้โ�
 
 1. เปิดเทอร์มินัล รัน `python3 ~/.claude/skills/sudd/scripts/sudd_bridge.py` แล้วเปิดค้างไว้
 2. ติดตั้ง extension ครั้งแรก: เปิด `chrome://extensions` เปิด Developer mode กด Load unpacked แล้วเลือกโฟลเดอร์ `extension` (Firefox ดูที่ [คู่มือบนเว็บ](https://sufarwee.github.io/sudd-skill/th/web-guide.html#extension))
-3. พิมพ์ภาษาไทยในช่องแชต คลิกไอคอน sudd แล้วกด **ย่อเป็นอังกฤษ** หรือกด `Alt+Shift+S`
+3. พิมพ์ภาษาไทยในช่องแชต คลิกไอคอน sudd แล้วกด **ย่อเป็นอังกฤษ** หรือกด `Alt+Shift+S` (Windows, Linux) หรือ `Option+Shift+S` (Mac)
 4. ตรวจข้อความอังกฤษ แล้วกดส่ง
 
 | เว็บ | ข้อความไทยเป็นอังกฤษสั้นลง (วัดจาก CLI ของค่ายเดียวกัน) |

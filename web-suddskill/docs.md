@@ -499,7 +499,7 @@ Because desktop and web chat apps have no pre-submit hook, the only way to genui
 2. Open `chrome://extensions` (or `brave://extensions`, `edge://extensions`) in your browser.
 3. Turn on **Developer mode** (top-right toggle).
 4. Click **Load unpacked** and select the repo's `extension/` folder.
-5. Pin the `sudd` icon. Type your message, click the icon and press **Make it short English** (or press **Alt+Shift+S**).
+5. Pin the `sudd` icon. Type your message, click the icon and press **Make it short English** (or press **Alt+Shift+S** (Windows, Linux) or **Option+Shift+S** on a Mac).
 
 **macOS Menu-Bar Hotkey** — works in any desktop app or web page
 ```bash
