@@ -85,7 +85,15 @@ class DistillTests(unittest.TestCase):
         self.assertIn("OFF", self._run_cli(["--show", "off"]).stdout)
 
     def test_commands_list_shows_daily_commands_first(self):
-        out = self._run_cli(["--commands"]).stdout
+        menu = self._run_cli(["--commands"]).stdout
+        self.assertIn("/sudd trigger add", menu)
+        self.assertIn("in folder", menu)
+        self.assertIn("/sudd help all", menu)
+        self.assertLess(len(menu.splitlines()), 20)
+        self.assertIn("sudd menu", menu)
+        self.mod.record_stats("ช่วยแก้บั๊ก login ให้หน่อย", "Fix login bug.", "L1", "haiku")
+        self.assertIn("เมนู sudd", self._run_cli(["--commands"]).stdout)
+        out = self._run_cli(["--commands", "all"]).stdout
         self.assertLess(out.index("status"), out.index("provider"))
         self.assertIn("Frequently used", out)
         self.assertIn("trigger", out)

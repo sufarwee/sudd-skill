@@ -106,7 +106,14 @@ class InstallerTests(unittest.TestCase):
                     f.write("# User Rules\nStay safe.\n")
 
                 self.assertEqual(self._run(cmd, ["--yes", "--only=claude,opencode"]).returncode, 0)
+                added = [os.path.join(h, ".claude", *p) for p in (("agents", "suddsummon-haiku.md"), ("agents", "suddsummon-opus.md"), ("agents", "suddsummon-sonnet.md"), ("skills", "orchestvee", "SKILL.md"))]
+                own_agent = os.path.join(h, ".claude", "agents", "mine.md")
+                self.assertTrue(all(os.path.isfile(p) for p in added), msg=name)
+                with open(own_agent, "w", encoding="utf-8") as f:
+                    f.write("mine")
                 self.assertEqual(self._run(cmd, ["--uninstall", "--only=claude,opencode"]).returncode, 0)
+                self.assertFalse(any(os.path.exists(p) for p in added) or os.path.exists(os.path.dirname(added[-1])), msg=name)
+                self.assertTrue(os.path.isfile(own_agent), msg=name)
 
                 self.assertFalse(os.path.exists(os.path.join(h, ".claude", "skills", "sudd")))
                 self.assertFalse(os.path.exists(os.path.join(h, ".config", "opencode", "commands", "sudd.md")))

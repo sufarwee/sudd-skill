@@ -202,7 +202,16 @@ def bridge_autostart(skill_dirs, action):
         subprocess.run([sys.executable, s, "--autostart", action])
 
 
-def run_uninstall(targets, selected, central_dir, purge=False):
+def orchestvee_files(src_skill_dir, target):
+    """Claude Code only: the /orchestvee skill and its subagents, as (source, installed path) pairs."""
+    skills = os.path.dirname(target["skill_dirs"][0])
+    agents = os.path.join(src_skill_dir, "agents")
+    pairs = [(os.path.join(os.path.dirname(src_skill_dir), "orchestvee", "SKILL.md"), os.path.join(skills, "orchestvee", "SKILL.md"))]
+    return pairs + [(os.path.join(agents, f), os.path.join(os.path.dirname(skills), "agents", f))
+                    for f in sorted(os.listdir(agents)) if f.endswith(".md")]
+
+
+def run_uninstall(targets, selected, central_dir, src_skill_dir, purge=False):
     print("Uninstalling sudd-skill (sudd)...")
     in_use = set()
     for key, t in targets.items():
@@ -218,6 +227,10 @@ def run_uninstall(targets, selected, central_dir, purge=False):
         for d in t["skill_dirs"] + t.get("opencode_cmds", []) + t.get("stale_paths", []):
             if d not in in_use and remove_path(d):
                 removed_any = True
+        if key == "claude":
+            for _, dest in orchestvee_files(src_skill_dir, t):
+                if remove_path(os.path.dirname(dest) if os.path.basename(dest) == "SKILL.md" else dest):
+                    removed_any = True
         for rf in t.get("rule_files", []):
             if rf not in cleaned_rules:
                 cleaned_rules.add(rf)
@@ -434,7 +447,7 @@ def main():
         selected = list(targets.keys())
 
     if "--uninstall" in argv:
-        run_uninstall(targets, selected, central_dir, purge="--purge" in argv)
+        run_uninstall(targets, selected, central_dir, src_skill_dir, purge="--purge" in argv)
         return
 
     is_manual = "--manual" in argv
@@ -542,6 +555,10 @@ def main():
                 print(f"[CLEAN] Removed stale conflict path: {stale}")
         for d in t["skill_dirs"]:
             copy_dir(src_skill_dir, d)
+        if key == "claude":
+            for src, dest in orchestvee_files(src_skill_dir, t):
+                os.makedirs(os.path.dirname(dest), exist_ok=True)
+                shutil.copyfile(src, dest)
         for rf in t.get("rule_files", []):
             if rf not in updated_rules:
                 updated_rules.add(rf)
@@ -567,6 +584,7 @@ def main():
     active_mode = "manual (invoke via /sudd)" if final.get("trigger_mode") == "manual" else "auto (runs automatically)"
     print(f"[OK] Central config -> {central_cfg}")
     print(f"Done! Default level: {final.get('level', 'L1')} | Mode: {active_mode}.")
+    print("Next: open a new session and type /sudd to see the menu.")
 
 
 if __name__ == "__main__":

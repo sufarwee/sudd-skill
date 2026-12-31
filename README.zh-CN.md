@@ -254,7 +254,8 @@ claude -p "$(cat brief.txt) You are worker A." < /dev/null
 /sudd tools                # 按工具统计节省的 token (Claude Code, agy ...)
 /sudd stats today|yesterday  # 今天 / 昨天节省的 token
 /sudd stats 7|14|30         # 最近 N 天，每个 CLI 一行
-/sudd help                 # 全部命令列表
+/sudd                      # 简短菜单
+/sudd help all             # 全部命令列表
 /sudd reset 7|14|30       # 只保留最近 N 天 (→ ~/.sudd/backup/)
 /sudd reset all           # 全部清除 (→ ~/.sudd/backup/)
 /sudd statusline on|off   # 在 Claude Code, agy, Qwen CLI 中显示或隐藏状态栏

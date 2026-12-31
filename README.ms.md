@@ -254,7 +254,8 @@ Apabila mengemas kini daripada versi lama, jalankan `/sudd hook on` sekali lagi 
 /sudd tools                # Token dijimat mengikut alat (Claude Code, agy ...)
 /sudd stats today|yesterday  # Token dijimat hari ini / semalam
 /sudd stats 7|14|30         # N hari terakhir, satu baris setiap CLI
-/sudd help                 # Senarai semua arahan
+/sudd                      # Menu ringkas
+/sudd help all             # Senarai semua arahan
 /sudd reset 7|14|30       # Simpan N hari terakhir sahaja (→ ~/.sudd/backup/)
 /sudd reset all           # Kosongkan semua (→ ~/.sudd/backup/)
 /sudd statusline on|off   # Tunjuk atau sembunyi bar status dalam Claude Code, agy, Qwen CLI

@@ -151,6 +151,7 @@ svg.mark{display:inline-block;width:.95em;height:1.34em;vertical-align:-.28em;ma
 .extbar .btn.primary{background:var(--y);color:#000}
 .extbar .btn.secondary{background:#232328;border:1.5px solid var(--y);color:var(--ink)}
 .extbar .btn.secondary:hover{background:var(--y);color:#000}
+.orch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin:32px 0}.orch img{width:100%;height:auto;display:block}.orch~.table{margin-top:24px}#orchestvee .nt{display:block;color:var(--ink);font-size:15px;line-height:1.55}#orchestvee td b{font-size:16px}#orchestvee .nb{white-space:nowrap}#orchestvee p{color:var(--ink)}.orch-h{margin:40px 0 8px;font:700 22px/1.4 var(--disp)}@media(max-width:700px){.orch{grid-template-columns:minmax(0,1fr);gap:16px}.table .cmds td,#orchestvee .table td:last-child{white-space:normal}#orchestvee .plat:not(.cmds) td:last-child{min-width:150px}}
 /*nav-m*/table th,table td{line-height:1.7}@media(max-width:700px){nav.wrap{flex-wrap:wrap;align-items:center;row-gap:8px;column-gap:8px;--nav-y:18px}nav.wrap>div{display:contents}nav.wrap>b,nav.wrap>a:has(>b){margin-right:auto}nav.wrap>div a.lang,nav.wrap>div a.ghlink{order:1}nav.wrap>div a.ghlink{width:36px;height:36px;margin:0;padding:0;border-color:transparent}nav.wrap::after{content:"";order:1;flex-basis:100%;height:0}nav.wrap>div a:not(.lang):not(.ghlink){order:2;flex:1 1 auto;text-align:center;white-space:nowrap;font-size:14px;padding:11px 4px;border:0;border-radius:12px;text-decoration:none}nav.wrap>div a{-webkit-tap-highlight-color:transparent}nav.wrap>div a:active{background:var(--panel,#141416)}.tabs{overflow-x:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}.tabs button{flex:1 1 auto;padding:13px 6px;font-size:14.5px;white-space:nowrap}.table th,.table td{white-space:nowrap;padding-inline:14px}article table{font-size:14px}article th,article td{padding:9px 14px}article th,article td:first-child,article td code{white-space:nowrap}article pre{white-space:pre;overflow-wrap:normal;word-break:normal;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:14px 16px;font-size:13px}article pre code{font:500 13px/1.75 var(--mono);white-space:pre}.code pre{padding:48px 16px 14px}.code button{top:10px;right:10px}}@media(max-width:360px){nav.wrap>div a:not(.lang):not(.ghlink){font-size:12.5px;padding:11px 2px;border-radius:10px}nav.wrap{column-gap:4px}}
 /*th-m*/html[lang=th] h1,html[lang=th] h2,html[lang=th] h3,html[lang=th] h4{line-height:1.5}html[lang=th] aside a{line-height:1.9}aside a{line-height:1.8}article p,article li{text-wrap:pretty}article code.k{white-space:nowrap}html[lang=th] article{line-height:1.8}
 .shotscroll{overflow-x:auto;background:#000}.shotscroll img{display:block;width:100%;min-width:720px;height:auto}
@@ -253,6 +254,34 @@ Reply in Thai (your prompt language).</pre>
     <p class="note">อายุ cache 5 นาทีหรือ 1 ชั่วโมงกำหนดโดยเครื่องมือและแพ็กเกจของคุณ sudd ไม่ได้เปลี่ยนค่านี้ ถ้าหยุดนาน cache ก็หมดอายุตามปกติ</p>
   </div>
 </div><div class="wrap"><a href="../assets/sudd-claude-examples.svg"><img class="diagram" loading="lazy" src="../assets/sudd-claude-examples.svg" width="1100" height="753" alt="Claude Code with Anthropic and with an Alibaba Cloud endpoint"></a></div></section>
+
+<section id="orchestvee"><div class="wrap">
+  <h2>orchestvee: <span class="nb">Sonnet ทำ</span> <span class="nb">Opus ตรวจ</span></h2>
+  <p>คำสั่งเดียวสำหรับ Claude Code ใช้ได้ทั้งห้อง Sonnet และห้อง Opus โดยไม่สลับโมเดลของห้อง ส่วน <code>opusplan</code> จะสลับโมเดลของห้องทุกครั้งที่เข้าหรือออกจาก plan mode และ cache ต้องเริ่มใหม่</p>
+  <div class="orch"><img loading="lazy" src="../assets/orchestvee-sonnet.th.svg" width="400" height="520" alt="ห้อง Sonnet: Sonnet ลงมือทำ แล้ว suddsummon-opus ตรวจและแก้"><img loading="lazy" src="../assets/orchestvee-opus.th.svg" width="400" height="520" alt="ห้อง Opus: Opus เขียนโจทย์ suddsummon-sonnet ลงมือทำ แล้ว suddsummon-opus ตรวจและแก้"></div>
+  <div class="table"><table class="plat cmds">
+<thead><tr><th>พิมพ์</th><th>สิ่งที่เกิดขึ้น</th></tr></thead>
+<tbody>
+<tr><td><code>/orchestvee &lt;งาน&gt;</code></td><td>ทำทั้งงาน: Sonnet ทำ แล้ว Opus ตรวจและแก้</td></tr>
+<tr><td><code>@suddsummon-opus</code></td><td>เรียกแค่ Opus มาตรวจและแก้ ถ้าเติม “ไม่ต้องแก้” จะได้แค่รายงาน</td></tr>
+<tr><td><code>@suddsummon-sonnet</code></td><td>เรียกแค่ Sonnet มาทำ เช่น แก้หลายไฟล์จากห้อง Opus</td></tr>
+<tr><td><code>@suddsummon-haiku</code></td><td>เรียกแค่ Haiku มาทำงานง่ายๆ ซ้ำๆ เช่น จัดหรือเปลี่ยนชื่อไฟล์ ดึงข้อมูลลงตาราง</td></tr>
+</tbody></table></div>
+  <h3 class="orch-h">แต่ละแบบใช้ไปเท่าไร</h3>
+  <p>รวม 6 งานที่ทำทั้งสองแบบ B แพงกว่า 55% และใช้ token มากกว่า 29% ผลงานเท่ากัน ยกเว้นโปสเตอร์ การใช้เว็บด้วยภาพหน้าจอใช้ token มากกว่าอ่านข้อความ 76%</p>
+  <div class="table"><table class="plat">
+<thead><tr><th>งาน</th><th>A. ห้อง Sonnet</th><th>B. ห้อง Opus</th><th>ผลที่ตรวจ</th></tr></thead>
+<tbody>
+<tr><td><b>โปสเตอร์และวิดีโอ 6 วินาที</b></td><td><b>$0.40</b><span class="nt">516k&nbsp;token<br>4.1&nbsp;นาที</span></td><td><b>$0.66</b><span class="nt">569k&nbsp;token<br>3.8&nbsp;นาที</span></td><td><span class="nt">ผ่านโจทย์ทั้งคู่ เราชอบไอเดียของ B มากกว่า</span></td></tr>
+<tr><td><b>การปัดและลากแบบ iOS</b></td><td><b>$0.45</b><span class="nt">316k&nbsp;token<br>3.6&nbsp;นาที</span></td><td><b>$0.86</b><span class="nt">657k&nbsp;token<br>9.2&nbsp;นาที</span></td><td><span class="nt">ผ่านการตรวจการแตะ 16/16 ทั้งคู่</span></td></tr>
+<tr><td><b>เว็บแอป</b></td><td><b>$0.46</b><span class="nt">258k&nbsp;token<br>2.0&nbsp;นาที</span></td><td><b>$0.84</b><span class="nt">588k&nbsp;token<br>3.8&nbsp;นาที</span></td><td><span class="nt">ผ่านเทสต์ลับ 19/19 ทั้งคู่</span></td></tr>
+<tr><td><b>รายงานวิจัยพร้อมกราฟ</b></td><td><b>$0.76</b><span class="nt">1.3M&nbsp;token<br>3.6&nbsp;นาที</span></td><td><b>$0.93</b><span class="nt">1.4M&nbsp;token<br>3.7&nbsp;นาที</span></td><td><span class="nt">ตัวเลขตรงกับ World Bank ทั้งคู่</span></td></tr>
+<tr><td><b>จัดโฟลเดอร์ 80 ไฟล์</b></td><td><b>$0.21</b><span class="nt">202k&nbsp;token<br>0.6&nbsp;นาที</span></td><td><b>$0.34</b><span class="nt">220k&nbsp;token<br>1.0&nbsp;นาที</span></td><td><span class="nt">ทุกไฟล์อยู่ถูกที่ทั้งคู่</span></td></tr>
+<tr><td><b>ใช้เว็บโดยอ่านข้อความ</b></td><td><b>$0.27</b><span class="nt">351k&nbsp;token<br>0.8&nbsp;นาที</span></td><td><b>$0.33</b><span class="nt">334k&nbsp;token<br>0.9&nbsp;นาที</span></td><td><span class="nt">ได้รหัสถูกต้องทั้งคู่</span></td></tr>
+<tr><td><b>ใช้เว็บเดิม โดยดูภาพ</b></td><td><b>$0.33</b><span class="nt">619k&nbsp;token<br>0.9&nbsp;นาที</span></td><td>ไม่ได้ทดสอบ</td><td><span class="nt">ได้รหัสถูกต้อง ทดสอบเฉพาะ A</span></td></tr>
+</tbody></table></div>
+  <p class="note">ทดสอบแบบละ 1 รอบกับงานเล็ก วันที่ 31 ธันวาคม 2026 ด้วย Sonnet 5.6 และ Opus 5.6 คิดตามราคา API ใช้ตัวช่วยทดสอบที่มีบทบาทเดียวกัน ก่อนทำเป็นคำสั่งจริง จำนวน token รวม input, output และ cache ส่วนใหญ่เป็นการอ่าน cache ซึ่งถูกกว่ามาก งานวิจัยรวมโมเดลเล็กที่ใช้อ่านหน้าเว็บ ตัวเลขของคุณจะต่างจากนี้</p>
+</div></section>
 
 <section><div class="wrap"><h2>หนึ่ง prompt ตั้งแต่ต้นจนจบ</h2><p>เส้นบนคือเส้นทางหลัก ส่วนบล็อกสีอ่อนสองอันเป็นตัวเลือกเสริม</p>
 <a href="../assets/sudd-workflow.svg"><img class="diagram" src="../assets/sudd-workflow.svg" width="1100" height="718" alt="Workflow: prompt input, sudd levels L0 to L3, primary model, reply, with optional external lite model and output translation"></a>

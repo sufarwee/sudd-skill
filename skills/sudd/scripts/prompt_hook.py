@@ -144,6 +144,9 @@ if reset:
     except (OSError, subprocess.SubprocessError):
         pass  # fail open: the skill answers it
 
+if re.fullmatch(r"/sudd", prompt, re.I):  # what people type when they forgot the commands
+    prompt = "/sudd help"
+
 # read-only sudd screens need no model: run them here and show the output
 TABS = {"status": "--plain", "usage": "usage", "stat": "stats", "stats": "stats", "tools": "tools", "sources": "tools", "config": "config", "setting": "config", "settings": "config"}
 screen = re.match(r"^/sudd\s+(status|usage|stats?|tools|sources|config|settings?|help|commands?|log)\b\s*(.*)$", prompt, re.I | re.S)
@@ -158,6 +161,10 @@ if screen:
         cmd = ["--stats", period[0]]
     elif name in ("stats", "stat") and period:
         cmd = ["--status", "stats", period[0]]
+    elif name in ("help", "command", "commands") and rest and rest[0].lower() in ("trigger", "triggers"):
+        cmd = ["--trigger", "list"]
+    elif name in ("help", "command", "commands") and rest and rest[0].lower() == "all":
+        cmd = ["--commands", "all"]
     elif name == "status" and rest and rest[0] in TABS:
         cmd = ["--status", TABS[rest[0]]]  # /sudd status usage still works
     elif name in TABS:
@@ -190,7 +197,9 @@ def trigger_words():
 
 
 # word-trigger: the lite model does the file chore and the prompt is blocked, so the main model and its prompt cache are never touched
-if not WORKER and any(isinstance(w, str) and w and w.lower() in prompt.lower() for w in trigger_words()):
+# A brief for /orchestvee or its agents is real work, even when it says "in folder".
+ORCHESTVEE = re.search(r"^/(?:[\w-]+:)?orchestvee\b|@(?:agent-)?(?:[\w-]+:)?suddsummon-(?:opus|sonnet|haiku)\b", prompt, re.I)
+if not WORKER and not ORCHESTVEE and any(isinstance(w, str) and w and w.lower() in prompt.lower() for w in trigger_words()):
     try:
         t = subprocess.run([sys.executable, script, "--word-trigger"], input=prompt, capture_output=True, text=True,
                            timeout=110, cwd=hook_in.get("cwd") or None)
@@ -297,7 +306,7 @@ if lines:
     if str(cfg.get("show_distilled", False)).lower() in ("true", "on"):
         notes.append("Distilled (EN): " + " ".join(x for x in body.splitlines() if not x.startswith("Constraints:")))
     if bar and not status_bar_on():
-        notes.append(bar)
+        notes.append(bar + " · /sudd = menu")
     if notes:
         out["systemMessage"] = "\n".join(notes)
     emit(out)

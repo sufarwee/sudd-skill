@@ -455,6 +455,18 @@ codex exec "$(cat brief.txt) You are worker B." < /dev/null
 - ตั้งค่านี้เฉพาะจุดที่เปิด worker เพราะในเซสชันที่ตั้งไว้ `push เลย` และงาน `ในโฟลเดอร์` จะไม่ทำงานเช่นกัน
 - worker หลายตัวใช้ `~/.sudd/` ร่วมกันได้ การเขียนสถิติมีการล็อกไฟล์
 
+**orchestvee: Sonnet ทำ Opus ตรวจ (Claude Code)** ตัวติดตั้งจะเพิ่มคำสั่ง `/orchestvee <งาน>` หนึ่งคำสั่ง และ subagent สามตัว เซสชันของคุณไม่สลับโมเดล และใช้ cache เดิม
+
+| พิมพ์ | สิ่งที่เกิดขึ้น |
+|---|---|
+| `/orchestvee <งาน>` ในห้อง Sonnet | Sonnet ลงมือทำ แล้ว `suddsummon-opus` ตรวจและแก้ |
+| `/orchestvee <งาน>` ในห้อง Opus | Opus เขียนโจทย์ `suddsummon-sonnet` ลงมือทำ แล้ว `suddsummon-opus` ตรวจและแก้ |
+| `@suddsummon-opus` | เรียกแค่ Opus มาตรวจและแก้ ถ้าเติม "ไม่ต้องแก้" จะได้แค่รายงาน |
+| `@suddsummon-sonnet` | เรียกแค่ Sonnet มาทำ |
+| `@suddsummon-haiku` | เรียกแค่ Haiku มาทำงานง่ายๆ ซ้ำๆ เช่น จัดหรือเปลี่ยนชื่อไฟล์ ดึงข้อมูลลงตาราง |
+
+วิธีนี้ยังใช้ token อยู่ จากงานทดสอบเล็กๆ 6 งาน (แบบละ 1 รอบ) ห้อง Opus แพงกว่าห้อง Sonnet 55% ผลงานเท่ากัน ยกเว้นโปสเตอร์ ดูตารางเต็มที่ [orchestvee](https://sufarwee.github.io/sudd-skill/th/#orchestvee) งานแก้คำหรือสไตล์จุดเดียวไม่ต้องใช้
+
 **อัปเดตจากรุ่นเก่า?** รัน `/sudd hook on` อีกครั้งแล้วเปิดเซสชันใหม่ เพราะ hook ของ subagent เป็นรายการใหม่
 
 ## วิธีใช้
@@ -489,7 +501,8 @@ codex exec "$(cat brief.txt) You are worker B." < /dev/null
 /sudd tools                # token ที่ประหยัดแยกตามเครื่องมือ (Claude Code, agy ...)
 /sudd stats today|yesterday  # token ที่ประหยัดวันนี้ / เมื่อวาน
 /sudd stats 7|14|30         # ย้อนหลัง N วัน แยกราย CLI (Claude Code, Codex, Qwen CLI, agy)
-/sudd help                 # รายการคำสั่งทั้งหมด
+/sudd                      # เมนูสั้นๆ พร้อมตัวอย่าง trigger
+/sudd help all             # รายการคำสั่งทั้งหมด
 /sudd reset 7|14|30       # เก็บแค่ N วันล่าสุด (ข้อมูลเก่าย้ายไป ~/.sudd/backup/)
 /sudd reset all           # ล้างทั้งหมด (ข้อมูลเก่าย้ายไป ~/.sudd/backup/)
 /sudd statusline on|off   # แสดงหรือซ่อนแถบสถานะใน Claude Code, agy, Qwen CLI

@@ -308,7 +308,8 @@ claude -p "$(cat brief.txt) You are worker A." < /dev/null
 /sudd tools                # الرموز الموفَّرة حسب الأداة (Claude Code, agy ...)
 /sudd stats today|yesterday  # الرموز الموفَّرة اليوم / أمس
 /sudd stats 7|14|30         # آخر N يومًا، صف لكل CLI
-/sudd help                 # قائمة كل الأوامر
+/sudd                      # قائمة قصيرة بالأوامر
+/sudd help all             # قائمة كل الأوامر
 /sudd reset 7|14|30       # الاحتفاظ بآخر N يومًا فقط (→ ~/.sudd/backup/)
 /sudd reset all           # مسح الكل (→ ~/.sudd/backup/)
 /sudd statusline on|off   # إظهار شريط الحالة في Claude Code, agy, Qwen CLI أو إخفاؤه

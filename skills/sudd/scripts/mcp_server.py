@@ -246,7 +246,7 @@ def _handle_status(args):
     elif screen == "statusline":
         cmd_args = ["--statusline"]
     elif screen == "commands":
-        cmd_args = ["--commands"]
+        cmd_args = ["--commands", "all"]
     else:
         cmd_args = ["--log"]
 

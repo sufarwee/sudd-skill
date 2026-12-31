@@ -12,7 +12,7 @@ Author: Sufarwee Dunyamat (SufarweeDeDev)
 
 | User types | Run |
 |---|---|
-| `/sudd`, `help`, `command` | `D --commands` |
+| `/sudd`, `help`, `command` | `D --commands`; `help all` = `D --commands all` |
 | `status` | `D --status --plain` |
 | `stats [today\|yesterday\|7\|14\|30]` | `D --stats today` (or `yesterday`, `7`, `14`, `30`) |
 | `stats [week\|month\|all]`, `usage`, `tools`, `config` | `D --status stats week`, `D --status usage`, `D --status tools`, `D --status config` (always name the screen) |

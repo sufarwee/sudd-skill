@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 520" width="400" height="520" lang="en" font-family="Sarabun, Thonburi, 'Leelawadee UI', 'Noto Sans Thai', ui-sans-serif, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <!-- Sufarwee Dunyamat (SufarweeDeDev) — https://github.com/sufarwee -->
+  <style>.t{font-size:19px;font-weight:700;fill:#ffd45c}.b{font-size:17px;font-weight:700;fill:#f3f2ec}.s{font-size:15px;fill:#d5d3ca}</style>
+  <rect x=".75" y=".75" width="398.5" height="518.5" rx="16" fill="#0b0b0c" stroke="#2a2a2e" stroke-width="1.5"/>
+  <text x="24" y="42" class="t">A. Sonnet session</text>
+  <path d="M52 144V203m-5 -6l5 6l5 -6" fill="none" stroke="#ffc61a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(52,112)" stroke="#8f8d85" stroke-width="1.2" stroke-linejoin="round"><polygon points="0,-24 28,-10 0,4 -28,-10" fill="#27272a"/><polygon points="-28,-10 0,4 0,26 -28,12" fill="#18181b"/><polygon points="0,4 28,-10 28,12 0,26" fill="#09090b"/></g><text x="98" y="109" class="b">/orchestvee your task</text><text x="98" y="132" class="s">you type it once</text>
+  <path d="M52 267V327m-5 -6l5 6l5 -6" fill="none" stroke="#ffc61a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(52,235)" stroke="#ffd45c" stroke-width="1.2" stroke-linejoin="round"><polygon points="0,-24 28,-10 0,4 -28,-10" fill="#ffc61a"/><polygon points="-28,-10 0,4 0,26 -28,12" fill="#18181b"/><polygon points="0,4 28,-10 28,12 0,26" fill="#09090b"/></g><text x="98" y="232" class="b">Sonnet</text><text x="98" y="255" class="s">your session does the work</text>
+  <path d="M52 391V450m-5 -6l5 6l5 -6" fill="none" stroke="#ffc61a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(52,359)" stroke="#ffd45c" stroke-width="1.2" stroke-linejoin="round"><polygon points="0,-24 28,-10 0,4 -28,-10" fill="#ffc61a"/><polygon points="-28,-10 0,4 0,26 -28,12" fill="#18181b"/><polygon points="0,4 28,-10 28,12 0,26" fill="#09090b"/></g><text x="98" y="356" class="b">suddsummon-opus</text><text x="98" y="379" class="s">Opus checks and fixes</text>
+  <g transform="translate(52,482)" stroke="#8f8d85" stroke-width="1.2" stroke-linejoin="round"><polygon points="0,-24 28,-10 0,4 -28,-10" fill="#27272a"/><polygon points="-28,-10 0,4 0,26 -28,12" fill="#18181b"/><polygon points="0,4 28,-10 28,12 0,26" fill="#09090b"/></g><text x="98" y="479" class="b">Result</text><text x="98" y="502" class="s">session and cache unchanged</text>
+</svg>

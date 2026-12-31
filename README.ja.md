@@ -254,7 +254,8 @@ claude -p "$(cat brief.txt) You are worker A." < /dev/null
 /sudd tools                # ツール別の削減トークン (Claude Code, agy ...)
 /sudd stats today|yesterday  # 今日 / 昨日の削減トークン
 /sudd stats 7|14|30         # 直近 N 日間、CLI ごとに 1 行
-/sudd help                 # 全コマンド一覧
+/sudd                      # 短いメニュー
+/sudd help all             # 全コマンド一覧
 /sudd reset 7|14|30       # 直近 N 日分だけ残す (→ ~/.sudd/backup/)
 /sudd reset all           # すべて消去 (→ ~/.sudd/backup/)
 /sudd statusline on|off   # Claude Code, agy, Qwen CLI のステータスバーを表示/非表示

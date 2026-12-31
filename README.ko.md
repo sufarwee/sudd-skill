@@ -254,7 +254,8 @@ claude -p "$(cat brief.txt) You are worker A." < /dev/null
 /sudd tools                # 도구별 절감 토큰 (Claude Code, agy ...)
 /sudd stats today|yesterday  # 오늘 / 어제 절감 토큰
 /sudd stats 7|14|30         # 최근 N일, CLI별 한 줄
-/sudd help                 # 전체 명령 목록
+/sudd                      # 간단한 메뉴
+/sudd help all             # 전체 명령 목록
 /sudd reset 7|14|30       # 최근 N일만 남기기 (→ ~/.sudd/backup/)
 /sudd reset all           # 모두 삭제 (→ ~/.sudd/backup/)
 /sudd statusline on|off   # Claude Code, agy, Qwen CLI 상태 표시줄 표시/숨김

@@ -215,6 +215,16 @@ function bridgeAutostart(skillDirs, action) {
   for (const s of action === "on" ? scripts.slice(0, 1) : scripts) spawnSync(py, [s, "--autostart", action], { stdio: "inherit" });
 }
 
+// Claude Code only: the /orchestvee skill and its subagents, as [source, installed path] pairs.
+function orchestveeFiles(t) {
+  const skills = path.dirname(t.skillDirs[0]);
+  const agents = path.join(srcSkillDir, "agents");
+  return [
+    [path.join(path.dirname(srcSkillDir), "orchestvee", "SKILL.md"), path.join(skills, "orchestvee", "SKILL.md")],
+    ...fs.readdirSync(agents).filter((f) => f.endsWith(".md")).map((f) => [path.join(agents, f), path.join(path.dirname(skills), "agents", f)]),
+  ];
+}
+
 function runUninstall(allTargets, selected, purge) {
   console.log("Uninstalling sudd-skill (sudd)...");
   const inUse = new Set();
@@ -231,6 +241,11 @@ function runUninstall(allTargets, selected, purge) {
     let removedAny = false;
     for (const d of [...t.skillDirs, ...t.opencodeCmds, ...t.stalePaths]) {
       if (!inUse.has(d) && removePath(d)) removedAny = true;
+    }
+    if (key === "claude") {
+      for (const [, dest] of orchestveeFiles(t)) {
+        if (removePath(path.basename(dest) === "SKILL.md" ? path.dirname(dest) : dest)) removedAny = true;
+      }
     }
     for (const rf of t.ruleFiles) {
       if (!cleanedRules.has(rf)) {
@@ -573,6 +588,12 @@ async function askSetupIfFirstInstall(isFirstInstall) {
     for (const dir of t.skillDirs) {
       copyDir(srcSkillDir, dir);
     }
+    if (key === "claude") {
+      for (const [src, dest] of orchestveeFiles(t)) {
+        fs.mkdirSync(path.dirname(dest), { recursive: true });
+        fs.copyFileSync(src, dest);
+      }
+    }
     for (const rf of t.ruleFiles) {
       if (!updatedRules.has(rf)) {
         updatedRules.add(rf);
@@ -602,4 +623,5 @@ async function askSetupIfFirstInstall(isFirstInstall) {
   const activeMode = final.trigger_mode === "manual" ? "manual (invoke via /sudd)" : "auto (runs automatically)";
   console.log(`[OK] Central config -> ${centralConfigPath}`);
   console.log(`Done! Default level: ${final.level || "L1"} | Mode: ${activeMode}.`);
+  console.log("Next: open a new session and type /sudd to see the menu.");
 })();

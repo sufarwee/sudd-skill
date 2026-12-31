@@ -5,5 +5,6 @@
   "author": { "name": "Sufarwee Dunyamat (SufarweeDeDev)", "url": "https://github.com/sufarwee" },
   "homepage": "https://github.com/sufarwee/sudd-skill",
   "repository": "https://github.com/sufarwee/sudd-skill",
-  "license": "Apache-2.0"
+  "license": "Apache-2.0",
+  "agents": ["./skills/sudd/agents/suddsummon-haiku.md", "./skills/sudd/agents/suddsummon-opus.md", "./skills/sudd/agents/suddsummon-sonnet.md"]
 }

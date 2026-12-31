@@ -77,7 +77,14 @@ Last updated: 2026-12-30
 - [x] This Mac: stats before 2026-12-21 moved to `~/.sudd/backup/old-data-before-20261221/` (110 prompts, plus a full copy); 678 kept.
 - [x] Installed copies updated for Claude Code, Codex, Qwen CLI, agy and `~/.agents`. README EN/TH, docs EN/TH and the manual updated. 103/103 tests pass.
 
+## Completed (2026-12-31 — orchestvee)
+- [x] `/orchestvee <task>` for Claude Code (`skills/orchestvee/`), with subagents `suddsummon-sonnet` (works) and `suddsummon-opus` (checks and fixes). They replace `sudd-reviewer`, which was never released.
+- [x] Installers, plugin manifest, `/sudd` menu, README EN/TH, docs EN/TH, manual. Fixed: a brief with "in folder" was blocked by the word trigger.
+- [x] Site section `#orchestvee` (EN/TH) with diagrams and a table of measured cost, tokens and time (one run each).
+
 ## Pending / Next
+- [ ] orchestvee: add to the 12 translated READMEs, type the three `@suddsummon-...` names in a real screen, repeat the benchmark for a steadier number.
+- [ ] `web-suddskill/build.py` stops: many TH strings no longer match `index.html`. Edit `index.html` and `th/index.html` by hand until it is fixed.
 - [x] Committed the 2026-12-30 changes. Kept local, not committed: `web-suddskill/_preview-table.html`, `design/`, `start.sh`.
 - [ ] Release a version after 1.19.0: the new stats command is not in 1.19.0 as committed.
 - [ ] Codex: trust the sudd hook in `/hooks`, change `gpt-5.6-sol` (refused on 2026-12-25), then check that Codex rows appear in `/sudd tools`.

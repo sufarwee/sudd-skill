@@ -254,7 +254,8 @@ Saat memperbarui dari versi lama, jalankan `/sudd hook on` sekali lagi dan buka 
 /sudd tools                # Token yang dihemat per alat (Claude Code, agy ...)
 /sudd stats today|yesterday  # Token yang dihemat hari ini / kemarin
 /sudd stats 7|14|30         # N hari terakhir, satu baris per CLI
-/sudd help                 # Daftar semua perintah
+/sudd                      # Menu singkat
+/sudd help all             # Daftar semua perintah
 /sudd reset 7|14|30       # Simpan hanya N hari terakhir (→ ~/.sudd/backup/)
 /sudd reset all           # Hapus semua (→ ~/.sudd/backup/)
 /sudd statusline on|off   # Tampilkan atau sembunyikan bilah status di Claude Code, agy, Qwen CLI

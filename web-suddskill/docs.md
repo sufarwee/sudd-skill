@@ -188,7 +188,8 @@ raw: <prompt>                  # Bypass sudd for a single message
 /sudd tools                # Tokens saved per tool (Claude Code, agy ...)
 /sudd stats today|yesterday  # Tokens saved today / yesterday
 /sudd stats 7|14|30         # Last N days, one row per CLI (Claude Code, Codex, Qwen CLI, agy)
-/sudd help                 # List every command
+/sudd                      # Short menu, with trigger examples
+/sudd help all             # List every command
 /sudd update               # Update the skill
 ```
 
@@ -359,6 +360,18 @@ codex exec "$(cat brief.txt) You are worker B." < /dev/null
 - Any orchestrator works if it passes its environment on to the CLIs it starts. No specific product was tested.
 - Set the flag only where workers start. In a session with the flag, `push เลย` and `in folder` jobs do not run either.
 - Workers can share `~/.sudd/`: stats writes are locked.
+
+**orchestvee: Sonnet works, Opus checks (Claude Code).** The installer adds one command, `/orchestvee <task>`, and three subagents. Your session never switches model and keeps its cache.
+
+| You type | What happens |
+|---|---|
+| `/orchestvee <task>` in a Sonnet session | Sonnet does the work, then `suddsummon-opus` checks and fixes it |
+| `/orchestvee <task>` in an Opus session | Opus writes the brief, `suddsummon-sonnet` does the work, then `suddsummon-opus` checks and fixes it |
+| `@suddsummon-opus` | Only the check. Add "do not fix" to get a report |
+| `@suddsummon-sonnet` | Only the work |
+| `@suddsummon-haiku` | Only simple, repetitive work: sort or rename files, pull data into a table |
+
+It still uses tokens. In our six small test jobs (one run each) the Opus session cost 55% more than the Sonnet session, with equal results except the poster. Full table: [orchestvee](https://sufarwee.github.io/sudd-skill/#orchestvee). Skip it for wording or one small style edit.
 
 **Updating from an older version?** Run `/sudd hook on` once more and open a new session, because the subagent hook is a new entry.
 

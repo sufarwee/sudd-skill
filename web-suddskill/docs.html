@@ -370,7 +370,8 @@ raw: &lt;prompt&gt;                  # Bypass sudd for a single message
 /sudd tools                # Tokens saved per tool (Claude Code, agy ...)
 /sudd stats today|yesterday  # Tokens saved today / yesterday
 /sudd stats 7|14|30         # Last N days, one row per CLI (Claude Code, Codex, Qwen CLI, agy)
-/sudd help                 # List every command
+/sudd                      # Short menu, with trigger examples
+/sudd help all             # List every command
 /sudd update               # Update the skill
 </code></pre>
 <div class="markdown-heading"><h2 id="word-trigger-file-and-web-dev-chores-that-cost-no-tokens">Word-trigger: file and web-dev chores that cost no tokens</h2><a id="user-content-word-trigger-file-and-web-dev-chores-that-cost-no-tokens" class="anchor" aria-label="Permalink: Word-trigger: file and web-dev chores that cost no tokens" href="#word-trigger-file-and-web-dev-chores-that-cost-no-tokens"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
@@ -605,6 +606,10 @@ codex exec &quot;$(cat brief.txt) You are worker B.&quot; &lt; /dev/null</code><
 <li>Set the flag only where workers start. In a session with the flag, <code class="k">push เลย</code> and <code class="k">in folder</code> jobs do not run either.</li>
 <li>Workers can share <code class="k">~/.sudd/</code>: stats writes are locked.</li>
 </ul>
+<p><strong>orchestvee: Sonnet works, Opus checks (Claude Code).</strong> The installer adds one command, <code class="k">/orchestvee &lt;task&gt;</code>, and three subagents. Your session never switches model and keeps its cache.</p>
+<div class="table"><table><thead><tr><th>You type</th><th>What happens</th></tr></thead><tbody><tr><td><code class="k">/orchestvee &lt;task&gt;</code> in a Sonnet session</td><td>Sonnet does the work, then <code class="k">suddsummon-opus</code> checks and fixes it</td></tr><tr><td><code class="k">/orchestvee &lt;task&gt;</code> in an Opus session</td><td>Opus writes the brief, <code class="k">suddsummon-sonnet</code> does the work, then <code class="k">suddsummon-opus</code> checks and fixes it</td></tr><tr><td><code class="k">@suddsummon-opus</code></td><td>Only the check. Add "do not fix" to get a report</td></tr><tr><td><code class="k">@suddsummon-sonnet</code></td><td>Only the work</td></tr>
+<tr><td><code class="k">@suddsummon-haiku</code></td><td>Only simple, repetitive work: sort or rename files, pull data into a table</td></tr></tbody></table></div>
+<p>It still uses tokens. In our six small test jobs (one run each) the Opus session cost 55% more than the Sonnet session, with equal results except the poster. Full table: <a href="https://sufarwee.github.io/sudd-skill/#orchestvee">orchestvee</a>. Skip it for wording or one small style edit.</p>
 <p><strong>Updating from an older version?</strong> Run <code class="k">/sudd hook on</code> once more and open a new session, because the subagent hook is a new entry.</p>
 <div class="markdown-heading"><h2 id="proxy">Experimental: send the main model short English (local proxy)</h2></div>
 <p>A hook cannot replace your prompt, so a normal Thai prompt still reaches the main model as written. The proxy can: it sits between Claude Code and the API, turns your newest non-English message into short English with the small model, and forwards everything else untouched.</p>

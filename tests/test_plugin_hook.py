@@ -72,6 +72,10 @@ class OrchestratorTest(unittest.TestCase):
         for tag in ("agent-message from=\"a1\"", "task-notification", "teammate-message teammate_id=\"x\"", "cross-session-message from=\"y\""):
             self.assertIsNone(self.hook({"prompt": f"<{tag}>\nแก้แล้ว 3 ไฟล์ in folder src"}), tag)
 
+    def test_orchestvee_brief_is_never_run_as_a_chore(self):
+        for text in ("/orchestvee แก้บั๊ก login ในโฟลเดอร์ src", "@suddsummon-opus ตรวจ login ในโฟลเดอร์ src", "@agent-suddsummon-sonnet แก้ login ในโฟลเดอร์ src"):
+            self.assertNotIn("decision", self.hook({"prompt": text}) or {}, text)
+
     def test_worker_brief_is_never_run_as_a_chore(self):
         worker = {"SUDD_SWARM_WORKER": "1"}
         self.assertIsNone(self.hook({"prompt": "Fix the bug in folder src"}, worker))
@@ -244,12 +248,12 @@ class SuddScreenTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as home:
             env = dict(os.environ, HOME=home)
             env.pop("SUDD_SUBPROCESS", None)
-            for prompt in ("/sudd help", "/sudd command", "/sudd commands", "/sudd stats", "/sudd stats week", "/sudd stats month", "/sudd stats 7", "/sudd stats 14 days", "/sudd tools 30วัน", "/sudd status", "/sudd usage", "/sudd stat", "/sudd status usage", "/sudd tools", "/sudd config"):
+            for prompt in ("/sudd", "/sudd help all", "/sudd help trigger", "/sudd help", "/sudd command", "/sudd commands", "/sudd stats", "/sudd stats week", "/sudd stats month", "/sudd stats 7", "/sudd stats 14 days", "/sudd tools 30วัน", "/sudd status", "/sudd usage", "/sudd stat", "/sudd status usage", "/sudd tools", "/sudd config"):
                 r = subprocess.run([sys.executable, PROMPT_HOOK], input=json.dumps({"prompt": prompt}).encode(), env=env, capture_output=True)
                 self.assertEqual(json.loads(r.stdout)["decision"], "block", prompt)
             help_r = subprocess.run([sys.executable, PROMPT_HOOK], input=json.dumps({"prompt": "/sudd help"}).encode(), env=env, capture_output=True)
             cmd_r = subprocess.run([sys.executable, PROMPT_HOOK], input=json.dumps({"prompt": "/sudd command"}).encode(), env=env, capture_output=True)
-            self.assertIn("Frequently used", json.loads(help_r.stdout)["reason"])
+            self.assertIn("sudd menu", json.loads(help_r.stdout)["reason"])
             self.assertEqual(json.loads(help_r.stdout)["reason"], json.loads(cmd_r.stdout)["reason"])
             for prompt, shown in (("/sudd reset", "/sudd reset all"), ("/sudd reset 14", "Nothing older than 14 days"), ("/sudd reset 7วัน", "Nothing older than 7 days")):
                 r = subprocess.run([sys.executable, PROMPT_HOOK], input=json.dumps({"prompt": prompt}).encode(), env=env, capture_output=True)

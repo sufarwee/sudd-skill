@@ -254,7 +254,8 @@ claude -p "$(cat brief.txt) You are worker A." < /dev/null
 /sudd tools                # Сэкономленные токены по инструментам (Claude Code, agy ...)
 /sudd stats today|yesterday  # Сэкономленные токены сегодня / вчера
 /sudd stats 7|14|30         # Последние N дней, по строке на каждый CLI
-/sudd help                 # Список всех команд
+/sudd                      # Краткое меню
+/sudd help all             # Список всех команд
 /sudd reset 7|14|30       # Оставить только последние N дней (→ ~/.sudd/backup/)
 /sudd reset all           # Очистить всё (→ ~/.sudd/backup/)
 /sudd statusline on|off   # Показать или скрыть строку состояния в Claude Code, agy, Qwen CLI

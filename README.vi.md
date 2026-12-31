@@ -254,7 +254,8 @@ Khi cập nhật từ phiên bản cũ, chạy lại `/sudd hook on` và mở ph
 /sudd tools                # Token tiết kiệm theo công cụ (Claude Code, agy ...)
 /sudd stats today|yesterday  # Token tiết kiệm hôm nay / hôm qua
 /sudd stats 7|14|30         # N ngày gần nhất, mỗi CLI một dòng
-/sudd help                 # Danh sách tất cả lệnh
+/sudd                      # Menu ngắn
+/sudd help all             # Danh sách tất cả lệnh
 /sudd reset 7|14|30       # Chỉ giữ N ngày gần nhất (→ ~/.sudd/backup/)
 /sudd reset all           # Xóa tất cả (→ ~/.sudd/backup/)
 /sudd statusline on|off   # Hiện hoặc ẩn thanh trạng thái trong Claude Code, agy, Qwen CLI

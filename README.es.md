@@ -254,7 +254,8 @@ Al actualizar desde una versión anterior, ejecuta `/sudd hook on` otra vez y ab
 /sudd tools                # Tokens ahorrados por herramienta (Claude Code, agy ...)
 /sudd stats today|yesterday  # Tokens ahorrados hoy / ayer
 /sudd stats 7|14|30         # Últimos N días, una fila por CLI
-/sudd help                 # Lista de todos los comandos
+/sudd                      # Menú corto
+/sudd help all             # Lista de todos los comandos
 /sudd reset 7|14|30       # Conservar solo los últimos N días (→ ~/.sudd/backup/)
 /sudd reset all           # Borrar todo (→ ~/.sudd/backup/)
 /sudd statusline on|off   # Mostrar u ocultar la barra de estado en Claude Code, agy, Qwen CLI

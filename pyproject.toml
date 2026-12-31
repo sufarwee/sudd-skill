@@ -32,6 +32,14 @@ where = ["src"]
     "skills/sudd/config.json",
     "skills/sudd/targets.json",
 ]
+"share/sudd-skill/skills/sudd/agents" = [
+    "skills/sudd/agents/suddsummon-haiku.md",
+    "skills/sudd/agents/suddsummon-opus.md",
+    "skills/sudd/agents/suddsummon-sonnet.md",
+]
+"share/sudd-skill/skills/orchestvee" = [
+    "skills/orchestvee/SKILL.md",
+]
 "share/sudd-skill/skills/sudd/scripts" = [
     "skills/sudd/scripts/distill.py",
     "skills/sudd/scripts/sudd_bridge.py",

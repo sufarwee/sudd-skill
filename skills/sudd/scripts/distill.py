@@ -842,12 +842,62 @@ Maintenance
   reset 7 | 14 | 30             Keep only the last N days, move older data to ~/.sudd/backup/
   reset all                     Clear all stats (moved to ~/.sudd/backup/)
   update                        Update skills, keep config and stats
-  help  (alias: command)        This list
+  help                          Short menu (same as plain /sudd)  ·  help all: this list
 """
 
+MENU = {
+    "en": """⚡ sudd menu: type any of these
 
-def show_commands():
-    print(COMMANDS.rstrip())
+See
+  /sudd stats               How much shorter your prompts got
+  /sudd status              Your current settings
+Adjust
+  /sudd set L0-L3           How short your prompt becomes (L3 = shortest)
+  /sudd output level L0-L3  How short the answers are
+  raw: <prompt>             Skip sudd for one message
+File and git jobs with no tokens (put a trigger word in the sentence; needs /sudd hook on)
+  find file login in folder
+  git status in folder
+  /sudd trigger add "word"  Add your own trigger word
+  Your trigger words: {words}
+Sonnet works, Opus checks and fixes (Claude Code, uses tokens)
+  /orchestvee <task>        The whole job, in a Sonnet or an Opus session
+  @suddsummon-opus (or -sonnet, -haiku)  Call only one of them
+
+More: /sudd trigger = every no-token job · /sudd help all = every command""",
+    "th": """⚡ เมนู sudd: พิมพ์ตามนี้ได้เลย
+
+ดู
+  /sudd stats               ข้อความสั้นลงไปเท่าไร
+  /sudd status              ตอนนี้ตั้งค่าอะไรไว้
+ปรับ
+  /sudd set L0-L3           ย่อข้อความมากแค่ไหน (L3 สั้นสุด)
+  /sudd output level L0-L3  คำตอบสั้นแค่ไหน
+  raw: <ข้อความ>             ข้าม sudd ครั้งนี้
+งานไฟล์และ git แบบไม่ใช้ token (ใส่คำ trigger ในประโยค ต้องเปิด /sudd hook on)
+  หาไฟล์ login ในโฟลเดอร์
+  git status ในโฟลเดอร์
+  push เลย                  commit ไฟล์ที่ stage ไว้แล้ว push ทันที (พิมพ์แค่นี้)
+  /sudd trigger add "คำ"     ตั้งคำ trigger ของคุณเอง
+  คำที่ใช้ได้ตอนนี้: {words}
+Sonnet ทำ แล้ว Opus ตรวจและแก้ (Claude Code ใช้ token)
+  /orchestvee <งาน>          ทำทั้งงาน ใช้ได้ทั้งห้อง Sonnet และ Opus
+  @suddsummon-opus (หรือ -sonnet, -haiku)  เรียกแค่ตัวเดียว
+
+ดูเพิ่ม: /sudd trigger = งานที่ไม่ใช้ token ทั้งหมด · /sudd help all = คำสั่งทั้งหมด""",
+}
+
+
+def show_commands(full=False):
+    if full:
+        print(COMMANDS.rstrip())
+        return
+    cfg = load_config()
+    words = cfg.get("word_triggers")
+    words = DEFAULT_WORD_TRIGGERS if not isinstance(words, list) else words
+    recent = "".join(str(e.get("preview", "")) for e in load_history_entries()[-20:])
+    lang = "th" if cfg.get("output_lang") == "th" or re.search("[\u0e01-\u0e5b]", recent) else "en"
+    print(MENU[lang].replace("{words}", ", ".join(str(w) for w in words if not str(w).endswith("เลย")) or "-"))
 
 
 def _kv(rows):
@@ -1150,6 +1200,7 @@ def show_log(limit=10):
 
 def show_statusline():
     tag = "sudd" if os.environ.get("NO_COLOR") else "\033[1;93msudd\033[0m"
+    tag += " · /sudd = menu |"  # near the front: a narrow terminal cuts the end
     s = load_stats()
     if s.get("count", 0) == 0 and s.get("output_count", 0) > 0:
         print(f"{tag} output saved ~{s.get('output_saved_tokens', 0)} tokens | {s.get('output_count', 0)} total")
@@ -1426,7 +1477,7 @@ def show_help():
         "  distill.py -v | --version                  Show sudd version\n"
         "  distill.py -s | --stats [daily|weekly|monthly|7|14|30] [--json]\n"
         "                                             Show cumulative + daily/weekly/monthly savings\n"
-        "  distill.py --commands                      List every /sudd command, most-used first\n"
+        "  distill.py --commands [all]                Short menu (Thai or English); all: every /sudd command\n"
         "  distill.py --status                        Status screen. In a real terminal: interactive tabs (Tab/Shift+Tab, arrows, q); piped: summary. --status config|usage|stats|--plain\n"
         "  distill.py -log | --log                    Show recent distill history\n"
         "  distill.py --hook [on|off]                 Auto-distill non-English prompts and count stats on every prompt (Claude Code, Codex, Qwen CLI hook)\n"
@@ -2741,7 +2792,7 @@ def main():
         show_stats(scope=scope, as_json=as_json)
         return
     if args and args[0] == "--commands":
-        show_commands()
+        show_commands(full=args[1:2] == ["all"])
         return
     if args and args[0] == "--status":
         show_status(args[1] if len(args) > 1 else "all", period=args[2] if len(args) > 2 else "all")
