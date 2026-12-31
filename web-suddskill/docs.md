@@ -127,7 +127,7 @@ Remove-Item -Recurse -Force "$HOME\.sudd","$HOME\.claude\skills\sudd","$HOME\.ge
 | Shorter replies | `/sudd output level L0`-`L3` | Every CLI with the hook | Reply length in one small test: agy −47%, Qwen −54%, Claude Code no real change; Codex not measured with the hook active |
 | Short English version of your prompt | Automatic with the hook on | Claude Code, agy, Qwen CLI, Codex (after trust) | A clearer brief. The original is still sent, so input grows by about 0.6%; it is not an input saving |
 | Subagents and orchestrators | Automatic, plus `--swarm` and `SUDD_SWARM_WORKER=1` | See "Subagents and orchestrators" | Subagents do not run sudd again, reports come back untouched |
-| Pre-send tools | Browser extension, macOS hotkey `⌥⇧S` | `claude.ai`, `chatgpt.com`, `gemini.google.com`; the hotkey in any Mac app | The original never reaches the main model: prompt text 28-62% shorter on Claude, GPT and Gemini, before the reply-language line |
+| Pre-send tools | Browser extension, macOS hotkey `⌥⇧S` | `claude.ai`, `chatgpt.com`, `gemini.google.com`, `meta.ai`, `chat.qwen.ai`, `chat.deepseek.com`, `kimi.com`, `manus.im`; the hotkey in any Mac app | The original never reaches the main model: prompt text 28-62% shorter on Claude, GPT and Gemini, before the reply-language line |
 | Answer in English, translate back | `/sudd output on` | Any CLI with the skill | Off by default; the small model does the translation |
 | Stats and status bar | `/sudd stats`, `/sudd tools`, `/sudd statusline on` | Stats everywhere; status bar in Claude Code, agy, Qwen CLI | No main-model tokens when the hook answers |
 | Developer helpers | `distill.py --commit`, `--review`, `--compress <file>` | Any terminal | Run on the small model |
@@ -477,7 +477,7 @@ Set with `/sudd provider <name>`. API keys are read from environment variables. 
 |---|---|---|---|
 | **Coding CLIs & Agent Apps** | Claude Code, Antigravity (`agy`), OpenCode, Codex CLI/App, JCode, Qwen CLI, DeepSeek Harness (Mac/Win), GLM, Kimi CLI, Trae | Run `npx sudd-skill` once | Re-run `npx sudd-skill` (or `npx sudd-skill --only=<key>`) |
 | **Desktop Apps (Local MCP — partial)** | Claude Desktop (Mac/Win), Antigravity (`agy`), Cursor, Windsurf, DeepSeek Harness (Mac/Win), Freebuff | Auto-registered by `npx sudd-skill` when the app folder exists (`stdio`, no URL needed). **Note:** MCP has no pre-submit hook — UX/tools/stats only, does not cut input tokens by itself (use `hotkey/` ⌥⇧S before pasting). | Run `npx sudd-skill --install-mcp` (adds `sudd` safely with a `.bak-sudd` backup; does not touch other MCP servers) |
-| **Web (selected sites via extension) / Chat Apps** | Extension: `claude.ai`, `chatgpt.com`, `gemini.google.com` only. Others (Qwen, Kimi, mobile apps): prompt-only via [`APP_PROMPT.md`](https://github.com/sufarwee/sudd-skill/blob/main/APP_PROMPT.md) | Load unpacked `extension/` with `python3 ~/.claude/skills/sudd/scripts/sudd_bridge.py` for pre-send interception on the 3 supported sites; other apps use `APP_PROMPT.md` (no local script, no `~/.sudd/` stats). | [Extension guide](web-guide.html#extension) for Chrome, Edge and Firefox, or paste `APP_PROMPT.md` in app settings |
+| **Web (selected sites via extension) / Chat Apps** | Extension: `claude.ai`, `chatgpt.com`, `gemini.google.com`, `meta.ai`, `chat.qwen.ai`, `chat.deepseek.com`, `kimi.com`, `manus.im` only. Others (mobile apps, other sites): prompt-only via [`APP_PROMPT.md`](https://github.com/sufarwee/sudd-skill/blob/main/APP_PROMPT.md) | Load unpacked `extension/` with `python3 ~/.claude/skills/sudd/scripts/sudd_bridge.py --autostart on` for pre-send interception on the supported sites; other apps use `APP_PROMPT.md` (no local script, no `~/.sudd/` stats). | [Extension guide](web-guide.html#extension) for Chrome, Edge and Firefox, or paste `APP_PROMPT.md` in app settings |
 
 **Config paths (macOS / Windows):**
 - **Claude Desktop:** `~/Library/Application Support/Claude/claude_desktop_config.json` (macOS) · `%APPDATA%\Claude\claude_desktop_config.json` (Windows)
@@ -491,10 +491,10 @@ To remove Local MCP entries cleanly: `npx sudd-skill --uninstall-mcp`. To print 
 
 Because desktop and web chat apps have no pre-submit hook, the only way to genuinely cut **input** tokens (including free plans) is to distill *before* sending:
 
-**Browser extension (Chrome, Edge, Brave, Arc, Vivaldi, Opera, Firefox)** — supported sites: `claude.ai`, `chatgpt.com`, `gemini.google.com`. Downloads and steps for each browser: [Extension guide](web-guide.html#extension)
-1. Start the local bridge (keep it running):
+**Browser extension (Chrome, Edge, Brave, Arc, Vivaldi, Opera, Firefox)** — supported sites: `claude.ai`, `chatgpt.com`, `gemini.google.com`, `meta.ai`, `chat.qwen.ai`, `chat.deepseek.com`, `kimi.com`, `manus.im`. Downloads and steps for each browser: [Extension guide](web-guide.html#extension)
+1. Turn on the local bridge once; it then starts at every login:
    ```bash
-   python3 ~/.claude/skills/sudd/scripts/sudd_bridge.py
+   python3 ~/.claude/skills/sudd/scripts/sudd_bridge.py --autostart on
    ```
 2. Open `chrome://extensions` (or `brave://extensions`, `edge://extensions`) in your browser.
 3. Turn on **Developer mode** (top-right toggle).

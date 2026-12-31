@@ -16,6 +16,7 @@
     <button data-lang="en" lang="en" aria-label="English">EN</button><button data-lang="th" lang="th" aria-label="ภาษาไทย">TH</button>
   </div>
 </header>
+<p class="slogan"><b data-t="slogan"></b><span data-t="anyLang"></span></p>
 
 <nav role="tablist">
   <button role="tab" id="tab-home" aria-controls="home" data-t="tabHome"></button>
@@ -25,15 +26,21 @@
 
 <main>
   <section id="home" role="tabpanel" aria-labelledby="tab-home">
+    <p id="noKeys" hidden><span data-t="noKeys"></span> <button class="link" data-keys data-t="setKeys"></button></p>
     <div id="offline" hidden>
       <h2 data-t="offTitle"></h2>
       <p data-t="offText"></p>
-      <code id="cmd"></code>
+      <code id="cmd" tabindex="0"></code>
       <div class="row">
         <button id="copyCmd" class="solid" data-t="copy"></button>
         <button id="again" data-t="again"></button>
       </div>
       <p><a data-guide data-t="offHelp" target="_blank" rel="noopener"></a></p>
+    </div>
+    <div id="welcome" hidden>
+      <h2 data-t="howTitle"></h2>
+      <ol><li id="how1"></li><li data-t="how2"></li><li id="how3"></li><li data-t="how4"></li></ol>
+      <p data-t="howNote"></p>
     </div>
     <div id="online">
       <button id="make" class="make"><span data-t="make"></span><kbd>Alt+Shift+S</kbd></button>
@@ -64,14 +71,14 @@
     <h2 data-t="sites"></h2>
     <div id="sites"></div>
     <label class="switch line"><span data-t="copyToo"></span><input type="checkbox" role="switch" id="copy"></label>
-    <div class="line"><span data-t="shortcut"></span><span><kbd>Alt+Shift+S</kbd> <button id="shortcut" class="link" data-t="change"></button></span></div>
+    <div class="line"><span data-t="shortcut"></span><span><kbd>Alt+Shift+S</kbd> <button class="link" data-keys data-t="change"></button></span></div>
   </section>
 </main>
 
 <footer>
   <button id="coffee"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 11h1a3 3 0 0 1 0 6h-1.5M8 3v3M13 3v3"/></svg><span data-t="coffee"></span></button>
   <a data-guide data-t="guide" target="_blank" rel="noopener"></a>
-  <p><span data-t="by"></span> <a href="https://github.com/sufarwee" target="_blank" rel="noopener">Sufarwee Dunyamat (SufarweeDeDev)</a></p>
+  <p><span data-t="by"></span> <a href="https://github.com/sufarwee" target="_blank" rel="noopener">SufarweeDeDev</a></p>
 </footer>
 
 <dialog id="pay" aria-labelledby="payTitle">

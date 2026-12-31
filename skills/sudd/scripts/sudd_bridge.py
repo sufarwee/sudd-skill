@@ -8,12 +8,20 @@ with SUDD_SOURCE=extension (so saves appear under "extension" in `/sudd tools`),
 returns the clean English spec.
 
 Run:  python3 sudd_bridge.py [--port 8765]     # port also via SUDD_BRIDGE_PORT
+Auto: python3 sudd_bridge.py --autostart on|off   # start it now and at every login, or stop that
+      (installers also use: refresh = restart it if it is on, off-mine = off if it runs this copy)
 Test: python3 sudd_bridge.py --test "<prompt>"  # print the JSON reply without a server
 """
+import errno
 import json
 import os
+import plistlib
+import re
+import shutil
 import subprocess
 import sys
+import time
+import urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -31,7 +39,7 @@ def distill(text, level=None):
     env["NO_COLOR"] = "1"
     env["SUDD_PRESEND"] = "1"
     env.setdefault("PYTHONIOENCODING", "utf-8")
-    args = [sys.executable, DISTILL_PY]
+    args = [sys.executable, DISTILL_PY, "--force"]  # the user pressed a button: never skip, also for unaccented Indonesian, Malay...
     if level:
         args += ["--level", level]
     proc = subprocess.run(
@@ -52,6 +60,99 @@ def stats():
     if proc.returncode != 0:
         raise RuntimeError((proc.stderr or "stats failed").strip())
     return json.loads(proc.stdout)
+
+
+LABEL = "io.github.sufarwee.sudd-bridge"
+
+
+def autostart_file():
+    home = os.path.expanduser("~")
+    if sys.platform == "darwin":
+        return os.path.join(home, "Library", "LaunchAgents", LABEL + ".plist")
+    if os.name == "nt":
+        appdata = os.environ.get("APPDATA") or os.path.join(home, "AppData", "Roaming")
+        return os.path.join(appdata, "Microsoft", "Windows", "Start Menu", "Programs", "Startup", "sudd-bridge.vbs")
+    return os.path.join(home, ".config", "autostart", "sudd-bridge.desktop")
+
+
+def autostart_content(python, script, path):
+    """The login entry for this system, as bytes. PATH is kept because the bridge calls claude, agy... by name."""
+    if sys.platform == "darwin":
+        return plistlib.dumps({
+            "Label": LABEL, "ProgramArguments": [python, script], "RunAtLoad": True,
+            "KeepAlive": {"SuccessfulExit": False}, "EnvironmentVariables": {"PATH": path},
+        })
+    if os.name == "nt":  # 0 = no window; Windows gives the user's PATH by itself
+        return f'CreateObject("WScript.Shell").Run """{python}"" ""{script}""", 0\r\n'.encode("utf-16")
+    q = lambda s: '"' + re.sub(r'(["`$\\\\])', r"\\\1", s).replace("%", "%%") + '"'  # noqa: E731 — desktop-entry quoting
+    return f"[Desktop Entry]\nType=Application\nName=sudd bridge\nExec=env {q('PATH=' + path)} {q(python)} {q(script)}\n".encode()
+
+
+def _healthy():
+    try:
+        with urllib.request.urlopen(f"http://127.0.0.1:{DEFAULT_PORT}/health", timeout=1) as r:
+            return json.load(r).get("ok") is True
+    except (OSError, ValueError):
+        return False
+
+
+def _stop(target):
+    if sys.platform == "darwin":
+        subprocess.run(["launchctl", "bootout", f"gui/{os.getuid()}/{LABEL}"], capture_output=True)
+    elif _healthy():
+        print("The running sudd bridge stops when you log out.")
+
+
+def _start(target):
+    if sys.platform == "darwin":
+        for _ in range(10):  # right after a stop, launchd refuses for a moment
+            if subprocess.run(["launchctl", "bootstrap", f"gui/{os.getuid()}", target], capture_output=True).returncode == 0:
+                break
+            time.sleep(0.5)
+    elif os.name == "nt":
+        subprocess.Popen(["wscript", target])
+    else:
+        subprocess.Popen([sys.executable, os.path.abspath(__file__)], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+                         stderr=subprocess.DEVNULL, start_new_session=True)
+
+
+def autostart(action):
+    target, script = autostart_file(), os.path.abspath(__file__)
+    exists = os.path.isfile(target)
+    if action in ("refresh", "off-mine"):
+        if not exists:
+            return 0
+        with open(target, "rb") as f:
+            data = f.read()
+        mine = script in data.decode("utf-16" if os.name == "nt" else "utf-8", "replace")
+        if not mine:
+            return 0
+        action = "on" if action == "refresh" else "off"
+    if action == "off":
+        _stop(target)
+        if exists:
+            os.remove(target)
+        print("sudd no longer starts at login." if exists else "sudd was not set to start at login.")
+        return 0
+    if action != "on":
+        print("Usage: sudd_bridge.py --autostart on|off", file=sys.stderr)
+        return 2
+    if sys.prefix != sys.base_prefix:  # a venv (uvx) may be deleted later: use the Python behind it
+        python = getattr(sys, "_base_executable", sys.executable)
+    else:
+        python = shutil.which("python3" if os.name != "nt" else "python") or sys.executable
+    os.makedirs(os.path.dirname(target), exist_ok=True)
+    _stop(target)
+    with open(target, "wb") as f:
+        f.write(autostart_content(python, script, os.environ.get("PATH", os.defpath)))
+    _start(target)
+    for _ in range(20):
+        if _healthy():
+            print("Done. sudd is running, and starts by itself every time you log in. To stop that: --autostart off")
+            return 0
+        time.sleep(0.25)
+    print(f"sudd is set to start at login, but it does not answer on port {DEFAULT_PORT} yet.", file=sys.stderr)
+    return 1
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -121,6 +222,9 @@ class Handler(BaseHTTPRequestHandler):
 
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
+    if "--autostart" in argv:
+        i = argv.index("--autostart")
+        return autostart(argv[i + 1] if i + 1 < len(argv) else "")
     if "--test" in argv:
         i = argv.index("--test")
         text = argv[i + 1] if i + 1 < len(argv) else sys.stdin.read()
@@ -137,7 +241,13 @@ def main(argv=None):
         port = int(argv[argv.index("--port") + 1])
     port = int(os.environ.get("SUDD_BRIDGE_PORT", port))
 
-    server = ThreadingHTTPServer(("127.0.0.1", port), Handler)
+    try:
+        server = ThreadingHTTPServer(("127.0.0.1", port), Handler)
+    except OSError as exc:
+        if exc.errno == errno.EADDRINUSE and _healthy():
+            print("sudd is already running.")
+            return 0
+        raise
     print(f"sudd bridge listening on http://127.0.0.1:{port} (extension: {port})")
     try:
         server.serve_forever()

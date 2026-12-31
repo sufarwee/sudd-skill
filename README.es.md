@@ -371,7 +371,7 @@ def _hello(m, text, cwd):
 
 - **Git 0-token (solo hook de Claude Code 100%):** `/sudd push` (o `git push` exacto) y `/sudd commit <msg>` (solo cambios en stage, sin auto-add). No disponible en `agy` ni en apps de escritorio.
 - **Apps de escritorio (Local MCP — parcial):** Sin hook previo al envío; el texto original llega primero al modelo principal. MCP es solo para UX/herramientas/estadísticas.
-- **Ahorro real de tokens de entrada (planes gratis):** **Hotkey de macOS (`hotkey/`, `⌥⇧S`)** para cualquier app/web, o **extensión del navegador (`extension/`: Chrome, Brave, Edge, Arc, Vivaldi, Opera, Firefox)** — activar Developer mode y *Load unpacked* en `extension/` — solo en: `claude.ai`, `chatgpt.com`, `gemini.google.com`. Firefox y descargas: [guía (EN)](https://sufarwee.github.io/sudd-skill/web-guide.html#extension).
+- **Ahorro real de tokens de entrada (planes gratis):** **Hotkey de macOS (`hotkey/`, `⌥⇧S`)** para cualquier app/web, o **extensión del navegador (`extension/`: Chrome, Brave, Edge, Arc, Vivaldi, Opera, Firefox)** — activar Developer mode y *Load unpacked* en `extension/` — solo en: `claude.ai`, `chatgpt.com`, `gemini.google.com`, `meta.ai`, `chat.qwen.ai`, `chat.deepseek.com`, `kimi.com`, `manus.im`. Firefox y descargas: [guía (EN)](https://sufarwee.github.io/sudd-skill/web-guide.html#extension).
 - **Otras apps/webs (Qwen, DeepSeek, etc.):** Solo instrucciones con `APP_PROMPT.md` (sin script local ni estadísticas `~/.sudd/`).
 
 <p align="center">

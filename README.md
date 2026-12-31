@@ -98,7 +98,7 @@ npx sudd-skill --only=claude,agy,gemini,opencode,jcode,qwen,dsh,glm,kimi  # Spec
 | Shorter replies | `/sudd output level L0`-`L3` | Every CLI with the hook | Reply length in one small test: agy −47%, Qwen −54%, Claude Code no real change; Codex not measured with the hook active |
 | Short English version of your prompt | Automatic with the hook on | Claude Code, agy, Qwen CLI, Codex (after trust) | A clearer brief. The original is still sent, so input grows by about 0.6%; it is not an input saving |
 | Subagents and orchestrators | Automatic, plus `--swarm` and `SUDD_SWARM_WORKER=1` | See "Subagents and orchestrators" | Subagents do not run sudd again, reports come back untouched |
-| Pre-send tools | Browser extension, macOS hotkey `⌥⇧S` | `claude.ai`, `chatgpt.com`, `gemini.google.com`; the hotkey in any Mac app | The original never reaches the main model: prompt text 28-62% shorter on Claude, GPT and Gemini, before the reply-language line |
+| Pre-send tools | Browser extension, macOS hotkey `⌥⇧S` | `claude.ai`, `chatgpt.com`, `gemini.google.com`, `meta.ai`, `chat.qwen.ai`, `chat.deepseek.com`, `kimi.com`, `manus.im`; the hotkey in any Mac app | The original never reaches the main model: prompt text 28-62% shorter on Claude, GPT and Gemini, before the reply-language line |
 | Answer in English, translate back | `/sudd output on` | Any CLI with the skill | Off by default; the small model does the translation |
 | Stats and status bar | `/sudd stats`, `/sudd tools`, `/sudd statusline on` | Stats everywhere; status bar in Claude Code, agy, Qwen CLI | No main-model tokens when the hook answers |
 | Developer helpers | `distill.py --commit`, `--review`, `--compress <file>` | Any terminal | Run on the small model |
@@ -544,9 +544,9 @@ These run instructions only, not `distill.py`. Gemini and ChatGPT chat have no `
 | Tool | Where it works | How it is used |
 |---|---|---|
 | **Menu-bar hotkey** ([`hotkey/`](hotkey/README.md)) | Any desktop app: Claude, Gemini, ChatGPT, DeepSeek Harness, Antigravity… | copy text → press **⌥⇧S** → clipboard becomes the English spec → **⌘V** |
-| **Browser extension** ([`extension/`](extension/README.md)) | Chrome, Edge, Brave, Arc, Vivaldi, Opera and Firefox on `claude.ai`, `chatgpt.com`, `gemini.google.com` | open the sudd icon and press the button, or **Alt+Shift+S** (Mac: **⌥⇧S**), to rewrite the composer before send. [Downloads and guide](https://sufarwee.github.io/sudd-skill/web-guide.html#extension); Firefox needs a sudd version newer than 1.19.0 |
+| **Browser extension** ([`extension/`](extension/README.md)) | Chrome, Edge, Brave, Arc, Vivaldi, Opera and Firefox on `claude.ai`, `chatgpt.com`, `gemini.google.com`, `meta.ai`, `chat.qwen.ai`, `chat.deepseek.com`, `kimi.com`, `manus.im` | open the sudd icon and press the button, or **Alt+Shift+S** (Mac: **⌥⇧S**), to rewrite the composer before send. [Downloads and guide](https://sufarwee.github.io/sudd-skill/web-guide.html#extension); Firefox needs a sudd version newer than 1.19.0 |
 
-Both call the same `distill.py` with a source tag — `hotkey` / `extension` — that shows in `/sudd tools`, and reuse your configured lite provider, so the small model is cheap or free (OpenRouter `openrouter/free`, Google AI Studio, Ollama…). Start the extension's local bridge with `python3 ~/.claude/skills/sudd/scripts/sudd_bridge.py`; build the hotkey with `hotkey/build.sh`. Everything stays on your machine.
+Both call the same `distill.py` with a source tag — `hotkey` / `extension` — that shows in `/sudd tools`, and reuse your configured lite provider, so the small model is cheap or free (OpenRouter `openrouter/free`, Google AI Studio, Ollama…). Start the extension's local bridge with `python3 ~/.claude/skills/sudd/scripts/sudd_bridge.py --autostart on`; build the hotkey with `hotkey/build.sh`. Everything stays on your machine.
 
 ### Update and uninstall
 
@@ -592,7 +592,7 @@ uvx --from sudd-skill sudd-install
 pip install sudd-skill && sudd-install
 ```
 
-**แอปแชท + เว็บ (ประหยัด input จริง):** ในแอปแชท พรอมต์ดิบต้องเข้าโมเดลหลักก่อน คำสั่ง/instructions ในแอปไม่ลด input token (รอบนั้นแพงขึ้นเล็กน้อย) — วิธีลดจริงคือ**ดักก่อนส่ง**: ก๊อปข้อความไทย → กด **⌥⇧S** (hotkey macOS ใน `hotkey/`) → คลิปบอร์ดกลายเป็นอังกฤษ → แล้ว **⌘V** วางในแอปไหนก็ได้ หรือใช้ extension (`extension/`) rewrite ช่องพิมพ์บน claude.ai / chatgpt.com / gemini.google.com ก่อนส่ง ทั้งสองเรียก `distill.py` ตัวเดียวกับ CLI บันทึกสถิติแยกเป็น `hotkey` / `extension` ใน `/sudd tools` ใช้ได้กับแผนฟรี ไม่ต้องเปิดคอมทิ้ง
+**แอปแชท + เว็บ (ประหยัด input จริง):** ในแอปแชท พรอมต์ดิบต้องเข้าโมเดลหลักก่อน คำสั่ง/instructions ในแอปไม่ลด input token (รอบนั้นแพงขึ้นเล็กน้อย) — วิธีลดจริงคือ**ดักก่อนส่ง**: ก๊อปข้อความไทย → กด **⌥⇧S** (hotkey macOS ใน `hotkey/`) → คลิปบอร์ดกลายเป็นอังกฤษ → แล้ว **⌘V** วางในแอปไหนก็ได้ หรือใช้ extension (`extension/`) rewrite ช่องพิมพ์บน Claude, ChatGPT, Gemini, Meta AI, Qwen, DeepSeek, Kimi และ Manus ก่อนส่ง ทั้งสองเรียก `distill.py` ตัวเดียวกับ CLI บันทึกสถิติแยกเป็น `hotkey` / `extension` ใน `/sudd tools` ใช้ได้กับแผนฟรี ไม่ต้องเปิดคอมทิ้ง
 
 อ่านฉบับเต็ม: [README.th.md](https://github.com/sufarwee/sudd-skill/blob/main/README.th.md)
 

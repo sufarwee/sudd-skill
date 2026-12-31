@@ -92,5 +92,34 @@ class BridgeOriginTest(unittest.TestCase):
             self.assertEqual(post("/stats", Origin="moz-extension://abc")[0], 200)
 
 
+    def test_autostart_entry_is_written_restarted_and_removed_only_by_its_own_copy(self):
+        import plistlib
+        import tempfile
+        from unittest.mock import patch
+        sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "skills", "sudd", "scripts"))
+        import sudd_bridge as b
+        with tempfile.TemporaryDirectory() as d, patch.object(b, "_start") as start, patch.object(b, "_stop"), \
+                patch.object(b, "_healthy", return_value=True):
+            entry = os.path.join(d, "sub", "entry")
+            with patch.object(b, "autostart_file", return_value=entry):
+                self.assertEqual(b.autostart("refresh"), 0)
+                self.assertFalse(os.path.exists(entry))  # never turned on by an update
+                self.assertEqual(b.autostart("on"), 0)
+                self.assertTrue(os.path.isfile(entry))
+                b.autostart("refresh")
+                self.assertEqual(start.call_count, 2)
+                with patch.object(b, "__file__", "/other/sudd_bridge.py"):
+                    b.autostart("off-mine")
+                self.assertTrue(os.path.isfile(entry))
+                b.autostart("off-mine")
+                self.assertFalse(os.path.exists(entry))
+        with patch.object(b.sys, "platform", "darwin"):
+            data = plistlib.loads(b.autostart_content("/py", "/a b/s.py", "/x:/y"))
+            self.assertEqual(data["ProgramArguments"], ["/py", "/a b/s.py"])
+            self.assertEqual(data["EnvironmentVariables"], {"PATH": "/x:/y"})
+        with patch.object(b.sys, "platform", "linux"):
+            self.assertIn('Exec=env "PATH=/x" "/py" "/a b/\\$s.py"', b.autostart_content("/py", "/a b/$s.py", "/x").decode())
+
+
 if __name__ == "__main__":
     unittest.main()

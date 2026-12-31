@@ -2,7 +2,9 @@
 // The popup: run sudd on the open chat, choose how short, see results, change settings.
 
 const $ = (id) => document.getElementById(id);
+const WELCOME = location.hash === "#welcome"; // opened once, after installing
 const GUIDE = "https://sufarwee.github.io/sudd-skill/";
+let keys = ""; // the keys the browser really gave us: empty when another extension had them first
 let settings, tab, site, bridgeUp = false, stats = null, days = "7", shown = null;
 const say = (key, vars) => suddSay(settings.lang, key, vars);
 
@@ -13,7 +15,7 @@ function save(change) {
 
 function showMessage(r) {
   shown = r;
-  $("msg").textContent = r ? (r.code === "undone" ? say("undone") : suddMessage(settings.lang, r)) : say(site ? "typeIn" : "openSite", { site: SUDD_SITES[site] });
+  $("msg").textContent = r ? (r.code === "undone" ? say("undone") : suddMessage(settings.lang, r)) : site ? say("typeIn", { site: SUDD_SITES[site] }) : suddMessage(settings.lang, { code: "openSite" });
   $("msg").dataset.kind = r ? (r.ok || r.code === "undone" ? "good" : "bad") : "";
 }
 
@@ -46,8 +48,14 @@ function draw() {
   $("status").textContent = say(bridgeUp ? "ready" : "off");
   $("status").dataset.on = bridgeUp;
   $("offline").hidden = bridgeUp;
-  $("online").hidden = !bridgeUp;
+  $("online").hidden = !bridgeUp || WELCOME;
+  $("welcome").hidden = !WELCOME;
+  $("how1").textContent = say("how1", { list: Object.values(SUDD_SITES).join(", ") });
+  $("how3").textContent = keys ? say("how3", { keys }) : say("how3NoKeys");
   $("make").disabled = !site;
+  $("noKeys").hidden = Boolean(keys);
+  document.querySelectorAll("kbd").forEach((k) => (k.textContent = keys || say("notSet")));
+  $("make").querySelector("kbd").hidden = !keys;
   const level = document.querySelector(`[name=level][value="${settings.level || "L1"}"]`);
   if (level) level.checked = true;
   $("copy").checked = settings.copy;
@@ -110,8 +118,8 @@ $("levels").onchange = (e) => save({ level: e.target.value });
 $("copy").onchange = (e) => save({ copy: e.target.checked });
 $("sites").onchange = () => save({ sitesOff: [...document.querySelectorAll("#sites input:not(:checked)")].map((i) => i.value) });
 $("coffee").onclick = () => $("pay").showModal();
-$("shortcut").onclick = () =>
-  chrome.commands.openShortcutSettings ? chrome.commands.openShortcutSettings() : chrome.tabs.create({ url: "chrome://extensions/shortcuts" });
+document.querySelectorAll("[data-keys]").forEach((b) => (b.onclick = () =>
+  chrome.commands.openShortcutSettings ? chrome.commands.openShortcutSettings() : chrome.tabs.create({ url: "chrome://extensions/shortcuts" })));
 document.querySelectorAll("[data-lang]").forEach((b) => (b.onclick = () => (save({ lang: b.dataset.lang }), draw())));
 document.querySelectorAll("[data-days]").forEach((b) => (b.onclick = () => ((days = b.dataset.days), drawStats())));
 const tabs = [...document.querySelectorAll("[role=tab]")];
@@ -128,10 +136,11 @@ tabs.forEach((t, i) => {
 
 (async () => {
   settings = await chrome.storage.local.get(SUDD_DEFAULTS);
-  if (/Mac/.test(navigator.platform)) document.querySelectorAll("kbd").forEach((k) => (k.textContent = "⌥⇧S"));
+  document.documentElement.classList.toggle("welcome", WELCOME);
+  keys = (await chrome.commands.getAll()).find((c) => c.name === "distill")?.shortcut || "";
   $("cmd").textContent = /Win/.test(navigator.platform)
-    ? 'python "$HOME\\.claude\\skills\\sudd\\scripts\\sudd_bridge.py"'
-    : "python3 ~/.claude/skills/sudd/scripts/sudd_bridge.py";
+    ? 'python "$HOME\\.claude\\skills\\sudd\\scripts\\sudd_bridge.py" --autostart on'
+    : "python3 ~/.claude/skills/sudd/scripts/sudd_bridge.py --autostart on";
   for (const [host, name] of Object.entries(SUDD_SITES)) {
     const label = document.createElement("label");
     label.className = "switch line";
@@ -141,12 +150,7 @@ tabs.forEach((t, i) => {
     $("sites").append(label);
   }
   [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
-  try {
-    const host = new URL(tab.url).hostname.replace("chat.openai.com", "chatgpt.com");
-    site = SUDD_SITES[host] ? host : null;
-  } catch (e) {
-    site = null; // a browser page with no address we may read
-  }
+  site = suddSite(tab.url);
   openTab("home");
   await checkBridge();
   draw();

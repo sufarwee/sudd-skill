@@ -1,0 +1,68 @@
+{
+ "question": "ถ้าอยากจะให้ ai สร้าง website แบบ production เหมือน web tech อื่นๆ ไม่ ai slop ควรจะแก้ไขหรือสั่งอย่างไร เพราะใช้งาน unslop, impeccable, uxuipromax, taste skill แล้วยังไม่ได้ผล อยากจะได้เว็บแบบ ux ui ออกแบบจริงๆนะครับ",
+ "rows": [
+  {
+   "site": "chatgpt.com",
+   "seconds": 4.6,
+   "chars_before": 217,
+   "chars_after": 237,
+   "est_tokens_before": 96,
+   "est_tokens_after": 59,
+   "text": "How do I get an AI to build a production-grade website like other web tech, without AI slop? I already tried unslop, impeccable, uxuipromax and taste skill, and none of them worked. I want a real UX/UI design.\n(Reply in Thai, concisely.)"
+  },
+  {
+   "site": "gemini.google.com",
+   "seconds": 3.3,
+   "chars_before": 217,
+   "chars_after": 213,
+   "est_tokens_before": 96,
+   "est_tokens_after": 53,
+   "text": "How do I make AI build a production-grade website, like other web tech, with no AI slop, when unslop, impeccable, uxuipromax, and taste skill haven't worked? I want a real UX/UI design.\n(Reply in Thai, concisely.)"
+  },
+  {
+   "site": "meta.ai",
+   "seconds": 3.3,
+   "chars_before": 217,
+   "chars_after": 273,
+   "est_tokens_before": 96,
+   "est_tokens_after": 68,
+   "text": "How do I get AI to build a production-grade website, like other web tech, with no AI slop? What should I change or instruct? I've tried unslop, impeccable, uxuipromax, and taste skill, and none of them worked. I want a real UX/UI design website.\n(Reply in Thai, concisely.)"
+  },
+  {
+   "site": "chat.qwen.ai",
+   "seconds": 3.4,
+   "chars_before": 217,
+   "chars_after": 223,
+   "est_tokens_before": 96,
+   "est_tokens_after": 56,
+   "text": "How do I get AI to build a production-grade website that looks like a real UX/UI product, not AI slop? I've already tried unslop, impeccable, uxuipromax, and taste skill, and none of them worked.\n(Reply in Thai, concisely.)"
+  },
+  {
+   "site": "chat.deepseek.com",
+   "seconds": 3.0,
+   "chars_before": 217,
+   "chars_after": 224,
+   "est_tokens_before": 96,
+   "est_tokens_after": 56,
+   "text": "How do I get AI to build a production-grade website like other web tech, not AI slop? I've already tried unslop, impeccable, uxuipromax and taste skill and none worked. I want a real UX/UI design.\n(Reply in Thai, concisely.)"
+  },
+  {
+   "site": "kimi.com",
+   "seconds": 5.9,
+   "chars_before": 217,
+   "chars_after": 280,
+   "est_tokens_before": 96,
+   "est_tokens_after": 70,
+   "text": "How do I instruct or configure AI to build a production website with real UX/UI design, not AI slop, like other professional web tech? I already tried unslop, impeccable, uxuipromax, and taste skill; none worked. I want a genuinely UX/UI-designed site.\n(Reply in Thai, concisely.)"
+  },
+  {
+   "site": "manus.im",
+   "seconds": 3.2,
+   "chars_before": 217,
+   "chars_after": 210,
+   "est_tokens_before": 96,
+   "est_tokens_after": 52,
+   "text": "How to get AI to build a production-grade website that does not look like AI slop, given that unslop, impeccable, uxuipromax and taste skill did not help. I want a real UX/UI design.\n(Reply in Thai, concisely.)"
+  }
+ ]
+}

@@ -97,7 +97,7 @@ npx sudd-skill --only=claude,agy,gemini,opencode,jcode,qwen,dsh,glm,kimi  # เ�
 | คำตอบสั้นลง | `/sudd output level L0` ถึง `L3` | ทุก CLI ที่เปิด hook | ความยาวคำตอบในการทดสอบเล็กๆ: agy −47%, Qwen −54%, Claude Code ไม่ต่าง ส่วน Codex ยังไม่ได้วัดตอน hook ทำงาน |
 | แปลงข้อความเป็นอังกฤษสั้น | อัตโนมัติเมื่อเปิด hook | Claude Code, agy, Qwen CLI, Codex (หลังกด trust) | โจทย์ชัดขึ้น แต่ต้นฉบับยังถูกส่งไปด้วย input จึงเพิ่มราว 0.6% ไม่ใช่การประหยัด input |
 | Subagent และ orchestrator | อัตโนมัติ และใช้ `--swarm` กับ `SUDD_SWARM_WORKER=1` | ดูหัวข้อ "Subagent และ orchestrator" | subagent ไม่รัน sudd ซ้ำ และรายงานกลับมาครบ |
-| เครื่องมือดักก่อนส่ง | Browser extension, ปุ่มลัด macOS `⌥⇧S` | `claude.ai`, `chatgpt.com`, `gemini.google.com` ส่วนปุ่มลัดใช้ได้ทุกแอปบน Mac | ต้นฉบับไม่ถึงโมเดลหลัก ข้อความสั้นลง 28-62% บน Claude, GPT และ Gemini ยังไม่รวมบรรทัดกำกับภาษา |
+| เครื่องมือดักก่อนส่ง | Browser extension, ปุ่มลัด macOS `⌥⇧S` | `claude.ai`, `chatgpt.com`, `gemini.google.com`, `meta.ai`, `chat.qwen.ai`, `chat.deepseek.com`, `kimi.com`, `manus.im` ส่วนปุ่มลัดใช้ได้ทุกแอปบน Mac | ต้นฉบับไม่ถึงโมเดลหลัก ข้อความสั้นลง 28-62% บน Claude, GPT และ Gemini ยังไม่รวมบรรทัดกำกับภาษา |
 | ตอบอังกฤษแล้วแปลกลับ | `/sudd output on` | ทุก CLI ที่มีสกิล | ค่าเริ่มต้นปิด โมเดลเล็กเป็นตัวแปล |
 | สถิติและแถบสถานะ | `/sudd stats`, `/sudd tools`, `/sudd statusline on` | สถิติดูได้ทุกที่ แถบสถานะมีใน Claude Code, agy, Qwen CLI | ไม่ใช้โทเค็นโมเดลหลักเมื่อ hook เป็นตัวตอบ |
 | ตัวช่วยนักพัฒนา | `distill.py --commit`, `--review`, `--compress <ไฟล์>` | ทุกเทอร์มินัล | ใช้โมเดลเล็ก |
@@ -535,9 +535,9 @@ python3 ~/.claude/skills/sudd/scripts/distill.py -h                    # วิ�
 | เครื่องมือ | ใช้ที่ไหน | วิธีใช้ |
 |---|---|---|
 | **Menu-bar hotkey** ([`hotkey/`](hotkey/README.md)) | Claude, Gemini, ChatGPT, DeepSeek Harness, Antigravity (ทุกแอป desktop) | ก๊อปข้อความ → กด **⌥⇧S** → คลิปบอร์ดเป็นอังกฤษ → **⌘V** |
-| **Browser extension** ([`extension/`](extension/README.md)) | Chrome, Edge, Brave, Arc, Vivaldi, Opera และ Firefox บน `claude.ai`, `chatgpt.com`, `gemini.google.com` | เปิดไอคอน sudd แล้วกดปุ่ม หรือกด **Alt+Shift+S** (Mac: **⌥⇧S**) เพื่อเปลี่ยนข้อความในช่องพิมพ์ก่อนส่ง [ดาวน์โหลดและวิธีใช้](https://sufarwee.github.io/sudd-skill/th/web-guide.html#extension) Firefox ต้องใช้ sudd รุ่นใหม่กว่า 1.19.0 |
+| **Browser extension** ([`extension/`](extension/README.md)) | Chrome, Edge, Brave, Arc, Vivaldi, Opera และ Firefox บน `claude.ai`, `chatgpt.com`, `gemini.google.com`, `meta.ai`, `chat.qwen.ai`, `chat.deepseek.com`, `kimi.com`, `manus.im` | เปิดไอคอน sudd แล้วกดปุ่ม หรือกด **Alt+Shift+S** (Mac: **⌥⇧S**) เพื่อเปลี่ยนข้อความในช่องพิมพ์ก่อนส่ง [ดาวน์โหลดและวิธีใช้](https://sufarwee.github.io/sudd-skill/th/web-guide.html#extension) Firefox ต้องใช้ sudd รุ่นใหม่กว่า 1.19.0 |
 
-ทั้งสองเรียก `distill.py` เดียวกับ CLI บันทึกสถิติแยกเป็น `hotkey` / `extension` ใน `/sudd tools` และใช้ provider ราคาถูก/ฟรีที่คุณตั้งไว้ เริ่ม bridge ของ extension ด้วย `python3 ~/.claude/skills/sudd/scripts/sudd_bridge.py` สร้าง hotkey ด้วย `hotkey/build.sh` ทุกอย่างอยู่บนเครื่องคุณ
+ทั้งสองเรียก `distill.py` เดียวกับ CLI บันทึกสถิติแยกเป็น `hotkey` / `extension` ใน `/sudd tools` และใช้ provider ราคาถูก/ฟรีที่คุณตั้งไว้ เปิด bridge ของ extension ครั้งเดียว (ต่อไปเปิดเองตอนเข้าเครื่อง) ด้วย `python3 ~/.claude/skills/sudd/scripts/sudd_bridge.py --autostart on` สร้าง hotkey ด้วย `hotkey/build.sh` ทุกอย่างอยู่บนเครื่องคุณ
 
 ### อัปเดตและถอนการติดตั้ง
 

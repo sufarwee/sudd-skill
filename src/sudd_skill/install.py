@@ -8,6 +8,7 @@ import os
 import re
 import shutil
 import site
+import subprocess
 import sys
 
 START_MARKER = "<!-- SUDD_AUTO_RULE -->"
@@ -193,12 +194,21 @@ def remove_path(target_path):
     return True
 
 
+def bridge_autostart(skill_dirs, action):
+    """Start the browser extension's helper at login ("on"), restart it after an update ("refresh") or remove it ("off-mine")."""
+    scripts = [s for s in (os.path.join(d, "scripts", "sudd_bridge.py") for d in skill_dirs) if os.path.isfile(s)]
+    for s in scripts[:1] if action == "on" else scripts:
+        sys.stdout.flush()
+        subprocess.run([sys.executable, s, "--autostart", action])
+
+
 def run_uninstall(targets, selected, central_dir, purge=False):
     print("Uninstalling sudd-skill (sudd)...")
     in_use = set()
     for key, t in targets.items():
         if key not in selected and (t.get("detected_app") or shutil.which(t["cli"])):
             in_use.update(t["skill_dirs"] + t.get("rule_files", []))
+    bridge_autostart([d for k in selected if k in targets for d in targets[k]["skill_dirs"] if d not in in_use], "off-mine")
     cleaned_rules = set(in_use)
     for key in selected:
         t = targets.get(key)
@@ -389,13 +399,13 @@ def main():
     if "--help" in argv or "-h" in argv:
         print(
             f"Usage: sudd-install [--manual] [--output-translate] [--level=L0|L1|L2|L3] "
-            f"[--provider=auto|agy|...] [--word-trigger|--no-word-trigger] [--installed-only] [--uninstall [--purge]] [--doctor] [--install-mcp] [--uninstall-mcp] [--yes] "
+            f"[--provider=auto|agy|...] [--word-trigger|--no-word-trigger] [--installed-only] [--uninstall [--purge]] [--doctor] [--install-mcp] [--uninstall-mcp] [--browser] [--yes] "
             f"[--only={','.join(targets.keys())}]"
         )
         sys.exit(0)
 
     flags = {"--manual", "--auto", "--output-translate", "--no-output-translate", "--installed-only",
-             "--uninstall", "--purge", "--doctor", "--install-mcp", "--uninstall-mcp", "--yes", "-y", "--word-trigger", "--no-word-trigger"}
+             "--uninstall", "--purge", "--doctor", "--install-mcp", "--uninstall-mcp", "--browser", "--yes", "-y", "--word-trigger", "--no-word-trigger"}
     bad = [a for a in argv if a not in flags and not a.startswith(("--only=", "--level=", "--provider="))]
     if bad:
         print(f"[ERROR] Unknown argument(s): {' '.join(bad)} (use --name=value; see --help)")
@@ -432,6 +442,7 @@ def main():
     enable_out = "--output-translate" in argv
     disable_out = "--no-output-translate" in argv
     is_yes = "--yes" in argv or "-y" in argv
+    browser = "--browser" in argv
     word_trigger = True if "--word-trigger" in argv else False if "--no-word-trigger" in argv else None
     level_arg = next((a for a in argv if a.startswith("--level=")), None)
     chosen_level = level_arg.replace("--level=", "").strip().upper() if level_arg else None
@@ -486,6 +497,12 @@ def main():
                 word_trigger = input("Select word-trigger [1/2] (default 1): ").strip() != "2"
             except (EOFError, KeyboardInterrupt):
                 word_trigger = True
+        if not browser:
+            print("\nDo you use the sudd browser extension (Claude, ChatGPT, Gemini in the browser)? It needs a small helper on this computer (127.0.0.1 only).")
+            try:
+                browser = input("Start the helper now and at every login? [y/N]: ").strip().lower().startswith("y")
+            except (EOFError, KeyboardInterrupt):
+                pass
 
     if is_manual or is_auto or enable_out or disable_out or chosen_provider or chosen_level or word_trigger is False:
         try:
@@ -541,6 +558,7 @@ def main():
                 )
         print(f"[OK] {t['label']} -> {', '.join(t['skill_dirs'])}")
     install_mcp_configs(home, src_skill_dir, quiet=True)
+    bridge_autostart([d for k in selected if k in targets for d in targets[k]["skill_dirs"]], "on" if browser else "refresh")
     try:
         with open(central_cfg, "r", encoding="utf-8") as f:
             final = dict(json.load(f))

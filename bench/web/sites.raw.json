@@ -1,0 +1,112 @@
+{
+ "date": "2026-12-31",
+ "browser": "Brave 1.101.68 (Chromium 159), macOS, signed in except Kimi",
+ "runs_per_site": 1,
+ "method": "The extension's text replacement code was run in each page through browser automation. The extension button and shortcut were not pressed.",
+ "rows": [
+  {
+   "name": "Claude",
+   "site": "claude.ai",
+   "est_tokens_thai": 96,
+   "est_tokens_english": 58,
+   "shorter_pct": 40,
+   "text_replaced": true,
+   "undo": null,
+   "replace_ms": null,
+   "helper_seconds": null,
+   "answered_in_thai": true,
+   "not_sent_because": null
+  },
+  {
+   "name": "ChatGPT",
+   "site": "chatgpt.com",
+   "est_tokens_thai": 96,
+   "est_tokens_english": 59,
+   "shorter_pct": 39,
+   "text_replaced": true,
+   "undo": true,
+   "replace_ms": 325,
+   "helper_seconds": 4.6,
+   "answered_in_thai": true,
+   "not_sent_because": null
+  },
+  {
+   "name": "Gemini",
+   "site": "gemini.google.com",
+   "est_tokens_thai": 96,
+   "est_tokens_english": 53,
+   "shorter_pct": 45,
+   "text_replaced": true,
+   "undo": true,
+   "replace_ms": 376,
+   "helper_seconds": 3.3,
+   "answered_in_thai": true,
+   "not_sent_because": null
+  },
+  {
+   "name": "Meta AI",
+   "site": "meta.ai",
+   "est_tokens_thai": 96,
+   "est_tokens_english": 68,
+   "shorter_pct": 29,
+   "text_replaced": true,
+   "undo": true,
+   "replace_ms": 318,
+   "helper_seconds": 3.3,
+   "answered_in_thai": true,
+   "not_sent_because": null
+  },
+  {
+   "name": "Qwen",
+   "site": "chat.qwen.ai",
+   "est_tokens_thai": 96,
+   "est_tokens_english": 56,
+   "shorter_pct": 42,
+   "text_replaced": true,
+   "undo": true,
+   "replace_ms": 317,
+   "helper_seconds": 3.4,
+   "answered_in_thai": true,
+   "not_sent_because": null
+  },
+  {
+   "name": "DeepSeek",
+   "site": "chat.deepseek.com",
+   "est_tokens_thai": 96,
+   "est_tokens_english": 56,
+   "shorter_pct": 42,
+   "text_replaced": true,
+   "undo": true,
+   "replace_ms": 316,
+   "helper_seconds": 3.0,
+   "answered_in_thai": true,
+   "not_sent_because": null
+  },
+  {
+   "name": "Kimi",
+   "site": "kimi.com",
+   "est_tokens_thai": 96,
+   "est_tokens_english": 70,
+   "shorter_pct": 27,
+   "text_replaced": true,
+   "undo": true,
+   "replace_ms": 316,
+   "helper_seconds": 5.9,
+   "answered_in_thai": null,
+   "not_sent_because": "site asks for login"
+  },
+  {
+   "name": "Manus",
+   "site": "manus.im",
+   "est_tokens_thai": 96,
+   "est_tokens_english": 52,
+   "shorter_pct": 46,
+   "text_replaced": true,
+   "undo": true,
+   "replace_ms": 325,
+   "helper_seconds": 3.2,
+   "answered_in_thai": null,
+   "not_sent_because": "would use the account credits"
+  }
+ ]
+}

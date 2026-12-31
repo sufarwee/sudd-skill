@@ -286,7 +286,7 @@ svg.mark{display:inline-block;width:.95em;height:1.34em;vertical-align:-.28em;ma
 <tr>
 <td>Pre-send tools</td>
 <td>Browser extension, macOS hotkey <code class="k">⌥⇧S</code></td>
-<td><code class="k">claude.ai</code>, <code class="k">chatgpt.com</code>, <code class="k">gemini.google.com</code>; the hotkey in any Mac app</td>
+<td><code class="k">claude.ai</code>, <code class="k">chatgpt.com</code>, <code class="k">gemini.google.com</code>, <code class="k">meta.ai</code>, <code class="k">chat.qwen.ai</code>, <code class="k">chat.deepseek.com</code>, <code class="k">kimi.com</code>, <code class="k">manus.im</code>; the hotkey in any Mac app</td>
 <td>The original never reaches the main model: prompt text 28-62% shorter on Claude, GPT and Gemini, before the reply-language line</td>
 </tr>
 <tr>
@@ -993,9 +993,9 @@ python3 <span class="pl-k">~</span>/.claude/skills/sudd/scripts/distill.py --upd
 <p>To remove Local MCP entries cleanly: <code class="k">npx sudd-skill --uninstall-mcp</code>. To print the raw JSON snippet instead: <code class="k">npx sudd-skill --mcp-config</code>.</p>
 <h3 id="pre-send">Pre-send tools (Browser Extension &amp; macOS Hotkey)</h3>
 <p>Because desktop and web chat apps have no pre-submit hook, the only way to genuinely cut <b>input</b> tokens (including free plans) is to distill <i>before</i> sending:</p>
-<p><b>Browser extension (Chrome, Edge, Brave, Arc, Vivaldi, Opera, Firefox)</b> — supported sites: <code class="k">claude.ai</code>, <code class="k">chatgpt.com</code>, <code class="k">gemini.google.com</code>. Downloads and steps for each browser: <a href="web-guide.html#extension">Extension guide</a></p>
+<p><b>Browser extension (Chrome, Edge, Brave, Arc, Vivaldi, Opera, Firefox)</b> — supported sites: <code class="k">claude.ai</code>, <code class="k">chatgpt.com</code>, <code class="k">gemini.google.com</code>, <code class="k">meta.ai</code>, <code class="k">chat.qwen.ai</code>, <code class="k">chat.deepseek.com</code>, <code class="k">kimi.com</code>, <code class="k">manus.im</code>. Downloads and steps for each browser: <a href="web-guide.html#extension">Extension guide</a></p>
 <ol>
-<li>Start the local bridge (keep it running): <code>python3 ~/.claude/skills/sudd/scripts/sudd_bridge.py</code></li>
+<li>Turn on the local bridge once; it then starts at every login: <code>python3 ~/.claude/skills/sudd/scripts/sudd_bridge.py --autostart on</code></li>
 <li>Open <code class="k">chrome://extensions</code> (or <code class="k">brave://extensions</code>, <code class="k">edge://extensions</code>) in your browser.</li>
 <li>Turn on <b>Developer mode</b> (top-right toggle).</li>
 <li>Click <b>Load unpacked</b> and select the repo's <code class="k">extension/</code> folder.</li>

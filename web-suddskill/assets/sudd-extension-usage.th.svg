@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 250" width="960" height="250" font-family="Lexend, Sarabun, ui-sans-serif, sans-serif" role="img" aria-labelledby="t d">
   <title id="t">วิธีใช้งาน sudd Chromium Extension</title>
-  <desc id="d">ขั้นตอน 4 ข้อ: 1 รัน bridge ในเครื่อง, 2 พิมพ์ภาษาไทยบน claude.ai, chatgpt.com หรือ gemini.google.com, 3 กดไอคอน sudd หรือ Alt+Shift+S (Windows) หรือ Option+Shift+S (Mac), 4 กดส่งภาษาอังกฤษเพื่อลด input token จริง</desc>
+  <desc id="d">ขั้นตอน 4 ข้อ: 1 รัน bridge ในเครื่อง, 2 พิมพ์ภาษาไทยบน Claude, ChatGPT, Gemini, Meta AI, Qwen, DeepSeek, Kimi หรือ Manus, 3 กดไอคอน sudd หรือ Alt+Shift+S (Windows) หรือ Option+Shift+S (Mac), 4 กดส่งภาษาอังกฤษเพื่อลด input token จริง</desc>
   <defs>
     <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
       <path d="M 0 1 L 10 5 L 0 9 z" fill="#ffc61a"/>
@@ -16,7 +16,7 @@
   <rect x="40" y="118" width="174" height="30" rx="8" fill="#0b0b0c" stroke="#2a2a2e"/>
   <text x="127" y="137" text-anchor="middle" fill="#a4a29a" font-family="JetBrains Mono, monospace" font-size="10.2">python3 sudd_bridge.py</text>
   <text x="127" y="170" text-anchor="middle" fill="#a4a29a" font-size="11.5">127.0.0.1:8765 ในเครื่อง</text>
-  <text x="127" y="188" text-anchor="middle" fill="#a4a29a" font-size="11">เปิด Terminal ค้างไว้</text>
+  <text x="127" y="188" text-anchor="middle" fill="#a4a29a" font-size="11">ตั้งแค่ครั้งเดียว</text>
 
   <line x1="230" y1="122" x2="256" y2="122" stroke="#ffc61a" stroke-width="2" marker-end="url(#arr)"/>
 
@@ -25,10 +25,10 @@
   <rect x="278" y="50" width="76" height="24" rx="12" fill="#232328"/>
   <text x="316" y="66" text-anchor="middle" fill="#ffc61a" font-size="11.5" font-weight="700">ขั้นที่ 2</text>
   <text x="365" y="102" text-anchor="middle" fill="#f3f2ec" font-size="15" font-weight="700">พิมพ์ข้อความ</text>
-  <text x="365" y="130" text-anchor="middle" fill="#a4a29a" font-size="11.5">claude.ai · chatgpt.com</text>
-  <text x="365" y="148" text-anchor="middle" fill="#a4a29a" font-size="11.5">gemini.google.com</text>
+  <text x="365" y="130" text-anchor="middle" fill="#a4a29a" font-size="11.5">Claude · ChatGPT · Gemini</text>
+  <text x="365" y="148" text-anchor="middle" fill="#a4a29a" font-size="11.5">และอีก 5 เว็บ</text>
   <text x="365" y="174" text-anchor="middle" fill="#f3f2ec" font-size="11.5">พิมพ์ไทย / ภาษาอื่น</text>
-  <text x="365" y="191" text-anchor="middle" fill="#a4a29a" font-size="10.5">(อังกฤษล้วนจะข้ามให้เอง)</text>
+  <text x="365" y="191" text-anchor="middle" fill="#a4a29a" font-size="10.5">(กดเฉพาะตอนที่อยากย่อ)</text>
 
   <line x1="468" y1="122" x2="494" y2="122" stroke="#ffc61a" stroke-width="2" marker-end="url(#arr)"/>
 

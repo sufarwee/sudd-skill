@@ -1,8 +1,9 @@
 // Sufarwee Dunyamat (SufarweeDeDev) — Full Stack Developer, SEO Expert, SEM Specialist, DevOps — https://github.com/sufarwee — sufarwee@gmail.com
 // Talks to the local sudd bridge (127.0.0.1), so no web page has to, and handles the keyboard shortcut.
 
+if (globalThis.importScripts) importScripts("i18n.js"); // Firefox loads it from its manifest
+
 const BRIDGE = "http://127.0.0.1:8765";
-const SITES = ["claude.ai", "chatgpt.com", "chat.openai.com", "gemini.google.com"];
 
 async function bridge(path, body) {
   let res;
@@ -18,13 +19,7 @@ async function bridge(path, body) {
 }
 
 async function distill(tab) {
-  let host = "";
-  try {
-    host = new URL(tab.url).hostname;
-  } catch (e) {
-    /* no address: a browser page */
-  }
-  if (!SITES.includes(host)) return { ok: false, code: "openSite" };
+  if (!suddSite(tab.url)) return { ok: false, code: "openSite" };
   try {
     return await chrome.tabs.sendMessage(tab.id, { type: "sudd-distill" });
   } catch (e) {
@@ -37,6 +32,11 @@ async function distill(tab) {
     }
   }
 }
+
+// first install only, not updates: show what to do next
+chrome.runtime.onInstalled.addListener(({ reason }) => {
+  if (reason === "install") chrome.tabs.create({ url: chrome.runtime.getURL("popup.html#welcome") });
+});
 
 chrome.commands.onCommand.addListener(async (command) => {
   if (command !== "distill") return;

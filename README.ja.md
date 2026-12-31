@@ -371,7 +371,7 @@ def _hello(m, text, cwd):
 
 - **0トークン Git（Claude Code hook 100% のみ）:** `/sudd push`（または完全一致 `git push`）と `/sudd commit <msg>`（stage 済みのみ、auto-add なし）。`agy` やデスクトップアプリでは非対応。
 - **デスクトップアプリ（Local MCP — 一部対応）:** 送信前フックがないため原文が先にメインモデルへ送られます。MCP は UX・ツール・統計用です。
-- **実際の入力トークン削減（無料プラン可）:** どのアプリ/Webでも使える **macOS Hotkey（`hotkey/`、`⌥⇧S`）**、または **ブラウザ拡張機能（`extension/`: Chrome・Brave・Edge・Arc・Vivaldi・Opera・Firefox）**（Developer mode を有効にして `extension/` を *Load unpacked*）を使用。対応サイト: `claude.ai` / `chatgpt.com` / `gemini.google.com`。 Firefox とダウンロード: [ガイド (EN)](https://sufarwee.github.io/sudd-skill/web-guide.html#extension).
+- **実際の入力トークン削減（無料プラン可）:** どのアプリ/Webでも使える **macOS Hotkey（`hotkey/`、`⌥⇧S`）**、または **ブラウザ拡張機能（`extension/`: Chrome・Brave・Edge・Arc・Vivaldi・Opera・Firefox）**（Developer mode を有効にして `extension/` を *Load unpacked*）を使用。対応サイト: `claude.ai` / `chatgpt.com` / `gemini.google.com` / `meta.ai` / `chat.qwen.ai` / `chat.deepseek.com` / `kimi.com` / `manus.im`。 Firefox とダウンロード: [ガイド (EN)](https://sufarwee.github.io/sudd-skill/web-guide.html#extension).
 - **その他の Web/チャット（Qwen・DeepSeek など）:** `APP_PROMPT.md` のみ（ローカルスクリプト・`~/.sudd/` 統計なし）。
 
 <p align="center">

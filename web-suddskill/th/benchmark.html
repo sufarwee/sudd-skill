@@ -85,6 +85,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 52px;font-size:14px;color
     <div class="jumps">
       <a href="#report">แจ้งปัญหา / บั๊ก</a>
       <a href="#live">ผลวัดแยกราย CLI</a>
+      <a href="#web">ผลวัดแยกรายเว็บ</a>
       <a href="#results">Benchmark (อยู่ระหว่างทดสอบ)</a>
       <a href="#submit">ส่งผลทดสอบ</a>
     </div>
@@ -124,12 +125,31 @@ footer{border-top:1px solid var(--line);padding:32px 0 52px;font-size:14px;color
     </table></div>
     <div class="table" style="margin-top:14px"><table>
       <thead><tr><th>สถานะบน Mac เครื่องนี้</th><th>รายการ</th></tr></thead>
-      <tbody><tr><td><b>ใช้ได้ ทดสอบจริง</b></td><td>Claude Code, agy 1.6+, Qwen CLI: งานไฟล์และ git แบบ 0 token, แถบสถานะ, คำสั่ง <code>/sudd</code> คำ trigger ผ่านครบ 30 ข้อความ</td></tr><tr><td><b>ใช้ได้หลังตั้งค่าหนึ่งขั้น</b></td><td>Codex: เปิด <code>/hooks</code> แล้วกด trust hook ของ sudd ทดสอบ hook แยกแล้ว แต่ยังไม่ได้ทดสอบใน Codex จริง</td></tr><tr><td><b>ใช้ได้บนหน้าจำลอง</b></td><td>Extension สำหรับ Claude, ChatGPT และ Gemini ยังไม่ได้ทดสอบบนเว็บจริง</td></tr><tr><td><b>ยังไม่ได้ทดสอบ</b></td><td>การกดปุ่ม ⌥⇧S, แอปและ IDE ของ Antigravity, แอป ChatGPT, DeepSeek Harness</td></tr></tbody>
+      <tbody><tr><td><b>ใช้ได้ ทดสอบจริง</b></td><td>Claude Code, agy 1.6+, Qwen CLI: งานไฟล์และ git แบบ 0 token, แถบสถานะ, คำสั่ง <code>/sudd</code> คำ trigger ผ่านครบ 30 ข้อความ</td></tr><tr><td><b>ใช้ได้หลังตั้งค่าหนึ่งขั้น</b></td><td>Codex: เปิด <code>/hooks</code> แล้วกด trust hook ของ sudd ทดสอบ hook แยกแล้ว แต่ยังไม่ได้ทดสอบใน Codex จริง</td></tr><tr><td><b>ทดสอบเว็บจริงบางส่วน</b></td><td>Extension แทนข้อความได้ครบ 8 เว็บจริง ส่วนปุ่มทดสอบใน Chromium แล้ว แต่ยังไม่ได้กดบนเว็บที่ล็อกอิน</td></tr><tr><td><b>ยังไม่ได้ทดสอบ</b></td><td>การกดปุ่ม ⌥⇧S, แอปและ IDE ของ Antigravity, แอป ChatGPT, DeepSeek Harness</td></tr></tbody>
     </table></div>
   </section>
 
+  <section id="web">
+    <h2>3. ผลวัดแยกรายเว็บ <em>(31 ธันวาคม 2026)</em></h2>
+    <p>คำถามภาษาไทยจริง 1 ข้อ ให้ sudd ย่อใหม่เว็บละ 1 รอบ แล้วใส่ลงช่องพิมพ์ของเว็บจริงใน Brave</p>
+    <div class="table"><table>
+      <thead><tr><th>เว็บ</th><th>ไทย (token ประมาณ)</th><th>อังกฤษ (token ประมาณ)</th><th>สั้นลง</th><th>แทนข้อความ</th><th>คำตอบ</th></tr></thead>
+      <tbody>
+        <tr><td><b>Claude</b></td><td>96</td><td>58</td><td><b>40%</b></td><td>ได้</td><td>ตอบเป็นไทย</td></tr>
+        <tr><td><b>ChatGPT</b></td><td>96</td><td>59</td><td><b>39%</b></td><td>ได้</td><td>ตอบเป็นไทย</td></tr>
+        <tr><td><b>Gemini</b></td><td>96</td><td>53</td><td><b>45%</b></td><td>ได้</td><td>ตอบเป็นไทย</td></tr>
+        <tr><td><b>Meta AI</b></td><td>96</td><td>68</td><td><b>29%</b></td><td>ได้</td><td>ตอบเป็นไทย</td></tr>
+        <tr><td><b>Qwen</b></td><td>96</td><td>56</td><td><b>42%</b></td><td>ได้</td><td>ตอบเป็นไทย</td></tr>
+        <tr><td><b>DeepSeek</b></td><td>96</td><td>56</td><td><b>42%</b></td><td>ได้</td><td>ตอบเป็นไทย</td></tr>
+        <tr><td><b>Kimi</b></td><td>96</td><td>70</td><td><b>27%</b></td><td>ได้</td><td>ไม่ได้ส่ง ต้องล็อกอิน</td></tr>
+        <tr><td><b>Manus</b></td><td>96</td><td>52</td><td><b>46%</b></td><td>ได้</td><td>ไม่ได้ส่ง ใช้เครดิต</td></tr>
+      </tbody>
+    </table></div>
+    <p style="margin-top:12px">จำนวน token เป็นค่าที่ sudd ประมาณเอง เพราะเว็บเหล่านี้ไม่แสดงยอดใช้จริง sudd เขียนอังกฤษไม่เหมือนกันทุกครั้ง ช่วง 27% ถึง 46% จึงเป็นความต่างของการลองครั้งเดียว ไม่ใช่อันดับของเว็บ การทดสอบนี้รันโค้ดแทนข้อความของ extension ในหน้าเว็บจริง ยังไม่ได้ทดสอบการกดปุ่ม extension บนเว็บที่ล็อกอินแล้ว</p>
+  </section>
+
   <section id="results">
-    <h2>3. ผล Benchmark ภาษาของคำตอบ <em>(อยู่ระหว่างทดสอบ)</em></h2>
+    <h2>4. ผล Benchmark ภาษาของคำตอบ <em>(อยู่ระหว่างทดสอบ)</em></h2>
     <div class="callout"><b>อยู่ระหว่างทดสอบ:</b> กำลังทยอยเก็บผลเพิ่มบนหลายโมเดลและหลาย CLI ตัวเลขด้านล่างเป็นผลเบื้องต้น/ค่าประมาณการเท่านั้น (บันทึกดิบ: <code>bench/thai-output/RESULTS.md</code>)</div>
     <p style="margin-top:12px">เทียบ output tokens ของโมเดลหลัก: <b>M1</b> (กลั่นเป็นอังกฤษ แต่ตอบไทย) เทียบกับ <b>M2a</b> (ตอบเป็นอังกฤษ) + <b>M2b</b> (ให้โมเดลเล็กแปลกลับเป็นไทย) ส่วน <code>agy</code> เป็น<b>ตัวเลขประมาณการ</b> โดยคิดอัตราโมเดลเล็ก ~10–20% ของโมเดลหลัก (<code>q/p ≈ 0.10–0.20</code>)</p>
     <div class="table"><table>
@@ -147,7 +167,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 52px;font-size:14px;color
   </section>
 
   <section id="submit">
-    <h2>4. ส่งผล Benchmark ของคุณ</h2>
+    <h2>5. ส่งผล Benchmark ของคุณ</h2>
     <p>ถ้าทดสอบบน CLI, ภาษา หรือ provider อื่น (เช่น Qwen, DeepSeek, OpenRouter, Ollama) สามารถส่งผลมาร่วมเก็บข้อมูลจริงได้ครับ</p>
     <ul>
       <li>ระบุ: เครื่องมือ/เวอร์ชัน, โมเดลหลัก, โมเดลเล็ก, ระดับ <code>L0–L3</code>, จำนวน prompt และตัวเลข token ก่อน–หลัง</li>

@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>คู่มือใช้งานบน Web &amp; Pre-send (ส่วนขยาย Chrome, Edge, Firefox &amp; Hotkey) — sudd</title>
-<meta name="description" content="วิธีใช้ sudd บนเว็บแชท AI (claude.ai, chatgpt.com, gemini.google.com) ผ่านส่วนขยายเบราว์เซอร์ (Chrome, Edge, Firefox) หรือ APP_PROMPT.md และตารางข้อจำกัด Desktop App ตามความจริง">
+<meta name="description" content="วิธีใช้ sudd บนเว็บแชท AI (Claude, ChatGPT, Gemini, Meta AI, Qwen, DeepSeek, Kimi, Manus) ผ่านส่วนขยายเบราว์เซอร์ (Chrome, Edge, Firefox) หรือ APP_PROMPT.md และตารางข้อจำกัด Desktop App ตามความจริง">
 <meta name="author" content="Sufarwee Dunyamat (SufarweeDeDev)">
 <meta name="theme-color" content="#0b0b0c">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Crect width='96' height='96' rx='20' fill='%230b0b0c'/%3E%3Cg transform='translate(48 48) scale(.88) translate(-48 -48)'%3E%3Cpath d='M52 4C56 22 78 34 78 60c0 18-13 31-30 31S18 78 18 61c0-13 7-22 14-29 1 8 4 13 9 15C38 30 42 15 52 4Z' fill='%23ffc61a'/%3E%3Cpath d='M48 4C60 25 79 41 79 61a31 30 0 0 1-62 0C17 41 36 25 48 4Z' fill='%230b0b0c' transform='translate(48 85) scale(.45) translate(-48 -91)'/%3E%3C/g%3E%3C/svg%3E">
@@ -82,7 +82,7 @@ li code,p code{overflow-wrap:anywhere}
   <header>
     <h1>คู่มือใช้งานบน <em>Web</em> &amp; ดักก่อนส่ง</h1>
     <p class="lead">เว็บแชทและ Desktop App <b>ไม่มี pre-submit hook</b> — ข้อความไทยดิบจึงวิ่งเข้าโมเดลหลักก่อนเสมอ วิธีเดียวที่ลด <b>input token</b> ได้จริง (รวมแผนฟรี) คือกลั่นข้อความ<i>ก่อน</i>กดส่ง ด้วยส่วนขยายเบราว์เซอร์หรือ macOS hotkey</p>
-    <div class="callout"><b>สถานะตามจริง:</b> Extension รองรับเฉพาะ <b>3 เว็บเท่านั้น</b> (<code>claude.ai</code>, <code>chatgpt.com</code>, <code>gemini.google.com</code>) ส่วน Qwen และ DeepSeek เว็บใช้ได้แค่ <code>APP_PROMPT.md</code></div>
+    <div class="callout"><b>สถานะตามจริง:</b> Extension รองรับเฉพาะ <b>8 เว็บ</b> (<code>claude.ai</code>, <code>chatgpt.com</code>, <code>gemini.google.com</code>, <code>meta.ai</code>, <code>chat.qwen.ai</code>, <code>chat.deepseek.com</code>, <code>kimi.com</code>, <code>manus.im</code>) ส่วนเว็บอื่นใช้ได้แค่ <code>APP_PROMPT.md</code></div>
     <div class="actions">
       <a class="btn primary" href="../assets/downloads/sudd-extension-chrome.zip" download>ดาวน์โหลดสำหรับ Chrome</a>
       <a class="btn primary" href="../assets/downloads/sudd-extension-edge.zip" download>ดาวน์โหลดสำหรับ Edge</a>
@@ -98,16 +98,19 @@ li code,p code{overflow-wrap:anywhere}
     <p>ถ้าใช้ sudd รุ่นล่าสุดอยู่แล้ว ข้ามได้เลย ถ้ายัง ให้วางบรรทัดนี้ใน Terminal:</p>
     <pre>npx sudd-skill@latest</pre>
     <p>Firefox และหน้า "ผลที่ได้" ต้องใช้ sudd รุ่นใหม่กว่า 1.19.0 ระหว่างรอรุ่นใหม่ ให้ใช้ตัวบน <a href="https://github.com/sufarwee/sudd-skill">GitHub</a></p>
-    <h3>ขั้นที่ 2: เปิด sudd</h3>
-    <p>วางบรรทัดนี้ใน Terminal แล้วกด Enter เปิดหน้าต่างค้างไว้ตอนแชต ส่วนขยายต้องใช้ตัวนี้</p>
-    <pre>python3 ~/.claude/skills/sudd/scripts/sudd_bridge.py</pre>
+    <h3>ขั้นที่ 2: เปิด sudd (ทำแค่ครั้งแรก)</h3>
+    <p>วางบรรทัดนี้ใน Terminal แล้วกด Enter เบราว์เซอร์เปิดโปรแกรมในเครื่องเองไม่ได้ จึงต้องทำขั้นนี้หนึ่งครั้ง หลังจากนั้น sudd จะเปิดเองทุกครั้งที่เข้าเครื่อง และมีแค่เครื่องคุณที่เรียกใช้ได้ ถ้าใช้ sudd 1.19.0 หรือเก่ากว่า ให้เปิดหน้าต่าง Terminal ค้างไว้แทน</p>
+    <pre>python3 ~/.claude/skills/sudd/scripts/sudd_bridge.py --autostart on</pre>
+    <p>บน Windows ใช้ PowerShell:</p>
+    <pre>python "$HOME\.claude\skills\sudd\scripts\sudd_bridge.py" --autostart on</pre>
+    <p>ถ้าจะหยุด ใช้บรรทัดเดิมแต่เปลี่ยน <code>on</code> เป็น <code>off</code></p>
     <h3>ขั้นที่ 3: Chrome, Edge, Brave และตัวอื่นๆ</h3>
     <ol>
       <li>โหลดไฟล์ของเบราว์เซอร์คุณด้านบน แล้วแตกไฟล์ เก็บโฟลเดอร์ไว้ อย่าลบ เพราะเบราว์เซอร์อ่านจากโฟลเดอร์นี้ทุกครั้ง</li>
       <li>เปิด <code>chrome://extensions</code> (Edge ใช้ <code>edge://extensions</code>)</li>
       <li>เปิดสวิตช์ <b>Developer mode</b></li>
       <li>กด <b>Load unpacked</b> แล้วเลือกโฟลเดอร์ที่แตกไฟล์ไว้</li>
-      <li>ปักหมุดไอคอน <b>sudd</b> ให้มองเห็น</li>
+      <li>ปักหมุดไอคอน <b>sudd</b> ให้มองเห็น ครั้งแรกจะมีหน้าแนะนำวิธีใช้เปิดขึ้นมาเอง</li>
     </ol>
     <h3 id="firefox">ขั้นที่ 3: Firefox (รุ่น 142 ขึ้นไป)</h3>
     <ol>
@@ -115,14 +118,14 @@ li code,p code{overflow-wrap:anywhere}
       <li>เปิด <code>about:debugging#/runtime/this-firefox</code></li>
       <li>กด <b>Load Temporary Add-on</b> แล้วเลือกไฟล์ zip</li>
     </ol>
-    <div class="callout"><b>ปิด Firefox แล้วส่วนขยายจะหายไป</b> จะติดตั้งถาวรได้ต้องให้ Mozilla เซ็นรับรองก่อน ซึ่งยังไม่ได้ทำ รุ่น Firefox และ Edge ตรวจแพ็กเกจแล้ว แต่ยังไม่ได้ลองบนเว็บแชตจริง</div>
+    <div class="callout"><b>ปิด Firefox แล้วส่วนขยายจะหายไป</b> จะติดตั้งถาวรได้ต้องให้ Mozilla เซ็นรับรองก่อน ซึ่งยังไม่ได้ทำ รุ่น Firefox และ Edge ตรวจแพ็กเกจแล้ว แต่ยังไม่ได้ลองในเบราว์เซอร์นั้นจริง ใน Chromium ลองกับเว็บจริงแล้ว 5 เว็บ (Gemini, Meta AI, Qwen, Kimi, Manus) แบบยังไม่ล็อกอิน และลองแทนข้อความในเว็บจริงครบ 8 เว็บใน Brave แล้ว <a href="benchmark.html#web">ดูผล</a> แต่ยังไม่ได้กดปุ่มส่วนขยายบนเว็บที่ล็อกอิน</div>
   </section>
 
   <section id="usage">
     <h2>2. วิธีใช้</h2>
     <p><a href="../assets/sudd-extension-usage.th.svg"><img src="../assets/sudd-extension-usage.th.svg" width="960" height="250" alt="แผนภาพ 4 ขั้นตอน: 1 รัน bridge, 2 พิมพ์ภาษาไทย, 3 กด Alt+Shift+S (Windows) หรือ Option+Shift+S (Mac) หรือคลิกไอคอน sudd, 4 กดส่งภาษาอังกฤษเพื่อลด input token จริง" style="width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:16px;margin-top:16px"></a></p>
     <ol style="margin-top:18px">
-      <li>เปิด Claude, ChatGPT หรือ Gemini แล้วพิมพ์ภาษาไทยตามปกติ</li>
+      <li>เปิด Claude, ChatGPT, Gemini, Meta AI, Qwen, DeepSeek, Kimi หรือ Manus แล้วพิมพ์ภาษาไทยตามปกติ</li>
       <li>คลิกไอคอน <b>sudd</b> แล้วกด <b>ย่อเป็นอังกฤษ</b> หรือกด <b>Alt+Shift+S</b> (Windows, Linux) หรือ <b>Option+Shift+S</b> (Mac, <b>⌥⇧S</b>)</li>
       <li>รอไม่กี่วินาที ข้อความจะเปลี่ยนเป็นอังกฤษสั้นๆ</li>
       <li>อ่านทวน ถ้าไม่ตรงใจ กด <b>เอาข้อความเดิมคืน</b></li>
@@ -142,7 +145,8 @@ li code,p code{overflow-wrap:anywhere}
     <p>จากเบราว์เซอร์ไปที่ sudd ในเครื่องคุณเอง (<code>127.0.0.1</code>) แล้วไปที่ AI ตัวเล็กที่คุณเลือกไว้ใน sudd เพื่อแปลงเป็นอังกฤษ sudd เก็บ 60 ตัวอักษรแรกไว้ใน <code>~/.sudd/history.jsonl</code> ในเครื่องคุณ อย่าใส่รหัสผ่านในข้อความ</p>
     <h3>ถ้ามีปัญหา</h3>
     <ul>
-      <li><b>ขึ้นว่า "ยังไม่เปิด":</b> ทำขั้นที่ 2 อีกครั้ง แล้วเปิดหน้าต่างนั้นค้างไว้</li>
+      <li><b>ขึ้นว่า "ยังไม่เปิด":</b> ทำขั้นที่ 2 อีกครั้ง</li>
+      <li><b>กดปุ่มลัดแล้วไม่มีอะไรเกิดขึ้น:</b> ส่วนขยายอื่นอาจใช้ปุ่มเดียวกันอยู่ (เช่น SEO Minion) เปิดหน้าต่าง sudd แล้วกด <b>เลือกปุ่ม</b> เพื่อตั้งปุ่มอื่น หรือใช้ปุ่มในหน้าต่างแทน</li>
       <li><b>ข้อความในช่องไม่เปลี่ยน:</b> กด <code>Ctrl+V</code> หรือ <code>⌘V</code> ได้เลย คัดลอกไว้ให้แล้ว</li>
       <li><b>"โหลดหน้านี้ใหม่":</b> หลังติดตั้งหรืออัปเดตส่วนขยาย ให้โหลดหน้าแชตใหม่หนึ่งครั้ง</li>
     </ul>
@@ -153,10 +157,15 @@ li code,p code{overflow-wrap:anywhere}
     <div class="table"><table>
       <thead><tr><th>แพลตฟอร์ม</th><th>วิธีเชื่อมต่อ</th><th>ลด input token จริง?</th><th>เงื่อนไข / สถานะ</th></tr></thead>
       <tbody>
-        <tr><td><b>Claude</b> (<code>claude.ai</code>)</td><td>ส่วนขยายเบราว์เซอร์</td><td>✅ ลดได้ (ดักก่อนส่ง)</td><td>ใช้แผนฟรีได้ · ต้องรัน bridge ค้างไว้</td></tr>
-        <tr><td><b>ChatGPT</b> (<code>chatgpt.com</code>)</td><td>ส่วนขยายเบราว์เซอร์</td><td>✅ ลดได้ (ดักก่อนส่ง)</td><td>ใช้แผนฟรีได้ · ต้องรัน bridge ค้างไว้</td></tr>
-        <tr><td><b>Gemini</b> (<code>gemini.google.com</code>)</td><td>ส่วนขยายเบราว์เซอร์</td><td>✅ ลดได้ (ดักก่อนส่ง)</td><td>ใช้แผนฟรีได้ · ต้องรัน bridge ค้างไว้</td></tr>
-        <tr><td><b>Qwen</b> / <b>DeepSeek</b> เว็บ</td><td><code>APP_PROMPT.md</code></td><td>❌ คุมเฉพาะ output</td><td>ไม่มีสคริปต์ในเครื่อง และไม่เก็บสถิติ <code>~/.sudd/</code></td></tr>
+        <tr><td><b>Claude</b> (<code>claude.ai</code>)</td><td>ส่วนขยายเบราว์เซอร์</td><td>✅ ลดได้ (ดักก่อนส่ง)</td><td>ใช้แผนฟรีได้ · ทำขั้นที่ 2 ครั้งเดียว</td></tr>
+        <tr><td><b>ChatGPT</b> (<code>chatgpt.com</code>)</td><td>ส่วนขยายเบราว์เซอร์</td><td>✅ ลดได้ (ดักก่อนส่ง)</td><td>ใช้แผนฟรีได้ · ทำขั้นที่ 2 ครั้งเดียว</td></tr>
+        <tr><td><b>Gemini</b> (<code>gemini.google.com</code>)</td><td>ส่วนขยายเบราว์เซอร์</td><td>✅ ลดได้ (ดักก่อนส่ง)</td><td>ใช้แผนฟรีได้ · ทำขั้นที่ 2 ครั้งเดียว</td></tr>
+        <tr><td><b>Meta AI</b> (<code>meta.ai</code>)</td><td>ส่วนขยายเบราว์เซอร์</td><td>✅ ลดได้ (ดักก่อนส่ง)</td><td>ใช้แผนฟรีได้ · ทำขั้นที่ 2 ครั้งเดียว</td></tr>
+        <tr><td><b>Qwen</b> (<code>chat.qwen.ai</code>)</td><td>ส่วนขยายเบราว์เซอร์</td><td>✅ ลดได้ (ดักก่อนส่ง)</td><td>ใช้แผนฟรีได้ · ทำขั้นที่ 2 ครั้งเดียว</td></tr>
+        <tr><td><b>DeepSeek</b> (<code>chat.deepseek.com</code>)</td><td>ส่วนขยายเบราว์เซอร์</td><td>✅ ลดได้ (ดักก่อนส่ง)</td><td>ใช้แผนฟรีได้ · ทำขั้นที่ 2 ครั้งเดียว</td></tr>
+        <tr><td><b>Kimi</b> (<code>kimi.com</code>)</td><td>ส่วนขยายเบราว์เซอร์</td><td>✅ ลดได้ (ดักก่อนส่ง)</td><td>ใช้แผนฟรีได้ · ทำขั้นที่ 2 ครั้งเดียว</td></tr>
+        <tr><td><b>Manus</b> (<code>manus.im</code>)</td><td>ส่วนขยายเบราว์เซอร์</td><td>✅ ลดได้ (ดักก่อนส่ง)</td><td>ใช้แผนฟรีได้ · ทำขั้นที่ 2 ครั้งเดียว</td></tr>
+        <tr><td><b>เว็บอื่น</b></td><td><code>APP_PROMPT.md</code></td><td>❌ คุมเฉพาะ output</td><td>ไม่มีสคริปต์ในเครื่อง และไม่เก็บสถิติ <code>~/.sudd/</code></td></tr>
         <tr><td><b>Claude App</b> (desktop)</td><td>Local MCP</td><td>❌ ไม่ลด (ดูสถิติ/tools)</td><td>แผนฟรี = แชท+MCP; โหมด Code/Cowork ต้องแผนจ่ายเงิน</td></tr>
         <tr><td><b>Antigravity App</b></td><td>Skill + Local MCP</td><td>❌ ไม่ลด (ไม่มี hook)</td><td>ใช้ macOS hotkey (<code>⌥⇧S</code>) กลั่นก่อนวาง</td></tr>
         <tr><td><b>DeepSeek Harness</b></td><td>Skill + Local MCP</td><td>❌ ไม่ลด (ไม่มี hook)</td><td>ใช้ macOS hotkey (<code>⌥⇧S</code>) กลั่นก่อนวาง</td></tr>

@@ -1,5 +1,5 @@
 // Sufarwee Dunyamat (SufarweeDeDev) — Full Stack Developer, SEO Expert, SEM Specialist, DevOps — https://github.com/sufarwee — sufarwee@gmail.com
-// Content script for claude.ai / chatgpt.com / gemini.google.com.
+// Content script for the chat sites in SUDD_SITES (i18n.js).
 // On the popup button or the keyboard shortcut it reads the message box, gets the short English
 // version through background.js, writes it back and copies it as a backup.
 
@@ -40,32 +40,26 @@
     return el.innerText || el.textContent || "";
   }
 
-  function setComposer(el, text) {
-    if (!el) return false;
+  const pause = (ms) => new Promise((r) => setTimeout(r, ms));
+  const squash = (t) => t.replace(/\s+/g, "");
+
+  // Replace the text the way typing does, so the site's own editor (React, ProseMirror, Lexical, Quill) records it.
+  // Setting .value directly would only change the screen: React sites would still send the old text.
+  async function setComposer(el, text) {
     el.focus();
-    const tag = (el.tagName || "").toLowerCase();
-    if (tag === "textarea" || tag === "input" || tag === "select") {
-      el.value = text;
+    const field = "value" in el;
+    if (!field) text = text.replace(/\s*\n/g, " \n"); // Meta AI and Kimi drop line breaks: keep the words apart
+    if (el.tagName === "INPUT") text = text.replace(/\s*\n\s*/g, " "); // one-line box
+    if (field) el.select();
+    else window.getSelection().selectAllChildren(el);
+    await pause(60); // editors read the new selection from an event
+    if (!document.execCommand("insertText", false, text) && field) {
+      const proto = el.tagName === "INPUT" ? HTMLInputElement : HTMLTextAreaElement;
+      Object.getOwnPropertyDescriptor(proto.prototype, "value").set.call(el, text);
       el.dispatchEvent(new Event("input", { bubbles: true }));
-      return true;
     }
-    // contenteditable / ProseMirror: select everything, then replace with the new text so
-    // the framework records the change. Fall back to textContent if execCommand is gone.
-    try {
-      const range = document.createRange();
-      range.selectNodeContents(el);
-      const sel = window.getSelection();
-      sel.removeAllRanges();
-      sel.addRange(range);
-      const replaced = document.execCommand("insertText", false, text);
-      if (!replaced) el.textContent = text;
-      el.dispatchEvent(new InputEvent("input", { bubbles: true, inputType: "insertText", data: text }));
-      return true;
-    } catch (e) {
-      el.textContent = text;
-      el.dispatchEvent(new InputEvent("input", { bubbles: true, data: text }));
-      return false;
-    }
+    await pause(250); // a site that refuses puts its own text back
+    return squash(readComposer(el)) === squash(text);
   }
 
   function toast(msg) {
@@ -88,12 +82,10 @@
   let busy = false;
 
   async function distillFlow(settings) {
-    const host = location.hostname.replace("chat.openai.com", "chatgpt.com");
-    if (settings.sitesOff.includes(host)) return { ok: false, code: "siteOff" };
+    if (settings.sitesOff.includes(suddSite(location.href))) return { ok: false, code: "siteOff" };
     const composer = getComposer();
     const text = readComposer(composer).trim();
     if (!text) return { ok: false, code: "noText" };
-    if (!/[^\x00-\x7F]/.test(text.replace(/[^\p{L}]/gu, ""))) return { ok: false, code: "english" };
 
     toast(suddSay(settings.lang, "busy"));
     const reply = await chrome.runtime.sendMessage({ type: "sudd-fetch", text, level: settings.level });
@@ -112,8 +104,9 @@
     }
     // the user kept typing or already sent the message: never overwrite that
     if (!composer.isConnected || readComposer(composer).trim() !== text) return { ok: false, code: "changed", text: distilled, copied };
-    setComposer(composer, distilled);
+    const written = await setComposer(composer, distilled);
     last = { el: composer, original: text };
+    if (!written) return { ok: false, code: "blocked", text: distilled, copied };
     const pct = /(\d+)% shorter/.exec(reply.data.savings || "");
     return { ok: true, pct: pct ? Number(pct[1]) : 0, text: distilled, copied };
   }
@@ -136,9 +129,12 @@
       return true;
     }
     if (msg.type === "sudd-undo") {
-      const ok = Boolean(last && last.el.isConnected && setComposer(last.el, last.original));
-      if (ok) last = null;
-      sendResponse({ ok });
+      if (!last || !last.el.isConnected) return void sendResponse({ ok: false });
+      setComposer(last.el, last.original).then((ok) => {
+        if (ok) last = null;
+        sendResponse({ ok });
+      });
+      return true;
     }
     if (msg.type === "sudd-state") sendResponse({ canUndo: Boolean(last && last.el.isConnected) });
   });

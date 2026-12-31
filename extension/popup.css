@@ -31,6 +31,9 @@ header{display:flex;align-items:center;gap:8px;padding:14px 16px 10px}
 .lang button:first-child{border-radius:7px 0 0 7px}.lang button:last-child{border-radius:0 7px 7px 0;margin-left:-1px}
 [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 
+.slogan{padding:6px 16px 14px;font-size:15px;line-height:1.5}
+.slogan b{display:block;font-size:23px;line-height:1.4;margin-bottom:2px;text-wrap:balance}
+
 nav{display:flex;gap:20px;padding:0 16px;border-bottom:1px solid var(--line)}
 nav button{border:0;border-bottom:3px solid transparent;border-radius:0;padding:8px 0 7px;font-weight:400}
 nav [aria-selected=true]{border-color:var(--accent);font-weight:700}
@@ -54,8 +57,16 @@ legend{font-weight:700;margin-bottom:8px;padding:0}
 #levels b{display:block;font-weight:700}
 #levels span{display:none;position:absolute;left:0;bottom:0;color:var(--ink)}
 #levels :checked~span{display:block}
-#cmd{display:block;font:13px/1.6 ui-monospace,Menlo,Consolas,monospace;background:var(--field);border:1px solid var(--line);border-radius:8px;padding:10px 12px;overflow-wrap:anywhere;user-select:all}
+#cmd{display:block;font:13px/1.6 ui-monospace,Menlo,Consolas,monospace;background:var(--field);border:1px solid var(--line);border-radius:8px;padding:10px 12px;white-space:nowrap;overflow-x:auto;user-select:all}
 .row{display:flex;gap:8px}
+#welcome>*+*{margin-top:12px}
+#welcome ol{padding-left:22px}
+#welcome li+li{margin-top:6px}
+/* the page that opens once after installing: the same window, larger, in a normal tab */
+.welcome body{width:min(560px,100%);margin:6vh auto;font-size:17px}
+.welcome nav{display:none}
+.welcome header,.welcome .slogan,.welcome main,.welcome footer{padding-left:24px;padding-right:24px}
+.welcome .slogan{font-size:18px;padding-top:20px;padding-bottom:12px}.welcome .slogan b{font-size:36px;line-height:1.35;margin-bottom:6px}
 
 .periods{display:flex;gap:6px}
 .periods button{flex:1;padding:5px 4px;font-size:14px}
@@ -65,6 +76,7 @@ th:first-child,td:first-child{text-align:left}
 th{font-size:14px}
 #statsNote{font-size:14px;line-height:1.55}
 
+#sites{display:grid;grid-template-columns:1fr 1fr;column-gap:20px}
 .line{display:flex;justify-content:space-between;align-items:center;min-height:44px;border-bottom:1px solid var(--line)}
 #settings>*+*{margin-top:0}
 .switch{cursor:pointer}

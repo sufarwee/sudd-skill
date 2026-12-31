@@ -204,6 +204,17 @@ function restrictOwnerOnly(targetPath, mode) {
   }
 }
 
+// Start the browser extension's helper at login ("on"), restart it after an update ("refresh") or remove it ("off-mine").
+function bridgeAutostart(skillDirs, action) {
+  const scripts = skillDirs.map((d) => path.join(d, "scripts", "sudd_bridge.py")).filter((s) => fs.existsSync(s));
+  const py = whichCli("python3") || whichCli("python");
+  if (!scripts.length || !py) {
+    if (action === "on") console.log("[WARN] Browser helper not started: Python 3 not found on PATH.");
+    return;
+  }
+  for (const s of action === "on" ? scripts.slice(0, 1) : scripts) spawnSync(py, [s, "--autostart", action], { stdio: "inherit" });
+}
+
 function runUninstall(allTargets, selected, purge) {
   console.log("Uninstalling sudd-skill (sudd)...");
   const inUse = new Set();
@@ -212,6 +223,7 @@ function runUninstall(allTargets, selected, purge) {
       [...t.skillDirs, ...t.ruleFiles].forEach((p) => inUse.add(p));
     }
   }
+  bridgeAutostart(selected.filter((k) => allTargets[k]).flatMap((k) => allTargets[k].skillDirs).filter((d) => !inUse.has(d)), "off-mine");
   const cleanedRules = new Set(inUse);
   for (const key of selected) {
     const t = allTargets[key];
@@ -297,13 +309,13 @@ const args = process.argv.slice(2);
 
 if (args.includes("--help") || args.includes("-h")) {
   console.log(
-    `Usage: sudd-skill [--manual] [--output-translate] [--level=L0|L1|L2|L3] [--provider=auto|agy|...] [--word-trigger|--no-word-trigger] [--installed-only] [--uninstall [--purge]] [--doctor] [--mcp] [--mcp-config] [--install-mcp] [--uninstall-mcp] [--yes] [--only=${validKeys.join(",")}]`
+    `Usage: sudd-skill [--manual] [--output-translate] [--level=L0|L1|L2|L3] [--provider=auto|agy|...] [--word-trigger|--no-word-trigger] [--installed-only] [--uninstall [--purge]] [--doctor] [--mcp] [--mcp-config] [--install-mcp] [--uninstall-mcp] [--browser] [--yes] [--only=${validKeys.join(",")}]`
   );
   process.exit(0);
 }
 
 const flags = ["--manual", "--auto", "--output-translate", "--no-output-translate", "--installed-only",
-  "--uninstall", "--purge", "--doctor", "--mcp", "--mcp-config", "--install-mcp", "--uninstall-mcp", "--yes", "-y", "--word-trigger", "--no-word-trigger"];
+  "--uninstall", "--purge", "--doctor", "--mcp", "--mcp-config", "--install-mcp", "--uninstall-mcp", "--browser", "--yes", "-y", "--word-trigger", "--no-word-trigger"];
 const badArgs = args.filter((a) => !flags.includes(a) && !/^--(only|level|provider)=/.test(a));
 if (badArgs.length) {
   console.log(`[ERROR] Unknown argument(s): ${badArgs.join(" ")} (use --name=value; see --help)`);
@@ -449,6 +461,7 @@ const isAuto = args.includes("--auto");
 const enableOut = args.includes("--output-translate");
 const disableOut = args.includes("--no-output-translate");
 const isYes = args.includes("--yes") || args.includes("-y");
+let browser = args.includes("--browser");
 let wordTrigger = args.includes("--word-trigger") ? true : args.includes("--no-word-trigger") ? false : null;
 const levelArg = args.find((a) => a.startsWith("--level="));
 let chosenLevel = levelArg ? levelArg.replace("--level=", "").trim().toUpperCase() : null;
@@ -501,6 +514,10 @@ async function askSetupIfFirstInstall(isFirstInstall) {
     console.log("  1) On  [Default]");
     console.log("  2) Off (never used)");
     wt = (await ask("Select word-trigger [1/2] (default 1): ")).trim() !== "2";
+  }
+  if (!browser) {
+    console.log("\nDo you use the sudd browser extension (Claude, ChatGPT, Gemini in the browser)? It needs a small helper on this computer (127.0.0.1 only).");
+    browser = /^y/i.test((await ask("Start the helper now and at every login? [y/N]: ")).trim());
   }
   rl.close();
   return { level: lvl, provider: prov, wordTrigger: wt };
@@ -577,6 +594,7 @@ async function askSetupIfFirstInstall(isFirstInstall) {
     console.log(`[OK] ${t.label} -> ${t.skillDirs.join(", ")}`);
   }
   installMcpConfigs(true);
+  bridgeAutostart(selected.filter((k) => allTargets[k]).flatMap((k) => allTargets[k].skillDirs), browser ? "on" : "refresh");
   let final = {};
   try {
     final = JSON.parse(fs.readFileSync(centralConfigPath, "utf8")) || {};

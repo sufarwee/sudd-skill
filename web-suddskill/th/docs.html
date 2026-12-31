@@ -514,7 +514,7 @@ python3 <span class="pl-k">~</span>/.claude/skills/sudd/scripts/distill.py --pro
 <tr>
 <td>เครื่องมือดักก่อนส่ง</td>
 <td>Browser extension, ปุ่มลัด macOS <code class="k">⌥⇧S</code></td>
-<td><code class="k">claude.ai</code>, <code class="k">chatgpt.com</code>, <code class="k">gemini.google.com</code> ส่วนปุ่มลัดใช้ได้ทุกแอปบน Mac</td>
+<td><code class="k">claude.ai</code>, <code class="k">chatgpt.com</code>, <code class="k">gemini.google.com</code>, <code class="k">meta.ai</code>, <code class="k">chat.qwen.ai</code>, <code class="k">chat.deepseek.com</code>, <code class="k">kimi.com</code>, <code class="k">manus.im</code> ส่วนปุ่มลัดใช้ได้ทุกแอปบน Mac</td>
 <td>ต้นฉบับไม่ถึงโมเดลหลัก ข้อความสั้นลง 28-62% บน Claude, GPT และ Gemini ยังไม่รวมบรรทัดกำกับภาษา</td>
 </tr>
 <tr>
@@ -1004,9 +1004,9 @@ python3 <span class="pl-k">~</span>/.claude/skills/sudd/scripts/distill.py -h   
 <p>ถอนเฉพาะ Local MCP: <code class="k">npx sudd-skill --uninstall-mcp</code> · ดู JSON สำหรับ copy เอง: <code class="k">npx sudd-skill --mcp-config</code></p>
 <h3 id="pre-send">เครื่องมือดักก่อนส่ง (ส่วนขยายเบราว์เซอร์ &amp; macOS Hotkey)</h3>
 <p>เพราะแอปเดสก์ท็อปและเว็บแชทไม่มี pre-submit hook วิธีเดียวที่จะลด <b>input token</b> ได้จริง (รวมแผนฟรี) คือกลั่นข้อความ<i>ก่อน</i>กดส่ง:</p>
-<p><b>ส่วนขยายเบราว์เซอร์ (Chrome, Edge, Brave, Arc, Vivaldi, Opera, Firefox)</b> — รองรับเฉพาะ <code class="k">claude.ai</code>, <code class="k">chatgpt.com</code>, <code class="k">gemini.google.com</code> ดาวน์โหลดและวิธีติดตั้งแยกตามเบราว์เซอร์: <a href="web-guide.html#extension">คู่มือส่วนขยาย</a></p>
+<p><b>ส่วนขยายเบราว์เซอร์ (Chrome, Edge, Brave, Arc, Vivaldi, Opera, Firefox)</b> — รองรับเฉพาะ <code class="k">claude.ai</code>, <code class="k">chatgpt.com</code>, <code class="k">gemini.google.com</code>, <code class="k">meta.ai</code>, <code class="k">chat.qwen.ai</code>, <code class="k">chat.deepseek.com</code>, <code class="k">kimi.com</code>, <code class="k">manus.im</code> ดาวน์โหลดและวิธีติดตั้งแยกตามเบราว์เซอร์: <a href="web-guide.html#extension">คู่มือส่วนขยาย</a></p>
 <ol>
-<li>รัน local bridge ค้างไว้: <code>python3 ~/.claude/skills/sudd/scripts/sudd_bridge.py</code></li>
+<li>เปิด local bridge ครั้งเดียว ต่อไปจะเปิดเองทุกครั้งที่เข้าเครื่อง: <code>python3 ~/.claude/skills/sudd/scripts/sudd_bridge.py --autostart on</code></li>
 <li>เปิดหน้า <code class="k">chrome://extensions</code> (หรือ <code class="k">brave://extensions</code>, <code class="k">edge://extensions</code>) ในเบราว์เซอร์</li>
 <li>เปิดสวิตช์ <b>Developer mode</b> (มุมขวาบน)</li>
 <li>กด <b>Load unpacked</b> แล้วเลือกโฟลเดอร์ <code class="k">extension/</code> ใน repo</li>

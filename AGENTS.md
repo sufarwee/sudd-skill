@@ -18,8 +18,8 @@ description: sudd-skill platform capability truths, honest token-saving claims, 
 - **Output-side savings** (`output_level`, English reply + lite translate) apply on any platform where instructions are in context.
 - **True free input token savings = pre-send interception:**
   - `hotkey/` (macOS clipboard distiller, `⌥⇧S`): works in any app or web; raw non-English never hits the main model and stats save to `~/.sudd/`.
-  - `extension/` (MV3 extension: Chrome, Edge, Brave, Arc, Vivaldi, Opera, and Firefox 142+; UI in EN/TH only; packed by `extension/build.sh`; not tested live in Edge or Firefox): intercepts submit on **selected web sites only** (`claude.ai`, `chatgpt.com`, `gemini.google.com`).
-  - Other web/chat apps (Qwen, DeepSeek web, mobile apps): prompt-only via `APP_PROMPT.md` (no local Python script, no separate lite model, no `~/.sudd/` stats).
+  - `extension/` (MV3 extension: Chrome, Edge, Brave, Arc, Vivaldi, Opera, and Firefox 142+; UI in EN/TH only; packed by `extension/build.sh`; five of the sites tried live in Chromium, signed out; text replacement code alone tried on all 8 in Brave, `bench/web/RESULTS.md`; not tested in Edge or Firefox): intercepts submit on **selected web sites only** (`claude.ai`, `chatgpt.com`, `gemini.google.com`, `meta.ai`, `chat.qwen.ai`, `chat.deepseek.com`, `kimi.com`, `manus.im`).
+  - Other web/chat apps (anything not on that list, and mobile apps): prompt-only via `APP_PROMPT.md` (no local Python script, no separate lite model, no `~/.sudd/` stats).
 - **Freebuff:** Registered at `~/.agents/mcp.json` for Local MCP, but untested live — always mark as untested.
 - Always keep English (`web-suddskill/`) and Thai (`web-suddskill/th/`) claims aligned with these limits.
 

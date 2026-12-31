@@ -7,13 +7,13 @@ OUT="$PWD/../web-suddskill/assets/downloads"
 TMP=$(mktemp -d); trap 'rm -rf "$TMP"' EXIT
 for b in chrome edge firefox; do
   d="$TMP/sudd-extension-$b"; mkdir "$d"
-  cp -R manifest.json background.js content.js i18n.js popup.html popup.css popup.js icons fonts "$d"/
+  cp -R manifest.json background.js content.js i18n.js popup.html popup.css popup.js icons fonts _locales "$d"/
   find "$d" -name .DS_Store -delete
   cp ../LICENSE "$d"/
   [ "$b" = firefox ] && python3 - "$d/manifest.json" <<'PY'
 import json, sys
 m = json.load(open(sys.argv[1], encoding="utf-8"))
-m["background"] = {"scripts": ["background.js"]}
+m["background"] = {"scripts": ["i18n.js", "background.js"]}
 # Firefox's default policy for extension pages upgrades http to https, which would break the local bridge
 m["content_security_policy"] = {"extension_pages": "script-src 'self'; object-src 'self'"}
 m["browser_specific_settings"] = {"gecko": {"id": "sudd@sufarwee.github.io", "strict_min_version": "142.0",

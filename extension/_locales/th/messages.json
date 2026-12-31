@@ -1,0 +1,8 @@
+{
+  "name": {
+    "message": "sudd: ประหยัด token ด้วยภาษาของคุณ"
+  },
+  "description": {
+    "message": "พิมพ์ด้วยภาษาและสำนวนของคุณ sudd ย่อเป็นอังกฤษให้ก่อนส่งเข้า Claude, ChatGPT, Gemini และแชต AI อื่นๆ"
+  }
+}

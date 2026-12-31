@@ -85,6 +85,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 52px;font-size:14px;color
     <div class="jumps">
       <a href="#report">Report an Issue</a>
       <a href="#live">Measured per CLI</a>
+      <a href="#web">Measured per website</a>
       <a href="#results">Benchmark (Testing)</a>
       <a href="#submit">Submit Benchmark</a>
     </div>
@@ -124,12 +125,31 @@ footer{border-top:1px solid var(--line);padding:32px 0 52px;font-size:14px;color
     </table></div>
     <div class="table" style="margin-top:14px"><table>
       <thead><tr><th>Status on this Mac</th><th>What</th></tr></thead>
-      <tbody><tr><td><b>Works, tested live</b></td><td>Claude Code, agy 1.6+, Qwen CLI: 0-token file and git jobs, status bar, <code>/sudd</code> commands. All 30 trigger prompts passed.</td></tr><tr><td><b>Works after one step</b></td><td>Codex: open <code>/hooks</code> and trust the sudd hook. The hook was tested on its own, not yet inside Codex.</td></tr><tr><td><b>Works on mock pages</b></td><td>Browser extension for Claude, ChatGPT and Gemini. Not tested on the live sites yet.</td></tr><tr><td><b>Not tested</b></td><td>The ⌥⇧S key press, Antigravity app and IDE, ChatGPT app, DeepSeek Harness.</td></tr></tbody>
+      <tbody><tr><td><b>Works, tested live</b></td><td>Claude Code, agy 1.6+, Qwen CLI: 0-token file and git jobs, status bar, <code>/sudd</code> commands. All 30 trigger prompts passed.</td></tr><tr><td><b>Works after one step</b></td><td>Codex: open <code>/hooks</code> and trust the sudd hook. The hook was tested on its own, not yet inside Codex.</td></tr><tr><td><b>Partly tested live</b></td><td>Browser extension: text replacement works on all 8 real websites. The button and shortcut were tested in Chromium, not yet on signed-in sites.</td></tr><tr><td><b>Not tested</b></td><td>The ⌥⇧S key press, Antigravity app and IDE, ChatGPT app, DeepSeek Harness.</td></tr></tbody>
     </table></div>
   </section>
 
+  <section id="web">
+    <h2>3. Measured per website <em>(31 December 2026)</em></h2>
+    <p>One real Thai question, shortened by sudd once per site and put into the message box of the real website in Brave.</p>
+    <div class="table"><table>
+      <thead><tr><th>Website</th><th>Thai, est. tokens</th><th>English, est. tokens</th><th>Shorter</th><th>Text replaced</th><th>Answered in Thai</th></tr></thead>
+      <tbody>
+        <tr><td><b>Claude</b></td><td>96</td><td>58</td><td><b>40%</b></td><td>Yes</td><td>Yes</td></tr>
+        <tr><td><b>ChatGPT</b></td><td>96</td><td>59</td><td><b>39%</b></td><td>Yes</td><td>Yes</td></tr>
+        <tr><td><b>Gemini</b></td><td>96</td><td>53</td><td><b>45%</b></td><td>Yes</td><td>Yes</td></tr>
+        <tr><td><b>Meta AI</b></td><td>96</td><td>68</td><td><b>29%</b></td><td>Yes</td><td>Yes</td></tr>
+        <tr><td><b>Qwen</b></td><td>96</td><td>56</td><td><b>42%</b></td><td>Yes</td><td>Yes</td></tr>
+        <tr><td><b>DeepSeek</b></td><td>96</td><td>56</td><td><b>42%</b></td><td>Yes</td><td>Yes</td></tr>
+        <tr><td><b>Kimi</b></td><td>96</td><td>70</td><td><b>27%</b></td><td>Yes</td><td>Not sent: login needed</td></tr>
+        <tr><td><b>Manus</b></td><td>96</td><td>52</td><td><b>46%</b></td><td>Yes</td><td>Not sent: uses credits</td></tr>
+      </tbody>
+    </table></div>
+    <p style="margin-top:12px">Token counts are sudd's own estimates, because these websites do not show real usage. sudd writes slightly different English each time, so 27% to 46% is the spread of single runs, not a ranking of the websites. We ran the extension's text replacement code in each page; pressing the extension button on the signed-in sites is not tested yet.</p>
+  </section>
+
   <section id="results">
-    <h2>3. Reply language benchmark <em>(Testing in Progress)</em></h2>
+    <h2>4. Reply language benchmark <em>(Testing in Progress)</em></h2>
     <div class="callout"><b>In progress:</b> We are still collecting more runs across models and CLIs. Treat the early table below as directional estimates only (raw notes: <code>bench/thai-output/RESULTS.md</code>).</div>
     <p style="margin-top:12px">Compares primary-model output tokens: <b>M1</b> (distilled EN prompt, Thai reply) vs <b>M2a</b> (distilled EN prompt, English reply) + <b>M2b</b> (lite model translates back to Thai). For <code>agy</code>, net cost is <b>estimated</b> assuming lite output costs ~10–20% of primary output (<code>q/p ≈ 0.10–0.20</code>).</p>
     <div class="table"><table>
@@ -147,7 +167,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 52px;font-size:14px;color
   </section>
 
   <section id="submit">
-    <h2>4. Submit Your Benchmark</h2>
+    <h2>5. Submit Your Benchmark</h2>
     <p>Tested another CLI, language, or provider (e.g. Qwen, DeepSeek, OpenRouter, Ollama)? Share your numbers so everyone gets honest data.</p>
     <ul>
       <li>Include: tool &amp; version, primary model, lite model, input/output levels (<code>L0–L3</code>), number of prompts, and raw vs distilled tokens.</li>

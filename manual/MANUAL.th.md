@@ -105,11 +105,11 @@ sudd ช่วยให้ AI ในเทอร์มินัลใช้โ�
 
 ## 3.4 ใช้กับเว็บแชต
 
-ใช้กับ `claude.ai`, `chatgpt.com` และ `gemini.google.com` ผ่าน Chrome, Edge, Brave หรือ Firefox
+ใช้กับ `claude.ai`, `chatgpt.com`, `gemini.google.com`, `meta.ai`, `chat.qwen.ai`, `chat.deepseek.com`, `kimi.com`, `manus.im` ผ่าน Chrome, Edge, Brave หรือ Firefox
 
 ![ขั้นตอนการใช้ extension](../web-suddskill/assets/sudd-extension-usage.th.svg)
 
-1. เปิดเทอร์มินัล รัน `python3 ~/.claude/skills/sudd/scripts/sudd_bridge.py` แล้วเปิดค้างไว้
+1. เปิดเทอร์มินัล รัน `python3 ~/.claude/skills/sudd/scripts/sudd_bridge.py --autostart on` ครั้งเดียว ต่อไป sudd จะเปิดเองทุกครั้งที่เข้าเครื่อง (หยุดด้วย `--autostart off`)
 2. ติดตั้ง extension ครั้งแรก: เปิด `chrome://extensions` เปิด Developer mode กด Load unpacked แล้วเลือกโฟลเดอร์ `extension` (Firefox ดูที่ [คู่มือบนเว็บ](https://sufarwee.github.io/sudd-skill/th/web-guide.html#extension))
 3. พิมพ์ภาษาไทยในช่องแชต คลิกไอคอน sudd แล้วกด **ย่อเป็นอังกฤษ** หรือกด `Alt+Shift+S` (Windows, Linux) หรือ `Option+Shift+S` (Mac)
 4. ตรวจข้อความอังกฤษ แล้วกดส่ง

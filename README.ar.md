@@ -445,7 +445,7 @@ def _hello(m, text, cwd):
 
 - **أوامر Git بلا توكن (خطاف Claude Code 100% فقط):** `/sudd push` (أو `git push` مطابق تماماً) و `/sudd commit <msg>` (للملفات المُضافة بـ `git add` فقط). لا تعمل في `agy` أو تطبيقات سطح المكتب.
 - **تطبيقات سطح المكتب (Local MCP — جزئي):** لا يوجد pre-submit hook، لذلك يدخل النص الأصلي للنموذج الرئيسي أولاً. MCP مخصّص للأدوات والإحصاءات فقط.
-- **التوفير الحقيقي لتوكن الإدخال (خطط مجانية):** استخدم **macOS Hotkey (`hotkey/`, `⌥⇧S`)** لأي تطبيق أو موقع، أو **إضافة المتصفح (`extension/`: Chrome، Brave، Edge، Arc، Vivaldi، Opera، Firefox)** — تفعيل Developer mode ثم Load unpacked لمجلد `extension/` — للمواقع المدعومة فقط: `claude.ai`، `chatgpt.com`، `gemini.google.com`. Firefox والتنزيلات: [الدليل (EN)](https://sufarwee.github.io/sudd-skill/web-guide.html#extension).
+- **التوفير الحقيقي لتوكن الإدخال (خطط مجانية):** استخدم **macOS Hotkey (`hotkey/`, `⌥⇧S`)** لأي تطبيق أو موقع، أو **إضافة المتصفح (`extension/`: Chrome، Brave، Edge، Arc، Vivaldi، Opera، Firefox)** — تفعيل Developer mode ثم Load unpacked لمجلد `extension/` — للمواقع المدعومة فقط: `claude.ai`، `chatgpt.com`، `gemini.google.com`، `meta.ai`، `chat.qwen.ai`، `chat.deepseek.com`، `kimi.com`، `manus.im`. Firefox والتنزيلات: [الدليل (EN)](https://sufarwee.github.io/sudd-skill/web-guide.html#extension).
 - **المواقع/التطبيقات الأخرى (Qwen، DeepSeek، إلخ):** وضع التعليمات فقط عبر `APP_PROMPT.md` (بلا سكربت محلي أو إحصاءات `~/.sudd/`).
 
 <p align="center">

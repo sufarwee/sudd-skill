@@ -108,4 +108,10 @@ Last updated: 2026-12-30
 - [x] Partial reset with backup folder, browser extension popup, Chrome/Edge/Firefox zips, EN/TH guide (2026-12-30).
 - [x] Owner picked extension design 1, black and yellow (2026-12-30).
 - [ ] Try the extension by hand in Edge and Firefox on the live sites; sign the Firefox version at Mozilla for a permanent install.
+- [x] Extension 1.2.0: slogan, any language, one-line command, helper starts at login (`sudd_bridge.py --autostart`, installer `--browser`). On for this Mac.
+- [x] Extension 1.3.0: 8 sites (added Meta AI, Qwen, DeepSeek, Kimi, Manus), how-to page after the first install, text is now written so React sites really send the new text.
+- [x] Popup shows the shortcut the browser really assigned and warns when there is none (in the owner's Brave, SEO Minion had Alt+Shift+S).
+- [x] Web benchmark on the 8 real sites in Brave (`bench/web/`), table on the Report page EN/TH.
+- [ ] Press the extension button by hand on the signed-in sites; send on Kimi (login) and Manus (credits).
+- [ ] Test the login start on Windows and Linux.
 - [ ] Release a new version: npm 1.19.0 does not have the new bridge (`/stats`, Firefox).

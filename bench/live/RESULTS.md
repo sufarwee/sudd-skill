@@ -57,6 +57,7 @@ On Qwen's tokenizer, eight prompts in six languages went from 300 to 267 tokens 
 | What | Result |
 |---|---|
 | Extension on `claude.ai`, `chatgpt.com`, `gemini.google.com` | Text replaced on all three, in real Chromium with the real bridge, on **mock pages**. Not tested on the live sites (needs a login). |
+| Extension 1.3.0 on the live sites (2026-12-30, Chromium, signed out, nothing sent, **mock lite-model reply**) | `gemini.google.com`, `www.meta.ai`, `chat.qwen.ai`, `www.kimi.com`, `manus.im`: the editor held the English text, and undo brought the original back. `claude.ai`, `chatgpt.com`, `chat.deepseek.com` block automated browsers: whole extension on mock pages only; the text replacement code alone worked on the three real sites, signed in, in Brave (one real question sent to Claude, answered in Thai). |
 | Extension 1.1.0 popup (2026-12-30) | Shorten, undo, results and settings work in real Chromium with a **mock page and a mock lite-model reply**. Firefox package: `web-ext lint` 0 errors, not run in Firefox. Not run in Edge. |
 | Bridge called by another web page | Refused. It answered any site before. |
 | Hotkey app | Rebuilt: the old build held no program file. The clipboard engine works; the ⌥⇧S key press itself was not tested. |
