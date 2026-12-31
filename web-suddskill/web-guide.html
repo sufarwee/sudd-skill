@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Web &amp; Pre-send Guide (Chrome, Edge, Firefox Extension &amp; Hotkey) — sudd</title>
-<meta name="description" content="How to use sudd on web AI chats (Claude, ChatGPT, Gemini, Meta AI, Qwen, DeepSeek, Kimi, Manus) via the browser extension (Chrome, Edge, Firefox) or APP_PROMPT.md, plus real Desktop App MCP limits.">
+<meta name="description" content="How to use sudd on web AI chats (Claude, ChatGPT, Gemini, Meta AI, Qwen, DeepSeek, Kimi) via the browser extension (Chrome, Edge, Firefox) or APP_PROMPT.md, plus real Desktop App MCP limits.">
 <meta name="author" content="Sufarwee Dunyamat (SufarweeDeDev)">
 <meta name="theme-color" content="#0b0b0c">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Crect width='96' height='96' rx='20' fill='%230b0b0c'/%3E%3Cg transform='translate(48 48) scale(.88) translate(-48 -48)'%3E%3Cpath d='M52 4C56 22 78 34 78 60c0 18-13 31-30 31S18 78 18 61c0-13 7-22 14-29 1 8 4 13 9 15C38 30 42 15 52 4Z' fill='%23ffc61a'/%3E%3Cpath d='M48 4C60 25 79 41 79 61a31 30 0 0 1-62 0C17 41 36 25 48 4Z' fill='%230b0b0c' transform='translate(48 85) scale(.45) translate(-48 -91)'/%3E%3C/g%3E%3C/svg%3E">
@@ -82,7 +82,7 @@ li code,p code{overflow-wrap:anywhere}
   <header>
     <h1>Web &amp; <em>Pre-send</em> Guide</h1>
     <p class="lead">Web and desktop chat apps have <b>no pre-submit hook</b> — raw non-English prompts reach the main model before any in-chat tool runs. To genuinely cut <b>input tokens</b> (including free plans), distill <em>before</em> sending using the browser extension or the macOS hotkey.</p>
-    <div class="callout"><b>Honest status:</b> The browser extension currently supports <b>8 web sites</b> (<code>claude.ai</code>, <code>chatgpt.com</code>, <code>gemini.google.com</code>, <code>meta.ai</code>, <code>chat.qwen.ai</code>, <code>chat.deepseek.com</code>, <code>kimi.com</code>, <code>manus.im</code>). Other sites are prompt-only via <code>APP_PROMPT.md</code>.</div>
+    <div class="callout"><b>Honest status:</b> The browser extension currently supports <b>7 web sites</b> (<code>claude.ai</code>, <code>chatgpt.com</code>, <code>gemini.google.com</code>, <code>meta.ai</code>, <code>chat.qwen.ai</code>, <code>chat.deepseek.com</code>, <code>kimi.com</code>). Other sites are prompt-only via <code>APP_PROMPT.md</code>.</div>
     <div class="actions">
       <a class="btn primary" href="assets/downloads/sudd-extension-chrome.zip" download>Download for Chrome</a>
       <a class="btn primary" href="assets/downloads/sudd-extension-edge.zip" download>Download for Edge</a>
@@ -118,14 +118,14 @@ li code,p code{overflow-wrap:anywhere}
       <li>Open <code>about:debugging#/runtime/this-firefox</code>.</li>
       <li>Click <b>Load Temporary Add-on</b> and choose the zip file.</li>
     </ol>
-    <div class="callout"><b>Firefox removes it when you close Firefox.</b> It stays only after Mozilla signs it, and that is not done yet. The Firefox and Edge versions are packed and checked, but not yet tried in those browsers. In Chromium we tried the real Gemini, Meta AI, Qwen, Kimi and Manus sites, signed out. Text replacement also worked on all 8 real sites in Brave; <a href="benchmark.html#web">see the results</a>. The button is not yet tried on signed-in sites.</div>
+    <div class="callout"><b>Firefox removes it when you close Firefox.</b> It stays only after Mozilla signs it, and that is not done yet. The Firefox and Edge versions are packed and checked, but not yet tried in those browsers. In Chromium we tried the real Gemini, Meta AI, Qwen and Kimi sites, signed out. Text replacement also worked on 7 real sites in Brave; <a href="benchmark.html#web">see the results</a>. The button is not yet tried on signed-in sites.</div>
   </section>
 
   <section id="usage">
     <h2>2. How to use it</h2>
     <p><a href="assets/sudd-extension-usage.svg"><img src="assets/sudd-extension-usage.svg" width="960" height="250" alt="4-step flow: start bridge, type non-English prompt, press Alt+Shift+S (Windows) or Option+Shift+S (Mac), or click sudd icon, send English to save input tokens" style="width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:16px;margin-top:16px"></a></p>
     <ol style="margin-top:18px">
-      <li>Open Claude, ChatGPT, Gemini, Meta AI, Qwen, DeepSeek, Kimi or Manus and type your message in Thai or any other non-English language.</li>
+      <li>Open Claude, ChatGPT, Gemini, Meta AI, Qwen, DeepSeek or Kimi and type your message in Thai or any other non-English language.</li>
       <li>Click the <b>sudd</b> icon and press <b>Make it short English</b>, or press <b>Alt+Shift+S</b> (Windows, Linux) or <b>Option+Shift+S</b> (Mac, <b>⌥⇧S</b>).</li>
       <li>Wait a few seconds. Your message changes to short English.</li>
       <li>Read it. If it is not what you meant, press <b>Bring back my text</b>.</li>
@@ -164,7 +164,6 @@ li code,p code{overflow-wrap:anywhere}
         <tr><td><b>Qwen</b> (<code>chat.qwen.ai</code>)</td><td>Browser extension</td><td>✅ Yes (pre-send)</td><td>Free plan OK · needs step 2 once</td></tr>
         <tr><td><b>DeepSeek</b> (<code>chat.deepseek.com</code>)</td><td>Browser extension</td><td>✅ Yes (pre-send)</td><td>Free plan OK · needs step 2 once</td></tr>
         <tr><td><b>Kimi</b> (<code>kimi.com</code>)</td><td>Browser extension</td><td>✅ Yes (pre-send)</td><td>Free plan OK · needs step 2 once</td></tr>
-        <tr><td><b>Manus</b> (<code>manus.im</code>)</td><td>Browser extension</td><td>✅ Yes (pre-send)</td><td>Free plan OK · needs step 2 once</td></tr>
         <tr><td><b>Other sites</b></td><td><code>APP_PROMPT.md</code></td><td>❌ Output/behavior only</td><td>No local script, no <code>~/.sudd/</code> stats</td></tr>
         <tr><td><b>Claude App</b> (desktop)</td><td>Local MCP</td><td>❌ No (UX/stats only)</td><td>Free = chat+MCP; Code/Cowork mode needs paid plan</td></tr>
         <tr><td><b>Antigravity App</b></td><td>Skill + Local MCP</td><td>❌ No (no hook)</td><td>Use macOS hotkey (<code>⌥⇧S</code>) before pasting</td></tr>

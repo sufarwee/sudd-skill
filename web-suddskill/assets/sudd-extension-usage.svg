@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 250" width="960" height="250" font-family="Lexend, Sarabun, ui-sans-serif, sans-serif" role="img" aria-labelledby="t d">
   <title id="t">How to use the sudd Chromium Extension</title>
-  <desc id="d">Four-step flow: 1 Start local bridge, 2 Type non-English prompt on Claude, ChatGPT, Gemini, Meta AI, Qwen, DeepSeek, Kimi or Manus, 3 Click sudd icon or press Alt+Shift+S (Windows) or Option+Shift+S (Mac), 4 Send crisp English and save input tokens.</desc>
+  <desc id="d">Four-step flow: 1 Start local bridge, 2 Type non-English prompt on Claude, ChatGPT, Gemini, Meta AI, Qwen, DeepSeek or Kimi, 3 Click sudd icon or press Alt+Shift+S (Windows) or Option+Shift+S (Mac), 4 Send crisp English and save input tokens.</desc>
   <defs>
     <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
       <path d="M 0 1 L 10 5 L 0 9 z" fill="#ffc61a"/>
