@@ -1,5 +1,5 @@
 <!--
-Sufarwee Dunyamat (SufarweeDeDev) — Full Stack Developer, SEO Expert, SEM Specialist, DevOps — https://github.com/sufarwee — sufarwee@gmail.com
+Sufarwee Dunyamat (SufarweeDeDev) — Full Stack & AI Developer · SEO Specialist — https://github.com/sufarwee — sufarwee@gmail.com
 -->
 # Live token test, per CLI
 
@@ -36,6 +36,25 @@ Date: 2026-12-25. One Mac (macOS 27.2). Two runs per case, averaged. Input count
 | Qwen CLI | 1,660 | not measured | 765 | **−54%** |
 
 Output varies a lot between runs, and there are only two. Output level was L2.
+
+## English copy or reply rule only (2027-01-01)
+
+The hook can add an English copy of the prompt plus the reply rule, or the reply rule alone. Averages of 3 runs (Codex 2). Short = 117 characters, long = 409. Output level L2. Codex hook trusted.
+
+| CLI, prompt | Input: no sudd / copy / rule | Output: no sudd / copy / rule | Seconds: no sudd / copy / rule |
+|---|---|---|---|
+| Claude Code (haiku), short | 33,330 / 33,319 / 33,240 | 2,049 / 2,073 / 2,327 | 16 / 25 / 19 |
+| Claude Code (haiku), long | 33,561 / 33,658 / 33,472 | 6,182 / 4,763 / 4,494 | 35 / 38 / 28 |
+| Codex (gpt-5.6-luna), short | 13,475 / 13,572 / 13,517 | 598 / 212 / 300 | 15 / 15 / 10 |
+| Codex (gpt-5.6-luna), long | 13,586 / 13,764 / 13,628 | 1,627 / 532 / 583 | 34 / 20 / 15 |
+| agy, short | 22,168 / 22,319 / 22,263 | 908 / 615 / 507 | 13 / 13 / 7 |
+| agy, long | 22,255 / 22,500 / 22,350 | 2,099 / 1,745 / 1,061 | 16 / 21 / 10 |
+
+- The rule alone used less input than the copy in all six rows and finished sooner. Output was lower in three rows and higher in three. Small samples; answer quality was not scored. The small model that writes the copy is an extra cost not counted here.
+- Since this test the hook adds the copy only from 200 characters up (`min_chars`; `0` = always).
+- With the Codex hook trusted, the file job used 0 tokens in both runs.
+
+Raw data: `copy-vs-rule.raw.json`, `trusted.raw.json`.
 
 ## Does Thai to English shrink the prompt text?
 
@@ -88,3 +107,20 @@ COUNT_WITH=dashscope SUDD_PROVIDER=claude python3 bench/measure_tokens.py
 ```
 
 Raw data: `before*.raw.json`, `after-*.raw.json`. In `before.raw.json` ignore the agy rows (cached tokens were missing); use `before-agy.raw.json`.
+
+## Calling a helper, switching model, or doing it alone (Claude Code, 2027-01-01)
+
+`summon.py`, raw rows in `summon.raw.json`. A chat of about 90k tokens, one coding job, one short question. Dollars at API list prices for the job plus the question after it. Sonnet rows cover the Opus check, not the work before it.
+
+| Session | Job | How | Run 1 | Run 2 |
+|---|---|---|---:|---:|
+| Opus | 23 modules | Opus alone | 0.92 | 0.93 |
+| Opus | 23 modules | suddsummon-sonnet | 0.81 | 0.77 |
+| Opus | 23 modules | /model sonnet and back | 0.92 | not run |
+| Opus | 8 modules | Opus alone | 0.27 | 0.25 |
+| Opus | 8 modules | suddsummon-sonnet | 0.35 | 0.32 |
+| Opus | 8 modules | /model sonnet and back | 0.50 | 0.51 |
+| Sonnet | check 8 modules | suddsummon-opus | 0.33 | 0.29 |
+| Sonnet | check 8 modules | /model opus and back | 0.95 | 0.86 |
+
+Every run passed all hidden checks (20 of 20, and 8 of 8 on the large job). A first attempt at run 2 of the small jobs hit the 5-hour limit and was repeated in full. Time is not reported: the CLI's duration does not cover the whole helper run. Plan limits and `opusplan` itself were not measured.

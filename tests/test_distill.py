@@ -1,4 +1,4 @@
-# Sufarwee Dunyamat (SufarweeDeDev) — Full Stack Developer, SEO Expert, SEM Specialist, DevOps — https://github.com/sufarwee — sufarwee@gmail.com
+# Sufarwee Dunyamat (SufarweeDeDev) — Full Stack & AI Developer · SEO Specialist — https://github.com/sufarwee — sufarwee@gmail.com
 """Unit and concurrency tests for skills/sudd/scripts/distill.py."""
 from concurrent.futures import ProcessPoolExecutor
 import importlib.util

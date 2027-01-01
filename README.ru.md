@@ -18,7 +18,7 @@
 - **Без переключения модели:** `/model` никогда не запускается, поэтому кэш промптов сохраняется.
 - **Работает с:** Claude Code, Antigravity (`agy`), Gemini CLI, OpenCode, Codex, JCode, Qwen, DeepSeek Harness (Mac/Windows), GLM, Kimi и Trae.
 
-**Автор:** Sufarwee Dunyamat (SufarweeDeDev) — Full Stack Developer, SEO Expert, SEM Specialist, DevOps — https://github.com/sufarwee — sufarwee@gmail.com  
+**Автор:** Sufarwee Dunyamat (SufarweeDeDev) — Full Stack & AI Developer · SEO Specialist — https://github.com/sufarwee — sufarwee@gmail.com  
 **Репозиторий:** https://github.com/sufarwee/sudd-skill • **Лицензия:** Apache-2.0
 
 ---
@@ -318,7 +318,7 @@ Remove-Item -Recurse -Force "$HOME\.sudd","$HOME\.claude\skills\sudd","$HOME\.ge
 
 ---
 
-**Автор и сопровождающий:** Sufarwee Dunyamat (SufarweeDeDev) — Full Stack Developer, SEO Expert, SEM Specialist, DevOps — https://github.com/sufarwee — sufarwee@gmail.com
+**Автор и сопровождающий:** Sufarwee Dunyamat (SufarweeDeDev) — Full Stack & AI Developer · SEO Specialist — https://github.com/sufarwee — sufarwee@gmail.com
 
 ## Word-trigger: задачи без токенов
 

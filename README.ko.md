@@ -18,7 +18,7 @@
 - **모델 전환 없음:** `/model`을 실행하지 않으므로 프롬프트 캐시가 유지됩니다.
 - **지원 도구:** Claude Code, Antigravity (`agy`), Gemini CLI, OpenCode, Codex, JCode, Qwen, DeepSeek Harness (Mac/Windows), GLM, Kimi, Trae.
 
-**작성자:** Sufarwee Dunyamat (SufarweeDeDev) — Full Stack Developer, SEO Expert, SEM Specialist, DevOps — https://github.com/sufarwee — sufarwee@gmail.com  
+**작성자:** Sufarwee Dunyamat (SufarweeDeDev) — Full Stack & AI Developer · SEO Specialist — https://github.com/sufarwee — sufarwee@gmail.com  
 **저장소:** https://github.com/sufarwee/sudd-skill • **라이선스:** Apache-2.0
 
 ---
@@ -318,7 +318,7 @@ Remove-Item -Recurse -Force "$HOME\.sudd","$HOME\.claude\skills\sudd","$HOME\.ge
 
 ---
 
-**작성자 및 관리자:** Sufarwee Dunyamat (SufarweeDeDev) — Full Stack Developer, SEO Expert, SEM Specialist, DevOps — https://github.com/sufarwee — sufarwee@gmail.com
+**작성자 및 관리자:** Sufarwee Dunyamat (SufarweeDeDev) — Full Stack & AI Developer · SEO Specialist — https://github.com/sufarwee — sufarwee@gmail.com
 
 ## Word-trigger: 토큰 0 작업
 

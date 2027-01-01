@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Sufarwee Dunyamat (SufarweeDeDev) — Full Stack Developer, SEO Expert, SEM Specialist, DevOps — https://github.com/sufarwee — sufarwee@gmail.com
+# Sufarwee Dunyamat (SufarweeDeDev) — Full Stack & AI Developer · SEO Specialist — https://github.com/sufarwee — sufarwee@gmail.com
 """Clipboard distiller for sudd (macOS).
 
 The pre-send token-saver: copy Thai/non-English text, trigger this script, and your

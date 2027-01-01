@@ -1,4 +1,4 @@
-// Sufarwee Dunyamat (SufarweeDeDev) — Full Stack Developer, SEO Expert, SEM Specialist, DevOps — https://github.com/sufarwee — sufarwee@gmail.com
+// Sufarwee Dunyamat (SufarweeDeDev) — Full Stack & AI Developer · SEO Specialist — https://github.com/sufarwee — sufarwee@gmail.com
 // The popup: run sudd on the open chat, choose how short, see results, change settings.
 
 const $ = (id) => document.getElementById(id);

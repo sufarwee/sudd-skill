@@ -1,7 +1,7 @@
 # sudd reference (settings, providers, levels)
 
 Open this only to change a setting that `SKILL.md` does not cover.
-Author: SufarweeDeDev | Growth Engineer • Full-Stack Dev • SEO & SEM Specialist
+Author: SufarweeDeDev | Full Stack & AI Developer · SEO Specialist
 Slash command: `/sudd`
 
 `<skill_dir>` below means the folder that contains this `SKILL.md`; replace it with that real path before running a command.
@@ -85,7 +85,7 @@ Slash command: `/sudd`
 ## 5. Image Anchor & Multi-Clause Integrity (Strict)
 1. **Preserve Image Anchors:** Never drop, rename, or detach inline image references (`[Image #1]`, `@screenshot.png`, `/path/to/image.png`, or attached screenshots). Keep each image reference bound directly to the specific sub-task it belongs to.
 2. **Split Comma & Period Clauses:** When a prompt contains multiple instructions separated by `,` or `.`, split them into numbered sub-steps (`1.`, `2.`, `3.`) so no secondary instruction is lost.
-3. **Default Safety Footer:** `distill.py` adds it itself: `Constraints: No git commands or unrelated UI changes unless asked.`
+3. **Default Safety Footer:** `distill.py` adds only the reply language and length (`Constraints: ...`). It never adds a ban the user did not write.
 
 ## 6. Execution Output
 - Show the `Distilled (EN)` block (2–6 lines) ONLY when `distill.py` printed `Reply note: print the English version above your answer.` (config `show_distilled`, default off). When it printed `Reply note: do not repeat the English version in your reply.`, do not print the block or the note. When shown, it is followed, only in a CLI without a sudd status bar, by a 1-line token-savings bar (the status bar already shows it, so do not repeat it there):

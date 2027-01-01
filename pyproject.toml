@@ -4,13 +4,13 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "sudd-skill"
-version = "1.19.0"
+version = "1.20.0"
 description = "sudd (sudd-skill) — Auto-translate and compress Thai & non-English prompts into crisp technical English via lite sub-process models for Claude Code, Antigravity (agy CLI), Gemini CLI, OpenCode, Codex CLI, JCode, Qwen CLI, DeepSeek Harness App (Mac + Windows), GLM CLI, Kimi CLI, and Trae."
 readme = "README.md"
 requires-python = ">=3.8"
 license = { text = "Apache-2.0" }
 authors = [
-    { name = "SufarweeDeDev | Growth Engineer • Full-Stack Dev • SEO & SEM Specialist" }
+    { name = "SufarweeDeDev | Full Stack & AI Developer · SEO Specialist" }
 ]
 
 [project.urls]

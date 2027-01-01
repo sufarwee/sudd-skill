@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Sufarwee Dunyamat (SufarweeDeDev) — Full Stack Developer, SEO Expert, SEM Specialist, DevOps — https://github.com/sufarwee — sufarwee@gmail.com
+# Sufarwee Dunyamat (SufarweeDeDev) — Full Stack & AI Developer · SEO Specialist — https://github.com/sufarwee — sufarwee@gmail.com
 """Real usage numbers from each CLI's own JSON output, not estimates.
 
 Usage: python3 bench/live/run.py <label> [--cli claude,codex,qwen,agy] [--reps 2]

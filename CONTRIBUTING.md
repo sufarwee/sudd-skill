@@ -1,4 +1,4 @@
-<!-- Sufarwee Dunyamat (SufarweeDeDev) — Full Stack Developer, SEO Expert, SEM Specialist, DevOps — https://github.com/sufarwee — sufarwee@gmail.com -->
+<!-- Sufarwee Dunyamat (SufarweeDeDev) — Full Stack & AI Developer · SEO Specialist — https://github.com/sufarwee — sufarwee@gmail.com -->
 # Contributing to sudd
 
 Thanks for helping. Contributions are licensed under Apache-2.0 (see `LICENSE`), like the rest of the project.

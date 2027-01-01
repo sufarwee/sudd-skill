@@ -1,4 +1,4 @@
-// Sufarwee Dunyamat (SufarweeDeDev) — Full Stack Developer, SEO Expert, SEM Specialist, DevOps — https://github.com/sufarwee — sufarwee@gmail.com
+// Sufarwee Dunyamat (SufarweeDeDev) — Full Stack & AI Developer · SEO Specialist — https://github.com/sufarwee — sufarwee@gmail.com
 // Menu-bar hotkey for sudd: copy Thai/non-English text, press ⌥⇧S, and your clipboard is
 // replaced by the crisp English spec (pre-send token saving). The heavy lifting lives in
 // sudd_clip.py; this app only registers the global hotkey (Carbon) and shows the menu item.

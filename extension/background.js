@@ -1,4 +1,4 @@
-// Sufarwee Dunyamat (SufarweeDeDev) — Full Stack Developer, SEO Expert, SEM Specialist, DevOps — https://github.com/sufarwee — sufarwee@gmail.com
+// Sufarwee Dunyamat (SufarweeDeDev) — Full Stack & AI Developer · SEO Specialist — https://github.com/sufarwee — sufarwee@gmail.com
 // Talks to the local sudd bridge (127.0.0.1), so no web page has to, and handles the keyboard shortcut.
 
 if (globalThis.importScripts) importScripts("i18n.js"); // Firefox loads it from its manifest

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the Thai pages (from index.html and ../README.th.md), the SEO head of all pages and sitemap.xml.
 
-Sufarwee Dunyamat (SufarweeDeDev) — Full Stack Developer, SEO Expert, SEM Specialist, DevOps — https://github.com/sufarwee — sufarwee@gmail.com
+Sufarwee Dunyamat (SufarweeDeDev) — Full Stack & AI Developer · SEO Specialist — https://github.com/sufarwee — sufarwee@gmail.com
 Usage: python3 web-v2/build.py   (needs the GitHub CLI for markdown rendering)
 """
 import json
@@ -100,10 +100,9 @@ TH = {
     "Not if you use your CLI's own small model. API providers and local models are optional.": "ไม่ต้อง ถ้าใช้โมเดลเล็กของ CLI เอง ส่วน API และโมเดลในเครื่องเป็นตัวเลือก",
     "Is it free?": "ฟรีไหม",
     "The code is free under Apache-2.0. The small model still uses your own subscription, API quota or local machine.": "โค้ดฟรีภายใต้ Apache-2.0 แต่โมเดลเล็กยังใช้โควตา subscription, API หรือเครื่องของคุณ",
-    "Apache-2.0. Built by": "Apache-2.0 พัฒนาโดย",
     "Docs": "เอกสาร",
     "Prompt your way.": "Prompt สไตล์คุณ",
-    "Save every token.": "ประหยัด token มากขึ้น",
+    "Use fewer tokens.": "ประหยัด token มากขึ้น",
     "On Claude, Thai costs 2.3 times as many tokens as English. On Gemini, about 1.1 times.": "บน Claude ภาษาไทยใช้ token มากกว่าอังกฤษ 2.3 เท่า บน Gemini ประมาณ 1.1 เท่า",
     "Where your prompt goes: to the one small model you choose, and nowhere else. With Ollama or LM Studio it never leaves your computer. Stats and a 60-character preview of each prompt stay in": "prompt ไปที่โมเดลเล็กตัวเดียวที่คุณเลือก ไม่ไปที่อื่น ถ้าใช้ Ollama หรือ LM Studio ข้อมูลไม่ออกจากเครื่องเลย สถิติและตัวอย่าง prompt 60 ตัวอักษรเก็บไว้ใน",
     "Your savings, always on screen": "ยอดที่ประหยัด แสดงบนหน้าจอตลอด",
@@ -126,7 +125,7 @@ TH = {
     "I made sudd to back developers all over the world, most of all the ones just starting out, whether in a startup or working alone. If one person, somewhere, gets their work done a little easier, I am glad.": "ผมทำ sudd เพื่อสนับสนุน dev ทั่วโลก โดยเฉพาะคนที่เพิ่งเริ่มต้น ไม่ว่าจะอยู่ในสตาร์ตอัปหรือทำงานคนเดียว ถ้ามีใครสักคนที่ไหนสักแห่งทำงานได้ง่ายขึ้นนิดหนึ่ง ผมก็ดีใจแล้ว",
     "Run it, press Enter, 1, 1. One shared settings file, ready in every tool.": "รันคำสั่ง กด Enter, 1, 1 ไฟล์ตั้งค่าไฟล์เดียว ใช้ได้ทุก tool",
     "Read the interview": "อ่านบทสัมภาษณ์",
-    "Prompt your way. Save every token.": "Prompt สไตล์คุณ แต่ ประหยัด token มากขึ้น",
+    "Prompt your way. Use fewer tokens.": "Prompt สไตล์คุณ แต่ ประหยัด token มากขึ้น",
     "Language": "ภาษา",
     "Claude tokens": "token บน Claude",
     "vs English": "เทียบอังกฤษ",
@@ -289,7 +288,7 @@ def localise(html, page):
     """Language, URLs, switcher and relative paths for a page that lives one folder down."""
     html = html.replace('<html lang="en">', '<html lang="th">')
     html = re.sub(r'<a class="lang"[^>]*>[^<]*</a>', f'<a class="lang" href="../{page or "index.html"}" lang="en">EN</a>', html)
-    html = html.replace('"../docs/assets/', '"../../docs/assets/').replace('"assets/', '"../assets/')
+    html = html.replace('"assets/', '"../assets/')
     # strings that live in the page scripts
     for en, th in (('textContent="Copy"', 'textContent="คัดลอก"'), ('b.textContent="Copy"', 'b.textContent="คัดลอก"'),
                    ('textContent="Copied"', 'textContent="คัดลอกแล้ว"'), ('sub:"distills"', 'sub:"กลั่น"'),
@@ -297,7 +296,7 @@ def localise(html, page):
                    (">Copy</button>", ">คัดลอก</button>"),
                    ('["translate only","drop filler","bullet list","1–3 lines"]', '["แปลอย่างเดียว","ตัดคำสร้อย","เป็นข้อๆ","1–3 บรรทัด"]'), ('href="docs.html">Docs<', 'href="docs.html">เอกสาร<'),
                    ('href="about.html">About<', 'href="about.html">เกี่ยวกับ<'),
-                   ('<span>Prompt your way. Save every token.</span>', '<span>Prompt สไตล์คุณ แต่ ประหยัด token มากขึ้น</span>')):
+                   ('<span>Prompt your way. Use fewer tokens.</span>', '<span>Prompt สไตล์คุณ แต่ ประหยัด token มากขึ้น</span>')):
         html = html.replace(en, th)
     return html.replace("</style>", ":lang(th) h1,:lang(th) h2{letter-spacing:0;line-height:1.3}\n</style>")
 

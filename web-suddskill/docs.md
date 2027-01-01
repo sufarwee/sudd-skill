@@ -125,7 +125,7 @@ Remove-Item -Recurse -Force "$HOME\.sudd","$HOME\.claude\skills\sudd","$HOME\.ge
 |---|---|---|---|
 | File and git jobs without the main model | `find file README in folder`, `/sudd commit <msg>`, `push เลย` | Claude Code, agy, Qwen CLI; Codex after you trust the hook in `/hooks` | 0 main-model tokens |
 | Shorter replies | `/sudd output level L0`-`L3` | Every CLI with the hook | Reply length in one small test: agy −47%, Qwen −54%, Claude Code no real change; Codex not measured with the hook active |
-| Short English version of your prompt | Automatic with the hook on | Claude Code, agy, Qwen CLI, Codex (after trust) | A clearer brief. The original is still sent, so input grows by about 0.6%; it is not an input saving |
+| Short English version of your prompt | Automatic with the hook on | Claude Code, agy, Qwen CLI, Codex (after trust) | Added only to prompts of 200 characters or more; shorter ones get just the reply rule. The original is still sent, so input grows (up to 1.3% in our test); it is not an input saving |
 | Subagents and orchestrators | Automatic, plus `--swarm` and `SUDD_SWARM_WORKER=1` | See "Subagents and orchestrators" | Subagents do not run sudd again, reports come back untouched |
 | Pre-send tools | Browser extension, macOS hotkey `⌥⇧S` | `claude.ai`, `chatgpt.com`, `gemini.google.com`, `meta.ai`, `chat.qwen.ai`, `chat.deepseek.com`, `kimi.com`; the hotkey in any Mac app | The original never reaches the main model: prompt text 28-62% shorter on Claude, GPT and Gemini, before the reply-language line |
 | Answer in English, translate back | `/sudd output on` | Any CLI with the skill | Off by default; the small model does the translation |
@@ -372,6 +372,63 @@ codex exec "$(cat brief.txt) You are worker B." < /dev/null
 | `@suddsummon-haiku` | Only simple, repetitive work: sort or rename files, pull data into a table |
 
 It still uses tokens. In our six small test jobs (one run each) the Opus session cost 55% more than the Sonnet session, with equal results except the poster. Full table: [orchestvee](https://sufarwee.github.io/sudd-skill/#orchestvee). Skip it for wording or one small style edit.
+
+### Call Opus or Sonnet without switching model (Claude Code)
+
+Your session keeps its model and its cache. The helper works in a separate session: it gets the brief and can open your files, but does not see the chat. It ends with a report, and only that report comes back.
+
+**Opus session, Sonnet works.** Good for large jobs: many files, tests, repeated edits.
+
+```text
+/model opus
+@agent-suddsummon-sonnet <your job>
+```
+
+**Sonnet session, Opus checks.** Good when Sonnet has finished and the result matters.
+
+```text
+/model sonnet
+@agent-suddsummon-opus check the work you just finished
+```
+
+**Keep it on for the session.** `@` lasts for one message. To keep a helper on, type one of these sentences:
+
+```text
+From now on in this session, use suddsummon-sonnet for every coding job
+From now on in this session, have suddsummon-opus check every finished job
+```
+
+To stop, type `Stop using suddsummon-sonnet` or `Stop using suddsummon-opus`. We tested the Thai sentences in short chats, one run per session type. They are chat instructions, not settings, so `/compact` may drop them. If that happens, type the sentence again.
+
+**What it cost.** A chat of about 90k tokens, then one coding job, then one short question. API list prices in dollars:
+
+| Session | Job | How | Run 1 | Run 2 | Average |
+|---|---|---|---:|---:|---:|
+| Opus | 23 modules | Opus alone | 0.92 | 0.93 | 0.92 |
+| Opus | 23 modules | Call Sonnet | 0.81 | 0.77 | 0.79 |
+| Opus | 23 modules | Switch and back | 0.92 | – | 0.92 |
+| Opus | 8 modules | Opus alone | 0.27 | 0.25 | 0.26 |
+| Opus | 8 modules | Call Sonnet | 0.35 | 0.32 | 0.34 |
+| Opus | 8 modules | Switch and back | 0.50 | 0.51 | 0.51 |
+| Sonnet | Check 8 modules | Call Opus | 0.33 | 0.29 | 0.31 |
+| Sonnet | Check 8 modules | Switch and back | 0.95 | 0.86 | 0.90 |
+
+- Large job: calling Sonnet cost about 15% less than Opus alone.
+- Small job: it cost about 30% more. Let Opus do it.
+- Opus check from a Sonnet session: about a third of the cost of switching, because Opus does not read the whole chat.
+- All runs passed the same hidden checks, so quality did not differ here.
+- Not measured: plan limits, short chats, larger projects and `opusplan` itself.
+
+**Compared with the other ways**
+
+| Method | Opus does | Opus sees | Session cache |
+|---|---|---|---|
+| `suddsummon-opus` | Checks and fixes | Brief and files | Kept |
+| `/model opusplan` | Plans, then Sonnet works | Whole chat | Restarts on each switch |
+| `/model opus` | Everything | Whole chat | Restarts on each switch |
+| `/advisor opus` | Advises only | Whole chat | Kept |
+
+`/advisor` closes on 5 January 2027 (UTC) for Claude subscriptions and Console accounts. Use `opusplan` when Opus needs the whole chat to plan.
 
 **Updating from an older version?** Run `/sudd hook on` once more and open a new session, because the subagent hook is a new entry.
 

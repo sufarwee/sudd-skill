@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Sufarwee Dunyamat (SufarweeDeDev) — Full Stack Developer, SEO Expert, SEM Specialist, DevOps — https://github.com/sufarwee — sufarwee@gmail.com
+# Sufarwee Dunyamat (SufarweeDeDev) — Full Stack & AI Developer · SEO Specialist — https://github.com/sufarwee — sufarwee@gmail.com
 """SessionStart hook: print the auto rule unless the installer already put it in CLAUDE.md."""
 # shortcut: needs `python3` on PATH, add a `python` fallback if Windows users report it
 import os

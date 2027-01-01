@@ -1,4 +1,4 @@
-<!-- Sufarwee Dunyamat (SufarweeDeDev) — Full Stack Developer, SEO Expert, SEM Specialist, DevOps — https://github.com/sufarwee — sufarwee@gmail.com -->
+<!-- Sufarwee Dunyamat (SufarweeDeDev) — Full Stack & AI Developer · SEO Specialist — https://github.com/sufarwee — sufarwee@gmail.com -->
 # sudd browser extension
 
 Turns the message you typed into short English **before** you send it, so the chat model never sees the longer original. Works on `claude.ai`, `chatgpt.com`, `gemini.google.com`, `meta.ai`, `chat.qwen.ai`, `chat.deepseek.com`, `kimi.com`, `manus.im`. To add a site: one line in `i18n.js` (`SUDD_SITES`) and one in `manifest.json`. The popup is in English and Thai.

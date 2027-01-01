@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
- * @author SufarweeDeDev | Growth Engineer • Full-Stack Dev • SEO & SEM Specialist
- * Sufarwee Dunyamat (SufarweeDeDev) — Full Stack Developer, SEO Expert, SEM Specialist, DevOps — https://github.com/sufarwee — sufarwee@gmail.com
+ * @author SufarweeDeDev | Full Stack & AI Developer · SEO Specialist
+ * Sufarwee Dunyamat (SufarweeDeDev) — Full Stack & AI Developer · SEO Specialist — https://github.com/sufarwee — sufarwee@gmail.com
  */
 const fs = require("fs");
 const path = require("path");

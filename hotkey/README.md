@@ -1,4 +1,4 @@
-<!-- Sufarwee Dunyamat (SufarweeDeDev) — Full Stack Developer, SEO Expert, SEM Specialist, DevOps — https://github.com/sufarwee — sufarwee@gmail.com -->
+<!-- Sufarwee Dunyamat (SufarweeDeDev) — Full Stack & AI Developer · SEO Specialist — https://github.com/sufarwee — sufarwee@gmail.com -->
 # sudd menu-bar hotkey (hotkey/)
 
 The pre-send distiller for desktop apps: copy Thai/non-English text, press **⌥⇧S**

@@ -18,7 +18,7 @@
 - **Aucun changement de modèle :** il n'exécute jamais `/model`, votre prompt cache est donc préservé.
 - **Compatible avec :** Claude Code, Antigravity (`agy`), Gemini CLI, OpenCode, Codex, JCode, Qwen, DeepSeek Harness (Mac/Windows), GLM, Kimi et Trae.
 
-**Auteur :** Sufarwee Dunyamat (SufarweeDeDev) — Full Stack Developer, SEO Expert, SEM Specialist, DevOps — https://github.com/sufarwee — sufarwee@gmail.com  
+**Auteur :** Sufarwee Dunyamat (SufarweeDeDev) — Full Stack & AI Developer · SEO Specialist — https://github.com/sufarwee — sufarwee@gmail.com  
 **Dépôt :** https://github.com/sufarwee/sudd-skill • **Licence :** Apache-2.0
 
 ---
@@ -318,7 +318,7 @@ Remove-Item -Recurse -Force "$HOME\.sudd","$HOME\.claude\skills\sudd","$HOME\.ge
 
 ---
 
-**Auteur et mainteneur :** Sufarwee Dunyamat (SufarweeDeDev) — Full Stack Developer, SEO Expert, SEM Specialist, DevOps — https://github.com/sufarwee — sufarwee@gmail.com
+**Auteur et mainteneur :** Sufarwee Dunyamat (SufarweeDeDev) — Full Stack & AI Developer · SEO Specialist — https://github.com/sufarwee — sufarwee@gmail.com
 
 ## Word-trigger : tâches sans tokens
 

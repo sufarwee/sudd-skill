@@ -28,7 +28,7 @@
 - **ไม่สลับโมเดล:** ไม่รัน `/model` เลย prompt cache ของคุณจึงยังอยู่
 - **ใช้งานได้กับ:** Claude Code, Antigravity (`agy`), Gemini CLI, OpenCode, Codex, JCode, Qwen, DeepSeek Harness (Mac/Windows), GLM, Kimi และ Trae
 
-**ผู้พัฒนา:** Sufarwee Dunyamat (SufarweeDeDev) — Full Stack Developer, SEO Expert, SEM Specialist, DevOps — https://github.com/sufarwee — sufarwee@gmail.com  
+**ผู้พัฒนา:** Sufarwee Dunyamat (SufarweeDeDev) — Full Stack & AI Developer · SEO Specialist — https://github.com/sufarwee — sufarwee@gmail.com  
 **Repo:** https://github.com/sufarwee/sudd-skill • **สัญญาอนุญาต:** Apache-2.0
 
 ---
@@ -95,7 +95,7 @@ npx sudd-skill --only=claude,agy,gemini,opencode,jcode,qwen,dsh,glm,kimi  # เ�
 |---|---|---|---|
 | งานไฟล์และ git โดยไม่เรียกโมเดลหลัก | `หาไฟล์ README ในโฟลเดอร์`, `/sudd commit <ข้อความ>`, `push เลย` | Claude Code, agy, Qwen CLI และ Codex หลังกด trust hook ใน `/hooks` | 0 โทเค็นของโมเดลหลัก |
 | คำตอบสั้นลง | `/sudd output level L0` ถึง `L3` | ทุก CLI ที่เปิด hook | ความยาวคำตอบในการทดสอบเล็กๆ: agy −47%, Qwen −54%, Claude Code ไม่ต่าง ส่วน Codex ยังไม่ได้วัดตอน hook ทำงาน |
-| แปลงข้อความเป็นอังกฤษสั้น | อัตโนมัติเมื่อเปิด hook | Claude Code, agy, Qwen CLI, Codex (หลังกด trust) | โจทย์ชัดขึ้น แต่ต้นฉบับยังถูกส่งไปด้วย input จึงเพิ่มราว 0.6% ไม่ใช่การประหยัด input |
+| แปลงข้อความเป็นอังกฤษสั้น | อัตโนมัติเมื่อเปิด hook | Claude Code, agy, Qwen CLI, Codex (หลังกด trust) | แนบเฉพาะข้อความตั้งแต่ 200 ตัวอักษร ที่สั้นกว่านั้นได้แค่กฎตอบสั้น ต้นฉบับยังถูกส่งไปด้วย input จึงเพิ่มขึ้น (สูงสุด 1.3% ในการทดสอบ) ไม่ใช่การประหยัด input |
 | Subagent และ orchestrator | อัตโนมัติ และใช้ `--swarm` กับ `SUDD_SWARM_WORKER=1` | ดูหัวข้อ "Subagent และ orchestrator" | subagent ไม่รัน sudd ซ้ำ และรายงานกลับมาครบ |
 | เครื่องมือดักก่อนส่ง | Browser extension, ปุ่มลัด macOS `⌥⇧S` | `claude.ai`, `chatgpt.com`, `gemini.google.com`, `meta.ai`, `chat.qwen.ai`, `chat.deepseek.com`, `kimi.com`, `manus.im` ส่วนปุ่มลัดใช้ได้ทุกแอปบน Mac | ต้นฉบับไม่ถึงโมเดลหลัก ข้อความสั้นลง 28-62% บน Claude, GPT และ Gemini ยังไม่รวมบรรทัดกำกับภาษา |
 | ตอบอังกฤษแล้วแปลกลับ | `/sudd output on` | ทุก CLI ที่มีสกิล | ค่าเริ่มต้นปิด โมเดลเล็กเป็นตัวแปล |
@@ -548,7 +548,7 @@ python3 ~/.claude/skills/sudd/scripts/distill.py -h                    # วิ�
 | เครื่องมือ | ใช้ที่ไหน | วิธีใช้ |
 |---|---|---|
 | **Menu-bar hotkey** ([`hotkey/`](hotkey/README.md)) | Claude, Gemini, ChatGPT, DeepSeek Harness, Antigravity (ทุกแอป desktop) | ก๊อปข้อความ → กด **⌥⇧S** → คลิปบอร์ดเป็นอังกฤษ → **⌘V** |
-| **Browser extension** ([`extension/`](extension/README.md)) | Chrome, Edge, Brave, Arc, Vivaldi, Opera และ Firefox บน `claude.ai`, `chatgpt.com`, `gemini.google.com`, `meta.ai`, `chat.qwen.ai`, `chat.deepseek.com`, `kimi.com`, `manus.im` | เปิดไอคอน sudd แล้วกดปุ่ม หรือกด **Alt+Shift+S** (Mac: **⌥⇧S**) เพื่อเปลี่ยนข้อความในช่องพิมพ์ก่อนส่ง [ดาวน์โหลดและวิธีใช้](https://sufarwee.github.io/sudd-skill/th/web-guide.html#extension) Firefox ต้องใช้ sudd รุ่นใหม่กว่า 1.19.0 |
+| **Browser extension** ([`extension/`](extension/README.md)) | Chrome, Edge, Brave, Arc, Vivaldi, Opera และ Firefox บน `claude.ai`, `chatgpt.com`, `gemini.google.com`, `meta.ai`, `chat.qwen.ai`, `chat.deepseek.com`, `kimi.com`, `manus.im` | เปิดไอคอน sudd แล้วกดปุ่ม หรือกด **Alt+Shift+S** (Mac: **⌥⇧S**) เพื่อเปลี่ยนข้อความในช่องพิมพ์ก่อนส่ง [ดาวน์โหลดและวิธีใช้](https://sufarwee.github.io/sudd-skill/th/web-guide.html#extension) Firefox ต้องใช้ sudd 1.20.0 ขึ้นไป |
 
 ทั้งสองเรียก `distill.py` เดียวกับ CLI บันทึกสถิติแยกเป็น `hotkey` / `extension` ใน `/sudd tools` และใช้ provider ราคาถูก/ฟรีที่คุณตั้งไว้ เปิด bridge ของ extension ครั้งเดียว (ต่อไปเปิดเองตอนเข้าเครื่อง) ด้วย `python3 ~/.claude/skills/sudd/scripts/sudd_bridge.py --autostart on` สร้าง hotkey ด้วย `hotkey/build.sh` ทุกอย่างอยู่บนเครื่องคุณ
 
@@ -578,7 +578,7 @@ Remove-Item -Recurse -Force "$HOME\.sudd","$HOME\.claude\skills\sudd","$HOME\.ge
 
 ---
 
-**ผู้พัฒนาและผู้ดูแล:** Sufarwee Dunyamat (SufarweeDeDev) — Full Stack Developer, SEO Expert, SEM Specialist, DevOps — https://github.com/sufarwee — sufarwee@gmail.com
+**ผู้พัฒนาและผู้ดูแล:** Sufarwee Dunyamat (SufarweeDeDev) — Full Stack & AI Developer · SEO Specialist — https://github.com/sufarwee — sufarwee@gmail.com
 
 <p align="center">
   <a href="https://scanqr.public-a-cloud1p.ascendmoney.io/?code=00020101021129390016A00000067701011103151400008280904485802TH530376463042D9E"><img src="https://img.shields.io/badge/%E2%98%95-%E0%B9%80%E0%B8%A5%E0%B8%B5%E0%B9%89%E0%B8%A2%E0%B8%87%E0%B8%81%E0%B8%B2%E0%B9%81%E0%B8%9F-ff9d2e?style=for-the-badge&labelColor=0b0b0c" height="34" alt="เลี้ยงกาแฟ"></a><br><br>

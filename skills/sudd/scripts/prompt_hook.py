@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Sufarwee Dunyamat (SufarweeDeDev) — Full Stack Developer, SEO Expert, SEM Specialist, DevOps — https://github.com/sufarwee — sufarwee@gmail.com
+# Sufarwee Dunyamat (SufarweeDeDev) — Full Stack & AI Developer · SEO Specialist — https://github.com/sufarwee — sufarwee@gmail.com
 """Prompt hook: answer file/git chores with no model call, or hand the model a short English version plus the reply rule.
 Same script for UserPromptSubmit and SubagentStart (Claude Code, Codex, Qwen CLI) and PreInvocation (agy); emit() writes each one's format."""
 # shortcut: "non-English" = any non-ASCII letter, upgrade to detect_input_lang if Latin-script languages are reported
@@ -199,7 +199,9 @@ def trigger_words():
 # word-trigger: the lite model does the file chore and the prompt is blocked, so the main model and its prompt cache are never touched
 # A brief for /orchestvee or its agents is real work, even when it says "in folder".
 ORCHESTVEE = re.search(r"^/(?:[\w-]+:)?orchestvee\b|@(?:agent-)?(?:[\w-]+:)?suddsummon-(?:opus|sonnet|haiku)\b", prompt, re.I)
-if not WORKER and not ORCHESTVEE and any(isinstance(w, str) and w and w.lower() in prompt.lower() for w in trigger_words()):
+# A chore is one short typed line. A pasted guide that says "in folder" and "zip" is not one: it must reach the model, not run.
+ONE_LINE = len(prompt) <= 200 and "\n" not in prompt.strip() and "<pasted_content" not in prompt
+if ONE_LINE and not WORKER and not ORCHESTVEE and any(isinstance(w, str) and w and w.lower() in prompt.lower() for w in trigger_words()):
     try:
         t = subprocess.run([sys.executable, script, "--word-trigger"], input=prompt, capture_output=True, text=True,
                            timeout=110, cwd=hook_in.get("cwd") or None)
@@ -258,7 +260,8 @@ else:
             out = {"hookSpecificOutput": {"hookEventName": "UserPromptSubmit", "additionalContext": EN_OUTPUT_DIRECTIVES[out_lvl]}}
             emit(out)
         sys.exit(0)
-    min_chars = int(cfg.get("min_chars", 0) or 0)
+    # the original prompt is sent anyway, so an English copy of a short one only adds tokens and can mistranslate it
+    min_chars = int(cfg.get("min_chars", 200) or 0)
     if min_chars > 0 and len(prompt) < min_chars:  # no small-model call and no English copy; the reply rule still saves output tokens
         out_lvl = str(cfg.get("output_level", "L1")).strip().upper()
         if out_lvl in EN_OUTPUT_DIRECTIVES and not prompt.lower().startswith("/sudd"):
@@ -300,7 +303,7 @@ if lines:
     bar = next((x for x in lines if x.startswith("⚡")), "")
     body = "\n".join(x for x in lines if not x.startswith("⚡"))
     out = {"hookSpecificOutput": {"hookEventName": "UserPromptSubmit",
-                                  "additionalContext": "sudd: English version of this prompt. Follow it, do not repeat it or run sudd again.\n" + body}}
+                                  "additionalContext": "sudd: English version of this prompt. If they differ, the original wins; do not repeat it or run sudd again.\n" + body}}
     # systemMessage goes to the user only, so neither line costs the main model a token
     notes = []
     if str(cfg.get("show_distilled", False)).lower() in ("true", "on"):

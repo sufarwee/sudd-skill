@@ -20,7 +20,7 @@
 - **دون تبديل النموذج:** لا يشغّل `/model` أبداً، فيبقى prompt cache لديك.
 - **يعمل مع:** Claude Code و Antigravity (`agy`) و Gemini CLI و OpenCode و Codex و JCode و Qwen و DeepSeek Harness (Mac/Windows) و GLM و Kimi و Trae.
 
-**المؤلف:** Sufarwee Dunyamat (SufarweeDeDev) — Full Stack Developer, SEO Expert, SEM Specialist, DevOps — https://github.com/sufarwee — sufarwee@gmail.com  
+**المؤلف:** Sufarwee Dunyamat (SufarweeDeDev) — Full Stack & AI Developer · SEO Specialist — https://github.com/sufarwee — sufarwee@gmail.com  
 **المستودع:** https://github.com/sufarwee/sudd-skill • **الرخصة:** Apache-2.0
 
 ---
@@ -390,7 +390,7 @@ Remove-Item -Recurse -Force "$HOME\.sudd","$HOME\.claude\skills\sudd","$HOME\.ge
 
 ---
 
-**المؤلف والمشرف:** Sufarwee Dunyamat (SufarweeDeDev) — Full Stack Developer, SEO Expert, SEM Specialist, DevOps — https://github.com/sufarwee — sufarwee@gmail.com
+**المؤلف والمشرف:** Sufarwee Dunyamat (SufarweeDeDev) — Full Stack & AI Developer · SEO Specialist — https://github.com/sufarwee — sufarwee@gmail.com
 
 </div>
 

@@ -29,7 +29,7 @@
 - **Works with:** Claude Code, Antigravity (`agy`), Gemini CLI, OpenCode, Codex, JCode, Qwen, DeepSeek Harness (Mac/Windows), GLM, Kimi, and Trae.
 - **Chat apps and web too:** `sudd` includes two free pre-send tools — a macOS menu-bar hotkey and a browser extension — that distill text *before* it enters Claude, Gemini or ChatGPT (app or web), so input tokens are genuinely reduced there too (see [Desktop and web apps](#desktop-and-web-apps)).
 
-**Author:** Sufarwee Dunyamat (SufarweeDeDev) — Full Stack Developer, SEO Expert, SEM Specialist, DevOps — https://github.com/sufarwee — sufarwee@gmail.com  
+**Author:** Sufarwee Dunyamat (SufarweeDeDev) — Full Stack & AI Developer · SEO Specialist — https://github.com/sufarwee — sufarwee@gmail.com  
 **Repo:** https://github.com/sufarwee/sudd-skill • **License:** Apache-2.0
 
 ---
@@ -96,7 +96,7 @@ npx sudd-skill --only=claude,agy,gemini,opencode,jcode,qwen,dsh,glm,kimi  # Spec
 |---|---|---|---|
 | File and git jobs without the main model | `find file README in folder`, `/sudd commit <msg>`, `push เลย` | Claude Code, agy, Qwen CLI; Codex after you trust the hook in `/hooks` | 0 main-model tokens |
 | Shorter replies | `/sudd output level L0`-`L3` | Every CLI with the hook | Reply length in one small test: agy −47%, Qwen −54%, Claude Code no real change; Codex not measured with the hook active |
-| Short English version of your prompt | Automatic with the hook on | Claude Code, agy, Qwen CLI, Codex (after trust) | A clearer brief. The original is still sent, so input grows by about 0.6%; it is not an input saving |
+| Short English version of your prompt | Automatic with the hook on | Claude Code, agy, Qwen CLI, Codex (after trust) | Added only to prompts of 200 characters or more; shorter ones get just the reply rule. The original is still sent, so input grows (up to 1.3% in our test); it is not an input saving |
 | Subagents and orchestrators | Automatic, plus `--swarm` and `SUDD_SWARM_WORKER=1` | See "Subagents and orchestrators" | Subagents do not run sudd again, reports come back untouched |
 | Pre-send tools | Browser extension, macOS hotkey `⌥⇧S` | `claude.ai`, `chatgpt.com`, `gemini.google.com`, `meta.ai`, `chat.qwen.ai`, `chat.deepseek.com`, `kimi.com`, `manus.im`; the hotkey in any Mac app | The original never reaches the main model: prompt text 28-62% shorter on Claude, GPT and Gemini, before the reply-language line |
 | Answer in English, translate back | `/sudd output on` | Any CLI with the skill | Off by default; the small model does the translation |
@@ -557,7 +557,7 @@ These run instructions only, not `distill.py`. Gemini and ChatGPT chat have no `
 | Tool | Where it works | How it is used |
 |---|---|---|
 | **Menu-bar hotkey** ([`hotkey/`](hotkey/README.md)) | Any desktop app: Claude, Gemini, ChatGPT, DeepSeek Harness, Antigravity… | copy text → press **⌥⇧S** → clipboard becomes the English spec → **⌘V** |
-| **Browser extension** ([`extension/`](extension/README.md)) | Chrome, Edge, Brave, Arc, Vivaldi, Opera and Firefox on `claude.ai`, `chatgpt.com`, `gemini.google.com`, `meta.ai`, `chat.qwen.ai`, `chat.deepseek.com`, `kimi.com`, `manus.im` | open the sudd icon and press the button, or **Alt+Shift+S** (Mac: **⌥⇧S**), to rewrite the composer before send. [Downloads and guide](https://sufarwee.github.io/sudd-skill/web-guide.html#extension); Firefox needs a sudd version newer than 1.19.0 |
+| **Browser extension** ([`extension/`](extension/README.md)) | Chrome, Edge, Brave, Arc, Vivaldi, Opera and Firefox on `claude.ai`, `chatgpt.com`, `gemini.google.com`, `meta.ai`, `chat.qwen.ai`, `chat.deepseek.com`, `kimi.com`, `manus.im` | open the sudd icon and press the button, or **Alt+Shift+S** (Mac: **⌥⇧S**), to rewrite the composer before send. [Downloads and guide](https://sufarwee.github.io/sudd-skill/web-guide.html#extension); Firefox needs sudd 1.20.0 or newer |
 
 Both call the same `distill.py` with a source tag — `hotkey` / `extension` — that shows in `/sudd tools`, and reuse your configured lite provider, so the small model is cheap or free (OpenRouter `openrouter/free`, Google AI Studio, Ollama…). Start the extension's local bridge with `python3 ~/.claude/skills/sudd/scripts/sudd_bridge.py --autostart on`; build the hotkey with `hotkey/build.sh`. Everything stays on your machine.
 
@@ -617,4 +617,4 @@ pip install sudd-skill && sudd-install
 
 ---
 
-**Author & Maintainer:** Sufarwee Dunyamat (SufarweeDeDev) — Full Stack Developer, SEO Expert, SEM Specialist, DevOps — https://github.com/sufarwee — sufarwee@gmail.com
+**Author & Maintainer:** Sufarwee Dunyamat (SufarweeDeDev) — Full Stack & AI Developer · SEO Specialist — https://github.com/sufarwee — sufarwee@gmail.com

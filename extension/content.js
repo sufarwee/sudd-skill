@@ -1,4 +1,4 @@
-// Sufarwee Dunyamat (SufarweeDeDev) — Full Stack Developer, SEO Expert, SEM Specialist, DevOps — https://github.com/sufarwee — sufarwee@gmail.com
+// Sufarwee Dunyamat (SufarweeDeDev) — Full Stack & AI Developer · SEO Specialist — https://github.com/sufarwee — sufarwee@gmail.com
 // Content script for the chat sites in SUDD_SITES (i18n.js).
 // On the popup button or the keyboard shortcut it reads the message box, gets the short English
 // version through background.js, writes it back and copies it as a backup.

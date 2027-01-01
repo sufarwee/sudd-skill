@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Sufarwee Dunyamat (SufarweeDeDev) — Full Stack Developer, SEO Expert, SEM Specialist, DevOps — https://github.com/sufarwee — sufarwee@gmail.com -->
+<!-- Sufarwee Dunyamat (SufarweeDeDev) — Full Stack & AI Developer · SEO Specialist — https://github.com/sufarwee — sufarwee@gmail.com -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -35,7 +35,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700&family=Sarabun:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0b0b0c;--panel:#141416;--line:#2a2a2e;--ink:#f3f2ec;--dim:#a4a29a;--y:#ffc61a;
+:root{--bg:#0b0b0c;--panel:#141416;--line:#2a2a2e;--ink:#f3f2ec;--dim:#dddbd3;--y:#ffc61a;
   --disp:"Lexend","Sarabun","Sukhumvit Set",sans-serif;--body:"Sarabun","Sukhumvit Set",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
 *{box-sizing:border-box;margin:0}
 html{background:var(--bg);color:var(--ink);scroll-behavior:smooth;color-scheme:dark;scrollbar-color:var(--line) var(--bg)}
@@ -110,14 +110,14 @@ svg.mark{display:inline-block;width:.95em;height:1.34em;vertical-align:-.28em;ma
 /*nav-m*/table th,table td{line-height:1.7}@media(max-width:700px){nav.wrap{flex-wrap:wrap;align-items:center;row-gap:8px;column-gap:8px;--nav-y:18px}nav.wrap>div{display:contents}nav.wrap>b,nav.wrap>a:has(>b){margin-right:auto}nav.wrap>div a.lang,nav.wrap>div a.ghlink{order:1}nav.wrap>div a.ghlink{width:36px;height:36px;margin:0;padding:0;border-color:transparent}nav.wrap::after{content:"";order:1;flex-basis:100%;height:0}nav.wrap>div a:not(.lang):not(.ghlink){order:2;flex:1 1 auto;text-align:center;white-space:nowrap;font-size:14px;padding:11px 4px;border:0;border-radius:12px;text-decoration:none}nav.wrap>div a{-webkit-tap-highlight-color:transparent}nav.wrap>div a:active{background:var(--panel,#141416)}.tabs{overflow-x:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}.tabs button{flex:1 1 auto;padding:13px 6px;font-size:14.5px;white-space:nowrap}.table th,.table td{white-space:nowrap;padding-inline:14px}article table{font-size:14px}article th,article td{padding:9px 14px}article th,article td:first-child,article td code{white-space:nowrap}article pre{white-space:pre;overflow-wrap:normal;word-break:normal;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:14px 16px;font-size:13px}article pre code{font:500 13px/1.75 var(--mono);white-space:pre}.code pre{padding:48px 16px 14px}.code button{top:10px;right:10px}}@media(max-width:360px){nav.wrap>div a:not(.lang):not(.ghlink){font-size:12.5px;padding:11px 2px;border-radius:10px}nav.wrap{column-gap:4px}}
 /*th-m*/html[lang=th] h1,html[lang=th] h2,html[lang=th] h3,html[lang=th] h4{line-height:1.5}html[lang=th] aside a{line-height:1.9}aside a{line-height:1.8}article p,article li{text-wrap:pretty}article code.k{white-space:nowrap}html[lang=th] article{line-height:1.8}
 @media(max-width:700px){article code.k{white-space:normal}article :not(pre)>code{overflow-wrap:anywhere}}
-</style>
+.one th,.one td,article .one code.k{white-space:nowrap!important;overflow-wrap:normal!important}.summon p,.summon li{color:var(--ink)}.summon pre{white-space:pre-wrap;margin-bottom:16px}.summon pre code{white-space:pre-wrap;font-size:15px}.summon code{font-family:"JetBrains Mono","Sarabun",monospace}.summon p code.k{white-space:nowrap}h3#summon,p#orchestvee{scroll-margin-top:24px}</style>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-P3DD2N64"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
 </script>
-<script src="assets/support.js" defer></script>
+<script src="assets/support.js?v=dda97c52" defer></script>
 </head>
 <body>
 <nav class="wrap"><a href="index.html" style="text-decoration:none"><b><svg class="mark" viewBox="14 0 68 96" aria-hidden="true"><path d="M52 4C56 22 78 34 78 60c0 18-13 31-30 31S18 78 18 61c0-13 7-22 14-29 1 8 4 13 9 15C38 30 42 15 52 4Z" fill="#ffc61a"/><path d="M48 4C60 25 79 41 79 61a31 30 0 0 1-62 0C17 41 36 25 48 4Z" fill="#0b0b0c" transform="translate(48 85) scale(.45) translate(-48 -91)"/></svg>sudd</b></a>
@@ -275,7 +275,7 @@ svg.mark{display:inline-block;width:.95em;height:1.34em;vertical-align:-.28em;ma
 <td>Short English version of your prompt</td>
 <td>Automatic with the hook on</td>
 <td>Claude Code, agy, Qwen CLI, Codex (after trust)</td>
-<td>A clearer brief. The original is still sent, so input grows by about 0.6%; it is not an input saving</td>
+<td>Added only to prompts of 200 characters or more; shorter ones get just the reply rule. The original is still sent, so input grows (up to 1.3% in our test); it is not an input saving</td>
 </tr>
 <tr>
 <td>Subagents and orchestrators</td>
@@ -606,10 +606,38 @@ codex exec &quot;$(cat brief.txt) You are worker B.&quot; &lt; /dev/null</code><
 <li>Set the flag only where workers start. In a session with the flag, <code class="k">push เลย</code> and <code class="k">in folder</code> jobs do not run either.</li>
 <li>Workers can share <code class="k">~/.sudd/</code>: stats writes are locked.</li>
 </ul>
-<p><strong>orchestvee: Sonnet works, Opus checks (Claude Code).</strong> The installer adds one command, <code class="k">/orchestvee &lt;task&gt;</code>, and three subagents. Your session never switches model and keeps its cache.</p>
+<p id="orchestvee"><strong>orchestvee: Sonnet works, Opus checks (Claude Code).</strong> The installer adds one command, <code class="k">/orchestvee &lt;task&gt;</code>, and three subagents. Your session never switches model and keeps its cache.</p>
 <div class="table"><table><thead><tr><th>You type</th><th>What happens</th></tr></thead><tbody><tr><td><code class="k">/orchestvee &lt;task&gt;</code> in a Sonnet session</td><td>Sonnet does the work, then <code class="k">suddsummon-opus</code> checks and fixes it</td></tr><tr><td><code class="k">/orchestvee &lt;task&gt;</code> in an Opus session</td><td>Opus writes the brief, <code class="k">suddsummon-sonnet</code> does the work, then <code class="k">suddsummon-opus</code> checks and fixes it</td></tr><tr><td><code class="k">@suddsummon-opus</code></td><td>Only the check. Add "do not fix" to get a report</td></tr><tr><td><code class="k">@suddsummon-sonnet</code></td><td>Only the work</td></tr>
 <tr><td><code class="k">@suddsummon-haiku</code></td><td>Only simple, repetitive work: sort or rename files, pull data into a table</td></tr></tbody></table></div>
 <p>It still uses tokens. In our six small test jobs (one run each) the Opus session cost 55% more than the Sonnet session, with equal results except the poster. Full table: <a href="https://sufarwee.github.io/sudd-skill/#orchestvee">orchestvee</a>. Skip it for wording or one small style edit.</p>
+<!--summon-->
+<div class="summon">
+<div class="markdown-heading"><h3 id="summon">Call Opus or Sonnet without switching model (Claude Code)</h3></div>
+<p>Your session keeps its model and its cache. The helper works in a separate session: it gets the brief and can open your files, but does not see the chat. It ends with a report, and only that report comes back.</p>
+<p><strong>Opus session, Sonnet works.</strong> Good for large jobs: many files, tests, repeated edits.</p>
+<pre><code>/model opus
+@agent-suddsummon-sonnet &lt;your job&gt;</code></pre>
+<p><strong>Sonnet session, Opus checks.</strong> Good when Sonnet has finished and the result matters.</p>
+<pre><code>/model sonnet
+@agent-suddsummon-opus check the work you just finished</code></pre>
+<p><strong>Keep it on for the session.</strong> <code class="k">@</code> lasts for one message. To keep a helper on, type one of these sentences:</p>
+<pre><code>From now on in this session, use suddsummon-sonnet for every coding job
+From now on in this session, have suddsummon-opus check every finished job</code></pre>
+<p>To stop, type <code class="k">Stop using suddsummon-sonnet</code> or <code class="k">Stop using suddsummon-opus</code>. We tested the Thai sentences in short chats, one run per session type. They are chat instructions, not settings, so <code class="k">/compact</code> may drop them. If that happens, type the sentence again.</p>
+<p><strong>What it cost.</strong> A chat of about 90k tokens, then one coding job, then one short question. API list prices in dollars:</p>
+<div class="table"><table class="one"><thead><tr><th>Session</th><th>Job</th><th>How</th><th style="text-align:right">Run 1</th><th style="text-align:right">Run 2</th><th style="text-align:right">Average</th></tr></thead><tbody><tr><td>Opus</td><td>23 modules</td><td>Opus alone</td><td style="text-align:right">0.92</td><td style="text-align:right">0.93</td><td style="text-align:right">0.92</td></tr><tr><td>Opus</td><td>23 modules</td><td>Call Sonnet</td><td style="text-align:right">0.81</td><td style="text-align:right">0.77</td><td style="text-align:right">0.79</td></tr><tr><td>Opus</td><td>23 modules</td><td>Switch and back</td><td style="text-align:right">0.92</td><td style="text-align:right">–</td><td style="text-align:right">0.92</td></tr><tr><td>Opus</td><td>8 modules</td><td>Opus alone</td><td style="text-align:right">0.27</td><td style="text-align:right">0.25</td><td style="text-align:right">0.26</td></tr><tr><td>Opus</td><td>8 modules</td><td>Call Sonnet</td><td style="text-align:right">0.35</td><td style="text-align:right">0.32</td><td style="text-align:right">0.34</td></tr><tr><td>Opus</td><td>8 modules</td><td>Switch and back</td><td style="text-align:right">0.50</td><td style="text-align:right">0.51</td><td style="text-align:right">0.51</td></tr><tr><td>Sonnet</td><td>Check 8 modules</td><td>Call Opus</td><td style="text-align:right">0.33</td><td style="text-align:right">0.29</td><td style="text-align:right">0.31</td></tr><tr><td>Sonnet</td><td>Check 8 modules</td><td>Switch and back</td><td style="text-align:right">0.95</td><td style="text-align:right">0.86</td><td style="text-align:right">0.90</td></tr></tbody></table></div>
+<ul>
+<li>Large job: calling Sonnet cost about 15% less than Opus alone.</li>
+<li>Small job: it cost about 30% more. Let Opus do it.</li>
+<li>Opus check from a Sonnet session: about a third of the cost of switching, because Opus does not read the whole chat.</li>
+<li>All runs passed the same hidden checks, so quality did not differ here.</li>
+<li>Not measured: plan limits, short chats, larger projects and <code class="k">opusplan</code> itself.</li>
+</ul>
+<p><strong>Compared with the other ways</strong></p>
+<div class="table"><table class="one"><thead><tr><th>Method</th><th>Opus does</th><th>Opus sees</th><th>Session cache</th></tr></thead><tbody><tr><td><code class="k">suddsummon-opus</code></td><td>Checks and fixes</td><td>Brief and files</td><td>Kept</td></tr><tr><td><code class="k">/model opusplan</code></td><td>Plans, then Sonnet works</td><td>Whole chat</td><td>Restarts on each switch</td></tr><tr><td><code class="k">/model opus</code></td><td>Everything</td><td>Whole chat</td><td>Restarts on each switch</td></tr><tr><td><code class="k">/advisor opus</code></td><td>Advises only</td><td>Whole chat</td><td>Kept</td></tr></tbody></table></div>
+<p><code class="k">/advisor</code> closes on 5 January 2027 (UTC) for Claude subscriptions and Console accounts. Use <code class="k">opusplan</code> when Opus needs the whole chat to plan.</p>
+</div>
+<!--/summon-->
 <p><strong>Updating from an older version?</strong> Run <code class="k">/sudd hook on</code> once more and open a new session, because the subagent hook is a new entry.</p>
 <div class="markdown-heading"><h2 id="proxy">Experimental: send the main model short English (local proxy)</h2></div>
 <p>A hook cannot replace your prompt, so a normal Thai prompt still reaches the main model as written. The proxy can: it sits between Claude Code and the API, turns your newest non-English message into short English with the small model, and forwards everything else untouched.</p>
@@ -1052,7 +1080,7 @@ python3 <span class="pl-k">~</span>/.claude/skills/sudd/scripts/distill.py --upd
 </tbody>
 </table>
 </article></div>
-<footer><div class="wrap"><p class="sign"><b><svg class="mark" viewBox="14 0 68 96" aria-hidden="true"><path d="M52 4C56 22 78 34 78 60c0 18-13 31-30 31S18 78 18 61c0-13 7-22 14-29 1 8 4 13 9 15C38 30 42 15 52 4Z" fill="#ffc61a"/><path d="M48 4C60 25 79 41 79 61a31 30 0 0 1-62 0C17 41 36 25 48 4Z" fill="#0b0b0c" transform="translate(48 85) scale(.45) translate(-48 -91)"/></svg>sudd</b> <span>Prompt your way. Save every token.</span></p><p style="margin-bottom:12px"><a href="https://github.com/sufarwee/sudd-skill"><svg class="gh" viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>github.com/sufarwee/sudd-skill</a> · <a href="https://www.npmjs.com/package/sudd-skill">npm</a> · <a href="https://pypi.org/project/sudd-skill/">PyPI</a></p>Apache-2.0. Built by <a href="https://github.com/sufarwee">Sufarwee Dunyamat (SufarweeDeDev)</a> — Full Stack Developer, SEO Expert, SEM Specialist, DevOps.</div></footer>
+<footer><div class="wrap"><p class="sign"><b><svg class="mark" viewBox="14 0 68 96" aria-hidden="true"><path d="M52 4C56 22 78 34 78 60c0 18-13 31-30 31S18 78 18 61c0-13 7-22 14-29 1 8 4 13 9 15C38 30 42 15 52 4Z" fill="#ffc61a"/><path d="M48 4C60 25 79 41 79 61a31 30 0 0 1-62 0C17 41 36 25 48 4Z" fill="#0b0b0c" transform="translate(48 85) scale(.45) translate(-48 -91)"/></svg>sudd</b> <span>Prompt your way. Use fewer tokens.</span></p><p style="margin-bottom:12px"><a href="https://github.com/sufarwee/sudd-skill"><svg class="gh" viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>github.com/sufarwee/sudd-skill</a> · <a href="https://www.npmjs.com/package/sudd-skill">npm</a> · <a href="https://pypi.org/project/sudd-skill/">PyPI</a></p>Apache-2.0 · Developed by <a href="https://github.com/sufarwee">SufarweeDeDev</a></div></footer>
 <script>
 document.querySelectorAll("article pre").forEach(pre=>{
   if(pre.innerText.trim().includes("\n"))return; // reference lists: copying every line at once is never wanted

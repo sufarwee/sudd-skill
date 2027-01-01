@@ -11,7 +11,7 @@ description: sudd-skill platform capability truths, honest token-saving claims, 
   - Regular prompts inject English `additionalContext` alongside the raw prompt (the `⚡` bar is a size estimate; value comes from a clearer brief).
   - Read-only git chores (`git status`, `git diff`, `git log short`, `git branch` list) and exact-match `/sudd push` (or exact `git push` + trigger) / `/sudd commit <msg>` (staged only, no auto-stage, `shell=False`) block the main model for true 0-token execution.
   - agy uses `PreInvocation` in `~/.gemini/config/hooks.json`. OpenCode, JCode and desktop apps have no blocking pre-submit hook.
-  - A hook never removes the original prompt: ordinary prompts cost about 0.6% more input, so never call the `⚡` percentage "saved".
+  - A hook never removes the original prompt: ordinary prompts cost more input (up to 1.3% measured 2027-01-01; under 200 characters only the reply rule is added), so never call the `⚡` percentage "saved".
   - Subagents: the `SubagentStart` hook (Claude Code, Codex, Qwen CLI) adds one fixed rule; agent reports (`<task-notification>`, `<agent-message>`...) are never distilled or blocked; orchestrator workers need `SUDD_SWARM_WORKER=1`. Tested live in Claude Code only (2026-12-27): do not claim more for the others.
   - Always report results per CLI (Claude Code, Codex, agy, Qwen), not only a combined total.
   - Claude App Code/Cowork mode gives CLI hook parity only on paid plans (Pro/Max/API).

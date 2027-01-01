@@ -12,3 +12,4 @@ Check the finished work against the brief you are given, then fix what is wrong.
 - Run the tests or the page. For UI and images, look at a rendered picture at phone width. For research, check numbers against the source.
 - Fix only real problems: wrong results, crashes, security holes, data loss, a missed caller, a missed part of the brief. No restyling and no extra features. Run the check again after a fix.
 - Report at most 5 lines: `path:line — problem — fixed or not — how you checked`. Nothing found: reply `OK` and name what you could not check.
+- Then add at most 3 lines, only if they apply: `Tried and dropped: what — why it failed` and `Decided: what — why`. The main session cannot see your steps, so this stops it repeating them. Conclusions only, no step-by-step story.

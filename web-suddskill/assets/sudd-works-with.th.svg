@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 580" width="100%" style="max-width:960px;height:auto;" font-family="Lexend, Sarabun, ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
-  <!-- Sufarwee Dunyamat (SufarweeDeDev) — Full Stack Developer, SEO Expert, SEM Specialist, DevOps — https://github.com/sufarwee — sufarwee@gmail.com -->
+  <!-- Sufarwee Dunyamat (SufarweeDeDev) — Full Stack & AI Developer · SEO Specialist — https://github.com/sufarwee — sufarwee@gmail.com -->
   <title id="t">sudd ใช้ได้กับ CLI และแอปที่คุณใช้อยู่</title>
   <desc id="d">แผนภาพแสดง sudd ตรงกลาง ซ้าย: CLI Tools (Claude Code hook + 0-token + status bar; Antigravity agy, Qwen CLI มี status bar; Codex CLI, OpenCode, JCode, Kimi, GLM, Trae, DSH ใช้ reply footer หรือ /sudd stats) ขวา: Desktop Apps (รองรับบางส่วนผ่าน Local MCP ไม่มี pre-submit hook — ใช้ hotkey เพื่อลด input token จริง) ล่าง: Web* (extension สำหรับ Claude, ChatGPT, Gemini, Meta AI, Qwen, DeepSeek, Kimi)</desc>
   <defs>
@@ -80,7 +80,7 @@
   <rect x="36" y="84" width="360" height="240" rx="14" class="card-y"/>
   <rect x="36" y="84" width="360" height="5" rx="2.5" fill="#ffc61a"/>
   <text x="58" y="113" class="grp-y">CLI Tools</text>
-  <text x="376" y="113" text-anchor="end" class="sub">รองรับครบทั้ง 11 CLI</text>
+  <text x="376" y="113" text-anchor="end" class="sub">GLM, Kimi, Trae ยังไม่ทดสอบ</text>
 
   <!-- Col 1 (status bar CLIs) -->
   <rect x="52" y="128" width="160" height="48" rx="9" class="chip-y"/>

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-@author SufarweeDeDev | Growth Engineer • Full-Stack Dev • SEO & SEM Specialist
-Sufarwee Dunyamat (SufarweeDeDev) — Full Stack Developer, SEO Expert, SEM Specialist, DevOps — https://github.com/sufarwee — sufarwee@gmail.com
+@author SufarweeDeDev | Full Stack & AI Developer · SEO Specialist
+Sufarwee Dunyamat (SufarweeDeDev) — Full Stack & AI Developer · SEO Specialist — https://github.com/sufarwee — sufarwee@gmail.com
 """
 from collections import defaultdict
 from contextlib import contextmanager
@@ -25,7 +25,7 @@ try:
 except ImportError:
     fcntl = None
 
-SUDD_VERSION = "1.19.0"
+SUDD_VERSION = "1.20.0"
 SUDD_DIR = os.path.expanduser("~/.sudd")
 LEGACY_PDISTILL_DIR = os.path.expanduser("~/.pdistill")
 CONFIG_PATH = os.path.join(SUDD_DIR, "config.json")
@@ -1064,7 +1064,7 @@ def show_status(tab="all", period="all"):
         ("Output translate", f"{'on' if cfg.get('output_translate') else 'off'} (lang {cfg.get('output_lang', 'auto')})"),
         ("Show English", "on (other CLIs: extra output tokens)" if cfg.get("show_distilled") else "off (recommended)"),
         ("EN output rule", "on (L1-L3 · disable: --en-output off)" if cfg.get("en_output_directive", True) else "off (enable: --en-output on)"),
-        ("Min chars", f"{int(cfg.get('min_chars', 0) or 0)} (0 = off)"),
+        ("Min chars", f"{cfg['min_chars']} (0 = off)" if "min_chars" in cfg else "200 in the CLI hook (default; 0 = off)"),
         ("Latin detect", "on (opt-in)" if cfg.get("latin_detect", False) else "off"),
         ("Keep images", cfg.get("preserve_images", True)),
         ("Split clauses", cfg.get("split_clauses", True)),
@@ -2129,6 +2129,10 @@ def local_chore(prompt, words, cwd):
     return None
 
 
+# The small model may only look, so a job that changes files goes to the main model instead of being blocked with "I cannot do that".
+CHANGES_FILES = re.compile(r"จัด|ย้าย|แก้|ลบ|เปลี่ยน|สร้าง|เขียน|เพิ่ม|แยก|\b(?:sort|organi[sz]e|move|rename|delete|remove|fix|edit|create|write|add|update|replace|refactor)\b", re.I)
+
+
 def run_word_trigger(cfg, prompt):
     """Run a file chore with the lite model and return its reply, or None to let the main model take the prompt.
     shortcut: zip needs claude (agy and codex run read-only here), upgrade when they get a scoped write tool."""
@@ -2140,6 +2144,8 @@ def run_word_trigger(cfg, prompt):
     if done:
         record_chore()
         return done
+    if CHANGES_FILES.search(prompt):
+        return None
     provider = resolve_backend(cfg)
     if provider == "agy":
         model = _str_cfg(cfg, "word_trigger_model", "") or _str_cfg(cfg, "agy_translate_model", "gemini-helium-low")
@@ -3115,7 +3121,7 @@ Input:
             if target_lang != "same":
                 distilled += f"\n(Reply in {detect_input_lang(raw_text)}{'' if output_level == 'L0' else ', concisely'}.)"
         elif not swarm_mode:  # fixed text is added here: the small model neither spends output tokens on it nor rewords it
-            distilled += f"\nConstraints: No git commands or unrelated UI changes unless asked. {reply_constraint}"
+            distilled += f"\nConstraints: {reply_constraint}"
         raw_tok, out_tok, _, _ = record_stats_safe(raw_text, distilled, level, model, entry_type="input")
         print(distilled)
         if swarm_mode:  # stdout holds the brief alone, so a script can hand it to the workers as it is

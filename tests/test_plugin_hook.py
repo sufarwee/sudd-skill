@@ -1,4 +1,4 @@
-# Sufarwee Dunyamat (SufarweeDeDev) — Full Stack Developer, SEO Expert, SEM Specialist, DevOps — https://github.com/sufarwee — sufarwee@gmail.com
+# Sufarwee Dunyamat (SufarweeDeDev) — Full Stack & AI Developer · SEO Specialist — https://github.com/sufarwee — sufarwee@gmail.com
 import json
 import os
 import subprocess
@@ -44,12 +44,41 @@ class PromptHookTest(unittest.TestCase):
                 self.assertIn(b"sudd output rule (L1)", r_en.stdout)
 
 
+def always_copy(home):
+    """Add the English copy to every prompt: these tests use prompts shorter than the default limit."""
+    os.makedirs(os.path.join(home, ".sudd"), exist_ok=True)
+    with open(os.path.join(home, ".sudd", "config.json"), "w") as f:
+        json.dump({"min_chars": 0}, f)
+
+
+class ShortPromptTest(unittest.TestCase):
+    """The CLI sends the original anyway, so a short prompt gets the reply rule only: no English copy, no small-model call."""
+
+    def test_english_copy_only_for_long_prompts(self):
+        with tempfile.TemporaryDirectory() as home:
+            os.makedirs(os.path.join(home, "bin"))
+            with open(os.path.join(home, "bin", "claude"), "w") as f:
+                f.write("#!/bin/sh\ntouch \"$HOME/called\"\necho Fix the login bug.\n")
+            os.chmod(os.path.join(home, "bin", "claude"), 0o755)
+            env = dict(os.environ, HOME=home, SUDD_PROVIDER="claude", PATH=os.path.join(home, "bin") + os.pathsep + os.environ["PATH"])
+            for k in ("SUDD_SUBPROCESS", "SUDD_SWARM_WORKER", "SUDD_PROXY"):
+                env.pop(k, None)
+            for text, long in (("ช่วยแก้บั๊ก login", False), ("ช่วยแก้บั๊ก login " * 20, True)):
+                r = subprocess.run([sys.executable, PROMPT_HOOK], input=json.dumps({"prompt": text}).encode(), env=env, capture_output=True)
+                ctx = json.loads(r.stdout)["hookSpecificOutput"]["additionalContext"]
+                self.assertEqual("Fix the login bug." in ctx, long)
+                self.assertEqual(os.path.exists(os.path.join(home, "called")), long)
+                self.assertNotIn("git", ctx)  # never add a ban the user did not write
+                self.assertIn("No greeting", ctx)
+
+
 class OrchestratorTest(unittest.TestCase):
     """Subagents, reports coming back from them, and workers started by an orchestrator."""
 
     def hook(self, payload, env=None, fake="echo Fix the login bug."):
         with tempfile.TemporaryDirectory() as home:
             os.makedirs(os.path.join(home, "bin"))
+            always_copy(home)
             with open(os.path.join(home, "bin", "claude"), "w") as f:
                 f.write("#!/bin/sh\n" + fake + "\n")
             os.chmod(os.path.join(home, "bin", "claude"), 0o755)
@@ -91,6 +120,7 @@ class AgyHookTest(unittest.TestCase):
     def run_agy(self, prompt, invocation=0, last="USER_INPUT", fake="exit 1", root="c1"):
         with tempfile.TemporaryDirectory() as home:
             os.makedirs(os.path.join(home, "bin"))
+            always_copy(home)
             with open(os.path.join(home, "bin", "claude"), "w") as f:
                 f.write("#!/bin/sh\n" + fake + "\n")
             os.chmod(os.path.join(home, "bin", "claude"), 0o755)
@@ -146,6 +176,19 @@ class WordTriggerTest(unittest.TestCase):
             payload = '{"prompt": %s, "cwd": "%s"}' % (__import__("json").dumps(prompt), home)
             return subprocess.run([sys.executable, PROMPT_HOOK], input=payload.encode(), env=env, capture_output=True)
 
+    def test_pasted_or_long_text_is_never_run_as_a_chore(self):
+        # 2027-01-01: a pasted install guide with "ในโฟลเดอร์" and "zip" zipped the project and blocked the prompt
+        for prompt in ("เพิ่มในเว็บ\n<pasted_content id=\"1\">\nโหลด zip แล้วเก็บไว้ในโฟลเดอร์ถาวร\n</pasted_content>", "zip in folder " + "x" * 200):
+            r = self.hook(prompt, "echo lite")
+            self.assertNotIn(b'"block"', r.stdout, prompt)
+        self.assertIn(b"Zipped", self.hook("zip in folder", "echo lite").stdout)
+
+    def test_jobs_that_change_files_go_to_the_main_model(self):
+        for prompt in ("จัดไฟล์ในโฟลเดอร์ย่อย set1 แยกตามนามสกุล", "แก้บั๊ก login ในโฟลเดอร์ src", "sort the images in folder shots"):
+            r = self.hook(prompt, "echo I can only look")
+            self.assertNotIn(b"I can only look", r.stdout, prompt)
+            self.assertNotIn(b'"block"', r.stdout, prompt)
+
     def test_trigger_blocks_and_shows_lite_reply(self):
         for prompt in ("ในโฟลเดอร์นี้มีไฟล์ README ไหม", "Is README in folder here?"):
             r = self.hook(prompt, "echo found")
@@ -171,7 +214,7 @@ class ShowDistilledTest(unittest.TestCase):
                 f.write("#!/bin/sh\necho 'Fix the login bug.'\n")
             os.chmod(os.path.join(home, "bin", "claude"), 0o755)
             with open(os.path.join(home, ".sudd", "config.json"), "w") as f:
-                json.dump({"show_distilled": show}, f)
+                json.dump({"show_distilled": show, "min_chars": 0}, f)
             env = dict(os.environ, HOME=home, PATH=os.path.join(home, "bin") + os.pathsep + os.environ["PATH"])
             env.pop("SUDD_SUBPROCESS", None)
             env.pop("SUDD_PROVIDER", None)
@@ -317,7 +360,7 @@ class QuotaWarningHookTest(unittest.TestCase):
             env.pop("SUDD_SUBPROCESS", None)
             r = subprocess.run(
                 [sys.executable, str(fake_dir / "prompt_hook.py")],
-                input=json.dumps({"prompt": "ช่วยแก้บั๊ก"}).encode(),
+                input=json.dumps({"prompt": "ช่วยแก้บั๊ก" * 20}).encode(),
                 env=env,
                 capture_output=True,
             )
@@ -334,7 +377,7 @@ class QuotaWarningHookTest(unittest.TestCase):
             )
             r2 = subprocess.run(
                 [sys.executable, str(fake_dir / "prompt_hook.py")],
-                input=json.dumps({"prompt": "ช่วยแก้บั๊ก"}).encode(),
+                input=json.dumps({"prompt": "ช่วยแก้บั๊ก" * 20}).encode(),
                 env=env,
                 capture_output=True,
             )

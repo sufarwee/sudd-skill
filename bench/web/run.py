@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Sufarwee Dunyamat (SufarweeDeDev) — Full Stack Developer, SEO Expert, SEM Specialist, DevOps — https://github.com/sufarwee — sufarwee@gmail.com
+# Sufarwee Dunyamat (SufarweeDeDev) — Full Stack & AI Developer · SEO Specialist — https://github.com/sufarwee — sufarwee@gmail.com
 """Web benchmark, step 1: shorten one Thai question once per site with the extension's own helper code.
 
 Writes distill.raw.json (text, characters, sudd's token estimate, seconds). Recorded as "bench" in /sudd tools.

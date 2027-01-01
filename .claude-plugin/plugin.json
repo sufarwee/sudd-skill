@@ -1,6 +1,6 @@
 {
   "name": "sudd-skill",
-  "version": "1.19.0",
+  "version": "1.20.0",
   "description": "Auto-translate and compress Thai and other non-English prompts into concise technical English via a lite sub-process model.",
   "author": { "name": "Sufarwee Dunyamat (SufarweeDeDev)", "url": "https://github.com/sufarwee" },
   "homepage": "https://github.com/sufarwee/sudd-skill",

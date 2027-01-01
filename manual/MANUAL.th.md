@@ -1,6 +1,6 @@
 ---
 title: คู่มือ sudd สำหรับผู้ใช้ทั่วไปและผู้ดูแลระบบ
-author: Sufarwee Dunyamat (SufarweeDeDev) — Full Stack Developer, SEO Expert, SEM Specialist, DevOps — https://github.com/sufarwee — sufarwee@gmail.com
+author: Sufarwee Dunyamat (SufarweeDeDev) — Full Stack & AI Developer · SEO Specialist — https://github.com/sufarwee — sufarwee@gmail.com
 date: 30 ธันวาคม 2026 (sudd 1.19.0 และการแก้ไขที่ยังไม่ออกรุ่น)
 ---
 
@@ -18,7 +18,7 @@ sudd ช่วยให้ AI ในเทอร์มินัลใช้โ�
 
 ![เส้นทางของข้อความหลังกด Enter](img/flow.png)
 
-**สิ่งที่ sudd ทำไม่ได้:** ใน CLI มันไม่ได้ลบข้อความไทยต้นฉบับออก CLI ยังส่งต้นฉบับไปด้วย ข้อความทั่วไปจึงใช้ input เพิ่มราว 0.6–0.7% ไม่ได้ลดลง
+**สิ่งที่ sudd ทำไม่ได้:** ใน CLI มันไม่ได้ลบข้อความไทยต้นฉบับออก CLI ยังส่งต้นฉบับไปด้วย ข้อความทั่วไปจึงใช้ input เพิ่มขึ้น (สูงสุด 1.3% ในการทดสอบ) ไม่ได้ลดลง
 
 # 2. แต่ละ CLI ลดได้เท่าไร
 
@@ -166,7 +166,7 @@ python3 ~/.claude/skills/sudd/scripts/distill.py --statusline on # Claude Code, 
 | เป้าหมาย | วิธี |
 |---|---|
 | คำตอบสั้นลง | `/sudd output level L2` หรือ `L3` |
-| ไม่เรียกโมเดลเล็กกับข้อความสั้น | `distill.py --min-chars 200` (ยังคงกฎตอบสั้น) |
+| เลือกว่าข้อความยาวแค่ไหนจึงแนบฉบับอังกฤษ | `distill.py --min-chars 200` (ค่าเริ่มต้นใน CLI; `0` = ทุกข้อความ) ข้อความสั้นกว่านี้ได้แค่กฎตอบสั้น |
 | เพิ่มคำที่ใช้เรียกงานไฟล์ | `/sudd trigger add "ในโปรเจกต์"` |
 | ปิด sudd ชั่วคราว | `/sudd hook off` แล้วเปิดเซสชันใหม่ |
 
@@ -231,7 +231,7 @@ codex exec "$(cat brief.txt) You are worker B." < /dev/null
 | Claude Code | ได้ | ได้ | ทดสอบจริง |
 | agy 1.6 ขึ้นไป | ได้ | ได้ | ทดสอบจริง |
 | Qwen CLI | ได้ | ได้ | ทดสอบจริง |
-| Codex CLI | ได้หลังกด trust | ไม่มี | ทดสอบ hook แยก ยังไม่ได้ทดสอบในแอปหลัง trust |
+| Codex CLI | ได้หลังกด trust | ไม่มี | ทดสอบจริงหลัง trust แล้ว (`codex exec`) |
 | เว็บ Claude, ChatGPT, Gemini | ไม่ได้ | ไม่มี | ทดสอบ extension บนหน้าจำลอง |
 | ปุ่มลัด ⌥⇧S บน Mac | ไม่ได้ | ไม่มี | ทดสอบตัวแปลงข้อความ ยังไม่ได้ทดสอบการกดปุ่ม |
 | แอป Antigravity, ChatGPT, DeepSeek Harness | ไม่ได้ | ไม่มี | ยังไม่ได้ทดสอบ |

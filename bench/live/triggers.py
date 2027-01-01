@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Sufarwee Dunyamat (SufarweeDeDev) — Full Stack Developer, SEO Expert, SEM Specialist, DevOps — https://github.com/sufarwee — sufarwee@gmail.com
+# Sufarwee Dunyamat (SufarweeDeDev) — Full Stack & AI Developer · SEO Specialist — https://github.com/sufarwee — sufarwee@gmail.com
 """Run every word trigger through the prompt hook in each CLI's own input format. No model, no network, no real stats.
 
 A throwaway HOME, git repo and local bare remote are used, and `claude`/`agy`/`codex` are replaced by a stub that fails,
@@ -24,7 +24,7 @@ CASES = [  # (prompt, text the reply must hold; None = must go on to the main mo
     ("หาคำว่า hello ในโฟลเดอร์", "app.py"), ("list todo in folder", "app.py"), ("list files in folder", "app.py"),
     ("ไฟล์ใหญ่สุด ในโฟลเดอร์", "app.py"), ("มีกี่ไฟล์ ในโฟลเดอร์", "5"), ("new folder icons in folder", "Created folder"),
     ("move style.css to main.css in folder", "Moved"), ("zip assets in folder", ".zip"),
-    ("/sudd stats", "Stats"), ("/sudd status", "Version"), ("/sudd help", "sudd commands"), ("/sudd trigger list", "word triggers"),
+    ("/sudd stats", "Stats"), ("/sudd status", "Version"), ("/sudd help", "sudd menu"), ("/sudd trigger list", "word triggers"),
     ("raw: หาไฟล์ README ในโฟลเดอร์", None), ("ช่วยบอกหน่อยว่า push เลย ดีไหม", None), ("delete app.py", None),
 ]
 

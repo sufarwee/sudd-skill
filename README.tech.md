@@ -34,7 +34,7 @@
    - ถ้า `latin_detect: true` และเข้าข่ายภาษาสคริปต์ละติน → ส่งต่อไป `distill.py`
    - นอกนั้น ถ้า `en_output_directive: true` และ `output_level` เป็น `L2` หรือ `L3` → ส่ง `hookSpecificOutput.additionalContext` **ข้อความคงที่** (ไม่ทำให้ Prompt Cache หลุด)
 5. ถ้าเป็น Non-English:
-   - เช็ค `min_chars` (ถ้า > 0 และความยาวสั้นกว่า → `exit 0`)
+   - เช็ค `min_chars` (ไม่ได้ตั้ง = 200): ถ้าสั้นกว่า ส่งแค่กฎตอบสั้น ไม่เรียก lite model ไม่แนบฉบับอังกฤษ
    - เรียก `distill.py` (พร้อม `SUDD_HOOK=1`) → คืน `additionalContext` (และ `systemMessage` ถ้า `show_distilled: true`)
 
 ---
@@ -60,7 +60,7 @@
   - เขียนไฟล์จริงเฉพาะเมื่อระบุ `--apply` และสร้าง `<file>.bak-sudd` เสมอ
 
 ### 3.4 Smart Skip / Cost-Guard & Opt-in Latin Detection
-- `min_chars` (default `0`): ตั้งค่าผ่าน `distill.py --min-chars <n>` เพื่อข้าม prompt ที่สั้นเกินไปจนไม่คุ้มค่าเรียก lite model
+- `min_chars` (ไม่ได้ตั้ง = `200` เฉพาะใน CLI hook, `0` = แปลทุกข้อความ): ตั้งค่าผ่าน `distill.py --min-chars <n>` เพื่อข้าม prompt ที่สั้นเกินไปจนไม่คุ้มค่าเรียก lite model
 - `latin_detect` (default `false`): **Opt-in** เท่านั้น เพื่อกัน false positive กับ prompt โค้ดภาษาอังกฤษ (`de`, `fr`, `es`, `pt`, `id`, `ms`, `vi`) ตั้งค่าผ่าน `distill.py --latin-detect on|off`
 
 ### 3.5 Safe Read-Only Zero-Token `CHORES`
@@ -75,7 +75,7 @@
 | Key | Default | คำสั่งตั้งค่า / หมายเหตุ |
 |---|---|---|
 | `en_output_directive` | `true` | `distill.py --en-output on\|off` |
-| `min_chars` | `0` | `distill.py --min-chars <n>` |
+| `min_chars` | ไม่ได้ตั้ง (hook ใช้ `200`) | `distill.py --min-chars <n>` |
 | `latin_detect` | `false` | `distill.py --latin-detect on\|off` |
 | `openrouter_translate_model` | `"auto"` | เช็ค `GET /auth/key` (cache SHA-256 10 นาทีใน `~/.sudd/openrouter_tier.json`) → free tier ใช้ `openrouter/free`, paid tier ใช้ `openrouter_paid_model` (`google/gemini-2.5-flash-lite`), fallback `openrouter/free` เมื่อเจอ HTTP 402 |
 | `dsh_translate_model` | `"deepseek-chat"` | `dsh` / `dsh-cli` เรียก `dsh --profile headless <prompt>` (fallback อัตโนมัติไป `DEEPSEEK_API_KEY` ที่ `api.deepseek.com/v1` หากไม่มี binary หรือรันไม่ผ่าน) |

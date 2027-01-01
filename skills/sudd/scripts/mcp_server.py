@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Sufarwee Dunyamat (SufarweeDeDev) — Full Stack Developer, SEO Expert, SEM Specialist, DevOps — https://github.com/sufarwee — sufarwee@gmail.com
+# Sufarwee Dunyamat (SufarweeDeDev) — Full Stack & AI Developer · SEO Specialist — https://github.com/sufarwee — sufarwee@gmail.com
 """Zero-dependency Local MCP server (JSON-RPC 2.0 over stdio) wrapping sudd's distill.py.
 
 Usage:
@@ -14,7 +14,7 @@ import sys
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 DISTILL_PY = os.path.join(SCRIPT_DIR, "distill.py")
 SERVER_NAME = "sudd-mcp"
-SERVER_VERSION = "1.19.0"
+SERVER_VERSION = "1.20.0"
 DEFAULT_PROTOCOL_VERSION = "2024-11-05"
 
 VALID_LEVELS = ("L0", "L1", "L2", "L3")
@@ -141,7 +141,7 @@ TOOLS = [
                 "min_chars": {
                     "type": "integer",
                     "minimum": 0,
-                    "description": "Skip distillation for prompts shorter than this character count (0 = disabled).",
+                    "description": "Skip distillation for prompts shorter than this character count (0 = disabled; not set = 200 in the CLI hook).",
                 },
                 "en_output_directive": {
                     "type": "boolean",
@@ -340,7 +340,7 @@ def _handle_config(args):
         f"  show_distilled: {cfg.get('show_distilled', False)}",
         f"  trigger_mode: {cfg.get('trigger_mode', 'auto')}",
         f"  provider: {cfg.get('provider', 'auto')}",
-        f"  min_chars: {cfg.get('min_chars', 0)}",
+        f"  min_chars: {cfg.get('min_chars', '200 in the CLI hook (default)')}",
         f"  en_output_directive: {cfg.get('en_output_directive', True)}",
         f"  latin_detect: {cfg.get('latin_detect', False)}",
     ]

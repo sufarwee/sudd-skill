@@ -86,7 +86,7 @@ Last updated: 2026-12-30
 - [ ] orchestvee: add to the 12 translated READMEs, type the three `@suddsummon-...` names in a real screen, repeat the benchmark for a steadier number.
 - [ ] `web-suddskill/build.py` stops: many TH strings no longer match `index.html`. Edit `index.html` and `th/index.html` by hand until it is fixed.
 - [x] Committed the 2026-12-30 changes. Kept local, not committed: `web-suddskill/_preview-table.html`, `design/`, `start.sh`.
-- [ ] Release a version after 1.19.0: the new stats command is not in 1.19.0 as committed.
+- [ ] Publish 1.20.0 to npm (owner login needed) and PyPI (runs when a GitHub release is published). Version bumped and tested 2027-01-01.
 - [ ] Codex: trust the sudd hook in `/hooks`, change `gpt-5.6-sol` (refused on 2026-12-25), then check that Codex rows appear in `/sudd tools`.
 - [ ] Qwen CLI: choose a working model with `/model`, use it once, then check that its row appears.
 - [ ] Replace the Gemini API key in the environment (HTTP 401 on 2026-12-25).
@@ -95,7 +95,6 @@ Last updated: 2026-12-30
 - [ ] Test by hand: extension on the live claude.ai, chatgpt.com and gemini.google.com; the ⌥⇧S key press; Antigravity, ChatGPT and DeepSeek Harness apps.
 - [ ] OpenCode and JCode copies of the skill were not updated on 2026-12-30.
 - [x] Installed 1.19.0 on this Mac (2026-12-28).
-- [ ] Publish 1.19.0 to npm and PyPI (owner login needed); this also updates the README shown there.
 - [ ] Live test of subagents in Codex, Qwen CLI and agy.
 - [x] Sync updated `distill.py` and `SKILL.md` locally via `src/sudd_skill/install.py --yes` (`sudd doctor`: healthy, 0 issues).
 - [ ] Run `claude auth login` if official Anthropic Claude Code endpoint is needed (alternate `claude-qwen` / `claude-kimi` / `claude-deepseek` / `claude-glm` profiles already work).
@@ -121,4 +120,3 @@ Last updated: 2026-12-30
 - [x] Web benchmark on the 8 real sites in Brave (`bench/web/`), table on the Report page EN/TH.
 - [ ] Press the extension button by hand on the signed-in sites; send on Kimi (login) and Manus (credits).
 - [ ] Test the login start on Windows and Linux.
-- [ ] Release a new version: npm 1.19.0 does not have the new bridge (`/stats`, Firefox).
